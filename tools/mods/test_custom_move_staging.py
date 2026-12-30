@@ -1,13 +1,23 @@
-"""Check the actual packed cutscene tracks before the keeper or goal handoff."""
+"""Check custom move choreography and packed cutscene tracks."""
 
 from math import dist
 import re
 
+import castle_wall
+import constructionman
 import dark_legacy
+import fire_hashira
+import gehenna
 import genjuu_storm
+import goose_cannon
+import hissatsu_kit as kit
 import pacific_state
+import raiou_inferno
 import resonance
 import royal_crest
+import the_crest
+import the_garrison
+import ultima_hand
 from actscript.store import Store
 from gamedata import GameData
 from hissatsu_kit import DATA
@@ -85,10 +95,72 @@ def test_signature_beats():
     assert abs(sum(ticks(resonance.ACT, f"0{i}_cm") for i in range(6))-476) < 1
     assert abs(ticks(royal_crest.ACT, "02_cm")-38) < 1
     assert abs(ticks(royal_crest.ACT, "03_cm")-32) < 1
+    assert ticks(goose_cannon.ACT, "05_cm") >= 108
     act = genjuu_storm.ACT
     first, last, _ = clips(ball_folder(act, 0) / "01.ctb")["04_bl"]
     assert first < genjuu_storm.GLINT < last
     assert 'op_3048 "04_cm"' in Store().source(act)
+
+
+def test_lion_run():
+    move = raiou_inferno
+    frames = range(move.k(move.T_LION_DASH), move.k(move.T_LION_LEAP) + 1)
+    for side in (-1, 1):
+        path = [move._lion_kin(f / move.KF, side)["pos"][2] for f in frames]
+        steps = [b-a for a, b in zip(path, path[1:])]
+        assert min(steps) > 0 and min(steps) > .9 * max(steps)
+
+
+def test_crest_shape():
+    for act in (the_crest.ACT, royal_crest.ACT):
+        scales = joints(ball_folder(act) / "02.nsbca")[2]["s"]
+        assert all(.90 <= min(s) and max(s) <= 1.13 for s in scales), act
+        assert scales[-1] == [1, 1, 1]
+
+
+def test_keeper_cameras():
+    sequences = {
+        gehenna.ACT: ("03_cm", "04_cm", "05_cm", "06_cm"),
+        ultima_hand.ACT: ("00_cm", "01_cm", "02_cm", "03_cm", "04_cm", "05_cm"),
+    }
+    for act, cuts in sequences.items():
+        folder = camera_folder(act)
+        camera = joints(folder / "01.nsbca")
+        ranges = clips(folder / "02.ctb")
+        transitions = list(zip(cuts, cuts[1:]))
+        if act == ultima_hand.ACT:
+            transitions.append(("03_cm", "04_cm_1"))
+        for previous, following in transitions:
+            end, start = ranges[previous][1], ranges[following][0]
+            for node in (1, 3):
+                path = camera[node]["t"]
+                assert dist(path[end], path[start]) < 10, (act, following, node)
+
+
+def test_block_poses():
+    def stationary(track, names, start, end):
+        for name in names:
+            for channel in ("r", "t", "s"):
+                values = track[name].get(channel)
+                if values:
+                    assert all(dist(values[start], p) < .001 for p in values[start:end+1]), (name, channel)
+
+    for body in range(3):
+        nodes = kit.node_list(f"model/char/pbb/pbb00{body:02d}00.nsbmd")
+        wall = castle_wall.defender_track(nodes, body)
+        support = ["leg3R", "leg2R", "leg1R", "waist"]
+        frames = range(castle_wall.k(castle_wall.T_CUT2), castle_wall.k(castle_wall.T_CUT3))
+        feet = [kit.world_point(wall, support, f) for f in frames]
+        assert all(dist(foot, feet[0]) < .001 for foot in feet), body
+
+        flat = constructionman.attacker(nodes, body)
+        stationary(flat, flat.keys(), constructionman.STOMP + 1, constructionman.C5_E)
+        pillar = fire_hashira.build_defender_joints(nodes, body)
+        stationary(pillar, ("waist", "chest", "leg1R", "leg2R"),
+                   fire_hashira.k(fire_hashira.T_LIFT_LOCK), fire_hashira.k(fire_hashira.T_COIL))
+        for side in (-1, 1):
+            helper = the_garrison.partner_defender_track(nodes, side)
+            stationary(helper, ("waist", "chest"), 0, the_garrison.k(the_garrison.T_PORTRAIT_R_END))
 
 
 if __name__ == "__main__":
@@ -96,4 +168,8 @@ if __name__ == "__main__":
     test_barrel_chase()
     test_void_conversion()
     test_signature_beats()
-    print("Field shots, wave chase, beam conversion and signature beats passed")
+    test_lion_run()
+    test_crest_shape()
+    test_keeper_cameras()
+    test_block_poses()
+    print("Custom move staging checks passed")

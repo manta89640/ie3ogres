@@ -2,9 +2,21 @@
 
 **Reviewed revision** `736a39107` against `96ad90b30` on `custom-moves`. The tables below describe those two revisions.
 
-## Follow-up after the repairs
+## Second review of 15 moves
 
-The 31 primary camera sequences now total 197.79 seconds. Their median is 6.43 seconds, with individual durations from 4.00 to 9.43 seconds. These measurements exclude loading and fades. Resonance uses the original 476 screen ticks for its four phrases. Pacific State finishes at Z 536 with a close camera inside the barrel. In Dark Legacy the ball collapses at contact and the beam carries the shot from there.
+The 31 main sequences now total 201.32 seconds before loading and fades. The median remains 6.43 seconds. The second review used fresh melonDS recordings of all 15 revised moves and eight alternate outcomes.
+
+* Zeal Beyond and Cross Slide use their original choreography and timing. Twin Raion returns to the original lead-in and keeps the newer dismount.
+* Raiou Inferno keeps the lions running through takeoff. Its shot, Dark Legacy and Raiga use their earlier camera paths. Dark Legacy still converts the ball into the beam.
+* Both Crest variants now compress the ball by at most 9% along its depth axis. Goose Cannon holds the grooming shot another half-second.
+* Castle Wall keeps the support foot planted. Constructionman settles on impact. Fire Pillar holds a steady chamber and The Garrison's helpers turn their heads without rocking their torsos.
+* Gehenna holds one angle through the hammer strikes. Ultima follows the summon through contact and into either result.
+
+The staging suite now has eight checks. It covers the lion run, Crest ball shape, keeper camera transitions and blocking poses on all three body sizes in addition to the original checks.
+
+## First repairs at `fd7dd8a51`
+
+The first repairs brought the 31 primary camera sequences to 197.79 seconds. Their median was 6.43 seconds, with individual durations from 4.00 to 9.43 seconds. These measurements exclude loading and fades. Resonance uses the original 476 screen ticks for its four phrases. Pacific State finishes at Z 536 with a close camera inside the barrel. In Dark Legacy the ball collapses at contact and the beam carries the shot from there.
 
 The 41 checks listed below pass again. Run `.venv/bin/python tools/mods/test_custom_move_staging.py` for four additional checks on the packed field shots, wave chase, beam handoff and timing. The field check follows the last played clip, including alternate commands. Its height and distance limits catch runaway trajectories. Camera framing still needs a visual check.
 

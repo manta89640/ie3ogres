@@ -117,6 +117,14 @@ def shake_dual(f, beat, eye_amp, lookat_amp=None, decay=1.8, length=8):
     return eye_d, look_d
 
 
+def crest_ball_scale(t, contact, release):
+    press = smooth(span(t, contact, contact + .07)) * (1 - smooth(span(t, release - .07, release)))
+    snap = pulse(t, release + .05, .05, .14)
+    depth = 1 - .09 * press + .12 * snap
+    width = 1 / math.sqrt(depth)
+    return [width, width, depth]
+
+
 def ball_impact_scale(t, hit_t, squash=1.65, stretch=1.45, hold=0.14, launch_dur=0.22, axis="z"):
     """Volume-preserving ball squash-on-contact transitioning into flight elongation along `axis`."""
     if t < hit_t - 0.03:

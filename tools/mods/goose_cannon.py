@@ -63,7 +63,7 @@ T_IMPACT = 109 / KF
 T_CUT4 = 134 / KF
 T_OPP_LAND = T_CUT4 + 0.22
 T_CUT5 = 159 / KF
-AFTER_LEN = 39 / KF
+AFTER_LEN = 54 / KF
 T_BLOCK_END = T_CUT5 + AFTER_LEN
 T_SB_END = 136 / KF
 
@@ -345,8 +345,8 @@ def planted_paw(origin, target, pole, hind=False):
 
 
 GROOM_LONG = .27
-GROOM_SHORT = .68
-GROOM_FINAL = .96
+GROOM_SHORT = .78
+GROOM_FINAL = 1.22
 
 
 def grooming_dip(age):

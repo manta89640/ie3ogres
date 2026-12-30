@@ -490,7 +490,6 @@ def main_defender_track(body_nodes):
 
 
 def partner_defender_track(body_nodes, side):
-    """Energized portrait arm-cross snap -> twin stomp -> active arm-brace ride -> fortress hold."""
     frames = TOTAL_FRAMES
     rig = body_rig(body_nodes)
     joints = make_empty_joints(body_nodes, frames)
@@ -498,14 +497,6 @@ def partner_defender_track(body_nodes, side):
     stomp_leg = "R" if side < 0 else "L"
     plant_leg = "L" if side < 0 else "R"
 
-    PORTRAIT_OPEN = {
-        "waist": [10, -side * 16, side * 5], "chest": [8, -side * 16, side * 4], "head": [-4, -side * 20, 0],
-        **arms((44, 6, 30), (44, 6, 30)),
-    }
-    PORTRAIT_SNAP = {
-        "waist": [-4, side * 8, -side * 4], "chest": [-4, side * 10, -side * 3], "head": [2, -side * 6, 0],
-        **arms((68, 36, 78), (68, 36, 78)),
-    }
     READY = {
         "waist": [6, 0, 0], "chest": [4, 0, 0], "head": [0, 0, 0],
         **arms((68, 12, 28), (68, 12, 28)),
@@ -545,12 +536,11 @@ def partner_defender_track(body_nodes, side):
     delay = 0.05 if side < 0 else 0.14
     landing_time = T_RISE_SETTLE + delay * 0.4
 
+    start, end = (0, T_PORTRAIT_L_END) if side < 0 else (T_PORTRAIT_L_END, T_PORTRAIT_R_END)
+    glance = dict(READY, head=[-4, -side * 22, 0])
     keys = [
-        (0, PORTRAIT_OPEN),
-        (k(T_PORTRAIT_L_END * 0.55), PORTRAIT_SNAP),
-        (k(T_PORTRAIT_L_END), PORTRAIT_OPEN),
-        (k(T_PORTRAIT_L_END + (T_PORTRAIT_R_END - T_PORTRAIT_L_END) * 0.55), PORTRAIT_SNAP),
-        (k(T_PORTRAIT_R_END), PORTRAIT_OPEN),
+        (k(start), glance),
+        (k(lerp(start, end, .70)), READY),
         (k(T_PORTRAIT_C_END), READY),
         (k(T_STOMP_PEAK), STOMP_UP),
         (k(T_STOMP_HIT - 0.03), STOMP_UP),

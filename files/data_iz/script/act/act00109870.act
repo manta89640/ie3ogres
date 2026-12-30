@@ -159,7 +159,7 @@ function 1, 4097 {
         at_frame 17 {
             play_se 2, 10 &
         }
-        at_frame 42 {
+        at_frame 48 {
             play_se 2, 11 &
         }
         at_frame L5 {

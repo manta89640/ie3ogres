@@ -15,8 +15,8 @@ from nitro.author import euler, mul3
 
 SLOT, ACT, BANK = 495, 109700, "3D_9700"
 NAME = "クロススライド"
-CUTS = [("00", 0, 26), ("01", 27, 64), ("02", 65, 92), ("03", 93, 101),
-        ("04", 102, 121), ("05", 122, 158)]
+CUTS = [("00", 0, 28), ("01", 29, 68), ("02", 69, 96), ("03", 97, 105),
+        ("04", 106, 125), ("05", 126, 164)]
 FRAMES = CUTS[-1][2]+1
 EFFECTS = {1: (2, 3, 4), 2: (3, 4), 3: (2, 3, 4, 5), 4: (1,)}
 HERO, PARTNER = 1, -1
@@ -61,8 +61,8 @@ def defender(f, side):
 
     # Integrate back from touchdown so the run joins the slide on the same line.
     pos, _ = defender(f+1, side)
-    turn = yaw(side*43*smooth(span(f, PANELS.start, drop-20)))
-    stride = 1.8+.6*smooth(span(f, PANELS.start-8, PANELS.start+12))
+    turn = yaw(side*43*smooth(span(f, 29, drop-20)))
+    stride = 1.8+.6*smooth(span(f, 20, 40))
     if f >= drop-26:
         waist = killer_slide(0)[2]["t"]
         stride = sample(waist, phase(f+1, side), None)[2]-sample(waist, phase(f, side), None)[2]
@@ -176,38 +176,16 @@ def players(size, shared_boots=None):
                             r = mul3(r, euler([-360*ease_out(span(f, LAUNCH, FRAMES-1), 1.25), 0, 0]))
                         t = add3(pos, apply3([0 if at>=77 else t[0], height, 0], turn))
                         r = mul3(r, turn)
-                    if node["name"] == "chest" and side:
+                    if node["name"] == "chest" and side == HERO:
                         sit = smooth(span(f, CROSSING.stop, CROSSING.stop+19))
-                        if side == HERO:
-                            lean = euler([32*sit, -15*sit, 9*sit])
-                        else:
-                            lean = euler([28*sit, 16*sit, -9*sit])
+                        lean = euler([29*sit, -13*sit, 8*sit])
                         waist = joints[2]["r"][-1]
                         world = mul3(mul3(r, waist), mul3(kit.transpose(turn), lean))
                         r = mul3(mul3(world, turn), kit.transpose(waist))
-                    if node["name"] == "head" and side and f >= CROSSING.stop-1:
+                    if node["name"] == "head" and side == HERO and f >= CROSSING.stop-1:
                         chest = mul3(joints[3]["r"][-1], joints[2]["r"][-1])
-                        look = mul3(euler([-5, side*38, -side*10]), turn)
+                        look = mul3(euler([-4, 37, -10]), turn)
                         r = blend_rotation(r, mul3(look, kit.transpose(chest)), smooth(span(f, CROSSING.stop-1, CROSSING.stop+18)))
-                    if side and f >= CROSSING.stop:
-                        rec = smooth(span(f, CROSSING.stop + 2, FRAMES - 1))
-                        nm = node["name"]
-                        if nm == "leg1L":
-                            r = mul3(euler([-32*rec, 0, 8*rec]), r)
-                        elif nm == "leg2L":
-                            r = mul3(euler([48*rec, 0, 0]), r)
-                        elif nm == "leg1R":
-                            r = mul3(euler([-26*rec, 0, -8*rec]), r)
-                        elif nm == "leg2R":
-                            r = mul3(euler([42*rec, 0, 0]), r)
-                        elif nm == "arm1L":
-                            r = mul3(euler([-24*rec, -22*rec, 16*rec]), r)
-                        elif nm == "arm2L":
-                            r = mul3(euler([0, -28*rec, 0]), r)
-                        elif nm == "arm1R":
-                            r = mul3(euler([-24*rec, 22*rec, -16*rec]), r)
-                        elif nm == "arm2R":
-                            r = mul3(euler([0, 28*rec, 0]), r)
                     joint["t"].append(t)
                     joint["r"].append(r)
                 if side and f >= DROP[side]-3:
@@ -244,10 +222,10 @@ def panel_transform(f, side):
 
 
 def camera(f):
-    if f < CUTS[1][1]:
-        u = ease_out(f/CUTS[0][2], 1.6)
+    if f < 29:
+        u = ease_out(f/28, 1.6)
         p = dribbler(f)
-        return add3(p, [26-10*u, 6+7*u, 24+8*u]), add3(p, [2-4*u, 10, -14])
+        return add3(p, [7-10*u, 6+8*u, 28+10*u]), add3(p, [4-6*u, 10, -17])
     if f in PANELS:
         distance, height, target, _ = panel_camera(f)
         z = panel_depth(f)
@@ -262,15 +240,11 @@ def camera(f):
         eye = [-side*(27-3*approach-6*skid), 8-3*approach-1.5*skid, 58-17*approach-12*skid]
         height = 12+3*pulse(f, drop-10, 9, 8)-6*smooth(span(f, drop-7, drop))
         target = [0, height, 2+3*approach]
-        ed, ld = kit.shake_dual(f, drop, 2.4, 1.5, decay=1.8, length=5)
-        return add3(add3(p, apply3(eye, turn)), ed), add3(add3(p, apply3(target, turn)), ld)
+        return add3(p, apply3(eye, turn)), add3(p, apply3(target, turn))
     if f in CROSSING:
         u = span(f, CROSSING.start, CROSSING.stop-1)
-        ed1, ld1 = kit.shake_dual(f, DEFLECT, 3.2, 2.2, decay=2.0, length=5)
-        ed2, ld2 = kit.shake_dual(f, STEAL, 7.2, 5.2, decay=2.8, length=10)
-        eye = add3([-9+14*u, 112-37*sin(pi*u)+36*u, -44-18*u], add3(ed1, ed2))
-        look = add3([0, 4, -13+41*u], add3(ld1, ld2))
-        return eye, look
+        jitter = shake(f, STEAL, 3.7)
+        return [-9+14*u, 112-37*sin(pi*u)+36*u, -44-18*u], add3([0, 4, -13+41*u], jitter)
     u = span(f, CROSSING.stop, FRAMES-1)
     p, turn = defender(f, HERO)
     eye = apply3([14+15*ease_out(u, 1.6), 5+2*u, 69-38*ease_out(u, 2.1)], turn)
@@ -278,7 +252,7 @@ def camera(f):
 
 
 def roll(f):
-    for (_, first, last), (a, b) in zip(CUTS, [(-10, 2), (-3, 3), (-18, -6), (16, 6), (-12, 16), (-13, 5)]):
+    for (_, first, last), (a, b) in zip(CUTS, [(-8, 1), (0, 0), (-14, -4), (10, 4), (-5, 5), (-10, 4)]):
         if f <= last:
             return lerp(a, b, span(f, first, last))
 
@@ -310,14 +284,12 @@ def motion():
         players(size, boots)
     nodes = kit.node_list("model/obj/ball_nsbmd/ball00000001.nsbmd")
     joints = {n["name"]: dict(t=[n["t"]]*FRAMES, r=[n["r"]]*FRAMES) for n in nodes}
-    joints["waist"]["s"] = [[1.0, 1.0, 1.0]] * FRAMES
     spin = kit.IDENTITY
     for f in range(FRAMES):
         dx, _, dz = sub3(ball(f), ball(max(0,f-1)))
         spin = mul3(spin, euler([dz*90/pi, 0, -dx*90/pi]))
         joints["waist"]["t"][f] = ball(f)
         joints["waist"]["r"][f] = spin
-        joints["waist"]["s"][f] = kit.ball_impact_scale(f / 30.0, STEAL / 30.0, squash=1.62, stretch=1.42, hold=0.14, launch_dur=0.22, axis="z")
     animate("model/pac/bal_pac", "bal", 1, [(n+"_bl", a, b) for n,a,b in CUTS], list(joints.values()))
     return boots
 
@@ -366,41 +338,31 @@ def footsteps(prefix):
 
 def paired_sound(source):
     start, length, waves, size = struct.unpack_from("<4I", source)
-    sed = source[start:start+length]
+    sed = bytearray(source[start:start+length])
     cue = struct.unpack_from("<H", sed, 64+2*335)[0]
-    hdr_tpl = bytearray(sed[cue:cue+64])
-    hdr_tpl[6], hdr_tpl[7] = 1, 1  # single-track 1-shot cue
-    prefix = bytes.fromhex("01 00 00 00 e3 7c a8 1e 00 ac 00 e0 7f a0")
-    eoc = sed[-16:]
+    attack = cue+48
+    steps = sed.index(b"trk ", attack+16)
+    end = sed.index(b"eoc ", steps+16)
 
-    # 1-shot cues on 3D_007's real Killer Slide SWD instrument:
-    # 1: cleat A, 2: cleat B, 3: leap whoosh, 4: turf slide skid, 5: scissor impact boom, 6: aerial launch whoosh
-    specs = [
-        (7, 0x69, 112, 18, 56),
-        (7, 0x6b, 106, 18, 72),
-        (6, 0x69, 124, 56, 64),
-        (6, 0x6b, 122, 73, 64),
-        (7, 0x60, 127, 81, 64),
-        (6, 0x69, 98,  44, 64),
-    ]
-    count = len(specs) + 1
-    cues = bytearray(sed[:64]) + bytearray((2 * count + 15) & ~15)
-    struct.pack_into("<H", cues, 48, count)
-    for idx, (octv, note, vel, dur, pan) in enumerate(specs, 1):
-        struct.pack_into("<H", cues, 64 + 2 * idx, len(cues))
-        header = bytearray(hdr_tpl)
-        payload = prefix + bytes([octv, 0xe8, pan, vel, note, dur, 0x92, dur]) + b"\x98" * 4
-        payload += b"\x98" * (-len(payload) % 4)
-        struct.pack_into("<I", header, 60, len(payload))
-        cues += header + payload + eoc
-    struct.pack_into("<I", cues, 8, len(cues))
+    def track(offset, events):
+        header = sed[offset:offset+16]
+        events += b"\x98"*(-len(events)%4)
+        struct.pack_into("<I", header, 12, len(events))
+        return header+events
+
+    action = sed[attack+16:steps]
+    run = sed[steps+16:end]
+    leap = bytes.fromhex("7c 69 38 92 38 7a 6b 49 92 49")
+    if action[17:27] != leap or run[15:17] != bytes.fromhex("a0 07"):
+        raise ValueError("Unexpected Killer Slide cue 335")
+    # Keep the original leap, slide and strike together, anchored to the ball steal.
+    action[14] = round((2*STEAL-1)*96/60)-56-73
+    sed[attack:end] = track(attack, action)+track(steps, footsteps(run[:13]))
+    struct.pack_into("<I", sed, 8, len(sed))
     instrument = bytearray(source[waves:waves+size])
-    kgrp = instrument.find(b"kgrp")
-    if kgrp > 0 and struct.unpack_from("<I", instrument, kgrp + 12)[0] >= 16:
-        instrument[kgrp + 16 + 8 + 2] = 16
-    for data, ext in [(cues, "SED"), (instrument, "SWD")]:
+    for data, ext in [(sed, "SED"), (instrument, "SWD")]:
         data[32:48] = f"{BANK}.{ext}\0".encode().ljust(16, b"\xff")
-    return struct.pack("<4I", 16, len(cues), 16+len(cues), size)+bytes(cues)+bytes(instrument)
+    return struct.pack("<4I", 16, len(sed), 16+len(sed), size)+sed+instrument
 
 
 def sound():
@@ -426,7 +388,7 @@ def script():
         add(f"load_effect {i}, {i}", f"set_effect_pos {i}, 0.0, -400.0, 0.0")
     add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 162", "show_sprite 0, 1",
         "op_3087 0, 50, 0", "op_3078 L2", "op_3079", "nameplate_create 0, L2, L5", "nameplate_show 1",
-        "setup_end &", f'set &L4, sub(op_4005("05_cm"), {FADE_TICKS+2})', "fade_in 1 &")
+        "setup_end &", f'set &L4, sub(op_4005("05_cm"), {FADE_TICKS+2})', "fade_in 1 &", "play_se 2, 335 &")
     for n, first, _ in CUTS:
         add("timeline 0 {", "    at_frame 0 {")
         for i, role in enumerate(("at_s0", "df_s0", "df_s1"), 1):
@@ -441,27 +403,11 @@ def script():
         if n == "02":
             add("        op_3071 0.0, 0.0, 0.0, 0.0 &", "        set_effect_pos 4, 0.0, -400.0, 0.0 &")
         add("    }")
-        events = []
         if n == "00":
-            events += [(2, "play_se 2, 1 &"), (16, "move_sprite 0, 128, 162, 18"),
-                       (18, "play_se 2, 2 &"), (34, "play_se 2, 1 &")]
-        elif n == "01":
-            events += [(4, "play_se 2, 2 &"), (18, "play_se 2, 1 &"),
-                       (34, "play_se 2, 2 &"), (48, "play_se 2, 1 &")]
-        elif n == "02":
-            events += [(8, "play_se 2, 3 &"), (max(10, 2*(DROP[HERO]-first)-2), "play_se 2, 4 &")]
-        elif n == "03":
-            events += [(2, "play_se 2, 3 &"), (6, "play_se 2, 4 &")]
-        elif n == "04":
-            events += [(2*(DEFLECT-first), "play_se 2, 4 &"),
-                       (2*(STEAL-first), "play_se 2, 5 &"),
-                       (2*(STEAL-first), "op_3077 1 &"),
-                       (2*(STEAL-first)+2, "play_se 2, 6 &"),
-                       (2*(STEAL-first)+2, "move_sprite 0, -104, 162, 12")]
-        elif n == "05":
-            events += [(4, "play_se 2, 6 &"), (24, "play_se 2, 4 &")]
-        for tick, stmt in sorted(events, key=lambda x: x[0]):
-            add(f"    at_frame {tick} {{", f"        {stmt}", "    }")
+            add("    at_frame 20 {", "        move_sprite 0, 128, 162, 20", "    }")
+        if n == "04":
+            add(f"    at_frame {2*(STEAL-first)} {{", "        op_3077 1 &", "    }",
+                f"    at_frame {2*(STEAL-first)+2} {{", "        move_sprite 0, -104, 162, 12", "    }")
         if n == "05":
             add("    at_frame L4 {", f"        fade_out 1, {FADE_TICKS}", "    }")
         add("}")

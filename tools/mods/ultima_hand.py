@@ -717,7 +717,8 @@ def build_emerald_hand_pac():
     return {"code": ACT * 100 + 1, "file": pac_dir.name}
 
 
-# ---------------------------------------------------------------- decisive, one-directional Level-5 anime camera cuts!
+CLASH_EYE = [50.0, 20.5, -402.0]
+
 
 def camera_at_frame(f):
     if not is_fail_frame(f):
@@ -736,59 +737,28 @@ def camera_at_frame(f):
             ed, ld = shake_dual(f, k(T_COIL_PEAK - 0.08), 2.4, 1.6, decay=2.0, length=6)
             return add3(eye, ed), add3(look, ld)
 
-        if f < k(T_CUT2):
-            u_coil = smooth(span(t, T_CUT1, T_EMIT))
-            u_pull = ease_out(span(t, T_EMIT, T_CUT2), 1.9)
-            eye = [
-                lerp(-34.0, -38.0, u_coil) + lerp(0.0, -12.0, u_pull),
-                lerp(12.5, 11.8, u_coil) + lerp(0.0, 9.5, u_pull),
-                lerp(-452.0, -448.0, u_coil) + lerp(0.0, 76.0, u_pull),
-            ]
-            look = [
-                lerp(0.0, -1.0, u_pull),
-                lerp(14.5, 22.0, u_pull),
-                lerp(GK_Z + 6.0, GK_Z + 32.0, u_pull),
-            ]
-            ed1, ld1 = shake_dual(f, k(T_STEP_PLANT), 3.6, 2.2, decay=2.4, length=7)
-            ed2, ld2 = shake_dual(f, k(T_EMIT + 0.03), 6.2, 3.8, decay=2.6, length=10)
-            return add3(add3(eye, ed1), ed2), add3(add3(look, ld1), ld2)
-
-        if f < k(T_SHOT_RUSH):
-            u = smooth(span(t, T_CUT2, T_SHOT_RUSH))
-            eye = lerp3([44.0, 17.5, -366.0], [26.0, 20.5, -384.0], u)
-            look = lerp3([-1.5, 23.0, GK_Z + 36.0], [-1.5, 23.5, GK_Z + 38.0], u)
-            return eye, look
-
         if f < k(T_SPLIT):
-            u_imp = smooth(span(t, T_SHOT_RUSH, T_SPLIT))
-            eye = lerp3([-68.0, 20.5, -398.0], [-52.0, 22.0, -418.0], u_imp)
-            _, _, _, _, palm_front, _, _, _, _, _ = hand_state_at(f)
-            look = add3(palm_front, [0.0, 0.0, 2.0])
-            ed, ld = shake_dual(f, k(T_IMPACT), 8.0, 4.8, decay=3.0, length=12)
-            eye, look = add3(eye, ed), add3(look, ld)
-            if t >= T_IMPACT + 0.08:
-                eye = add3(eye, [1.2 * math.sin(f * 24.0), 1.0 * math.cos(f * 20.0), 0.0])
+            plant = smooth(span(t, T_CUT1, T_EMIT))
+            summon = ease_out(span(t, T_EMIT, T_CUT2), 1.8)
+            arc = smooth(span(t, T_EMIT, T_SHOT_RUSH))
+            close = smooth(span(t, T_SHOT_RUSH, T_SPLIT))
+            eye = [-18 - 4*plant + 82*arc, 13.7 - 2*plant + 9*summon, -457 + 5*plant + 82*summon]
+            eye = lerp3(eye, CLASH_EYE, close)
+            look = lerp3([0, 14.5, GK_Z + 6], HAND_PALM_HERO, summon)
+            for beat, power in ((T_STEP_PLANT, 2), (T_EMIT, 3.4), (T_IMPACT, 5.5)):
+                ed, ld = shake_dual(f, k(beat), power, .55 * power, decay=2.6, length=9)
+                eye, look = add3(eye, ed), add3(look, ld)
             return eye, look
 
         if f < k(T_SUCC_HOLD):
-            u_clash = smooth(span(t, T_SPLIT, T_CURL_START))
-            u_curl = ease_out(span(t, T_CURL_START, T_CURL_CLOSED), 2.1)
-            u_hold = smooth(span(t, T_CURL_CLOSED, T_DISSIPATE_START))
-            u_diss = smooth(span(t, T_DISSIPATE_START, T_SUCC_HOLD))
-
-            eye1 = lerp3([54.0, 25.5, -394.0], [38.0, 23.5, -390.0], u_clash)
-            eye2 = lerp3(eye1, [26.0, 22.0, -396.0], u_curl)
-            eye3 = lerp3(eye2, [21.0, 21.0, -405.0], u_hold)
-            eye = lerp3(eye3, [-24.0, 16.5, -446.0], u_diss)
-
-            bpos = ball_pos_at(f)
-            look = lerp3(bpos, [-0.5, 15.5, GK_Z + 10.0], u_diss * 0.72)
-
-            if t < T_DEAD_STOP:
-                amp = 1.25 * (1.0 - 0.3 * u_curl)
-                eye = add3(eye, [amp * math.sin(f * 25.0), amp * 0.8 * math.cos(f * 21.0), 0.0])
-                look = add3(look, [amp * 0.55 * math.cos(f * 23.0), amp * 0.45 * math.sin(f * 19.0), 0.0])
-            ed, ld = shake_dual(f, k(T_DEAD_STOP), 7.2, 4.6, decay=2.8, length=9)
+            grip = smooth(span(t, T_SPLIT, T_CURL_CLOSED))
+            transfer = smooth(span(t, T_DISSIPATE_START, T_SUCC_HOLD))
+            eye = lerp3(CLASH_EYE, [27, 22, -397], grip)
+            eye = lerp3(eye, [28, 14.8, -444], transfer)
+            presentation = lerp3([0, 14.6, GK_Z + 8], right_catch_ball_at(f), .38)
+            look = lerp3(HAND_PALM_HERO, ball_pos_at(f), grip)
+            look = lerp3(look, presentation, transfer)
+            ed, ld = shake_dual(f, k(T_DEAD_STOP), 4.5, 2.2, decay=2.8, length=9)
             return add3(eye, ed), add3(look, ld)
 
         u = smooth(span(t, T_SUCC_HOLD, T_END))
@@ -798,11 +768,10 @@ def camera_at_frame(f):
         ed, ld = shake_dual(f, k(T_CATCH_SNAP), 2.4, 1.5, decay=1.8, length=5)
         return add3(eye, ed), add3(look, ld)
 
-    # Failure branch (04_1): HARD CUT to front-left clash -> violent crystal shatter shake -> wide knockback reveal!
     dt = fail_dt(f)
     u_strain = smooth(span(dt, 0.0, FAIL_SHATTER_DT))
     u_after = ease_out(span(dt, FAIL_SHATTER_DT, FAIL_DUR), 1.7)
-    eye = lerp3([50.0, 20.5, -402.0], [36.0, 19.5, -394.0], u_strain)
+    eye = lerp3(CLASH_EYE, [36.0, 19.5, -394.0], u_strain)
     eye = lerp3(eye, [62.0, 24.5, -462.0], u_after)
     look = lerp3([HAND_PALM_HERO[0], HAND_PALM_HERO[1], HAND_PALM_HERO[2]], [14.0, 18.0, GK_Z + 12.0], u_after)
     look = lerp3(look, ball_pos_at(f), .67*u_after)
@@ -812,21 +781,10 @@ def camera_at_frame(f):
 
 
 def camera_roll_at_frame(f):
-    if not is_fail_frame(f):
-        t = f / KF
-        if f < k(T_CUT1):
-            return lerp(-12.0, 5.0, smooth(span(t, 0.0, T_CUT1)))
-        if f < k(T_CUT2):
-            return lerp(15.0, -8.0, smooth(span(t, T_CUT1, T_CUT2)))
-        if f < k(T_SHOT_RUSH):
-            return lerp(-16.0, -6.0, smooth(span(t, T_CUT2, T_SHOT_RUSH)))
-        if f < k(T_SPLIT):
-            return lerp(18.0, 10.0, smooth(span(t, T_SHOT_RUSH, T_SPLIT)))
-        if f < k(T_SUCC_HOLD):
-            return lerp(-19.0, -5.0, smooth(span(t, T_SPLIT, T_SUCC_HOLD)))
-        return lerp(13.0, 4.0, smooth(span(t, T_SUCC_HOLD, T_END)))
-    dt = fail_dt(f)
-    return lerp(-14.0, 20.0, ease_out(span(dt, FAIL_SHATTER_DT, FAIL_DUR), 1.6))
+    if is_fail_frame(f):
+        return lerp(-4, 8, smooth(span(fail_dt(f), FAIL_SHATTER_DT, FAIL_DUR)))
+    t = f / KF
+    return -8 + 12*smooth(span(t, 0, T_CUT1)) - 8*smooth(span(t, T_EMIT, T_IMPACT)) + 5*smooth(span(t, T_DEAD_STOP, T_SUCC_HOLD))
 
 
 # ---------------------------------------------------------------- eff2: emerald dimension + live NSBTA scrolling light streams + wrist vortex + active glow (15 fps)

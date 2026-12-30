@@ -252,30 +252,18 @@ def camera(f):
         target = [-2, lerp(68, 73, u), 4]
         ed, ld = shake_dual(f, GRIP, 6.8, 4.8, 2.2, 8)
         return add3(eye, ed), add3(target, ld)
-    if f < 137:
-        u = smooth(span(f, 123, 136))
-        eye = [lerp(-42, -135, u), lerp(12, 16, u), lerp(62, 56, u)]
-        target = [-1, lerp(13, 34, u), lerp(2, -2, u)]
-        return eye, target
-    if f < HIT:
-        u = smooth(span(f, 137, HIT-1))
-        eye = [lerp(96, 48, u), lerp(24, 18, u), lerp(88, 62, u)]
-        target = [0, lerp(36, 22, u), lerp(8, 28, u)]
-        return eye, target
-    if f < SURGE:
-        u = smooth(span(f, HIT, SURGE-1))
-        eye = [lerp(-94, -74, u), lerp(10, 15, u), lerp(58, 92, u)]
-        target = [0, lerp(22, 16, u), lerp(31, 32, u)]
-        for beat, e_amp, l_amp in ((HIT, 8.0, 5.5), (HIT+12, 4.0, 3.0), (HIT+21, 5.0, 3.6)):
-            ed, ld = shake_dual(f, beat, e_amp, l_amp, 2.2, 8)
-            eye, target = add3(eye, ed), add3(target, ld)
-        return eye, target
     if f < SPLIT:
-        u = smooth(span(f, SURGE, SPLIT-1))
-        eye = [lerp(76, 44, u), lerp(36, 14, u), lerp(88, 118, u)]
-        target = [0, lerp(18, 9, u), 32]
-        for beat, e_amp, l_amp in ((SURGE, 5.5, 4.0), (LAND-8, 4.5, 3.2), (LAND, 9.0, 6.8)):
-            ed, ld = shake_dual(f, beat, e_amp, l_amp, 2.6, 10)
+        windup = ramp(f, 123, SWING)
+        strike = ramp(f, SWING, HIT)
+        drive_down = ramp(f, HIT, LAND)
+        eye = lerp3([-64, 13, 58], [-101, 20, 67], windup)
+        eye = lerp3(eye, [-84, 13, 66], strike)
+        eye = lerp3(eye, [-62, 15, 92], drive_down)
+        target = lerp3([-1, 15, 4], [0, 33, 11], windup)
+        target = lerp3(target, [0, 21, 29], strike)
+        target = lerp3(target, [0, 9, 32], drive_down)
+        for beat, power in ((HIT, 6.0), (HIT+12, 2.0), (SURGE, 3.0), (LAND, 7.0)):
+            ed, ld = shake_dual(f, beat, power, .55*power, 2.2, 8)
             eye, target = add3(eye, ed), add3(target, ld)
         return eye, target
     if f < FAIL:
@@ -304,14 +292,8 @@ def roll(f):
         return lerp(2.0, 7.0, smooth(span(f, 34, 66)))
     if f < 123:
         return lerp(-14.0, -6.0, smooth(span(f, 75, 110)))
-    if f < 137:
-        return lerp(-16.0, -10.0, smooth(span(f, 123, 136)))
-    if f < HIT:
-        return lerp(10.0, 18.0, smooth(span(f, 137, HIT-1)))
-    if f < SURGE:
-        return lerp(-19.0, -9.0, smooth(span(f, HIT, SURGE-1)))
     if f < SPLIT:
-        return lerp(16.0, -14.0, smooth(span(f, SURGE, SPLIT-1)))
+        return -5 - 4*ramp(f, WINDUP, HIT) + 7*ramp(f, HIT, LAND)
     if f < FAIL:
         return lerp(-13.0, -4.0, smooth(span(f, SPLIT, FAIL-1)))
     if f < BREAK+7:

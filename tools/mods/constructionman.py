@@ -308,37 +308,20 @@ def attacker(nodes, body):
         key = approach(f)
         fall = ease_in(span(f, STOMP - 4, STOMP + 1), 1.45) if f >= C5_S else 0.0
         flat = smooth(span(f, STOMP - 4, STOMP + 1)) if f >= C5_S else 0.0
-        spring = pulse(f, STOMP + 14, 4, 6) if f >= C5_S else 0.0
-        dazed_t = max(0, f - (STOMP + 2)) if f >= C5_S else 0
-        wig = smooth(span(f, STOMP + 2, STOMP + 7)) * math.sin(dazed_t * 0.52) if f >= C5_S else 0.0
-        j["root"]["s"][f] = [
-            1 + flat * 0.34 + 0.04 * wig,
-            1 + flat * 0.37 - 0.04 * wig,
-            1 - flat * 0.81 + spring * 0.18,
-        ]
-        j["root"]["t"][f] = lerp3(dribble(drib[2], f), [11 + 0.6 * wig, 1.65 + spring + 0.35 * abs(wig), 32], fall)
-        j["root"]["r"][f] = author.euler([-90 * fall + 12 * wig, 90 * fall + 10 * wig, 8 * wig])
+        j["root"]["s"][f] = [1 + flat * .34, 1 + flat * .37, 1 - flat * .81]
+        j["root"]["t"][f] = lerp3(dribble(drib[2], f), [11, 1.65, 32], fall)
+        j["root"]["r"][f] = author.euler([-90 * fall, 90 * fall, 0])
         j["waist"]["t"][f] = [0, 0, 0]
         for node, src in zip(nodes[1:], drib[1:]):
             name = node["name"]
             if name == "waist" and f >= C5_S:
                 we = lerp3(unwrapped_waist[f - C5_S], flat_waist_target, fall)
-                if dazed_t > 0:
-                    we = add3(we, [10 * wig, 12 * math.cos(dazed_t * 0.45), 8 * wig])
                 j[name]["r"][f] = author.euler(we)
                 continue
             rot = wall._sample_channel(src.get("r"), key, node["r"], True)
-            target = IDENTITY
-            if name.startswith("leg1"):
-                s_leg = 1 if name.endswith("L") else -1
-                target = author.euler([16 * wig, 0, s_leg * (28 + 14 * wig)])
-            elif name.startswith("arm1"):
-                s_arm = 1 if name.endswith("L") else -1
-                target = author.euler([20 * wig, s_arm * 14 * wig, s_arm * (22 + 16 * wig)])
-            elif name in ("chest", "head"):
-                target = author.euler([16 * wig, 18 * math.cos(dazed_t * 0.45) if dazed_t > 0 else 0, 10 * wig])
-            elif name in ("hailL", "hairR", "hair_buck", "mant1", "mant2") and f >= C5_S:
-                target = author.euler([22 * math.sin(dazed_t * 0.65), 0, 10 * wig])
+            spread = 28 if name.startswith("leg1") else 22 if name.startswith("arm1") else 0
+            angle = spread if name.endswith("L") else -spread
+            target = author.euler([0, 0, angle]) if spread else IDENTITY
             j[name]["r"][f] = kit.blend_rotation(rot, target, fall) if fall else rot
     return j
 

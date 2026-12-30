@@ -863,102 +863,137 @@ def camera_at(cut_nn, t):
     lk = lion_at(t)
     a, c_end = CUT_MAP[cut_nn]
     u = span(t, a, c_end)
-    f = round(t * KF)
 
-    # Cut 00: Continuous moving chase cam from kf 0 -> kick-up -> sweeping sky-track following lion's rocket jump!
     if cut_nn == "00":
-        je1, jl1 = kit.shake_dual(f, k(T_KICK), 1.8, 1.4, decay=2.4, length=8)
-        je2, jl2 = kit.shake_dual(f, k(T_LION_JUMP), 3.4, 2.6, decay=2.6, length=10)
-        je, jl = add3(je1, je2), add3(jl1, jl2)
-        run_u = span(t, a, T_LION_JUMP)
-        rise = smooth(span(t, T_LION_JUMP - 0.04, T_LION_APEX + 0.04))
-        eye = add3([
-            lerp(-44.0, -34.0, run_u) + lerp(0.0, 8.0, rise),
-            lerp(8.5, 11.5, run_u) + lerp(0.0, 38.0, ease_out(rise, 1.45)),
-            lerp(28.0, 18.0, run_u) + lerp(0.0, -38.0, rise),
-        ], je)
-        look = add3([
-            lerp(3.0, 5.2, run_u) + lerp(0.0, 7.0, rise),
-            lerp(10.0, 13.5, run_u) + lerp(0.0, 44.0, ease_out(rise, 1.40)),
-            lerp(0.0, 2.5, run_u) + lerp(0.0, 14.5, rise),
-        ], jl)
+        j = add3(kit.shake(t * KF, T_KICK * KF, 1.3, decay=2.8, length=8),
+                 kit.shake(t * KF, T_LION_JUMP * KF, 3.2, decay=2.8, length=11))
+        rise = smooth(span(t, T_LION_JUMP - 0.06, T_LION_APEX + 0.06))
+        eye = [
+            lerp(-40.0, -28.0, rise) + j[0],
+            lerp(10.5, 48.0, ease_out(rise, 1.45)) + j[1],
+            lerp(22.0, -20.0, rise) + j[2],
+        ]
+        look = [
+            lerp(4.8, 12.0, rise),
+            lerp(12.5, 57.5, ease_out(rise, 1.40)) - 2.0 * smooth(span(rise, 0.72, 1.0)),
+            lerp(1.5, 16.5, rise),
+        ]
         return eye, look
 
-    # Cut 01: Hero roar — lion on left (+X), ball on right (0), dynamic dual-shake punch-in & orbit!
     if cut_nn == "01":
-        roar_vib = 0.85 * lk["kin"]["roar"] * math.sin(t * 82.0)
-        je, jl = kit.shake_dual(f, k(T_ROAR_START), 3.6, 3.0, decay=2.8, length=12)
-        ru = span(t, a, c_end)
-        punch = ease_out(span(t, T_ROAR_START, T_ROAR_START + 0.24), 2.0)
-        eye = add3([
-            lerp(-18.0, -6.0, punch) - 8.0 * smooth(ru) + roar_vib * 0.5,
-            lerp(46.0, 54.5, smooth(ru)) + roar_vib * 0.6,
-            lerp(-24.0, -14.0, punch) - 5.0 * smooth(ru),
-        ], je)
-        look = add3([
-            lerp(12.0, 8.5, smooth(ru)),
-            lerp(55.5, 56.2, smooth(ru)),
-            lerp(16.5, 17.8, smooth(ru)),
-        ], jl)
+        roar_vib = 0.95 * lk["kin"]["roar"] * math.sin(t * 82.0)
+        j = kit.shake(t * KF, T_ROAR_START * KF, 3.6, decay=3.0, length=13)
+        if t < T_ROAR_START:
+            au = smooth(span(t, a, T_ROAR_START))
+            eye = [lerp(-14.5, -12.0, au) + j[0], lerp(48.0, 51.0, au) + j[1], lerp(-24.0, -21.0, au) + j[2]]
+            look = [lerp(11.5, 10.5, au), lerp(55.5, 56.0, au), lerp(16.5, 17.0, au)]
+            return eye, look
+        ru = span(t, T_ROAR_START, c_end)
+        punch = ease_out(span(ru, 0.0, 0.22), 2.2)
+        orbit = smooth(span(ru, 0.16, 1.0))
+        eye = [
+            lerp(-12.0, -5.5, punch) + lerp(0.0, -7.5, orbit) + j[0] + roar_vib * 0.55,
+            lerp(51.0, 53.5, punch) + lerp(0.0, 4.5, orbit) + j[1] + roar_vib * 0.65,
+            lerp(-21.0, -14.5, punch) + lerp(0.0, -4.5, orbit) + j[2],
+        ]
+        look = [
+            lerp(10.5, 9.5, punch) + lerp(0.0, -1.2, orbit),
+            lerp(56.0, 55.8, punch),
+            lerp(17.0, 17.6, punch),
+        ]
         return eye, look
 
-    # Cut 02: Front-3/4 hero strike camera (+Z side) framing leap & ferocious instep smash!
     if cut_nn == "02":
-        je1, jl1 = kit.shake_dual(f, k(T_JUMP), 1.8, 1.4, decay=2.2, length=7)
-        je2, jl2 = kit.shake_dual(f, k(T_SMASH), 4.2, 3.2, decay=2.6, length=10)
-        je, jl = add3(je1, je2), add3(jl1, jl2)
-        lu = ease_out(span(t, a, c_end), 1.40)
-        eye = add3([lerp(-30.0, -15.5, lu), lerp(20.0, 54.0, lu), lerp(50.0, 58.0, lu)], je)
-        look = add3([lerp(5.0, 7.5, lu), lerp(26.0, 55.2, lu), lerp(12.5, 16.8, lu)], jl)
+        j = add3(kit.shake(t * KF, T_JUMP * KF, 1.5, decay=2.4, length=7),
+                 kit.shake(t * KF, T_SMASH * KF, 4.2, decay=2.8, length=10))
+        if t < T_SMASH:
+            lu = ease_out(span(t, a, T_SMASH), 1.45)
+            eye = [
+                lerp(-28.0, -16.5, lu) + j[0],
+                lerp(22.0, 53.0, lu) + j[1],
+                lerp(52.0, 59.0, lu) + j[2],
+            ]
+            look = [
+                lerp(5.5, 7.5, lu),
+                lerp(28.0, 54.8, lu),
+                lerp(13.0, 16.5, lu),
+            ]
+            return eye, look
+        eye = [-16.5 + j[0], 53.5 + j[1], 59.5 + j[2]]
+        look = [7.5, 55.0, 16.5]
         return eye, look
 
-    # Cut 03: BOLD REAL CUT (>70° jump!) low-right side close-up framing boot-on-ball & electrifying lion!
     if cut_nn == "03":
-        elec_shk = 0.70 * smooth(span(t, T_ELECTRIFY + 0.08, T_RELEASE)) * math.sin(t * 98.0)
-        je1, jl1 = kit.shake_dual(f, k(T_ELECTRIFY), 2.8, 2.2, decay=2.4, length=9)
-        je2, jl2 = kit.shake_dual(f, k(T_LION_VANISH), 3.6, 2.8, decay=2.6, length=10)
-        je, jl = add3(je1, je2), add3(jl1, jl2)
-        su = smooth(span(t, a, c_end))
-        eye = add3([
-            lerp(36.0, 26.0, su) + elec_shk * 0.55,
-            lerp(46.0, 54.0, su) + elec_shk * 0.55,
-            lerp(32.0, 12.0, su),
-        ], je)
-        look = add3([
-            lerp(4.0, 0.5, su),
-            lerp(55.0, 56.2, su),
-            lerp(17.5, 18.5, su),
-        ], jl)
+        elec_shk = 0.65 * smooth(span(t, T_ELECTRIFY + 0.12, T_RELEASE)) * math.sin(t * 98.0)
+        j = add3(kit.shake(t * KF, T_ELECTRIFY * KF, 2.4, decay=2.8, length=10),
+                 kit.shake(t * KF, T_LION_VANISH * KF, 3.0, decay=3.0, length=12))
+        if t < T_LION_VANISH + 0.35:
+            su = smooth(span(t, a, T_LION_VANISH + 0.35))
+            eye = [
+                lerp(-16.5, -19.0, su) + j[0] + elec_shk * 0.55,
+                lerp(53.5, 54.5, su) + j[1] + elec_shk * 0.55,
+                lerp(59.5, 61.0, su) + j[2],
+            ]
+            look = [
+                lerp(7.5, 6.2, su),
+                lerp(55.0, 55.5, su),
+                lerp(16.5, 17.0, su),
+            ]
+            return eye, look
+        pu = ease_out(span(t, T_LION_VANISH + 0.35, c_end), 1.45)
+        eye = [
+            lerp(-19.0, -25.0, pu) + j[0] + elec_shk * 0.65,
+            lerp(54.5, 55.5, pu) + j[1] + elec_shk * 0.65,
+            lerp(61.0, 44.0, pu) + j[2],
+        ]
+        look = [
+            lerp(6.2, 0.8, pu),
+            lerp(55.5, 56.0, pu),
+            lerp(17.0, 18.0, pu),
+        ]
         return eye, look
 
-    # Cut 04: Hero over-the-shoulder release framing watching the accelerating gigavolt cannon tear downfield!
-    je1, jl1 = kit.shake_dual(f, k(T_RELEASE), 4.6, 3.6, decay=2.6, length=12)
-    je2, jl2 = kit.shake_dual(f, k(T_PLAYER_LAND), 2.2, 1.6, decay=2.2, length=7)
-    je, jl = add3(je1, je2), add3(jl1, jl2)
+    j = add3(kit.shake(t * KF, T_RELEASE * KF, 5.2, decay=2.8, length=14),
+             add3(kit.shake(t * KF, (T_RELEASE + 0.40) * KF, 2.4, decay=2.4, length=9),
+                  kit.shake(t * KF, T_PLAYER_LAND * KF, 1.0, decay=2.2, length=6)))
     if t < T_PLAYER_LAND + 0.02:
         lu = smooth(span(t, a, T_PLAYER_LAND + 0.02))
-        eye = add3([lerp(-28.0, -14.5, lu), lerp(48.0, 20.0, lu), lerp(-14.0, -5.5, lu)], je)
-        look = add3([lerp(0.8, 4.0, lu), lerp(54.0, 22.0, lu), lerp(48.0, 165.0, lu)], jl)
+        eye = [
+            lerp(-26.0, -14.2, lu) + j[0],
+            lerp(48.0, 20.0, lu) + j[1],
+            lerp(-14.0, -5.5, lu) + j[2],
+        ]
+        look = [
+            lerp(0.8, 4.2, lu),
+            lerp(54.0, 22.0, lu),
+            lerp(48.0, 148.0, lu),
+        ]
         return eye, look
     wu = smooth(span(t, T_PLAYER_LAND + 0.02, c_end))
-    eye = add3([lerp(-14.5, -11.5, wu), lerp(20.0, 22.0, wu), lerp(-5.5, 4.5, wu)], je)
-    look = add3([lerp(4.0, 5.0, wu), lerp(22.0, 19.0, wu), lerp(165.0, 290.0, wu)], jl)
+    eye = [
+        lerp(-13.8, -12.0, wu) + j[0],
+        lerp(20.0, 20.4, wu) + j[1],
+        lerp(-5.5, -1.5, wu) + j[2],
+    ]
+    look = [
+        lerp(4.2, 5.5, wu),
+        lerp(23.0, 20.5, wu),
+        lerp(145.0, 210.0, wu),
+    ]
     return eye, look
 
 
 def camera_roll(cut_nn, t):
-    a, c_end = CUT_MAP[cut_nn]
-    u = smooth(span(t, a, c_end))
     if cut_nn == "00":
-        return lerp(-6.0, 14.0, u) - 8.0 * smooth(span(t, T_LION_APEX - 0.14, c_end))
+        return 10.5 * pulse(t, T_LION_JUMP + 0.14, 0.14, 0.36) - 6.0 * smooth(span(t, T_LION_APEX - 0.12, CUT_MAP["00"][1]))
     if cut_nn == "01":
-        return -16.0 * pulse(t, T_ROAR_START + 0.08, 0.08, 0.55) - 6.0 * u
+        return -9.5 * pulse(t, T_ROAR_START + 0.08, 0.08, 0.55) - 4.0 * lk_roar_val(t)
     if cut_nn == "02":
-        return lerp(-10.0, 20.0, u)
+        return 9.5 * pulse(t, T_SMASH, 0.20, 0.14)
     if cut_nn == "03":
-        return lerp(-22.0, 14.0, u)
+        return -8.0 * pulse(t, T_LION_VANISH, 0.25, 0.65)
     if cut_nn == "04":
-        return lerp(18.0, 6.0, u)
+        return 6.0 * pulse(t, T_RELEASE + 0.04, 0.06, 0.35)
     return 0.0
 
 

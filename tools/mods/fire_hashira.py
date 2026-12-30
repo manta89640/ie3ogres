@@ -438,16 +438,9 @@ def build_defender_joints(body_nodes, body_type=0):
             wx = 0.72 * hip_x
             drop = lerp(0.07, 0.09, u)
         elif t < T_COIL:
-            age = t - T_LIFT_LOCK
-            u_c = smooth(span(t, T_LIFT_LOCK, T_COIL))
-            br = math.sin(age * 10.0)
-            pose = _interp_pose(POSE_HASHIRA_LIFT, POSE_COIL, 0.30 * u_c)
-            pose["chest"][0] += 3.2 * br
-            pose["leg1R"][0] -= 4.0 * br
-            pose["arm1L"][2] += 3.5 * br
-            pose["arm1R"][2] -= 3.5 * br
-            wx = 0.72 * hip_x + 0.06 * hip_x * math.sin(age * 7.5)
-            drop = lerp(0.09, 0.12, u_c) + 0.018 * br
+            pose = dict(POSE_HASHIRA_LIFT)
+            wx = 0.72 * hip_x
+            drop = 0.09
         elif t < T_CUT1:
             u = ease_in(span(t, T_COIL, T_CUT1), 1.7)
             pose = _interp_pose(POSE_HASHIRA_LIFT, POSE_COIL, u)
@@ -467,11 +460,8 @@ def build_defender_joints(body_nodes, body_type=0):
             # Heavy anime impact compression squash & shockwave hit-stop (feet 100% locked on grass!)
             u = span(t, T_STOMP, T_STOMP_FREEZE)
             squash = math.sin(math.pi * u)
-            sh = 2.4 * math.sin((t - T_STOMP) * 105.0) * (1.0 - 0.5 * u)
             pose = {nm: list(v) for nm, v in POSE_STOMP_IMPACT.items()}
-            pose["chest"][0] += sh + 5.0 * squash
-            pose["arm1L"][1] += sh
-            pose["arm1R"][1] -= sh
+            pose["chest"][0] += 5.0 * squash
             wx = -0.15 * hip_x
             wz = 0.06 * leg
             drop = 0.38 + 0.05 * squash - 0.07 * u
@@ -485,41 +475,21 @@ def build_defender_joints(body_nodes, body_type=0):
             drop = lerp(0.31, 0.25, u)
             ik_r = fr_stomp
         elif not is_sb:
-            # Normal Block Cut 02: Seamless rise from POSE_STOMP_FOLLOW into active martial command raise,
-            # driving torso & arms vigorously as the pillar erupts before smoothly loading into Cut 03!
-            u_rise = ease_out(span(t, T_ERUPT, T_ERUPT + 0.30), 2.0)
-            u_drive = smooth(span(t, T_ERUPT + 0.28, T_CUT3 - 0.34))
-            u_prep = smooth(span(t, T_CUT3 - 0.34, T_CUT3))
-            gust = pulse(t, T_ERUPT + 0.22, 0.08, 1.05) * (1.0 - u_prep)
-            surge_osc = math.sin((t - T_ERUPT) * 14.0) * (1.0 - u_prep)
-            cmd_pose = _interp_pose(POSE_STOMP_FOLLOW, POSE_ERUPT_COMMAND, u_rise)
-            pose = _interp_pose(cmd_pose, POSE_READY, u_prep)
-            pose["waist"][0] -= 6.0 * u_drive * (1.0 - u_prep) + 3.5 * surge_osc
-            pose["waist"][1] -= 16.0 * u_drive * (1.0 - u_prep)
-            pose["chest"][0] -= 9.0 * gust + 8.0 * u_drive * (1.0 - u_prep) + 4.5 * surge_osc
-            pose["chest"][1] += 14.0 * u_drive * (1.0 - u_prep)
-            pose["head"][0] -= 6.0 * gust + 3.0 * surge_osc
-            pose["arm1R"][0] -= 22.0 * u_drive * (1.0 - u_prep) + 10.0 * surge_osc
-            pose["arm2R"][1] += 18.0 * u_drive * (1.0 - u_prep) + 8.0 * surge_osc
-            pose["arm1L"][1] -= 18.0 * u_drive * (1.0 - u_prep) - 8.0 * surge_osc
-            pose["arm2L"][1] -= 14.0 * u_drive * (1.0 - u_prep)
-            wx = lerp(-0.05 * hip_x, 0.0, u_prep) - 0.14 * hip_x * u_drive * (1.0 - u_prep)
-            wz = 0.06 * leg + 0.06 * leg * u_drive * (1.0 - u_prep)
-            drop = lerp(lerp(0.25, 0.21, u_rise), 0.16, u_prep) - 0.05 * u_drive * (1.0 - u_prep)
+            rise = ease_out(span(t, T_ERUPT, T_PILLAR_FULL), 2.0)
+            prep = smooth(span(t, T_CUT3 - .28, T_CUT3))
+            command = _interp_pose(POSE_STOMP_FOLLOW, POSE_ERUPT_COMMAND, rise)
+            pose = _interp_pose(command, POSE_READY, prep)
+            wx = lerp(-.05 * hip_x, 0, prep)
+            wz = .06 * leg
+            drop = lerp(lerp(.25, .21, rise), .16, prep)
             ik_r = fr_stomp
         else:
             # Shoot Block Cut 02_1: Seamless from POSE_STOMP_FOLLOW -> Pillar Guard -> heavy impact brace!
             u_grd = ease_out(span(t, T_CUT2, T_PILLAR_FULL), 2.0)
             base_sb = _interp_pose(POSE_STOMP_FOLLOW, POSE_SB_GUARD, u_grd)
-            brace = ease_out(span(t, T_SB_HIT - 0.02, T_SB_HIT + 0.12), 2.5) * (
-                0.90 + 0.10 * math.sin((t - T_SB_HIT) * 22.0) if t >= T_SB_HIT else 1.0
-            )
-            pose = _interp_pose(base_sb, POSE_SB_IMPACT_BRACE, clamp01(brace))
-            if t >= T_SB_HIT:
-                trem = 2.4 * math.sin(t * 76.0)
-                pose["chest"][1] += trem
-                pose["arm1L"][1] += trem
-                pose["arm1R"][0] += trem * 0.6
+            brace = ease_out(span(t, T_SB_HIT, T_SB_HIT + .12), 2.5)
+            brace *= 1 - .18 * smooth(span(t, T_SB_HIT + .12, T_SB_HIT + .36))
+            pose = _interp_pose(base_sb, POSE_SB_IMPACT_BRACE, brace)
             wx = -0.05 * hip_x
             wz = lerp(0.06 * leg, -0.02 * leg, clamp01(brace))
             drop = lerp(0.25, 0.33, clamp01(brace))
@@ -531,7 +501,7 @@ def build_defender_joints(body_nodes, body_type=0):
             + 1.8 * pulse(t, T_ERUPT + 0.12, 0.06, 0.95)
             + (2.0 * ease_out(span(t, T_SB_HIT, T_SB_HIT + 0.10), 2.0) if (is_sb and t >= T_SB_HIT) else 0.0)
         )
-        flutter = math.sin(t * 32.0) * 12.0 * clamp01(wind_blast)
+        flutter = math.sin(t * 16.0) * 4.0 * clamp01(wind_blast)
         pose["hailL"] = [16.0 * wind_blast + flutter, 0.0, 12.0 * wind_blast]
         pose["hairR"] = [16.0 * wind_blast - flutter, 0.0, -12.0 * wind_blast]
         pose["hair_buck"] = [24.0 * wind_blast + flutter, 0.0, 0.0]

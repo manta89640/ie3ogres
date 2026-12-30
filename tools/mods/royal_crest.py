@@ -117,18 +117,7 @@ def ball_track():
         elif t >= T_RELEASE:
             angle += 3000.0 / KF
         spin.append(author.euler([angle % 360.0, 0.0, 0.0]))
-        if T_STRIKE <= t <= T_RELEASE:
-            u = span(t, T_STRIKE, T_RELEASE)
-            sq = 0.28 * ease_out(u * 4, 2) + 0.14 * pulse(u, 0.35, 0.2, 0.3) + 0.16 * u ** 2
-            scale.append([1.0 + 0.42 * sq, 1.0 + 0.42 * sq, max(0.46, 1.0 - sq)])
-        elif t > T_RELEASE:
-            u_snap = ease_out(span(t, T_RELEASE, T_RELEASE + 0.10), 2.0)
-            u_settle = smooth(span(t, T_RELEASE + 0.10, T_RELEASE + 0.50))
-            st = lerp(0.92, 0.72, u_settle) * lerp(0.65, 1.0, u_snap)
-            perp = 1.0 / math.sqrt(1.0 + st)
-            scale.append([perp, perp, 1.0 + st])
-        else:
-            scale.append([1.0, 1.0, 1.0])
+        scale.append(kit.crest_ball_scale(t, T_STRIKE, T_RELEASE))
     return [ball_path(f / KF) for f in range(FRAMES)], spin, scale
 
 

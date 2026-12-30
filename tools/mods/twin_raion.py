@@ -43,41 +43,38 @@ def clamp_u(v):
 
 
 # Master timeline milestones (seconds)
-T_ROAR_1 = 0.14
-T_ROAR_2 = 0.34
+T_ROAR_1 = 0.22
+T_ROAR_2 = 0.50
 
-T_PANIC_START = 50 / KF
-T_COIL = 68 / KF
-T_CROUCH = 2.42
-T_POUNCE = 2.58
-T_TRANSFORM = 2.70
-T_HIT = 2.86
-T_LAUNCH = 2.94
-T_CUT4 = 95 / KF
-T_BALL_HIDE = T_CUT4
-T_DF_SLAM = 3 + 12 / VFX_KF  # 3.80 s
-T_DF_BOUNCE = 3.98
+T_COIL = 4.20
+T_CROUCH = 4.40
+T_POUNCE = 4.60
+T_TRANSFORM = 4.72
+T_BALL_HIDE = round(T_TRANSFORM * LION_KF) / LION_KF
+T_HIT = 5.02
+T_LAUNCH = 5.12
+T_DF_SLAM = 6 + 8 / VFX_KF
+T_DF_BOUNCE = 6.84
 
-T_REFORM = 123 / KF
-T_DISSIPATE = 4.44
-T_DISS_END = 4.64
-
-T_PUSH = (4.50, 4.56)
+T_REFORM = 7.10
+T_DISSIPATE = T_REFORM + .34
+T_DISS_END = T_REFORM + .54
+T_PUSH = (T_REFORM + .40, T_REFORM + .46)
 FALL_GRAVITY = 300.0
-T_BALL_BOUNCE = 5.02
-T_LAND_L1 = 5.04
-T_LAND_L2 = 5.10
-T_BALL_SETTLE = 5.22
-T_END = 5.40
+T_BALL_BOUNCE = T_REFORM + .92
+T_LAND_L1 = T_REFORM + .94
+T_LAND_L2 = T_REFORM + 1
+T_BALL_SETTLE = T_REFORM + 1.12
+T_END = T_REFORM + 1.30
 
-CUT_RATES = {"00": .62, "01": .72, "02": .78, "03": .9, "04": .86, "05": .64}
+CUT_RATES = {"05": .64}
 CUT_TIMES = [
-    ("00", 0.00, 0.90),        # Twin Charge
-    ("01", 0.90, T_PANIC_START),  # Storm Gallop
-    ("02", T_PANIC_START, T_COIL),  # Panic
-    ("03", T_COIL, T_CUT4),    # Lightning Transform & Impact
-    ("04", T_CUT4, T_REFORM),  # Thunder Launch & Slam
-    ("05", T_REFORM, T_END),   # Re-form, landing & forward push-dribble exit
+    ("00", 0.00, 1.90),  # Twin Charge
+    ("01", 1.90, 3.30),  # Storm Gallop
+    ("02", 3.30, T_COIL),  # Panic
+    ("03", T_COIL, 5.60),  # Lightning Transform
+    ("04", 5.60, T_REFORM),  # Thunder Launch
+    ("05", T_REFORM, T_END),  # Re-form through landing
 ]
 CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
 CUT_MAP = {nn: (a, b) for nn, a, b in CUT_TIMES}
@@ -123,7 +120,7 @@ PAW_HEIGHT = base_raion.PAW_HEIGHT
 SOLE_Y = base_raion.SOLE_Y
 FOOTFALLS = base_raion.FOOTFALLS
 
-GALLOP_STRIDES = 5
+GALLOP_STRIDES = 10
 GALLOP_FREQ = GALLOP_STRIDES / T_CROUCH
 PHASE_OFF = (0.0, 0.14)
 
@@ -187,20 +184,7 @@ def _lion_root_kinematics(idx, t):
             "scale": 1.0 + .12 * flight, "flash": .3 + .7 * spring, "mode": "coil",
         }
 
-    # Phase 2b: Surge smoothly through lightning impact through the end of Cut 3 (zero boundary teleport!).
-    if t <= T_CUT4 + 1e-4:
-        su = span(t, T_TRANSFORM, T_CUT4)
-        z = lerp(GALLOP_Z_COIL + 12.0, DEFENDER_Z + 22.0, ease_out(su, 1.25))
-        height = lerp(19.0, 28.0, smooth(su))
-        return {
-            "pos": [x_base * lerp(1.0, 0.80, su), height, z], "pitch": lerp(-14.0, -24.0, su),
-            "yaw": -4.0 * sgn * (1.0 - su), "roll": -8.0 * sgn * (1.0 - su),
-            "flex": lerp(16.0, 22.0, su), "jaw": JAW_CLAMP if idx == 0 else 56.0,
-            "gphase": 0.0, "gw": 0.0, "alpha": max(0.0, 10.0 * (1.0 - ease_in(su, 1.5))),
-            "scale": 1.0 + 0.12 * (1.0 - su), "flash": 1.0 - 0.5 * su, "mode": "sky",
-        }
-
-    # Phase 3: Hidden strictly across Cut 4 (T_CUT4 -> T_REFORM)
+    # Phase 3: Hidden while transformed into the twin zigzag lightning bolts
     if t < T_REFORM:
         return {
             "pos": [x_base, REFORM_Y, REFORM_Z], "pitch": -20.0, "yaw": 0.0, "roll": 0.0,
@@ -438,9 +422,9 @@ def lion_at(idx, t):
 # ---------------------------------------------------------------- Ball trajectory
 
 def ball_path(t):
-    if t <= T_CUT4 + 1e-4:
+    if t < T_BALL_HIDE:
         return lion_at(0, t)["mouth"]
-    if t < T_REFORM - 1e-4:
+    if t < T_REFORM:
         return [0.0, -96.0, DEFENDER_Z]
     if t <= T_DISSIPATE:
         return lion_at(0, t)["mouth"]
@@ -463,34 +447,20 @@ def ball_path(t):
 
 
 def ball_track():
-    pos_all, spin_all, scale_all, clip_ranges = [], [], [], []
-    angle = 0.0
-    for nn, start, end in CUTS:
-        first = len(pos_all)
-        hidden = (nn == "04")
-        for f in range(start, end + 1):
-            t = f / KF
-            if hidden:
-                pos_all.append([0.0, -96.0, DEFENDER_Z])
-                spin_all.append(author.euler([angle % 360.0, 0.0, 0.0]))
-                scale_all.append([0.01, 0.01, 0.01])
-            else:
-                if t <= T_CUT4 + 1e-4 or (T_REFORM - 1e-4 <= t < T_DISSIPATE):
-                    angle += 420.0 / KF
-                elif T_DISSIPATE <= t < T_BALL_SETTLE:
-                    angle += 780.0 / KF
-                else:
-                    angle += 660.0 / KF
-                pos_all.append(ball_path(t))
-                spin_all.append(author.euler([angle % 360.0, 0.0, 0.0]))
-                sc = kit.ball_impact_scale(t, T_HIT, squash=1.48, stretch=1.34, hold=0.10, launch_dur=0.18, axis="z")
-                if sc == [1.0, 1.0, 1.0]:
-                    sq = max(0.28 * pulse(t, T_BALL_BOUNCE, 0.02, 0.07), 0.16 * pulse(t, T_BALL_SETTLE, 0.02, 0.06))
-                    sc = [1.0 + 0.52 * sq, 1.0 - sq, 1.0 + 0.52 * sq]
-                scale_all.append(sc)
-        last = len(pos_all) - 1
-        clip_ranges.append((f"{nn}_bl", first, last))
-    return pos_all, spin_all, scale_all, clip_ranges
+    spin, scale, angle = [], [], 0.0
+    for f in range(FRAMES):
+        t = f / KF
+        if T_DISSIPATE <= t < T_BALL_SETTLE:
+            angle += 780.0 / KF
+        elif t >= T_BALL_SETTLE:
+            angle += 240.0 * (1.0 - span(t, T_BALL_SETTLE, T_END)) / KF
+        spin.append(author.euler([angle % 360.0, 0.0, 0.0]))
+        if T_BALL_HIDE <= t < T_REFORM:
+            scale.append([0.01, 0.01, 0.01])
+        else:
+            sq = max(0.28 * pulse(t, T_BALL_BOUNCE, 0.02, 0.07), 0.12 * pulse(t, T_BALL_SETTLE, 0.02, 0.06))
+            scale.append([1.0 + 0.52 * sq, 1.0 - sq, 1.0 + 0.52 * sq])
+    return [ball_path(f / KF) for f in range(FRAMES)], spin, scale
 
 
 # ---------------------------------------------------------------- Riders (L1 Kidou, L2 Fudou)
@@ -508,11 +478,10 @@ def _rider_keys(idx):
                 for side, sign, (down, forward, elbow) in sides for part in (1, 2)}
 
     return [
-        (0.00,          {"waist": [40, 8*sgn, 0],  "chest": [16, -8*sgn, 0], **arms((30, 60, 58), (30, 54, 54))}),
-        (0.90,          {"waist": [36, -8*sgn, 0], "chest": [14, 8*sgn, 0],  **arms((28, 54, 52), (30, 60, 58))}),
-        (T_COIL,        {"waist": [42, 6*sgn, 0],  "chest": [16, -6*sgn, 0], **arms((28, 60, 60), (28, 60, 60))}),
-        (T_TRANSFORM,   {"waist": [50, -6*sgn, 0], "chest": [20, 6*sgn, 0],  **arms((26, 64, 72), (26, 64, 72))}),
-        (T_HIT,         {"waist": [34, 8*sgn, 0],  "chest": [12, -8*sgn, 0], **arms((24, 52, 58), (24, 62, 64))}),
+        (0.00,          {"waist": [40, 0, 0],     "chest": [16, 0, 0],   **arms((30, 60, 58), (30, 60, 58))}),
+        (2.00,          {"waist": [38, 0, 0],     "chest": [14, 0, 0],   **arms((28, 58, 54), (28, 58, 54))}),
+        (T_COIL,        {"waist": [42, 0, 0],     "chest": [16, 0, 0],   **arms((28, 60, 60), (28, 60, 60))}),
+        (T_TRANSFORM,   {"waist": [50, -4*sgn, 0],"chest": [20, 4*sgn, 0],**arms((26, 64, 72), (26, 64, 72))}),
         (T_REFORM,      {"waist": [30, 0, 0],      "chest": [12, 0, 0],      **arms((30, 56, 48), (30, 56, 48))}),
         (push - 0.14,   {"waist": [34, 0, 0],      "chest": [14, 0, 0],      **arms((34, 48, 44), (34, 48, 44))}),
         (push - 0.02,   {"waist": [48, 0, 0],      "chest": [22, 0, 0],      **arms((46, -32, 40), (46, -32, 40))}),
@@ -532,7 +501,7 @@ def rider_root_pos(idx, t, rig):
     t_land = T_LAND_L1 if idx == 0 else T_LAND_L2
     land_pt = LAND_L1 if idx == 0 else LAND_L2
 
-    if t <= T_CUT4 + 1e-4:
+    if t < T_TRANSFORM:
         lk = lion_at(idx, t)
         sad, kin = lk["saddle"], lk["kin"]
         jockey_lag = -1.35 * math.cos(kin["gphase"] * math.tau - 0.85) * kin["gw"]
@@ -610,19 +579,12 @@ def rider_track(idx, body_nodes):
         if t < T_COIL:
             kin = lion_at(idx, t)["kin"]
             ang = kin["gphase"] * math.tau
-            pump_x = 15.0 * math.sin(ang - 0.45) * kin["gw"]
-            roll_z = 7.5 * math.sin(ang + 0.3) * kin["gw"] * sgn
-            twist_y = 9.0 * math.cos(ang) * kin["gw"] * sgn
-            joints["waist"]["r"][f] = author.mul3(author.euler([pump_x, twist_y * 0.5, roll_z]), joints["waist"]["r"][f])
-            joints["chest"]["r"][f] = author.mul3(author.euler([-0.4 * pump_x, -twist_y, -0.5 * roll_z]), joints["chest"]["r"][f])
+            pump_x = 13.5 * math.sin(ang - 0.45) * kin["gw"]
+            roll_z = 5.5 * math.sin(ang + 0.3) * kin["gw"] * sgn
+            joints["waist"]["r"][f] = author.mul3(author.euler([pump_x, 0.0, roll_z]), joints["waist"]["r"][f])
             for side, s_el in (("L", -1.0), ("R", 1.0)):
-                flex_el = s_el * (16.0 * math.sin(ang - 0.45)) * kin["gw"]
+                flex_el = s_el * (13.0 * math.sin(ang - 0.45)) * kin["gw"]
                 joints[f"arm2{side}"]["r"][f] = author.mul3(author.euler([0.0, flex_el, 0.0]), joints[f"arm2{side}"]["r"][f])
-        elif T_CUT4 <= t < T_REFORM:
-            # Keep offstage flight limbs animated smoothly so no clip contains static dead frames.
-            ang = t * 14.0
-            joints["waist"]["r"][f] = author.mul3(author.euler([12.0 * math.sin(ang), 6.0 * math.cos(ang), 0.0]), joints["waist"]["r"][f])
-            joints["chest"]["r"][f] = author.mul3(author.euler([-8.0 * math.sin(ang), -8.0 * math.cos(ang), 0.0]), joints["chest"]["r"][f])
 
         rp = joints["root"]["t"][f]
         rr_inv = kit.transpose(joints["root"]["r"][f])
@@ -709,25 +671,25 @@ def _hands_on_head(tremble=0.0):
 
 DEFENDER_KEYS = [
     (0.00,             {"waist": [10, 0, 0],    "chest": [4, 0, 0],    **base_raion.arms((54, 16, 46), (54, 16, 46))}),
-    (T_PANIC_START - 0.04, {"waist": [12, 0, 0], "chest": [6, 0, 0],   **base_raion.arms((50, 20, 52), (50, 20, 52))}),
-    (T_PANIC_START + 0.22, {"waist": [-14, 0, 0], "chest": [-10, 0, 0], **_hands_on_head(0.0)}),
-    (T_PANIC_START + 0.44, {"waist": [-16, 4, -3], "chest": [-10, -4, 3], **_hands_on_head(4.0)}),
-    (T_COIL + 0.18,    {"waist": [-18, -4, 3],  "chest": [-12, 4, -3], **_hands_on_head(-4.0)}),
-    (T_HIT - 0.08,     {"waist": [8, -4, 4],    "chest": [7, 4, 0], "head": [6, 0, 0], **_hands_on_head()}),
-    (T_HIT + 0.04,     {"waist": [-15, 0, 4],   "chest": [-12, 0, 0], "head": [-12, 0, 0], **base_raion.arms((8, 6, 18), (8, -8, 20))}),
-    (T_LAUNCH + 0.10,  {"waist": [-14, 8, -4],  "chest": [-8, 7, 0], "head": [-9, 5, 0], **base_raion.arms((18, 28, 24), (30, 12, 18))}),
-    (T_LAUNCH + 0.28,  {"waist": [24, -9, 5],   "chest": [16, 4, 0], "head": [17, -6, 0], **base_raion.arms((48, 18, 74), (35, 28, 76))}),
-    (T_LAUNCH + 0.48,  {"waist": [10, 12, 3],   "chest": [6, -6, 0], "head": [6, 8, 0], **base_raion.arms((22, 28, 52), (45, 26, 86))}),
-    (T_LAUNCH + 0.66,  {"waist": [-9, -7, 3],   "chest": [-4, 6, 1], "head": [-5, -8, 0], **base_raion.arms((8, -14, 24), (15, -18, 35))}),
-    (T_DF_SLAM - 0.06, {"waist": [9, 2, 0],     "chest": [6, 0, 0], "head": [18, 0, 0], **base_raion.arms((12, 16, 24), (23, 8, 30))}),
-    (T_DF_SLAM,        {"waist": [0, 0, 0],     "chest": [0, 0, 0], "head": [3, 0, 0], **base_raion.arms((21, 4, 15), (31, 2, 20))}),
-    (T_DF_SLAM + 0.10, {"waist": [9, 0, -2],    "chest": [9, 0, 0], "head": [13, -5, 0], **base_raion.arms((27, 28, 44), (28, 17, 37))}),
-    (T_DF_BOUNCE,      {"waist": [1, 0, 0],     "chest": [0, 0, 0], "head": [2, -12, 0], **base_raion.arms((32, 1, 18), (38, 0, 16))}),
-    (T_REFORM,         {"waist": [1, 0, 0],     "chest": [0, 0, 0], "head": [2, -18, 0], **base_raion.arms((30, 0, 14), (40, 0, 14))}),
+    (3.25,             {"waist": [12, 0, 0],    "chest": [6, 0, 0],    **base_raion.arms((50, 20, 52), (50, 20, 52))}),
+    (3.56,             {"waist": [-14, 0, 0],   "chest": [-10, 0, 0],  **_hands_on_head(0.0)}),
+    (4.00,             {"waist": [-16, 4, -3],  "chest": [-10, -4, 3], **_hands_on_head(4.0)}),
+    (4.42,             {"waist": [-18, -4, 3],  "chest": [-12, 4, -3], **_hands_on_head(-4.0)}),
+    (4.94, {"waist": [8, -4, 4], "chest": [7, 4, 0], "head": [6, 0, 0], **_hands_on_head()}),
+    (5.06, {"waist": [-15, 0, 4], "chest": [-12, 0, 0], "head": [-12, 0, 0], **base_raion.arms((8, 6, 18), (8, -8, 20))}),
+    (5.27, {"waist": [-14, 8, -4], "chest": [-8, 7, 0], "head": [-9, 5, 0], **base_raion.arms((18, 28, 24), (30, 12, 18))}),
+    (5.58, {"waist": [24, -9, 5], "chest": [16, 4, 0], "head": [17, -6, 0], **base_raion.arms((48, 18, 74), (35, 28, 76))}),
+    (5.86, {"waist": [10, 12, 3], "chest": [6, -6, 0], "head": [6, 8, 0], **base_raion.arms((22, 28, 52), (45, 26, 86))}),
+    (6.15, {"waist": [-9, -7, 3], "chest": [-4, 6, 1], "head": [-5, -8, 0], **base_raion.arms((8, -14, 24), (15, -18, 35))}),
+    (6.46, {"waist": [9, 2, 0], "chest": [6, 0, 0], "head": [18, 0, 0], **base_raion.arms((12, 16, 24), (23, 8, 30))}),
+    (T_DF_SLAM, {"waist": [0, 0, 0], "chest": [0, 0, 0], "head": [3, 0, 0], **base_raion.arms((21, 4, 15), (31, 2, 20))}),
+    (6.66, {"waist": [9, 0, -2], "chest": [9, 0, 0], "head": [13, -5, 0], **base_raion.arms((27, 28, 44), (28, 17, 37))}),
+    (6.78, {"waist": [1, 0, 0], "chest": [0, 0, 0], "head": [2, -12, 0], **base_raion.arms((32, 1, 18), (38, 0, 16))}),
+    (6.96, {"waist": [1, 0, 0], "chest": [0, 0, 0], "head": [2, -18, 0], **base_raion.arms((30, 0, 14), (40, 0, 14))}),
 ]
 
 
-ZAPS = (T_HIT + 0.06, T_LAUNCH + 0.16, T_LAUNCH + 0.36, T_LAUNCH + 0.56, T_DF_SLAM - 0.12)
+ZAPS = (5.10, 5.38, 5.66, 5.98, 6.26)
 AFTERSHOCKS = (T_DF_BOUNCE, T_LAND_L2 + 0.06, T_END - 0.16, T_END - 0.06)
 
 
@@ -740,30 +702,30 @@ def aftershock(t):
 
 
 def defender_world_pos(t):
-    retreat = smooth(span(t, T_PANIC_START + 0.04, T_PANIC_START + 0.44))
+    retreat = smooth(span(t, 3.35, 3.85))
     return [0, 0, DEFENDER_Z + 3.2 * retreat]
 
 
 def defender_center(t):
     contact = DEFENDER_Z + 3.2
     if t < T_LAUNCH:
-        recoil = smooth(span(t, T_HIT, T_LAUNCH))
+        recoil = smooth(span(t, T_HIT, 5.10))
         return [0, 7 + 5 * recoil, contact + 4 * recoil]
     if t < T_DF_SLAM:
         u = span(t, T_LAUNCH, T_DF_SLAM)
-        height = lerp(12, 3, u) + 46 * 4 * u * (1 - u)
+        height = lerp(12, 3, u) + 48 * 4 * u * (1 - u)
         return [0, height, lerp(contact + 4, SLAM_CENTER_Z, u)]
     dt = t - T_DF_SLAM
     bounce = 0
-    for start, length, height in ((0, .18, 4.2), (.18, .12, .85)):
+    for start, length, height in ((0, .24, 4.2), (.24, .14, .85)):
         u = span(dt, start, start + length)
         bounce += height * 4 * u * (1 - u)
-    return [0, 3 + bounce, SLAM_CENTER_Z + DEFENDER_SKID * ease_out(span(dt, 0, .28), 2)]
+    return [0, 3 + bounce, SLAM_CENTER_Z + DEFENDER_SKID * ease_out(span(dt, 0, .42), 2)]
 
 
 def defender_rotation(t):
     if t < T_LAUNCH:
-        return author.euler([-22 * smooth(span(t, T_HIT, T_LAUNCH)), 180, 0])
+        return author.euler([-22 * smooth(span(t, T_HIT, 5.10)), 180, 0])
     if t < T_DF_SLAM:
         u = span(t, T_LAUNCH, T_DF_SLAM)
         # Spin fastest in the tuck. Carry angular momentum through the extension.
@@ -771,7 +733,7 @@ def defender_rotation(t):
         pitch = -22 - 428 * spin
         twist = math.sin(math.pi * u)
         return author.euler([pitch, 180 + 42 * twist, 16 * math.sin(math.tau * u) - 7 * shock(t)])
-    rock = pulse(t, T_DF_SLAM + 0.10, .10, .10) - .28 * pulse(t, T_DF_BOUNCE, .06, .07)
+    rock = pulse(t, 6.65, .12, .12) - .28 * pulse(t, 6.84, .07, .08)
     return author.euler([-90 + 8 * rock, 180, 0])
 
 
@@ -830,9 +792,9 @@ def defender_track(body_nodes):
 
     for f in range(FRAMES):
         t = f / KF
-        panic = smooth(span(t, T_PANIC_START + 0.06, T_PANIC_START + 0.30))
-        brace = smooth(span(t, T_COIL + 0.24, T_HIT - 0.06))
-        recoil = smooth(span(t, T_HIT, T_LAUNCH))
+        panic = smooth(span(t, 3.38, 3.68))
+        brace = smooth(span(t, 4.58, 4.94))
+        recoil = smooth(span(t, T_HIT, 5.10))
         knees = lerp(1.3 + 2.3 * panic + 1.1 * brace, .8, recoil)
         waist = joints["waist"]
         waist["t"][f][1] = rig["waist_y"] - knees * s
@@ -851,28 +813,28 @@ def defender_track(body_nodes):
 
         for suffix, sign in (("L", 1), ("R", -1)):
             if t < T_HIT:
-                grip = smooth(span(t, T_PANIC_START + 0.08, T_PANIC_START + 0.26)) * (1 - smooth(span(t, T_HIT - 0.06, T_HIT)))
+                grip = smooth(span(t, 3.40, 3.62)) * (1 - smooth(span(t, 4.96, T_HIT)))
                 if grip:
                     grip_head(joints, f, suffix, sign, grip)
-                step = span(t, T_PANIC_START + (0.04 if sign == 1 else 0.24), T_PANIC_START + (0.24 if sign == 1 else 0.44))
+                step = span(t, 3.35 if sign == 1 else 3.60, 3.60 if sign == 1 else 3.85)
                 lift = math.sin(math.pi * step)
-                z = 3.2 * (smooth(span(t, T_PANIC_START + 0.04, T_PANIC_START + 0.44)) - smooth(step)) - sign * 1.6
+                z = 3.2 * (smooth(span(t, 3.35, 3.85)) - smooth(step)) - sign * 1.6
                 target = [sign * (hip_x + (1.4 + 1.4 * smooth(step)) * s), ankle_h + lift * 2 * s, z]
                 base_raion.solve_leg_ik(joints, suffix, f, target, [sign * .18, .24, .94])
                 continue
             if t < T_DF_SLAM:
                 zap = shock(t)
-                tuck = pulse(t, T_LAUNCH + 0.34 + .05 * sign, .22, .30) * (1 - .65 * zap)
+                tuck = pulse(t, 5.59 + .06 * sign, .32, .45) * (1 - .65 * zap)
                 kick = sign * math.sin((t - T_HIT) * 11) * (1 - zap)
-                trail = pulse(t, T_LAUNCH + 0.14, .12, .18)
-                brace = smooth(span(t, T_DF_SLAM - 0.18, T_DF_SLAM))
+                trail = pulse(t, 5.29, .17, .24)
+                brace = smooth(span(t, 6.32, T_DF_SLAM))
                 stretch = 8 - 4.4 * tuck + .8 * kick - 1.5 * brace
                 spread = 1.6 + 1.6 * zap
                 reach = .6 + 3.2 * tuck + 2.2 * kick - 2 * trail + 3.5 * brace
                 toe = 14 + 18 * zap
             else:
                 twitch = aftershock(t - (.04 if sign == 1 else 0))
-                bounce = pulse(t, T_DF_SLAM + 0.08 + .02 * sign, .14, .15)
+                bounce = pulse(t, 6.61 + .02 * sign, .19, .2)
                 stretch = 8.45 - 2.5 * bounce - 1.2 * twitch
                 spread = 1.8
                 reach = .2 + (5.3 + sign) * bounce + 1.5 * twitch
@@ -889,20 +851,23 @@ def player_motion(body_nodes):
     frames, clips = [], []
     for actor, role in enumerate(("at_s0", "at_s1", "df_s0")):
         for nn, start, end in CUTS:
-            # Hide off-camera actors strictly on cut boundaries (kf 0) with full-rate tracks.
-            hidden_root = (nn in ("00", "01")) if role == "df_s0" else (nn in ("02", "04"))
+            # All three roles are loaded once per body type. Hold off-camera poses on two keys.
+            hidden = nn in ("00", "01") if role == "df_s0" else nn in ("02", "04")
             first = len(frames)
-            for f in range(start, end + 1):
-                frames.append((actor, f, hidden_root))
+            if hidden:
+                frames.extend([(actor, None)] * 2)
+            else:
+                stride = 1 if nn == "05" or (role == "df_s0" and nn in ("03", "04")) else 2
+                steps = round((end - start) / stride)
+                frames.extend((actor, start + round(i * (end - start) / steps)) for i in range(steps + 1))
             last = len(frames) - 1
-            clips.append((f"{nn}_{role}", first, last, SPEED * CUT_RATES.get(nn, 1)))
+            clips.append((f"{nn}_{role}", first, last, SPEED * CUT_RATES.get(nn, 1) * (last - first) / (end - start)))
     joints = []
     for i, node in enumerate(body_nodes):
-        rest_root = [0.0, -96.0, DEFENDER_Z]
-        is_root = (node["name"] == "root")
+        rest = [0, -96, DEFENDER_Z] if node["name"] == "root" else node["t"]
         joints.append({
-            "t": [rest_root if (hidden and is_root) else actors[a][i]["t"][f] for a, f, hidden in frames],
-            "r": [actors[a][i]["r"][f] for a, f, _ in frames],
+            "t": [actors[a][i]["t"][f] if f is not None else rest for a, f in frames],
+            "r": [actors[a][i]["r"][f] if f is not None else node["r"] for a, f in frames],
         })
     return author.build_ctb(clips), author.build_nsbca("pcm", len(frames), joints)
 
@@ -929,12 +894,12 @@ def camera_at(cut_nn, t):
 
     # Rise past the manes to reveal both riders.
     if cut_nn == "00":
-        e1, l1_d = _dual_jolt(t * KF, T_ROAR_1 * KF, 2.2, 1.5, decay=2.4, length=8)
-        e2, l2_d = _dual_jolt(t * KF, T_ROAR_2 * KF, 2.0, 1.4, decay=2.4, length=8)
+        j = add3(kit.shake(t * KF, T_ROAR_1 * KF, 1.8, decay=2.6, length=9),
+                 kit.shake(t * KF, T_ROAR_2 * KF, 1.8, decay=2.6, length=9))
         thump = max((pulse(t, st, 0.02, 0.09) for idx in (0, 1) for st, _, _ in CONTACTS[idx]["fr"]), default=0.0)
-        eye = add3([lerp(8.0, -8.0, smooth(u)), lerp(19.0, 52.0, smooth(u)) - 1.8 * thump,
-                    mid_z + lerp(92.0, 82.0, smooth(u))], add3(e1, e2))
-        look = add3([0.0, 16.0, mid_z + 4.0], add3(l1_d, l2_d))
+        eye = [lerp(8.0, -8.0, smooth(u)) + j[0], lerp(19.0, 52.0, smooth(u)) - 1.8 * thump + j[1],
+               mid_z + lerp(92.0, 82.0, smooth(u)) + j[2]]
+        look = [0.0, 16.0, mid_z + 4.0]
         return eye, look
 
     # Cut 01: Close side tracking sweeping round to a dramatic rear-3/4 chase angle!
@@ -959,30 +924,29 @@ def camera_at(cut_nn, t):
         look = [dp[0], 17.4, dp[2]]
         return eye, look
 
-    # Swing high enough to separate the two bolts before contact (moving continuously from kf 0!).
+    # Swing high enough to separate the two bolts before contact.
     if cut_nn == "03":
-        e1, l1_d = _dual_jolt(t * KF, T_TRANSFORM * KF, 2.6, 1.8, decay=2.2, length=7)
-        e2, l2_d = _dual_jolt(t * KF, T_HIT * KF, 5.2, 3.6, decay=2.6, length=12)
-        sweep = 0.20 * u + 0.80 * smooth(span(t, a, T_HIT + 0.08))
+        j = add3(kit.shake(t * KF, T_TRANSFORM * KF, 2.4, decay=2.4, length=8),
+                 kit.shake(t * KF, T_HIT * KF, 6.5, decay=3.2, length=18))
+        sweep = smooth(span(t, T_CROUCH - .06, T_HIT + .08))
         rise = smooth(span(t, T_HIT, c_end))
-        eye = add3([-68.0 * sweep - 8.0 * u, 20.0 + 30.0 * sweep - 16.0 * rise,
-                    DEFENDER_Z + lerp(69.0, 31.0, sweep)], add3(e1, e2))
+        eye = add3([-68.0 * sweep, 20.0 + 32 * sweep - 17 * rise,
+                    DEFENDER_Z + lerp(67.0, 33.0, sweep)], j)
         center = defender_center(t)
-        follow = smooth(span(t, T_HIT - 0.14, T_LAUNCH))
-        leap = pulse(t, T_POUNCE + 0.06, 0.20, 0.18)
-        look = add3([0.0, lerp(13.0 + 9.0 * leap, center[1], follow),
-                     lerp(DEFENDER_Z - 11.0 + 7.0 * leap, center[2], follow)], add3(l1_d, l2_d))
+        follow = smooth(span(t, T_HIT - .16, T_LAUNCH))
+        leap = pulse(t, T_POUNCE + .08, .28, .24)
+        look = [0, lerp(13 + 9 * leap, center[1], follow), lerp(DEFENDER_Z - 11 + 7 * leap, center[2], follow)]
         return eye, look
 
-    # Follow the hip through the flip, then hold the turf in frame without stalling.
+    # Follow the hip through the flip, then hold the turf in frame.
     if cut_nn == "04":
-        e_s, l_s = _dual_jolt(t * KF, T_DF_SLAM * KF, 4.6, 3.2, decay=2.6, length=10)
+        j = kit.shake(t * KF, T_DF_SLAM * KF, 4.8, decay=3.0, length=14)
         center = defender_center(t)
-        fall = smooth(span(t, lerp(a, T_DF_SLAM, 0.42), T_DF_SLAM))
-        swing = smooth(span(t, a, c_end))
-        eye = add3([lerp(46.0, 56.0, swing), lerp(39.0, 16.0, fall) - 2.0 * u,
-                    lerp(SLAM_CENTER_Z - 65.0, SLAM_CENTER_Z - 20.0, swing)], e_s)
-        look = add3([0.0, max(5.0, center[1] + 1.0), center[2] + lerp(4.0, -1.0, fall)], l_s)
+        fall = smooth(span(t, 6.05, T_DF_SLAM))
+        swing = smooth(span(t, 5.60, 6.72))
+        eye = add3([lerp(46, 55, swing), lerp(39, 17, fall),
+                    lerp(SLAM_CENTER_Z - 65, SLAM_CENTER_Z - 23, swing)], j)
+        look = [0, max(5, center[1] + 1), center[2] + lerp(4, -1, fall)]
         return eye, look
 
     # Follow both riders, easing across the staggered footfalls into forward carry-out.
@@ -1014,17 +978,17 @@ def camera_at(cut_nn, t):
 
 def camera_roll(cut_nn, t):
     if cut_nn == "00":
-        return lerp(-6.0, 5.5, smooth(span(t, *CUT_MAP["00"])))
+        return lerp(-5.0, 4.5, smooth(span(t, *CUT_MAP["00"])))
     if cut_nn == "01":
-        return lerp(7.0, -9.5, smooth(span(t, *CUT_MAP["01"])))
+        return lerp(6.0, -7.5, smooth(span(t, *CUT_MAP["01"])))
     if cut_nn == "02":
-        return 7.5 * pulse(t, T_COIL - 0.14, 0.30, 0.25)
+        return 5.5 * pulse(t, 4.05, 0.45, 0.35)
     if cut_nn == "03":
-        return -16.8 * pulse(t, T_HIT + 0.06, 0.10, 0.38)
+        return -15.0 * pulse(t, T_HIT + 0.08, 0.10, 0.50)
     if cut_nn == "04":
-        return 11.5 * pulse(t, T_DF_SLAM + 0.04, 0.08, 0.26)
+        return 8.0 * pulse(t, T_DF_SLAM + 0.04, 0.08, 0.36)
     if cut_nn == "05":
-        return -9.5 * pulse(t, T_DISSIPATE + 0.06, 0.08, 0.32)
+        return -7.0 * pulse(t, T_DISSIPATE + 0.08, 0.08, 0.42)
     return 0.0
 
 
@@ -1380,12 +1344,12 @@ def lightning_and_bolts_effect():
                 discharge(pair, pos, [0, 0, 1], length, 1 - smooth(exit_u))
 
         for idx, pair in enumerate(((bolt_s0, bolt_sh0), (bolt_s1, bolt_sh1))):
-            if T_HIT <= t <= T_CUT4:
-                u = span(t, T_HIT, T_CUT4)
+            if T_HIT <= t <= 5.59:
+                u = span(t, T_HIT, 5.59)
                 pos = add3([LION_X[idx], 12, DEFENDER_Z + 3], scale3(sky_dir, 76 * u ** 2))
                 discharge(pair, pos, sky_dir, ease_out(u, 1.7), 1 - smooth(span(u, .62, 1)))
-            elif T_REFORM - 0.08 <= t < T_REFORM + .16:
-                u = span(t, T_REFORM - 0.08, T_REFORM + .16)
+            elif 7.06 <= t < T_REFORM + .16:
+                u = span(t, 7.06, T_REFORM + .16)
                 pos = [LION_X[idx], REFORM_Y - 58, REFORM_Z - 58]
                 discharge(pair, pos, sky_dir, .68 * ease_out(span(u, 0, .55), 2), 1 - smooth(span(u, .55, 1)))
 
@@ -1652,17 +1616,15 @@ def build_motion_pacs():
     kit.add_pack_entries(DATA / "model" / "pac" / "cmr" / "pack.json", [{"code": ACT * 100, "file": cmr_dir.name}])
 
     ball_nodes = kit.node_list("model/obj/ball_nsbmd/ball00000001.nsbmd")
-    t, spin, squash, bal_clips = ball_track()
-    bal_frames = len(t)
+    t, spin, squash = ball_track()
     ball_joints = []
     for node in ball_nodes:
         if node["name"] == "waist":
             ball_joints.append({"t": t, "r": spin, "s": squash})
         else:
-            ball_joints.append({"t": [node["t"]] * bal_frames, "r": [node["r"]] * bal_frames})
+            ball_joints.append({"t": [node["t"]] * FRAMES, "r": [node["r"]] * FRAMES})
     bal_dir = DATA / "model" / "pac" / "bal_pac" / f"bal{ACT * 100 + 1:08d}.pac"
-    kit.write_pac(bal_dir, [("00.bin", b""), ("01.ctb", kit.clip_table(bal_clips, SPEED, CUT_RATES)),
-                            ("02.nsbca", author.build_nsbca("bal", bal_frames, ball_joints)),
+    kit.write_pac(bal_dir, [("00.bin", b""), ("01.ctb", clips("bl")), ("02.nsbca", author.build_nsbca("bal", FRAMES, ball_joints)),
                             ("03.bin", b""), ("04.bin", b""), ("05.bin", b"")])
     kit.add_pack_entries(DATA / "model" / "pac" / "bal_pac" / "pack.json", [{"code": ACT * 100 + 1, "file": bal_dir.name}])
 
@@ -1683,51 +1645,54 @@ SOUND_NAMES = ("roar", "thunder", "paw", "zap", "snap", "surge", "streak", "boom
 SOUND_INDEX = {name: i + 1 for i, name in enumerate(SOUND_NAMES)}
 
 CUES = [
-    # Cut 00: Twin Charge
+    # Cut 00: Twin Charge — staggered roars, thunder, rolling electric surge, rhythmic paw thuds & zaps
     ("00", 0.04,       "surge"),
     ("00", T_ROAR_1,   "roar"),
     ("00", T_ROAR_1 + 0.04, "thunder"),
     ("00", T_ROAR_2,   "roar"),
-    ("00", 0.24,       "paw"),
-    ("00", 0.42,       "zap"),
-    ("00", 0.56,       "paw"),
-    ("00", 0.68,       "snap"),
-    ("00", 0.80,       "paw"),
-    ("00", 0.86,       "surge"),
+    ("00", 0.36,       "paw"),
+    ("00", 0.54,       "zap"),
+    ("00", 0.78,       "paw"),
+    ("00", 0.96,       "snap"),
+    ("00", 1.22,       "paw"),
+    ("00", 1.38,       "zap"),
+    ("00", 1.62,       "paw"),
+    ("00", 1.72,       "surge"),
 
-    # Cut 01: Storm Gallop
-    ("01", 0.94,       "streak"),
-    ("01", 1.04,       "paw"),
-    ("01", 1.16,       "zap"),
-    ("01", 1.28,       "paw"),
-    ("01", 1.40,       "snap"),
-    ("01", 1.50,       "paw"),
-    ("01", 1.58,       "surge"),
+    # Cut 01: Storm Gallop — dense gallop thuds, inter-lion zaps, electric bed
+    ("01", 1.94,       "streak"),
+    ("01", 2.08,       "paw"),
+    ("01", 2.22,       "zap"),
+    ("01", 2.48,       "paw"),
+    ("01", 2.66,       "snap"),
+    ("01", 2.86,       "paw"),
+    ("01", 2.98,       "zap"),
+    ("01", 3.16,       "surge"),
 
-    # Cut 02: Panic
-    ("02", T_PANIC_START + 0.06, "thunder"),
-    ("02", T_PANIC_START + 0.20, "snap"),
-    ("02", T_PANIC_START + 0.36, "zap"),
-    ("02", T_PANIC_START + 0.50, "paw"),
+    # Cut 02: Panic — approaching thunder & crackling dread
+    ("02", 3.36,       "thunder"),
+    ("02", 3.55,       "snap"),
+    ("02", 3.84,       "zap"),
+    ("02", 4.10,       "paw"),
 
-    # Cut 03: Lightning Transform & Impact
-    ("03", T_COIL + 0.04, "snap"),
-    ("03", T_CROUCH,      "surge"),
-    ("03", T_TRANSFORM,   "streak"),
+    # Cut 03: Lightning Transform
+    ("03", 4.24,       "snap"),
+    ("03", 4.46,       "surge"),
+    ("03", T_TRANSFORM,"streak"),
     ("03", T_TRANSFORM + 0.03, "zap"),
-    ("03", T_HIT - 0.02,  "boom"),
-    ("03", T_HIT + 0.02,  "thunder"),
-    ("03", T_HIT + 0.16,  "streak"),
+    ("03", T_HIT - 0.02,"boom"),
+    ("03", T_HIT + 0.02,"thunder"),
+    ("03", T_HIT + 0.24,"streak"),
 
-    # Cut 04: Thunder Launch & Slam
+    # Cut 04: Thunder Launch — spinning electrocution crackles + heavy body slam!
     ("04", ZAPS[2],       "zap"),
     ("04", ZAPS[3],       "snap"),
     ("04", ZAPS[4],       "zap"),
-    ("04", T_DF_SLAM,     "slam"),
+    ("04", T_DF_SLAM,  "slam"),
     ("04", T_DF_SLAM + 0.04, "thunder"),
-    ("04", T_DF_BOUNCE,   "fizz"),
+    ("04", T_DF_BOUNCE,"fizz"),
 
-    # Cut 05: Re-form through landing & carry-out
+    # Re-form through landing
     ("05", T_REFORM,      "streak"),
     ("05", T_REFORM + 0.04, "roar"),
     ("05", T_REFORM + 0.10, "zap"),
@@ -1824,7 +1789,7 @@ def act_script():
                 "        }\n"
             )
         elif nn == "03":
-            tick_hit = max(0, round((T_HIT * KF - start) / (SPEED * CUT_RATES.get(nn, 1))))
+            tick_hit = max(0, round((T_HIT * KF - start) / SPEED))
             extra = (
                 f"        at_frame {tick_hit} {{\n"
                 "            op_3077 1 &\n"
@@ -1839,7 +1804,7 @@ def act_script():
                 "        }\n"
             )
         elif nn == last:
-            shadows = round(((T_BALL_BOUNCE - .30) * KF - start) / (SPEED * CUT_RATES.get(nn, 1)))
+            shadows = round(((T_BALL_BOUNCE - .30) * KF - start) / (SPEED * CUT_RATES["05"]))
             extra = (
                 f"        at_frame {shadows} {{\n"
                 "            op_3083 L1, 0, 1 &\n"

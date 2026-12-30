@@ -547,13 +547,6 @@ def add_wind_hair(joints, body_nodes, frames, intensity_fn):
 
 
 def defender_track(body_nodes, body_type=0):
-    """Main User (grounded right beside the +X end of the wall, facing -X perpendicular to opponent!):
-      - Cut 01 / 01_1: Stoic perpendicular stance, turns head sharply left (+Z) to look over at opponent/shot.
-      - Cut 02: Turns head back toward wall line (-X), shifts weight onto right leg, lifts left knee high
-                with exaggerated coil, stomps down hard (like ザ・ギャリソン), snaps into crossed arms!
-      - Cut 03 / 04 / 04_1: Stands grounded right beside the grey-brick castle wall with arms horizontally
-                crossed cleanly in front of chest (body-type-tuned clearance for M/L/S!), glancing at opponent/ball!
-    """
     frames = TOTAL_FRAMES
     rig = body_rig(body_nodes)
     joints = make_empty_joints(body_nodes, frames)
@@ -583,19 +576,17 @@ def defender_track(body_nodes, body_type=0):
         "head":  [-6.0, 62.0, 0.0],
         **arms((64, 16, 34), (64, 12, 28)),
     }
-    # Exaggerated high martial knee-lift coil (near/left leg lifts high toward the trench line!)
     STOMP_UP = {
-        "waist": [-4.0, -18.0, -10.0],
-        "chest": [-4.0, 14.0, -5.0],
-        "head":  [4.0, 16.0, 0.0],
-        **arms((42, 34, 62), (46, 28, 54)),
+        "waist": [3.0, -7.0, 4.0],
+        "chest": [5.0, 8.0, 1.0],
+        "head": [-4.0, 14.0, -3.0],
+        **arms((50, -8, 44), (45, 28, 58)),
     }
-    # Explosive downward stomp impact (deep torso slam, arms thrust back/out for heavy momentum!)
     STOMP_SLAM = {
-        "waist": [26.0, -10.0, 6.0],
-        "chest": [16.0, 10.0, 4.0],
-        "head":  [-8.0, 6.0, 0.0],
-        **arms((38, -28, 28), (40, -24, 28)),
+        "waist": [15.0, -4.0, 0.0],
+        "chest": [10.0, 6.0, 0.0],
+        "head": [-10.0, 8.0, 0.0],
+        **arms((42, -18, 34), (46, -12, 38)),
     }
     # Horizontal crossed arms across chest with zero torso clipping
     ARMS_CROSSED = {
@@ -696,7 +687,7 @@ def defender_track(body_nodes, body_type=0):
         joints["root"]["t"][f] = root_pos
         joints["root"]["r"][f] = root_rot
 
-        dip = -0.55 + turn_dip
+        dip = -0.80 + turn_dip
         stomp_pos = [hip_x, 1.45, 0.6 * sc]
         plant_pos = [-hip_x, 1.45, -0.6 * sc]
 
@@ -708,49 +699,20 @@ def defender_track(body_nodes, body_type=0):
                 pose["chest"] = add3(pose["chest"], [-2.2 * math.sin(t * 4.5), 4.0 * u, 0.0])
                 pose["head"] = add3(pose["head"], [0.0, 6.0 * u, 0.0])
             elif t < T_CUT2:
-                u = ease_out(span(t, T_CUT1, T_CUT2), 1.45)
-                pose = _interp_pose(GLANCE_START, GLANCE_LOCK, 0.25 + 0.75 * u)
-                pose["waist"] = add3(pose["waist"], [8.0 * u, 10.0 * u, -3.0 * u])
-                pose["chest"] = add3(pose["chest"], [-3.5 * math.sin(t * 6.0), 12.0 * u, 2.0 * u])
-                pose["head"] = add3(pose["head"], [-4.0 * u, 10.0 * u, 0.0])
-                pose["arm1L"] = add3(pose["arm1L"], [-18.0 * u, 14.0 * u, 6.0 * u])
-                pose["arm1R"] = add3(pose["arm1R"], [-18.0 * u, -14.0 * u, -6.0 * u])
-                pose["arm2L"] = add3(pose["arm2L"], [0.0, -16.0 * u, 0.0])
-                pose["arm2R"] = add3(pose["arm2R"], [0.0, 16.0 * u, 0.0])
-                dip -= 0.9 * u
+                u = smooth(span(t, T_CUT1, T_CUT2))
+                pose = _interp_pose(GLANCE_START, GLANCE_LOCK, u)
             elif t < T_CUT3:
-                # Cut 02: Lift left foot high -> explosive downward stomp -> snap into horizontal crossed arms!
-                if t < T_STOMP_PEAK:
-                    u = smooth(span(t, T_CUT2, T_STOMP_PEAK))
-                    pose = _interp_pose(GLANCE_LOCK, STOMP_UP, u)
-                elif t < T_STOMP_HIT:
-                    u = ease_in(span(t, T_STOMP_PEAK + 0.03, T_STOMP_HIT), 2.3)
-                    pose = _interp_pose(STOMP_UP, STOMP_SLAM, u)
-                elif t < T_STOMP_HIT + 0.14:
-                    pose = dict(STOMP_SLAM)
-                else:
-                    u = ease_out(span(t, T_STOMP_HIT + 0.14, T_CUT3 - 0.02), 1.7)
-                    pose = _interp_pose(STOMP_SLAM, ARMS_CROSSED, u)
-
-                dip += 1.1 * pulse(t, T_STOMP_PEAK, 0.22, 0.14)
-                dip -= 3.6 * pulse(t, T_STOMP_HIT + 0.03, 0.05, 0.24)
-                if t < T_STOMP_HIT:
-                    lift = ease_out(span(t, T_CUT2 + 0.04, T_STOMP_PEAK), 1.7) * (
-                        1.0 - ease_in(span(t, T_STOMP_PEAK + 0.03, T_STOMP_HIT), 2.5)
-                    )
-                    step_fwd = span(t, T_CUT2 + 0.06, T_STOMP_HIT)
-                    stomp_pos = [
-                        hip_x + 2.0 * rig["scale"] * step_fwd,
-                        1.45 + 10.2 * rig["scale"] * lift,
-                        (0.6 + 3.0 * step_fwd) * rig["scale"],
-                    ]
-                else:
-                    settle = smooth(span(t, T_STOMP_HIT + 0.14, T_CUT3))
-                    stomp_pos = [
-                        lerp(hip_x + 1.8 * rig["scale"], hip_x, settle),
-                        1.45,
-                        lerp(3.2, 0.6, settle) * rig["scale"],
-                    ]
+                load = smooth(span(t, T_CUT2, T_CUT2 + .18))
+                raise_knee = smooth(span(t, T_CUT2 + .10, T_STOMP_PEAK))
+                strike = ease_in(span(t, T_STOMP_PEAK, T_STOMP_HIT), 1.65)
+                recover = smooth(span(t, T_STOMP_HIT + .08, T_CUT3))
+                coil = _interp_pose(GLANCE_LOCK, STOMP_UP, raise_knee)
+                slam = _interp_pose(coil, STOMP_SLAM, strike)
+                pose = _interp_pose(slam, ARMS_CROSSED, recover)
+                turn_sway_x = -.78 * hip_x * load * (1 - strike)
+                dip -= .85 * load * (1 - raise_knee) + 1.9 * pulse(t, T_STOMP_HIT + .04, .11, .30)
+                lift = raise_knee * (1 - strike)
+                stomp_pos = [hip_x - .55 * hip_x * lift, 1.45 + 5.8 * sc * lift, (.6 + 2.9 * lift) * sc]
             else:
                 # Cut 03: Active commanding posture beside rising wall — flares brace on eruption, locks arms crossed,
                 # turns torso dynamically into the shockwave and holds athletic chest-swell through fade-out!

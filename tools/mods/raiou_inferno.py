@@ -161,7 +161,7 @@ def ball_path(t):
         i = min(int(frame), len(carry) - 2)
         return lerp3(carry[i], carry[i + 1], frame - i)
     u = span(t, T_HITSTOP, T_END)
-    flight = 0.78 * u + 0.22 * (u ** 1.75)
+    flight = u + .34 * u * (1 - u) * (1 - 2 * u)
     launch = volley_carry()[-1]
     return lerp3(launch, GOAL, flight)
 
@@ -221,8 +221,8 @@ def build_ball_track(samples):
 
 # ---------------------------------------------------------------- Twin Golden Electric Lions
 
-STRIDES = 5
-RUN_DURATION = 74 / KF
+STRIDES = 7
+RUN_DURATION = T_LION_LEAP - T_LION_DASH
 STRIDE_HZ = STRIDES / RUN_DURATION
 STRIDE_OFFSET = -.10
 OUTSIDE_LANE = 45
@@ -233,9 +233,7 @@ RUN_SPEED = (RUN_END - RUN_START) / RUN_DURATION
 
 
 def run_elapsed(t):
-    # Stretch the chase between cuts so the final approach stays locked to takeoff.
-    delay = T_LION_LEAP - T_LION_DASH - RUN_DURATION
-    return t - T_LION_DASH - delay * smooth(span(t, T_CUT1, T_LAUNCH))
+    return t - T_LION_DASH
 
 
 def run_position(elapsed, side):
@@ -866,129 +864,82 @@ def player_nsbca(tracks, suffix):
     return author.build_ctb(clips), author.build_nsbca("pcm", len(frames), joints)
 
 
-def _alt_jolt(f, beat, amp, decay=2.2, length=6):
-    if f < beat or f > beat + length:
-        return [0.0, 0.0, 0.0]
-    s = ((-1) ** int(round(f))) * amp * math.exp(-(f - beat) / decay)
-    return [s, -0.75 * s, 0.35 * s]
-
-
 def camera_at(cut_nn, t):
-    f = t * KF
     if cut_nn == "00":
-        pull = smooth(span(t, T_PASS + .035, T_PASS + .36))
-        advance = span(t, T_PASS + .24, T_CUT1)
+        pull = smooth(span(t, T_PASS + .035, T_PASS + .42))
+        advance = span(t, T_PASS + .32, T_CUT1)
         signal = smooth(span(t, 0, T_POINT))
         eye = [lerp(-29 - 10 * signal, 6, pull) + 1.6 * advance, 12 - 2 * signal + 5 * pull - 8 * advance,
                PARTNER_Z + lerp(60 - 9 * signal, 153, pull) + 37 * advance]
         height = lerp(12.5, 6.7, pull) - 3.8 * pulse(t, T_PASS + .08, .22, .2)
         target = [lerp(-2 - signal, 7, pull), height, PARTNER_Z + 2 + 73 * advance]
-        ed, ld = kit.shake_dual(f, T_PASS * KF, 3.4, 2.2, decay=2.4, length=8)
-        ed = add3(ed, _alt_jolt(f, T_PASS * KF, 2.2))
-        return add3(eye, ed), add3(target, ld)
+        return add3(eye, shake(t * KF, T_PASS * KF, .85, decay=5, length=7)), target
     if cut_nn == "01":
         u = span(t, T_CUT1, T_CUT2)
         _, z = run_position(run_elapsed(t), 1)
-        dive = smooth(span(u, .12, .9))
+        dive = smooth(span(u, .18, .9))
         focus = lerp(z, ball_path(t)[2], lerp(.54, .53, u))
-        eye = [lerp(-18, -118, smooth(u)), lerp(88, 10, dive), focus + lerp(104, 84, u)]
+        eye = [lerp(-15, -120, smooth(u)), lerp(91, 9, dive), focus + lerp(108, 89, u)]
         return eye, [2, 8, focus - 5 * (1 - dive)]
 
-    if cut_nn == "02":
-        cp = caster_root_pos(t)
-        if t < T_LEAP:
-            u = 0.35 * span(t, T_CUT2, T_LEAP) + 0.65 * smooth(span(t, T_CUT2, T_LEAP))
-            eye = lerp3([54, 8, CASTER_Z0 + 28], [44, 10, CASTER_Z0 + 34], u)
-            target = [0, 10 + 2 * u, CASTER_Z0 + 1]
-            ed, ld = kit.shake_dual(f, T_LAUNCH * KF, 3.4, 2.4, decay=2.3, length=8)
-            ed = add3(ed, _alt_jolt(f, T_LAUNCH * KF, 2.2))
-            return add3(eye, ed), add3(target, ld)
-        pull = smooth(span(t, T_LEAP, T_SKY_CHASE))
-        chase = smooth(span(t, T_LION_LEAP, T_SKY_CHASE))
-        gap = max(0, cp[1] - _lion_kin(t, 1)["pos"][1])
-        depth = lerp(34, 84, pull) + 0.55 * max(0, gap - 10)
-        center = cp[1] * 0.72 + 10 + 4 * pull + 3 * pulse(t, T_LEAP + .12, .12, .24)
-        eye = [lerp(44, 38, pull), center - 2 - 22 * pull - 6 * chase, cp[2] + depth + 14 * chase]
-        target = [0, cp[1] + 10 + 6 * chase, cp[2] + 1 + 4 * chase]
-        ed, ld = kit.shake_dual(f, T_LEAP * KF, 3.0, 2.0, decay=2.3, length=7)
-        return add3(eye, ed), add3(target, ld)
-
-    if cut_nn == "03":
-        cp = caster_root_pos(t)
-        u = span(t, T_SKY_CHASE, T_ROAR)
-        climb = smooth(span(t, T_SKY_CHASE, T_APEX))
-        rise = smooth(span(t, T_APEX, T_ROAR))
-        focus = add3(cp, lerp3([0, 6, 2], [-2.5, 14, 10], climb))
-        target = lerp3(focus, add3(IMPACT_PT, [0, 12, -5]), rise)
-        angle = lerp(52.0, 18.0, 0.35 * u + 0.65 * smooth(u))
-        offset = lerp3([0, -48, 128], [0, -18, 92], 0.35 * u + 0.65 * smooth(u))
-        eye = add3(target, kit.apply3(offset, kit.yaw(angle)))
-        ed, ld = kit.shake_dual(f, T_APEX * KF, 2.8, 2.0, decay=2.2, length=7)
-        return add3(eye, ed), add3(target, ld)
-
-    if cut_nn == "04":
-        if t < T_HITSTOP:
-            rise = smooth(span(t, T_ROAR, T_COIL))
-            swing = smooth(span(t, T_COIL, T_IMPACT))
-            focus = add3(IMPACT_PT, [0, 11 - 6 * rise, -6])
-            contact = sub3(ball_path(t), scale3(SHOT_AXIS, 1.25))
-            target = lerp3(focus, contact, swing)
-            offset = lerp3([0, -8, 86], [0, 18, 52], swing)
-            eye = add3(target, kit.apply3(offset, kit.yaw(kick_camera_yaw(t))))
-            ed, ld = kit.shake_dual(f, T_IMPACT * KF, 4.8, 3.4, decay=2.4, length=8)
-            ed = add3(ed, _alt_jolt(f, T_IMPACT * KF, 3.4))
-            return add3(eye, ed), add3(target, ld)
+    if cut_nn in ("04", "05") and t >= T_HITSTOP:
         elapsed = t - T_HITSTOP
-        pull = 1 - (1 + 6.5 * elapsed) * math.exp(-6.5 * elapsed)
-        yaw = math.radians(-33 + 46 * pull)
-        pitch = lerp(math.atan2(18, 52), math.radians(34), pull)
-        distance = lerp(math.hypot(18, 52), 124, smooth(span(elapsed, 0, T_CUT5 - T_HITSTOP)))
-        lead = 1.25 + 18 * smooth(span(elapsed, 0, T_CUT5 - T_HITSTOP))
+        pull = 1 - (1 + 8 * elapsed) * math.exp(-8 * elapsed)
+        chase = smooth(span(t, T_HITSTOP, T_CUT6))
+        yaw = math.radians(-33 + 68 * pull + 21 * chase)
+        pitch = lerp(math.atan2(18, 55), math.radians(46), pull)
+        distance = lerp(math.hypot(18, 55), 300, smooth(span(elapsed, 0, .76)))
+        distance -= 98 * smooth(span(elapsed, .76, T_CUT6 - T_HITSTOP))
+        lead = 1.25 + 36 * smooth(span(elapsed, 0, .61)) - 23 * smooth(span(elapsed, .61, 1.7))
         look = sub3(ball_path(t), scale3(SHOT_AXIS, lead))
         depth = distance * math.cos(pitch)
-        eye = add3(look, [-depth * math.cos(yaw), distance * math.sin(pitch), -depth * math.sin(yaw)])
-        ed, ld = kit.shake_dual(f, T_HITSTOP * KF, 4.8, 3.6, decay=2.5, length=8)
-        ed = add3(ed, _alt_jolt(f, T_HITSTOP * KF, 3.2))
-        return add3(eye, ed), add3(look, ld)
+        return add3(look, [-depth * math.cos(yaw), distance * math.sin(pitch), -depth * math.sin(yaw)]), look
 
-    if cut_nn == "05":
-        u = span(t, T_CUT5, T_CUT6)
-        bp = ball_path(t)
-        b0 = ball_path(T_CUT5)
-        chase = lerp3(b0, bp, 0.42)
-        eye = add3(chase, [lerp(110.0, 52.0, u), lerp(48.0, 18.0, u), lerp(110.0, 42.0, u)])
-        look = add3(bp, [0, lerp(-8.0, 4.0, u), lerp(14.0, -8.0, u)])
-        ed, ld = kit.shake_dual(f, T_CUT5 * KF + 1, 4.0, 2.8, decay=2.2, length=7)
-        ed = add3(ed, _alt_jolt(f, T_CUT5 * KF + 1, 2.6))
-        return add3(eye, ed), add3(look, ld)
+    if cut_nn in ("02", "03", "04"):
+        cp = caster_root_pos(t)
+        if t < T_LEAP:
+            u = smooth(span(t, T_CUT2, T_LEAP))
+            eye = lerp3([-55, 8, CASTER_Z0 + 27], [-46, 9, CASTER_Z0 + 30], u)
+            return eye, [0, 10, CASTER_Z0 + 1]
+        climb = smooth(span(t, T_SKY_CHASE, T_APEX))
+        rise = smooth(span(t, T_APEX, T_COIL))
+        swing = smooth(span(t, T_COIL, T_IMPACT))
+        focus = add3(cp, lerp3([0, 6, 2], [-2.5, 14, 10], climb))
+        focus = lerp3(focus, add3(IMPACT_PT, [0, 13, -7]), rise)
+        contact = sub3(ball_path(t), scale3(SHOT_AXIS, 1.25))
+        target = lerp3(focus, contact, swing)
+        offset = lerp3([0, -46, 135], [0, -29, 103], climb)
+        offset = lerp3(offset, [0, -9, 87], rise)
+        offset = lerp3(offset, [0, 18, 55], swing)
+        eye = add3(target, kit.apply3(offset, kit.yaw(kick_camera_yaw(t))))
+
+        if t < T_SKY_CHASE:
+            pull = smooth(span(t, T_LEAP, T_LION_LEAP - .04))
+            chase = smooth(span(t, T_LION_LEAP, T_SKY_CHASE))
+            gap = max(0, cp[1] - _lion_kin(t, 1)["pos"][1])
+            depth = lerp(30, 107, pull) + 1.68 * max(0, gap - 10)
+            center = cp[1] + 10 + 5 * pull - .5 * gap + 3 * pulse(t, T_LEAP + .13, .13, .31)
+            launch_eye = [lerp(-46, -44, pull), center - 1 - 27 * pull, cp[2] + depth]
+            return lerp3(launch_eye, eye, chase), lerp3([0, center, cp[2] + 1], target, chase)
+
+        return eye, target
 
     u = span(t, T_CUT6, T_END)
     bp = ball_path(t)
-    b0 = ball_path(T_CUT6)
-    chase = lerp3(b0, bp, 0.40)
-    eye = add3(chase, [lerp(-116.0, -34.0, u), lerp(22.0, 6.0, u), lerp(96.0, 16.0, u)])
-    look = add3(bp, [0, lerp(-18.0, 3.0, u), lerp(24.0, -6.0, u)])
-    e1, l1 = kit.shake_dual(f, T_CUT6 * KF + 1, 3.6, 2.6, decay=2.2, length=7)
-    e2, l2 = kit.shake_dual(f, (T_END - .22) * KF, 3.6, 2.4, decay=2.4, length=7)
-    return add3(add3(eye, e1), e2), add3(add3(look, l1), l2)
+    eye = lerp3([-135, 28, 432], [-29, 8, 483], u)
+    look = add3(bp, [0, lerp(-28, 3, u), lerp(27, -8, u)])
+    sh = shake(t * KF, (T_END - .23) * KF, 2.2, decay=8, length=10)
+    return add3(eye, sh), add3(look, scale3(sh, .35))
 
 
 def camera_roll(cut_nn, t):
-    if cut_nn == "00":
-        return lerp(-4.0, 8.0, smooth(span(t, 0.0, T_CUT1)))
     if cut_nn == "01":
-        return lerp(-14.0, -8.0, smooth(span(t, T_CUT1, T_CUT2)))
-    if cut_nn == "02":
-        return lerp(6.0, -16.0, smooth(span(t, T_CUT2, T_SKY_CHASE)))
-    if cut_nn == "03":
-        return lerp(16.0, -14.0, smooth(span(t, T_SKY_CHASE, T_ROAR)))
-    if cut_nn == "04":
-        if t < T_HITSTOP:
-            return lerp(-18.0, -22.0, smooth(span(t, T_ROAR, T_IMPACT)))
-        return lerp(-22.0, 14.0, ease_out(span(t, T_HITSTOP, T_CUT5), 1.8))
+        return -7.5
     if cut_nn == "05":
-        return lerp(16.0, -12.0, smooth(span(t, T_CUT5, T_CUT6)))
-    return lerp(-16.0, 6.0, smooth(span(t, T_CUT6, T_END)))
+        return 6 * smooth(span(t, T_CUT5, T_CUT6))
+    if cut_nn == "06":
+        return -8.5
+    return 0.0
 
 
 # ---------------------------------------------------------------- VFX Track Container & PAC Writer

@@ -556,74 +556,60 @@ def player_nsbca(body_nodes):
 # ---------------------------------------------------------------- camera (faithful to all 5 storyboard panels + dynamic finale)
 
 def camera_at(t):
-    f = round(t * KF)
-    if f < k(T_CUT1):
-        # Cut 00 (Panel 1): Low dramatic angle showcasing the sky-high stomp windup, violent slam & massive shockwave!
+    if t < T_CUT1:
         u = span(t, 0.0, T_CUT1)
-        slam_punch = pulse(t, T_STOMP + 0.03, 0.04, 0.20)
-        je, jl = kit.shake_dual(f, k(T_STOMP), 3.8, 2.8, decay=2.6, length=10)
-        eye = add3([lerp(-24.0, -15.0, u), lerp(9.5, 5.8, smooth(span(t, T_LIFT, T_STOMP))),
-                    lerp(42.0, 48.0, u) - 5.5 * slam_punch], je)
+        slam_punch = pulse(t, T_STOMP + 0.04, 0.04, 0.22)
+        j = kit.shake(t * KF, T_STOMP * KF, 4.2, decay=3.2, length=14)
+        eye = [lerp(-24.0, -16.0, u) + j[0], lerp(9.0, 6.2, smooth(span(t, T_LIFT, T_STOMP))) + j[1],
+               lerp(44.0, 48.0, u) - 5.0 * slam_punch + j[2]]
         look_y = lerp(10.5, 22.0, ease_out(span(t, T_STOMP, T_CUT1), 2.0))
-        return eye, add3([0.0, look_y, 3.0], jl)
+        return eye, [0.0, look_y + 0.4 * j[1], 3.0]
 
-    if f < k(T_CUT2):
-        # Cut 01 (Panel 2): Iconic symmetrical front framing beneath all 5 void swirls with energetic push-pull!
+    if t < T_CUT2:
         u = span(t, T_CUT1, T_CUT2)
-        je, jl = kit.shake_dual(f, k(T_SWIRL0), 1.4, 1.0, decay=2.4, length=8)
-        eye = add3([lerp(-6.0, 6.0, smooth(u)), lerp(12.0, 17.5, u), lerp(54.0, 76.0, ease_out(u, 1.7))], je)
-        return eye, add3([0.0, lerp(18.0, 23.0, u), -4.0], jl)
+        j = kit.shake(t * KF, T_SWIRL0 * KF, 0.7, decay=2.4, length=10)
+        eye = [lerp(-3.0, 3.0, smooth(u)) + j[0], lerp(13.5, 16.5, u) + j[1], lerp(58.0, 74.0, ease_out(u, 1.8)) + j[2]]
+        return eye, [0.0, lerp(18.5, 22.5, u), -4.0]
 
-    if f < k(T_CUT3):
-        # Cut 02 (Panel 3): Bold 3/4 cut framing full crouch, takeoff leap, back-to-goal flip & converging orbs!
+    if t < T_CUT3:
         u = span(t, T_CUT2, T_CUT3)
-        je, jl = kit.shake_dual(f, k(T_LEAP), 2.2, 1.6, decay=2.2, length=8)
-        eye = add3([lerp(52.0, 42.0, smooth(u)), lerp(12.0, 26.0, smooth(u)), lerp(42.0, 24.0, u)], je)
-        return eye, add3([0.0, lerp(17.5, 27.5, ease_out(u, 1.5)), 0.0], jl)
+        eye = [lerp(51.0, 44.0, smooth(u)), lerp(15.0, 24.0, smooth(u)), lerp(45.0, 28.0, u)]
+        return eye, [0.0, lerp(19.0, 26.5, ease_out(u, 1.5)), 0.0]
 
-    if f < k(T_CUT4):
-        # Cut 03 (Panel 4): Hero low-side close-up keeping shin, squashing ball & exploding void in crisp silhouette!
+    if t < T_CUT4:
         push = ease_in(span(t, T_CUT3, T_IMPACT), 1.8)
         hold_u = smooth(span(t, T_IMPACT, T_CUT4))
-        punch = pulse(t, T_BURST + 0.02, 0.02, 0.20)
-        je1, jl1 = kit.shake_dual(f, k(T_IMPACT), 3.8, 3.0, decay=2.4, length=10)
-        je2, jl2 = kit.shake_dual(f, k(T_PRESSURE), 4.2, 3.2, decay=2.2, length=9)
-        je, jl = add3(je1, je2), add3(jl1, jl2)
-        eye = add3([lerp(42.0, 34.0, push) - 2.6 * punch - 3.2 * hold_u,
-                    lerp(22.0, 18.0, push) + 1.4 * hold_u,
-                    lerp(-18.0, -8.0, push) - 1.6 * punch - 1.6 * hold_u], je)
-        return eye, add3([0.0, lerp(26.0, 29.5, push), 4.5], jl)
+        punch = pulse(t, T_BURST + 0.02, 0.02, 0.24)
+        j = kit.shake(t * KF, T_BURST * KF, 3.2, decay=2.4, length=16)
+        p_amp = 1.45 * ease_in(span(t, T_IMPACT + 0.14, T_CUT4), 1.4)
+        pj = [p_amp * math.sin(t * 92.0), p_amp * 0.8 * math.cos(t * 118.0), p_amp * 0.6 * math.sin(t * 78.0)]
+        eye = [lerp(46.0, 40.0, push) - 2.4 * punch - 2.8 * hold_u + j[0] + pj[0],
+               lerp(23.0, 19.0, push) + 1.0 * hold_u + j[1] + pj[1],
+               lerp(-4.0, 3.0, push) - 1.4 * punch - 1.4 * hold_u + j[2] + pj[2]]
+        return eye, [0.0, lerp(25.5, 28.0, push) + 0.35 * (j[1] + pj[1]), 4.0]
 
-    if f < k(T_CUT5):
-        u = span(t, T_CUT4, T_CUT5)
-        je, jl = kit.shake_dual(f, k(T_CUT4), 4.4, 3.4, decay=2.8, length=12)
-        eye = add3(lerp3([-36, 26, -30], [-46, 32, -24], smooth(u)), je)
-        return eye, add3(lerp3(IMPACT, beam_head(t), .45 * smooth(u)), jl)
-
-    u = span(t, T_CUT5, T_END)
-    je, jl = kit.shake_dual(f, k(T_CUT5), 2.8, 2.2, decay=2.4, length=9)
-    head = beam_head(t)
-    eye = add3(head, lerp3([68, -9, -64], [37, 8, 28], smooth(u)))
-    target = add3(head, [0, 0, -9*(1-u)])
-    return add3(eye, je), add3(target, jl)
+    u = span(t, T_CUT4, T_END)
+    j = kit.shake(t * KF, T_CUT4 * KF, 3.6, decay=3.0, length=16)
+    surge = ease_in(span(u, 0.34, 1.0), 1.45)
+    eye_x = lerp(-38.0, -22.0, smooth(u)) + j[0]
+    eye_y = lerp(29.0, 35.0, smooth(u)) + j[1]
+    eye_z = lerp(-36.0, -48.0, smooth(span(u, 0.0, 0.34))) + 112.0 * surge + j[2]
+    target_z = lerp(42.0, beam_head(T_END)[2], smooth(u))
+    target_y = lerp(26.0, 16.0, smooth(u))
+    return [eye_x, eye_y, eye_z], [0.0, target_y, target_z]
 
 
 def camera_roll(t):
-    f = round(t * KF)
-    if f < k(T_CUT1):
-        return -11.0 * pulse(t, T_STOMP + 0.03, 0.08, 0.34)
-    if f < k(T_CUT2):
-        return lerp(-6.0, 8.0, smooth(span(t, T_CUT1, T_CUT2)))
-    if f < k(T_CUT3):
-        return lerp(14.0, -16.0, smooth(span(t, T_CUT2, T_CUT3)))
-    if f < k(T_CUT4):
-        return lerp(-22.0, 18.0, smooth(span(t, T_CUT3, T_PRESSURE))) - 6.0 * smooth(span(t, T_PRESSURE, T_CUT4))
-    if f < k(T_CUT5):
-        return lerp(-18.0, -8.0, smooth(span(t, T_CUT4, T_CUT5)))
-    return lerp(16.0, 6.0, smooth(span(t, T_CUT5, T_END)))
+    keys = [
+        (0.00, 0.0), (T_STOMP, -3.5), (T_CUT1 - 0.02, 0.0),
+        (T_CUT1, 0.0), (T_CUT2 - 0.02, 0.0),
+        (T_CUT2, 4.0), (T_CUT3 - 0.02, -5.0),
+        (T_CUT3, -7.5), (T_IMPACT, 6.0), (T_CUT4 - 0.02, 3.0),
+        (T_CUT4, -4.0), (T_CUT4 + 0.50, -1.5), (T_END, 0.0),
+    ]
+    return author.track([(k(a), v) for a, v in keys], FRAMES)[min(FRAMES - 1, k(t))]
 
 
-# ---------------------------------------------------------------- 3D geometry helpers for effects
 
 VOID_SWIRLS, WARPED_SPACE, VOID_BEAM = 1, 2, 3
 EFFECTS = (VOID_SWIRLS, WARPED_SPACE, VOID_BEAM)
