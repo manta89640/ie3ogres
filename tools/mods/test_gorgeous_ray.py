@@ -136,9 +136,29 @@ def test_eclipse():
     assert max(dist(ball[f + 1], ball[f]) for f in range(ray.RELEASE, move.FRAMES - 1)) >= 40
 
 
+def test_trail():
+    move = ray.GorgeousRay()
+    start = move.CUTS[4][1]
+    ball = joints(ball_folder(ray.ACT) / "02.nsbca")[2]["t"]
+    wake = joints(DATA / f"effect3d/eff/eff{ray.ACT}03.pac/03.nsbca")[-ray.TRAIL_STEPS :]
+    for f in range(ray.RELEASE + 1, move.FRAMES):
+        path = [kit.scale3(node["t"][f - start], 32) for node in wake]
+        backward = kit.unit(kit.sub3(ball[f - 1], ball[f]))
+        chord = kit.unit(kit.sub3(path[-1], path[0]))
+        steps = [kit.unit(kit.sub3(b, a)) for a, b in itertools.pairwise(path)]
+        assert 2.5 < dist(path[0], ball[f]) < 3.5
+        assert kit.dot(steps[0], backward) > 0.98
+        assert all(kit.dot(a, b) > 0.95 for a, b in itertools.pairwise(steps))
+        offsets = [kit.cross(chord, kit.sub3(point, path[0])) for point in path]
+        assert 1 < max(dist(delta, [0, 0, 0]) for delta in offsets) < 13
+        axes = [node["r"][f - start][:3] for node in wake]
+        assert all(kit.dot(a, b) > 0.9 for a, b in itertools.pairwise(axes))
+
+
 if __name__ == "__main__":
     test_command()
     test_motion()
     test_eclipse()
+    test_trail()
     test_manual()
     print("Gorgeous Ray passed")

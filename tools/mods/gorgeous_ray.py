@@ -388,54 +388,86 @@ def charge(move):
     fx.save(texture, move.effect_clips)
 
 
+TRAIL_STEPS = 19
+
+
+def trail_fraction(i):
+    u = i / (TRAIL_STEPS - 1)
+    return u * (0.22 + 0.78 * u)
+
+
+def trail_mesh(bones, strand=None):
+    rows = []
+    for i, bone in enumerate(bones):
+        u = trail_fraction(i)
+        radius = 2.6 + 16 * (sqrt(u + 0.015) - sqrt(0.015))
+        center, width = 0, radius
+        if strand is not None:
+            phase = tau * strand / 6
+            center = radius * (0.73 * cos(phase + 4.2 * u) + 0.1 * sin(phase + 11 * u))
+            width = 0.6 + 0.4 * u
+        rows.append(
+            [
+                ([center + side * width, 0, 0], ((side + 1) / 2, 2 * (1 - u)), (1, 1, 1), bone.name)
+                for side in (-1, 1)
+            ]
+        )
+    return [a + b[::-1] for a, b in pairwise(rows)]
+
+
+def trail_path(move, f, eye):
+    head = move.ball(f)
+    axis = unit(sub3(move.ball(f + 1), move.ball(f - 1)))
+    view = unit(sub3(eye, head))
+    across = unit(kit.cross(view, axis))
+    clearance = 2.6 + 2.6 * max(0, -kit.dot(view, axis))
+    origin = sub3(head, add3(scale3(axis, clearance), scale3(view, 2)))
+    history = [move.ball(f - i / 2) for i in range(2 * (f - RELEASE) + 1)]
+    lengths = [dist(a, b) for a, b in pairwise(history)]
+    length = min(145, sum(lengths))
+    segment, travelled = 0, 0
+    path = []
+    for i in range(TRAIL_STEPS):
+        distance = length * trail_fraction(i)
+        while segment < len(lengths) - 1 and travelled + lengths[segment] < distance:
+            travelled += lengths[segment]
+            segment += 1
+        t = (distance - travelled) / lengths[segment]
+        previous = sub3(lerp3(history[segment], history[segment + 1], t), head)
+        tangent = scale3(axis, -distance)
+        drift = 2.7 * (1 - exp(-distance / 16)) ** 2 * sin(0.085 * distance - 0.32 * f)
+        point = add3(origin, lerp3(tangent, previous, 0.62))
+        path.append(add3(point, scale3(across, drift)))
+    return path
+
+
 def flight(move):
     fx = Effect(move, 3, "radiance")
-    edges = []
-    for v, width in [(0, 0.22), (0.05, 0.48), (0.25, 0.82), (1, 1.6)]:
-        edges.append(
-            [([side * width, 2 * v - 1, 0], ((side + 1) / 2, 2 * (1 - v)), (1, 1, 1)) for side in (-1, 1)]
-        )
-    core = fx.part("lance", "ray", [a + b[::-1] for a, b in pairwise(edges)], scroll=-0.15)
+    bones = [fx.bone(f"wake{i}") for i in range(TRAIL_STEPS)]
+    core = fx.part("lance", "ray", trail_mesh(bones), scroll=-0.15)
     spark = fx.part("leadingEdge", "glint")
     bands = [fx.part(f"wave{i}", "echo") for i in range(3)]
-
-    def beam():
-        mesh = billboard_quad(1, 1)
-        for i in range(2):
-            (x, y, z), uv, color = mesh[0][i]
-            mesh[0][i] = ([0.18 * x, y, z], uv, color)
-        return mesh
-
-    rays = [fx.part(f"beam{i}", "thread", beam(), scroll=-0.26) for i in range(6)]
+    rays = [fx.part(f"beam{i}", "thread", trail_mesh(bones, i), scroll=-0.26) for i in range(6)]
     for f in fx.keys:
-        eye, _ = move.camera(f)
-        b = move.ball(f)
         if f <= RELEASE:
             continue
-        axis = unit(sub3(move.ball(f + 1), move.ball(f - 1)))
-        normal = kit.aim(axis)
-        length = min(145, 40 + (f - RELEASE) * 20)
+        eye, _ = move.camera(f)
+        b = move.ball(f)
         view = unit(sub3(eye, b))
-        source = sub3(b, scale3(axis, 2.6 + 2.4 * max(0, -kit.dot(view, axis))))
-        source = sub3(source, scale3(view, 2.0))
-        tail = sub3(source, scale3(axis, length))
-        core.show(
-            f,
-            lerp3(source, tail, 0.5),
-            kit.ribbon(source, tail, eye),
-            [11 + 5 * pulse(f, RELEASE + 1, 0, 6), length * 0.50, 1],
-        )
+        path = trail_path(move, f, eye)
+        width = 1 + 0.4 * pulse(f, RELEASE + 1, 0, 6)
+        for i, bone in enumerate(bones):
+            start, end = path[max(0, i - 1)], path[min(i + 1, len(path) - 1)]
+            bone.show(f, path[i], kit.ribbon(start, end, add3(start, view)), [width, 1, 1])
+        for layer in (core, *rays):
+            layer.show(f, [0, 0, 0])
         spark.show(f, sub3(b, scale3(view, 2.5)), billboard(b, eye, 18 * f), 9 + 1.4 * sin(f), 19)
-        for i, ray in enumerate(rays):
-            a = tau * i / 6 + 0.35 * f
-            radial = kit.apply3([cos(a), sin(a), 0], normal)
-            base = add3(tail, scale3(radial, 12))
-            tip = add3(sub3(source, scale3(axis, 3.2)), scale3(radial, 1.8))
-            ray.show(f, lerp3(tip, base, 0.5), kit.ribbon(tip, base, eye), [3, dist(tip, base) * 0.5, 1])
         for i, wave in enumerate(bands):
             u = (f - RELEASE + 3 * i) % 9 / 9
+            index = 4 + u * (TRAIL_STEPS - 5)
+            start, end = path[int(index) : int(index) + 2]
             r = 2 + 13 * u
-            wave.show(f, sub3(source, scale3(axis, length * u + 10)), normal, [r, r, 1], 28 * (1 - u))
+            wave.show(f, lerp3(start, end, index % 1), kit.aim(sub3(start, end)), [r, r, 1], 28 * (1 - u))
     fx.save(texture, move.effect_clips)
 
 
