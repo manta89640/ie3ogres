@@ -8,7 +8,9 @@ Dark Legacy holds a steady stance as the five voids open. The ball contracts eve
 
 Gehenna and Ultima project three lightning bolts from the glove into the giant wrist. The camera keeps both ends visible during the hold. Gehenna's crater rises once, with debris moving above the settled rim. Ultima uses a 256×128, 32-color aurora texture.
 
-The staging suite now has 11 checks including trail contact, crater height and the two hand connections. The lightning tests use the medium player rig that drives the shared effects. The melonDS review included the four main moves, The Crest's alternate shot and both keeper failures.
+The staging suite has 12 checks including trail contact, crater height and the two hand connections. The lightning tests use the medium player rig that drives the shared effects. The melonDS review included the four main moves, The Crest's alternate shot and both keeper failures.
+
+Gehenna and Ultima scroll God Hand's forked lightning texture along three curved strips. The material animation matches God Hand's summon speed, then accelerates at Gehenna's grip or Ultima's impact. The regression test compares the packed texture motion per screen tick with `eff10300001`, accounting for the different playback rates.
 
 ## Second review of 15 moves
 

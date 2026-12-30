@@ -7,7 +7,7 @@ import math
 import struct
 
 from hissatsu_kit import DATA, clamp01
-from keeper_lightning import lightning_core
+from keeper_lightning import lightning_texture
 from nitro import effectmodel, model as nmodel
 
 # 8-colour A5I3 ramps — smooth luminous radiant emerald -> blazing mint-white (no muddy dark bands!)
@@ -512,7 +512,7 @@ def build_eff2_textures():
     """All textures for eff2 (solid emerald dimension dome, halos, tileable scrolling light streams, rays, shockwaves, swirls, sparkles)."""
     return [
         aurora_texture(),
-        effectmodel.texture("uh_bolt", 32, 8, *paint((32, 8), lightning_core), EMERALD_GLOW),
+        lightning_texture("uh_bolt", EMERALD_GLOW),
         effectmodel.texture("uh_halo",   32, 32, *paint((32, 32), aura_halo),                           EMERALD_GLOW),
         effectmodel.texture("uh_core",   32, 32, *paint((32, 32), aura_halo),                           FLASH_WHITE),
         effectmodel.texture("uh_str_a",  32, 64, *paint((32, 64), light_stream_tileable(19)),           LIGHT_STREAM),

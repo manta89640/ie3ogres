@@ -12,7 +12,7 @@ import ultima_hand_art as light
 from effects import nsbma, nsbta
 from hissatsu_kit import (DATA, IDENTITY, add3, apply3, clamp01, ease_out, lerp, pulse,
                           scale3, smooth, span, sub3)
-from keeper_lightning import lightning_core, wrist_bolts, wrist_mesh
+from keeper_lightning import bolt_scroll_tracks, lightning_texture, wrist_bolts, wrist_mesh
 from kaen_ippitsu import Track, EFCT_HEADER
 from kaen_ippitsu_art import billboard_quad, ground_quad
 from miniature_heaven_art import stock_texture
@@ -39,6 +39,8 @@ def stock(name, code, image):
 
 @cache
 def texture(name):
+    if name == "bolt":
+        return lightning_texture(name, FLASH)
     if name == "palm":
         data = hand_model()["tex0"]
         return dict(name=name, width=128, height=128, format=1, texels=data["texData"], palette=data["palData"])
@@ -95,7 +97,6 @@ def texture(name):
         "smash": ((128, 64), contact_flash, FLASH),
         "star": ((16, 16), light.spark_star, FLASH),
         "conduit": ((64, 64), wrist_flame, HOT),
-        "bolt": ((32, 8), lightning_core, FLASH),
         "lash": ((32, 64), fire.seed_flame(43), HOT),
         "arc": ((64, 64), light.swirl_arc, HOT),
         "ember": ((16, 16), fire.spark, FLASH),
@@ -120,10 +121,10 @@ def write(slot, mesh, joints, alpha, uv=None):
                       emission=fixed(0), alpha=dict(info=n, data=values)) for m, values in alpha.items()]
     mat = nsbma.encode(dict(format="nsbma", version=1, anims=[dict(name=name, frames=n, flag=1, materials=materials)]))
     scroll = ("05.bin", b"")
-    if uv:
-        tracks = []
+    if uv or slot == 2:
+        tracks = bolt_scroll_tracks([f/30 for f in keys], GRIP/30) if slot == 2 else []
         scale = dict(last=n, flags=48, const=4096)
-        for m, speed in uv.items():
+        for m, speed in (uv or {}).items():
             tracks.append(dict(name=m, scaleS=scale, scaleT=scale, rotation=dict(last=n, flags=32, const=0x10000000),
                                transS=dict(last=n, flags=0, data=[round(f*speed*4096) for f in keys]),
                                transT=dict(last=n, flags=48, const=0)))
@@ -154,7 +155,7 @@ class Effect:
         shape = [[(scale3(v, 1/32), uv, c) for v, uv, c in poly] for poly in mesh]
         alpha = 31 if solid else 30
         self.parts.append(dict(name=name, texture=tex, polygons=shape, polyId=poly_id or index,
-                               repeat=(bool(scroll), False), quadStrips=True, alpha=alpha, depthUpdate=solid))
+                               repeat=(bool(scroll), tex == "bolt"), quadStrips=True, alpha=alpha, depthUpdate=solid))
         tr = Track(name, FRAMES, alpha, scroll_u=scroll)
         self.tracks.append(tr)
         return tr
@@ -382,9 +383,8 @@ def summon(palms):
             width = size * (.87 + .13*power)
             rotation = kit.ribbon(palms[f], root, camera(f)[0])
             wrist.show(f, palms[f], rotation, [width, length, width], 14*power)
-            for i, bolt in enumerate(bolts):
-                charge = .5 + .5*cos(f*1.45 + i*pi)
-                bolt.show(f, palms[f], rotation, [width, length, width], (4 + 26*charge)*power)
+            for bolt in bolts:
+                bolt.show(f, palms[f], rotation, [width, length, width], 30*power)
             face(cuff, f, palms[f], 14*size, 16*size, 29*power)
     disintegrate(effect)
     effect.save()

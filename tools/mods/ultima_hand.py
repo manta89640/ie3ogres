@@ -8,7 +8,7 @@ import zlib
 
 import hissatsu_kit as kit
 import ultima_hand_art as art
-from keeper_lightning import wrist_bolts, wrist_mesh
+from keeper_lightning import bolt_scroll_tracks, wrist_bolts, wrist_mesh
 from hissatsu_kit import (
     DATA,
     IDENTITY,
@@ -813,7 +813,7 @@ def build_eff2_pac():
     add_part("g_aura", "uh_ring", art.quad_xz(62.0, 62.0), poly_id=2)
     add_part("arm_link", "uh_str_a", wrist_mesh(), poly_id=3, repeat=(False, True), scroll=(0, -1.8))
     for i in range(2):
-        add_part(f"bolt{i}", "uh_bolt", wrist_bolts(i), poly_id=4+i)
+        add_part(f"bolt{i}", "uh_bolt", wrist_bolts(i), poly_id=4+i, repeat=(False, True))
 
     # 1) Fist charge core + 3 charge spiral arcs (Cut 00)
     add_part("fist_core", "uh_core", art.quad_xy(13.0, 13.0), poly_id=6)
@@ -910,8 +910,7 @@ def build_eff2_pac():
             scale = [width, length, width]
             set_part("arm_link", ef, fist, rotation, scale, 16 * link)
             for i in range(2):
-                charge = .5 + .5 * math.cos(t * 23 + i * math.pi)
-                set_part(f"bolt{i}", ef, fist, rotation, scale, (5 + 24*charge) * link)
+                set_part(f"bolt{i}", ef, fist, rotation, scale, 29 * link)
             set_part("fist_core", ef, fist, kit.billboard(fist, eye), .76, 26 * link)
 
         # ---- 1) Fist charge core + 3 spiral arcs (Cut 00) ----
@@ -990,7 +989,8 @@ def build_eff2_pac():
     nsbma_bytes = nsbma.encode(ma_doc)
 
     # 05.nsbta: HIGH-SPEED UV SCROLLING on all 10 light streams, arm energy beam, and emerald aurora sky!
-    ta_mats = []
+    times = [ef/EF_KF if ef < EF_FAIL_0 else T_SPLIT + (ef-EF_FAIL_0)/EF_KF for ef in range(EF_FRAMES)]
+    ta_mats = bolt_scroll_tracks(times, T_IMPACT)
     for nm, (su, sv) in scroll_specs.items():
         mat = {
             "name": nm,

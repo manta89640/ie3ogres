@@ -19,6 +19,7 @@ import the_crest
 import the_garrison
 import ultima_hand
 from actscript.store import Store
+from effects import nsbta
 from gamedata import GameData
 from hissatsu_kit import DATA
 from nitro import model
@@ -187,6 +188,24 @@ def test_keeper_lightning():
         check(bolts, i, move.right_fist_at(f), move.hand_state_at(f)[5], 1)
 
 
+def test_lightning_motion():
+    def scroll_rates(effect, clip, material):
+        folder = DATA / f"effect3d/eff/eff{effect}.pac"
+        start, end, rate = clips(folder / "02.ctb")[clip]
+        anim = nsbta.decode((folder / "05.nsbta").read_bytes())["anims"][0]
+        track = next(m for m in anim["materials"] if m["name"] == material)
+        v = track["transT"]["data"]
+        return [(v[i+1]-v[i])*rate for i in range(start, end)]
+
+    summon = scroll_rates(10300001, "01_ef", "Material")[0]
+    clash = scroll_rates(10300001, "03_ef", "Material36")[0]
+    for effect, holds in ((10972002, ("03_ef",)), (10992002, ("04_ef", "04_ef_1"))):
+        for bolt in ("bolt0", "bolt1"):
+            assert all(abs(v-summon) < 1 for v in scroll_rates(effect, "01_ef", bolt))
+            for clip in holds:
+                assert all(abs(v-clash) < 1 for v in scroll_rates(effect, clip, bolt))
+
+
 def test_keeper_cameras():
     sequences = {
         gehenna.ACT: ("03_cm", "04_cm", "05_cm", "06_cm"),
@@ -242,6 +261,7 @@ if __name__ == "__main__":
     test_crest_trail()
     test_gehenna_ground()
     test_keeper_lightning()
+    test_lightning_motion()
     test_keeper_cameras()
     test_block_poses()
     print("Custom move staging checks passed")

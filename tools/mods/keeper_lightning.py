@@ -2,33 +2,45 @@
 
 from math import cos, pi, sin
 
-from hissatsu_kit import smooth
+from miniature_heaven_art import stock_texture
+from nitro import effectmodel
 
 WHITE = (1, 1, 1)
 
 
-def lightning_core(x, y):
-    edge = abs(x)
-    return .26 + .74*smooth((.65-edge)/.4), smooth((1-edge)/.68)
+def lightning_texture(name, colours):
+    path = "effect3d/eff/eff10300001.pac/01.nsbmd"
+    source = stock_texture(name, path, "103000_1", "103000_1_pl")
+    texels = source["texels"]
+    palette = [colours[i] for i in (1, 7, 6, 2, 5, 4, 7, 7)]
+    return effectmodel.texture(name, source["width"], source["height"],
+                               [v & 7 for v in texels], [v >> 3 for v in texels], palette)
 
 
-def wrist_bolts(phase):
-    paths = [
-        [0, -4, -3, -8, -6, -10, -9, -6],
-        [0, 1, -1, 2, .5, 3, 0, 1],
-        [0, 5, 4, 8, 6, 10, 7, 6],
-    ]
+def bolt_scroll_tracks(times, contact):
+    # God Hand advances 0.145 turns per 15 Hz key on summon and 0.258 during the clash.
+    offsets = [round(4096 * 15 * (.145 * min(t, contact) + .258 * max(0, t-contact))) for t in times]
+    n = len(offsets)
+    scale = dict(last=n, flags=48, const=4096)
+    return [dict(name=f"bolt{i}", scaleS=scale, scaleT=scale,
+                 rotation=dict(last=n, flags=32, const=0x10000000),
+                 transS=dict(last=n, flags=48, const=0),
+                 transT=dict(last=n, flags=0, data=offsets)) for i in range(2)]
+
+
+def wrist_bolts(layer):
     mesh = []
-    for i, path in enumerate(paths):
+    for side in ((-1, 1) if layer == 0 else (0,)):
         strip = []
-        for j, x in enumerate(path):
-            y = j / (len(path)-1)
-            bend = phase * sin(pi*y)
-            x += 2.8 * bend * sin(i*3 + j*2)
-            y += .065 * bend * cos(i*4 + j*5)
-            half = 1.12 if i == 1 else .94
-            z = .6 + 4*sin(pi*y)
-            strip.append([((x+side*half, y, z), (u, y), WHITE) for side, u in [(-1, 0), (1, 1)]])
+        for j in range(6):
+            y = j / 5
+            bow = sin(pi * y)
+            x = side * (6*y + 5.5*bow)
+            half = 1.8 + 3.2*y + 3.8*bow
+            z = .4 + (3 if side else 5)*bow
+            v = 1 - y + .31*side
+            strip.append([((x + sign*half, y, z), (u, v), WHITE)
+                          for sign, u in [(-1, 0), (1, 1)]])
         for (a, b), (c, d) in zip(strip, strip[1:]):
             mesh.append([a, b, d, c])
     return mesh
