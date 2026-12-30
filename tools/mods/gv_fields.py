@@ -1,0 +1,540 @@
+"""Patch Ch 1-7 field NPC triggers, playable Yoroi party, banners, and overworld chatter."""
+import tempfile
+from pathlib import Path
+
+from great_valley import TEAM, WEAR, YOROI
+from great_valley_story import encode, functions, set_starting_lineup, ssd, story, text
+from gv_script import (
+    BIANCA, DREAM, GEMINI, KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX,
+    SANZOU, SHITOU, SUMA, TAJIN, TRICK, UNIT_KITS, VISUAL_ACTOR_OPS,
+    YOSHIMINE, YUGE, ZODIAC_WEAR, apply_updates,
+)
+
+OBJECTIVE_STR_REPLACES = {
+    32010100: {'風丸たちと合流だ！スポーツショップへ！': 'なりたたちと合流だ！スポーツショップへ！'},
+    32010150: {'風丸たちと合流だ！スポーツショップへ！': 'なりたたちと合流だ！スポーツショップへ！'},
+    32010950: {'鬼道は１人で雷雷軒に…？心配だな…': 'ビアンカは１人で雷雷軒に…？気になるな…'},
+    32011300: {'鬼道チームを偵察だ！！河川敷へ行こう！': 'ビアンカたちの様子を見に河川敷へ行こう！'},
+    32011350: {'円堂たちの様子を見に\u3000グラウンドへ行こう！': 'よろいたちの様子を見に\u3000グラウンドへ行こう！'},
+    32011800: {'ふぶき': 'レオ', 'こぐれ': 'めいじ', 'みどりかわ': 'ロボテックス'},
+    32030100: {'虎丸の行き先は「虎ノ屋」？行ってみよう！': 'なんりくの行き先は「虎ノ屋」？行ってみよう！'},
+    32030800: {'ヒロトと緑川は何を…？部室の方へ！': 'さんぞうたちは何を…？部室の方へ！'},
+    32040300: {'飛鷹！サッカーやろうぜ！！': 'ゆげ、ひとりで特訓か…様子を見に行こう！'},
+    32051300: {'円堂くん\u3000もう少し街を見てまわろうよ！': 'よろいくん\u3000もう少し街を見てまわろうよ！'},
+    32061300: {'鬼道はアルゼンチン街に…？気になるな…': 'ビアンカはアルゼンチン街に…？気になるな…'},
+    32100400: {'きどう？': 'ビアンカ？'},
+    32101050: {'円堂？': 'よろい？'},
+}
+
+FIELD_CHAPTER_MAPS = {
+    31010000: (
+        {
+            1: YOROI, 2: NARITA, 3: TAJIN, 11: TRICK, 30: BIANCA, 31: LEO,
+            2338: LEO, 2352: MEIJI, 2381: KARYU, 2404: DREAM, 2472: SUMA,
+            3001: NANRIKU, 3002: YUGE, 3004: ROBOTEX, 3005: SHITOU, 3006: SANZOU,
+        },
+        {
+            ('mr07b03', 11400): frozenset({3004}),
+            ('mr19b01', 10500): frozenset({2338}),
+        },
+    ),
+    31020000: (
+        {3: TAJIN, 30: BIANCA, 3002: YUGE, 3005: SHITOU},
+        {
+            ('mr19i05', None): frozenset({3004}),
+            ('mr19i08', None): frozenset({12}),
+        },
+    ),
+    31030000: (
+        {3001: NANRIKU, 3004: KARYU, 3006: SANZOU},
+        {},
+    ),
+    31040000: (
+        {10: TRICK, 11: LEO, 31: YOSHIMINE, 3002: YUGE, 3007: GEMINI},
+        {},
+    ),
+    31050000: (
+        {
+            2: NARITA, 3: TAJIN, 10: TRICK, 30: BIANCA, 31: SANZOU,
+            2352: MEIJI, 2404: DREAM, 3002: YUGE, 3005: SHITOU,
+        },
+        {},
+    ),
+    31060000: (
+        {2381: KARYU, 2404: DREAM, 3001: NANRIKU},
+        {},
+    ),
+    31070000: (
+        {},
+        {('mr22i03', None): frozenset({12})},
+    ),
+}
+
+FIELD_CHAT_SPECS = {
+    32018000: dict(
+        unit_map={30: BIANCA},
+        lines={0: '…少し考えごとをしているだけよ。|気にしないで。'},
+    ),
+    32018100: dict(
+        unit_map={1: YOROI},
+        lines={0: '世界の連中がどんなサッカーを|してくるのか……|確かめるのが楽しみだな、ビアンカ。'},
+    ),
+    32018300: dict(
+        unit_map={2404: DREAM},
+        lines={0: 'ふふ、いい動きだったわね！|本番が楽しみになってきたわ。'},
+    ),
+    32018310: dict(
+        unit_map={2472: SUMA},
+        lines={0: '悪くない試合だったぞ。|この手ごたえなら、まだ上を狙えるな。'},
+    ),
+    32018320: dict(
+        unit_map={2381: KARYU},
+        lines={0: 'うう…発表までドキドキしますね。|全力を出し切れたとは思うんですが…。'},
+    ),
+    32018330: dict(
+        unit_map={3006: SANZOU},
+        lines={0: '人事を尽くして天命を待つ、だな。|やるべきことはピッチで出し切った。'},
+    ),
+    32018340: dict(
+        unit_map={3004: ROBOTEX},
+        lines={0: 'いいデータがたくさん取れました。|あとは結果を待つだけですね。'},
+    ),
+    32018350: dict(
+        unit_map={3002: YUGE},
+        lines={0: '…今はひとりにしておいてくれ。|整理したいことがあるんだ。'},
+    ),
+    32018370: dict(
+        unit_map={2352: MEIJI},
+        lines={0: 'みんな緊張してるなあ。|俺も胸が鳴りっぱなしだぜ！'},
+    ),
+    32028300: dict(
+        unit_map={30: BIANCA},
+        lines={
+            0: '練習禁止…久遠監督にも|何か考えがあるはずよ。|でも、黙って待つわけにもいかないわ。',
+            1: '立ち止まってはいられないもの。|目指すは世界一よ。|さあ、特訓を始めましょう！',
+        },
+    ),
+    32028310: dict(
+        unit_map={3005: SHITOU},
+        lines={
+            0: 'チッ、騒がしい連中だ…。|監督の狙いも読めねえのかよ…。',
+            1: 'フン、ようやく気づいたか。|ま、せいぜい足引っ張るなよ。',
+        },
+    ),
+    32028320: dict(
+        unit_map={3004: ROBOTEX},
+        lines={
+            0: 'このタイミングで練習禁止とは|監督も大胆な判断をしますね。',
+            1: 'そういえば隣の部屋、|急に静かになりましたね…。',
+            2: 'この状況でも自主特訓とは|さすがです。僕も負けてられません。',
+        },
+    ),
+    32028330: dict(
+        unit_map={3: TAJIN},
+        lines={
+            0: '外出禁止って、部屋でずっと|じっとしてろってことかよ！？|それだけは勘弁だぜ…。',
+            1: '…って、さすがに冗談だぜ！',
+            2: '目指すは世界一だ！！',
+            3: 'よろい、気合い入ったな！|こうなったら特訓あるのみだぜ！',
+        },
+    ),
+    32038000: dict(
+        unit_map={3001: NANRIKU},
+        lines={
+            0: 'よろいさん、手伝い|ありがとうございます！',
+            1: 'おかげで今日はいつもより|お店も活気が出てますよ！',
+        },
+    ),
+    32048320: dict(
+        unit_map={11: LEO},
+        lines={0: '世界大会の切符はこの一戦だ。|決勝戦、絶対に獲るぞ！'},
+    ),
+    32048350: dict(
+        unit_map={31: YOSHIMINE},
+        lines={
+            0: 'この試合に勝てばいよいよ世界ね。|グレイトヴァリーの名に恥じない|試合を見せましょう。',
+            1: '私も世界のピッチで|みんなと一緒に戦いたい。|その気持ちは変わらないわ。',
+        },
+    ),
+    32058000: dict(
+        unit_map={3002: YUGE},
+        lines={0: '……。|この馬、いい目をしているな。'},
+    ),
+    32058010: dict(
+        unit_map={30: BIANCA},
+        lines={
+            0: 'ほら見てください、よろいさん！|ナイツオブクィーンの写真ですよ。|こんなものまで売ってるんですね～。',
+            1: 'イングランドはサッカー発祥の地よ。|地元の熱気が高いのも|当然ね。',
+            2: 'へえ、ビアンカさん詳しいですね！|もしかしてイングランドに|来たことがあるんですか？',
+            3: '……ええ、まあね。|少しだけ調べたことがあるの。',
+        },
+    ),
+    32058017: dict(
+        unit_map={30: BIANCA},
+        lines={
+            0: '海外のクラブ事情を昔すこし|調べたことがあってね。|ここはその本場というわけよ。',
+            1: '……つまらない話をしたわね。|忘れてちょうだい。',
+        },
+    ),
+    32058020: dict(
+        unit_map={2: NARITA, 3: TAJIN},
+        lines={
+            0: 'しかし試合の前に敵チームを|パーティに招くとはな。|ずいぶんと余裕じゃねえか…。',
+            1: 'よろい、俺決めたぜ！|今日から英国紳士を目指す！',
+            2: '犯人はおまえだ！|……なーんてな。',
+            3: 'どこの英国紳士だよ。|どこの。',
+            4: 'まあ、向こうが余裕こいてるなら|ピッチで目を覚まさせてやるだけだ。',
+            5: 'ライオコット島にいると|世界旅行してるみたいで|ワクワクするぜ！',
+        },
+    ),
+    32058040: dict(
+        unit_map={10: TRICK},
+        lines={
+            0: 'このあいだの開会式、|地元の仲間もテレビで|見てくれてたってよ。',
+            1: 'ちゃんと映ってたぜって|メッセージが来てたんだ。|恥ずかしいけど悪くねえな。',
+            2: 'せっかくだ、地元のみんなに|何か土産を買って帰るか。',
+        },
+    ),
+    32058050: dict(
+        unit_map={31: SANZOU},
+        lines={0: 'この街並み、実に趣深いな。|試合前のいい気分転換になる。'},
+    ),
+    32058070: dict(
+        unit_map={3005: SHITOU},
+        lines={0: 'おい、まだ用は終わんねえのか。|お上品な建物ばっかで|肩が凝ってきたぜ…。'},
+    ),
+    32058120: dict(
+        unit_map={2352: MEIJI},
+        lines={0: 'おおっ、ごちそうが山ほどあるぜ！|どれから食べようかな！'},
+    ),
+    32058170: dict(
+        unit_map={30: BIANCA},
+        lines={0: '今、イングランドサッカーの話を|聞いていたところよ。|なかなか興味深いわね。'},
+    ),
+    32058180: dict(
+        unit_map={2404: DREAM},
+        lines={0: 'この服、ちょっと窮屈ね…。|早くユニフォームに着替えて|ピッチを走りたいわ！'},
+    ),
+    32068000: dict(
+        unit_map={2381: KARYU},
+        lines={0: 'よろいさん、ありがとうございます！|ぼくも焦らずじっくり|自分だけの技を完成させます！'},
+    ),
+    32068100: dict(
+        unit_map={2404: DREAM},
+        lines={0: '留守番は任せてちょうだい！|万が一のことがあっても|私がしっかりまとめておくわ。'},
+    ),
+    32068200: dict(
+        unit_map={3001: NANRIKU},
+        lines={0: '試合、頑張ってきてください！|みんなならきっと勝てますよ！'},
+    ),
+}
+
+
+def _cond_maps_and_g5(cond):
+    maps, g5s = set(), set()
+
+    def walk(obj):
+        if isinstance(obj, dict):
+            if 'str' in obj and obj['str'].startswith('mr'):
+                maps.add(obj['str'])
+            if 'int' in obj and obj['int'] >= 10000:
+                g5s.add(obj['int'])
+            for v in obj.values():
+                walk(v)
+        elif isinstance(obj, list):
+            for x in obj:
+                walk(x)
+
+    walk(cond)
+    return maps, g5s
+
+
+def _hidden_for_cond(cond, hide_rules):
+    maps, g5s = _cond_maps_and_g5(cond)
+    hidden = set()
+    for (req_map, req_g5), units in hide_rules.items():
+        if req_map in maps and (req_g5 is None or req_g5 in g5s):
+            hidden.update(units)
+    return hidden
+
+
+def _remap_field_nodes(nodes, umap, hidden):
+    i = 0
+    while i < len(nodes):
+        node = nodes[i]
+        if 'block' in node:
+            _remap_field_nodes(node['block'], umap, hidden)
+            i += 1
+            continue
+        op = node.get('op')
+        args = node.get('args', [])
+        if (op == 0x3058 or op in VISUAL_ACTOR_OPS) and len(args) >= 2:
+            uid = args[0].get('int')
+            inst = args[1].get('int')
+            if inst is not None and inst >= 1:
+                if uid in hidden:
+                    del nodes[i]
+                    continue
+                if uid in umap:
+                    new_u = umap[uid]
+                    args[0] = {'int': new_u}
+                    if op == 0x3058 and len(args) >= 3:
+                        args[2] = {'int': UNIT_KITS.get(new_u, WEAR)}
+                elif op == 0x3058 and uid in UNIT_KITS and len(args) >= 3:
+                    args[2] = {'int': UNIT_KITS[uid]}
+        i += 1
+
+
+def _remap_4015(obj, umap):
+    if isinstance(obj, dict):
+        if obj.get('op') == 0x7003:
+            a = obj.get('args', [])
+            if len(a) == 2:
+                if a[0].get('expr', {}).get('op') == 0x4015 and a[1].get('int') in umap:
+                    a[1] = {'int': umap[a[1]['int']]}
+                elif a[1].get('expr', {}).get('op') == 0x4015 and a[0].get('int') in umap:
+                    a[0] = {'int': umap[a[0]['int']]}
+        for v in obj.values():
+            _remap_4015(v, umap)
+    elif isinstance(obj, list):
+        for x in obj:
+            _remap_4015(x, umap)
+
+
+def patch_field_script(script, code):
+    """Idempotently remap field NPC spawns and op_4015 talk triggers for a chapter script."""
+    umap, hide_rules = FIELD_CHAPTER_MAPS[code]
+    tree = text.tree_from_insts(ssd.parse(script, False))
+    for i, fn, b in functions(tree):
+        cond = tree[i + 1] if b == i + 2 else None
+        if fn == 4119 or (code == 31050000 and fn == 0x203C):
+            hidden = _hidden_for_cond(cond, hide_rules) if cond else set()
+            _remap_field_nodes(tree[b]['block'], umap, hidden)
+        elif fn == 4116:
+            hidden = _hidden_for_cond(cond, hide_rules) if cond else set()
+            active_map = {k: v for k, v in umap.items() if k not in hidden}
+            if cond is not None:
+                _remap_4015(cond, active_map)
+            _remap_4015(tree[b], active_map)
+    return encode(tree)
+
+
+def _walk_all(nodes, fn):
+    for node in nodes:
+        if 'block' in node:
+            _walk_all(node['block'], fn)
+        else:
+            fn(node)
+
+
+def _remap_party_actor(node, umap, *, kits=(403, 389)):
+    op = node.get('op')
+    args = node.get('args', [])
+    if (op == 0x3058 or op in VISUAL_ACTOR_OPS) and len(args) >= 2 and args[1] == {'int': 0}:
+        uid = args[0].get('int')
+        if uid in umap:
+            args[0] = {'int': umap[uid]}
+        if op == 0x3058 and len(args) >= 3 and args[2].get('int') in kits:
+            args[2] = {'int': WEAR}
+        if op in (0x306E, 0x306F) and len(args) >= 4 and args[3] == {'int': 0}:
+            tuid = args[2].get('int')
+            if tuid in umap:
+                args[2] = {'int': umap[tuid]}
+
+
+def patch_playable_party(script, code):
+    """Make Yoroi and Great Valley the playable overworld party from 32010100 onward."""
+    tree = text.tree_from_insts(ssd.parse(script, False))
+
+    if code == 32010100:
+        for _, fn, b in functions(tree):
+            if fn != 0x1017:
+                continue
+
+            def fix_10100(node):
+                op, args = node.get('op'), node.get('args', [])
+                if op == 0x40F3 and args == [{'int': 15}, {'int': 1}]:
+                    args[0] = {'int': TEAM}
+                elif op in (0x403E, 0x4077, 0x40D1, 0x40CF, 0x40CD, 0x40D0, 0x4021, 0x4022, 0x4073, 0x40F4):
+                    if args and args[0] == {'int': 1}:
+                        args[0] = {'int': YOROI}
+                _remap_party_actor(node, {1: YOROI})
+
+            _walk_all(tree[b]['block'], fix_10100)
+
+    elif code == 32010150:
+        for _, fn, b in functions(tree):
+            if fn == 0x1023:
+                _walk_all(tree[b]['block'], lambda n: _remap_party_actor(n, {}))
+
+    elif code == 32010200:
+        pmap = {1: YOROI, 2: NARITA, 11: TRICK, 3: TAJIN}
+        for _, fn, b in functions(tree):
+            if fn != 0x1023:
+                continue
+
+            def fix_10200(node):
+                op, args = node.get('op'), node.get('args', [])
+                if op in (0x403E, 0x4077, 0x4022, 0x40D1) and args and args[0].get('int') in pmap:
+                    args[0] = {'int': pmap[args[0]['int']]}
+                _remap_party_actor(node, pmap)
+
+            _walk_all(tree[b]['block'], fix_10200)
+
+    elif code == 32010300:
+        for _, fn, b in functions(tree):
+            if fn != 0x1013:
+                continue
+
+            def fix_10300(node):
+                op, args = node.get('op'), node.get('args', [])
+                if op == 0x4022 and args and args[0] == {'int': 3001}:
+                    args[0] = {'int': NANRIKU}
+                elif op == 0x2033 and args == [{'int': 3001}]:
+                    args[0] = {'int': NANRIKU}
+                _remap_party_actor(node, {3001: NANRIKU})
+
+            _walk_all(tree[b]['block'], fix_10300)
+
+    elif code == 32010400:
+        pmap = {1: YOROI, 3001: NANRIKU}
+        for _, fn, b in functions(tree):
+            if fn != 0x1023:
+                continue
+
+            def fix_10400(node):
+                op, args = node.get('op'), node.get('args', [])
+                if op == 0x4023 and args and args[0] == {'int': 3001}:
+                    args[0] = {'int': NANRIKU}
+                _remap_party_actor(node, pmap)
+
+            _walk_all(tree[b]['block'], fix_10400)
+
+    elif code == 32011000:
+        set_starting_lineup(tree)
+        for _, fn, b in functions(tree):
+            if fn in (0x2035, 0x2036):
+
+                def fix_11000(node):
+                    op, args = node.get('op'), node.get('args', [])
+                    if op == 0x40F4 and args and args[0].get('int') in (1, 30):
+                        args[0] = {'int': YOROI}
+                    elif op == 0x40CF and args and args[0].get('int') in (1, 30):
+                        args[0] = {'int': YOROI}
+                    elif op == 0x2034 and len(args) == 4:
+                        vals = [a.get('int') for a in args]
+                        if vals == [1, 3, 11, 2338] or vals == [1, 3, 30, 10]:
+                            node['args'] = [{'int': u} for u in (YOROI, TAJIN, TRICK, NARITA)]
+                        elif vals == [30, 2, 10, 2381]:
+                            node['args'] = [{'int': u} for u in (YOROI, NARITA, TRICK, TAJIN)]
+
+                _walk_all(tree[b]['block'], fix_11000)
+
+    elif code == 32011700:
+        pmap = {2338: LEO, 11: TRICK, 3: TAJIN, 10: TRICK, 2: NARITA, 3001: NANRIKU}
+        for _, fn, b in functions(tree):
+            if fn != 0x1013:
+                continue
+
+            def fix_11700(node):
+                op, args = node.get('op'), node.get('args', [])
+                if op in (0x4022, 0x40CF) and args and args[0].get('int') in pmap:
+                    args[0] = {'int': pmap[args[0]['int']]}
+                _remap_party_actor(node, pmap)
+
+            _walk_all(tree[b]['block'], fix_11700)
+
+    elif code == 32011800:
+        for _, fn, b in functions(tree):
+            if fn in (0x2038, 0x2039):
+
+                def fix_11800(node):
+                    op, args = node.get('op'), node.get('args', [])
+                    if op == 0x40F4 and args:
+                        if args[0] == {'int': 1}:
+                            args[0] = {'int': YOROI}
+                        elif args[0] == {'int': 30}:
+                            args[0] = {'int': BIANCA}
+                    elif op == 0x40CF and args:
+                        if args[0] == {'int': 1}:
+                            args[0] = {'int': YOROI}
+                        elif args[0] == {'int': 30}:
+                            args[0] = {'int': BIANCA}
+                    elif op == 0x2037 and len(args) == 4:
+                        vals = [a.get('int') for a in args]
+                        if vals == [1, 3, 11, 2338]:
+                            node['args'] = [{'int': u} for u in (YOROI, TAJIN, TRICK, LEO)]
+                        elif vals == [30, 2, 10, 2381]:
+                            node['args'] = [{'int': u} for u in (BIANCA, NARITA, SHITOU, KARYU)]
+                        elif vals == [1, 3, 30, 10]:
+                            node['args'] = [{'int': u} for u in (YOROI, TAJIN, BIANCA, TRICK)]
+
+                _walk_all(tree[b]['block'], fix_11800)
+
+    elif code in (32061550, 32061730):
+        split_map = {1: YOROI, 30: BIANCA, 31: SANZOU, 3005: SHITOU}
+        fallback_map = {2: NARITA, 3004: ROBOTEX}
+        for _, fn, b in functions(tree):
+            if fn != 0x1017:
+                continue
+
+            def fix_615(node):
+                op, args = node.get('op'), node.get('args', [])
+                if op in (0x4023, 0x40CF) and args and args[0].get('int') in split_map:
+                    args[0] = {'int': split_map[args[0]['int']]}
+                if code == 32061730 and op == 0x40F4 and args and args[0].get('int') in fallback_map:
+                    args[0] = {'int': fallback_map[args[0]['int']]}
+                _remap_party_actor(node, split_map, kits=())
+                if code == 32061730:
+                    def fix_expr(obj):
+                        if isinstance(obj, dict):
+                            if obj.get('op') == 0x4041 and obj.get('args') and obj['args'][0].get('int') in fallback_map:
+                                obj['args'][0] = {'int': fallback_map[obj['args'][0]['int']]}
+                            for v in obj.values():
+                                fix_expr(v)
+                        elif isinstance(obj, list):
+                            for x in obj:
+                                fix_expr(x)
+                    fix_expr(args)
+
+            _walk_all(tree[b]['block'], fix_615)
+
+    return encode(tree)
+
+
+PARTY_EVENTS = (
+    32010100, 32010150, 32010200, 32010300, 32010400,
+    32011000, 32011700, 32011800, 32061550, 32061730,
+)
+
+
+def install():
+    """Patch field scripts, playable Yoroi party events, and overworld chatter."""
+    apply_updates(FIELD_CHAT_SPECS)
+
+    pair = [story.SCRIPTS / ('eve' + ext) for ext in ('.pkb', '.pkh')]
+    records = dict(story.read_archive(*pair))
+    changed = False
+
+    for code in FIELD_CHAPTER_MAPS:
+        new_s = patch_field_script(records[code], code)
+        assert patch_field_script(new_s, code) == new_s, f'field {code} not idempotent'
+        if records[code] != new_s:
+            records[code] = new_s
+            changed = True
+
+    for code in PARTY_EVENTS:
+        new_s = patch_playable_party(records[code], code)
+        assert patch_playable_party(new_s, code) == new_s, f'party {code} not idempotent'
+        if records[code] != new_s:
+            records[code] = new_s
+            changed = True
+
+    if not changed:
+        return
+    with tempfile.TemporaryDirectory() as directory:
+        temp = [Path(directory) / path.name for path in pair]
+        story.pack(sorted(records.items()), *temp, compress=True)
+        assert dict(story.read_archive(*temp)) == records
+        for path, packed in zip(pair, temp, strict=True):
+            path.write_bytes(packed.read_bytes())

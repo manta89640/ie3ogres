@@ -96,11 +96,13 @@ def _is_voice_clip(node):
 
 
 def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None,
-                   hide_units=None, mute_voices=True, stop_at_marker=None, halftime_gv=None):
+                   hide_units=None, mute_voices=True, stop_at_marker=None, halftime_gv=None,
+                   str_replace=None):
     """Rewrite actors, portraits, voice clips and dialogue windows idempotently."""
     unit_map = unit_map or {}
     lines = lines or {}
     speakers = speakers or {}
+    str_replace = str_replace or {}
     hide_set = frozenset(hide_units or ())
     assert not (set(unit_map) & hide_set), f'Overlap between unit_map and hide_units: {set(unit_map) & hide_set}'
     assert len(set(unit_map.values())) == len(unit_map), f'Non-injective unit_map: {unit_map}'
@@ -153,6 +155,12 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
             args = node.get('args', [])
 
             if not state['stopped']:
+                if str_replace and op != 0x3070:
+                    for arg in args:
+                        s = arg.get('str')
+                        if s in str_replace:
+                            arg['str'] = str_replace[s]
+
                 if mute_voices and _is_voice_clip(node):
                     del nodes[i]
                     continue

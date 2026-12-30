@@ -2,8 +2,9 @@
 import struct
 
 import gv_campaign as campaign
+import gv_fields
 import zodiacs_subplot
-from great_valley import UNITS, WEAR, YOROI
+from great_valley import TEAM, UNITS, WEAR, YOROI
 from great_valley_story import call, expr, functions, ssd, text
 from gv_script import (
     ACTOR_INSTANCES, GV_HT_MARKER, GV_RECRUITS, GV_UNITS, UNIT_KITS,
@@ -18,9 +19,14 @@ FORBIDDEN_NAMES = (
     '基山', 'ヒロト', '緑川', 'みどりかわ', '栗松', 'くりまつ', '染岡', 'そめおか',
     '佐久間', 'さくま', '土方', 'ひじかた', 'イナズマジャパン', 'ネオジャパン', '砂木沼', '瞳子',
 )
+BANNED_YOROI_PHRASES = (
+    'サッカーやろうぜ', 'じいちゃん', 'ひいじい', '母ちゃん', 'かあちゃん',
+    'おかわりー', 'はぐっ', 'んぐっ', 'もぐもぐ',
+)
 VANILLA_IJ_IDS = frozenset({
     1, 2, 3, 5, 10, 12, 30, 1097, 2338, 2352, 2381, 2404, 2472, 3001, 3002, 3004, 3005, 3006, 3007,
 })
+FIELD_IJ_IDS = VANILLA_IJ_IDS | frozenset({11, 31})
 TRIAL_AND_SIDELINE = frozenset({32010400, 32010700, 32011700, 32011800, 32020700})
 
 
@@ -125,6 +131,117 @@ def test_campaign():
                  32052400, 32061800, 32071200, 32080380, 32081150, 32091600, 32100800, 32101600):
         wins = _extract_windows(eve[code], evet[code])
         assert any('グレイトヴァリー' in w for w in wins), code
+
+    # Verify Yoroi voice & guest-framing guardrails across key scenes and Yoroi-spoken lines.
+    for code in (32010100, 32011150, 32011830, 32040800):
+        for idx, line in enumerate(_extract_windows(eve[code], evet[code])):
+            for bad in BANNED_YOROI_PHRASES:
+                assert bad not in line, (code, idx, bad, line)
+    for code, kwargs in eve_specs.items():
+        ins = ssd.parse(eve[code], False)
+        stop_inst = ssd.Inst(0x3070, 1, [(3, 'Daybreak')]) if kwargs.get('stop_at_marker') is not None else None
+        speaker = None
+        m = evet.get(code, b'')
+        for inst in ins:
+            if stop_inst is not None and inst == stop_inst:
+                break
+            if inst.op == 0x301A and len(inst.args) >= 2 and inst.args[1][0] == 1:
+                speaker = inst.args[1][1]
+            elif inst.op == 0x301C:
+                speaker = None
+            elif inst.op == 0x301D and speaker == YOROI and inst.args and isinstance(inst.args[0][1], str) and inst.args[0][1].startswith('@') and m:
+                off, sz = map(int, inst.args[0][1][1:].split(','))
+                hdr = struct.unpack_from('>I', m, off)[0]
+                line = m[off + 4:off + hdr].rstrip(b'\0').decode('cp932')
+                for bad in BANNED_YOROI_PHRASES:
+                    assert bad not in line, (code, 'Yoroi line', bad, line)
+
+    # Verify zero vanilla-name inline strings (objective banners / speaker labels) across campaign eve scripts.
+    for code in eve_specs:
+        for inst in ssd.parse(eve[code], False):
+            if inst.op == 0x3070:
+                continue
+            for kind, val in inst.args:
+                if kind == 3 and isinstance(val, str):
+                    for bad in FORBIDDEN_NAMES:
+                        assert bad not in val, (code, hex(inst.op), bad, val)
+
+    # Verify 28 optional overworld field-chat events.
+    for code, kwargs in gv_fields.FIELD_CHAT_SPECS.items():
+        s, m = eve[code], evet.get(code, b'')
+        assert rewrite_script(s, m, **kwargs) == (s, m), f'field chat {code} not idempotent'
+        for idx, line in enumerate(_extract_windows(s, m)):
+            for bad in FORBIDDEN_NAMES:
+                assert bad not in line, (code, idx, bad, line)
+        for inst in ssd.parse(s, False):
+            if inst.op in (0x301A, 0x301B) and len(inst.args) >= 2 and inst.args[1][0] == 1:
+                assert inst.args[1][1] not in FIELD_IJ_IDS, (code, 'leftover field chat portrait', inst)
+
+    # Verify field scripts (31010000-31070000): idempotent, zero IJ spawns/triggers, and every cutscene-end NPC has a trigger.
+    field_triggers = {}
+    for code in gv_fields.FIELD_CHAPTER_MAPS:
+        s = eve[code]
+        assert gv_fields.patch_field_script(s, code) == s, f'field {code} not idempotent'
+        tree = text.tree_from_insts(ssd.parse(s, False))
+        triggers = set()
+        for i, fn, b in functions(tree):
+            if fn == 4119 or (code == 31050000 and fn == 0x203C):
+                for inst in text.insts_from_tree([tree[b]]):
+                    if inst.op == 0x3058 and len(inst.args) >= 2 and inst.args[0][0] == 1 and inst.args[1][1] >= 1:
+                        u = inst.args[0][1]
+                        assert u not in FIELD_IJ_IDS, (code, 'leftover IJ field spawn', u)
+                        if u in UNIT_KITS and len(inst.args) >= 3:
+                            assert inst.args[2] == (1, UNIT_KITS[u]), (code, u, inst)
+            elif fn == 4116:
+                cond = tree[i + 1] if b == i + 2 else None
+                def collect_4015(obj):
+                    if isinstance(obj, dict):
+                        if obj.get('op') == 0x7003 and len(obj.get('args', [])) == 2:
+                            a = obj['args']
+                            if a[0].get('expr', {}).get('op') == 0x4015 and 'int' in a[1]:
+                                triggers.add(a[1]['int'])
+                            elif a[1].get('expr', {}).get('op') == 0x4015 and 'int' in a[0]:
+                                triggers.add(a[0]['int'])
+                        for v in obj.values():
+                            collect_4015(v)
+                    elif isinstance(obj, list):
+                        for x in obj:
+                            collect_4015(x)
+                collect_4015(cond)
+                collect_4015(tree[b])
+        field_triggers[code] = triggers
+
+    for ch in range(1, 8):
+        fcode = 31000000 + ch * 10000
+        triggers = field_triggers[fcode]
+        for code in sorted(eve):
+            if not (32000000 + ch * 10000 <= code < 32000000 + (ch + 1) * 10000):
+                continue
+            ins = ssd.parse(eve[code], False)
+            last_restore = max(
+                (k for k, x in enumerate(ins)
+                 if x.op == 0x3058 and len(x.args) >= 2 and x.args[1] == (1, 0) and x.args[0][0] == 4),
+                default=-1,
+            )
+            if last_restore == -1:
+                continue
+            for x in ins[last_restore:]:
+                if x.op == 0x3058 and len(x.args) >= 2 and x.args[0][0] == 1 and x.args[1][1] >= 1:
+                    u = x.args[0][1]
+                    if u in UNIT_KITS:
+                        assert u in triggers, (code, f'tail NPC {u} missing fn=4116 trigger in {fcode}')
+
+    # Verify playable Yoroi & Great Valley party from Chapter 1 start.
+    for code in gv_fields.PARTY_EVENTS:
+        assert gv_fields.patch_playable_party(eve[code], code) == eve[code], f'party {code} not idempotent'
+    ins_10100 = ssd.parse(eve[32010100], False)
+    assert any(x.op == 0x403E and x.args[0] == (1, YOROI) for x in ins_10100)
+    assert not any(x.op == 0x403E and x.args[0] == (1, 1) for x in ins_10100)
+    assert any(x.op == 0x40F3 and x.args == [(1, TEAM), (1, 1)] for x in ins_10100)
+    assert any(x.op == 0x40F4 and x.args == [(1, YOROI)] for x in ins_10100)
+    ins_10200 = ssd.parse(eve[32010200], False)
+    recruits_10200 = [x.args[0][1] for x in ins_10200 if x.op == 0x403E]
+    assert recruits_10200 == [358, 460, 3713], recruits_10200
 
     print(f'Great Valley campaign verified: {len(eve_specs)} events, {len(mch_specs)} matches, {total_rewritten_lines} rewritten lines')
 

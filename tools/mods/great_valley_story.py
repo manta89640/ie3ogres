@@ -72,16 +72,21 @@ def set_starting_lineup(tree):
     scene, = (tree[b]['block'] for _, fn, b in functions(tree)
               if fn == 0x1023 and call(0x403E, 2381, 1) in tree[b]['block'])
     end = scene.index(call(0x4087, 1, 11))
-    setup = [call(0x404B, GREAT_V_ITEM), call(SET_STARTING_FORMATION, FORMATION), call(0x404B, 968)]
-    for unit, slot in zip(UNITS[:11], ROSTER_SLOTS[:11], strict=True):
-        setup.append(call(0x403E, unit, 1, slot))
-    for unit, slot in zip(UNITS[:11] + (1, 3, 30, 10, 2381), ROSTER_SLOTS, strict=True):
-        setup.append(call(0x4073, unit, slot))
-    setup.append(call(0x40F4, YOROI))
+    early = frozenset({YOROI, 358, 460, 3713})
+    header = [call(0x404B, GREAT_V_ITEM), call(SET_STARTING_FORMATION, FORMATION), call(0x404B, 968)]
+    recruits_new = [call(0x403E, unit, 1, slot) for unit, slot in zip(UNITS[:11], ROSTER_SLOTS[:11], strict=True)
+                    if unit not in early] + [call(0x403E, 1, 1), call(0x403E, 3, 1)]
+    recruits_old = [call(0x403E, unit, 1, slot) for unit, slot in zip(UNITS[:11], ROSTER_SLOTS[:11], strict=True)]
+    assigns = [call(0x4073, unit, slot) for unit, slot in zip(UNITS[:11] + (1, 3, 30, 10, 2381), ROSTER_SLOTS, strict=True)]
+    setup = header + recruits_new + assigns + [call(0x40F4, YOROI)]
+    legacy = header + recruits_old + assigns + [call(0x40F4, YOROI)]
     start = scene.index(setup[0]) if setup[0] in scene else end
-    if scene[start:end] == setup[:-1] + [call(0x40F4, UNITS[0])]:
+    if scene[start:end] == legacy[:-1] + [call(0x40F4, UNITS[0])]:
         scene[end-1] = setup[-1]
-    if start != end and scene[start:end] not in (setup, [n for n in setup if n['op'] != 0x4073]):
+    if start != end and scene[start:end] not in (
+        setup, [n for n in setup if n['op'] != 0x4073],
+        legacy, [n for n in legacy if n['op'] != 0x4073],
+    ):
         raise ValueError("Unexpected team selection commands")
     scene[start:end] = setup
 
