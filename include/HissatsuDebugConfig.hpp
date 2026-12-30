@@ -2,8 +2,8 @@
 
 #include <nitro.h>
 
-// Comment out this single line for release builds (disables key combo and all debug hooks).
-#define ENABLE_HISSATSU_DEBUG 1
+// Uncomment for local move testing.
+// #define ENABLE_HISSATSU_DEBUG 1
 
 // Key combo held on Title Screen / Main Menu to open the Hissatsu Debug Menu.
 #define HISSATSU_DEBUG_COMBO (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_SELECT)

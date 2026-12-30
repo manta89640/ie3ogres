@@ -4,18 +4,18 @@ A lightweight in-game debug menu for testing any hissatsu animation (including v
 grades, shoot-block/chain/catch outcomes, arbitrary player sets, uniforms, and stadiums) directly
 from the Title Screen / Main Menu without needing a save file or match setup.
 
-## Enabling / Disabling for Release
+## Local test builds
 
-Open [`include/HissatsuDebugConfig.hpp`](../../include/HissatsuDebugConfig.hpp) and comment out the
-first `#define`:
+The playable ROM excludes the viewer by default. To record moves locally, uncomment
+the following line in [`include/HissatsuDebugConfig.hpp`](../../include/HissatsuDebugConfig.hpp)
+and run `make`.
 
 ```cpp
-// Comment out this single line for release builds (disables key combo and all debug hooks).
-#define ENABLE_HISSATSU_DEBUG 1
+// #define ENABLE_HISSATSU_DEBUG 1
 ```
 
-When commented out, `src/HissatsuDebug.cpp` compiles empty and all hooks in `CScreenManager.cpp`,
-`CMainPlayScreenInit.cpp`, and `CMainPlayScreenEvent3D.cpp` compile out.
+After recording, comment the line out again and rebuild. This removes the viewer,
+the title shortcut and the match hooks from the ROM.
 
 ## Accessing the Menu
 
