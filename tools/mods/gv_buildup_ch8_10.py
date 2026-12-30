@@ -289,7 +289,7 @@ def ch8_10_buildup_eve_specs():
         # 32090100: Orpheus 0-8 Little Gigant shock; Roniejo's mysterious phone call.
         32090100: dict(
             unit_map=_cast(
-                (1, 3, 10, 30, 2404, 3004, 3005),
+                (1, 3, 5, 10, 30, 2404, 3004, 3005),
                 {31: YUGE},
             ),
             hide_units=HIDE_DEFAULT,

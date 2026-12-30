@@ -136,7 +136,15 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
         while i < len(nodes):
             node = nodes[i]
             if 'block' in node:
+                was_nonempty = bool(node['block'])
                 walk_nodes(node['block'])
+                if was_nonempty and not node['block'] and i > 0:
+                    prev_op = nodes[i - 1].get('op')
+                    next_op = nodes[i + 1].get('op') if i + 1 < len(nodes) else None
+                    if prev_op in (0x6009, 0x6013, 0x6014) or (prev_op == 0x6008 and next_op != 0x600C):
+                        del nodes[i - 1:i + 1]
+                        i -= 1
+                        continue
                 i += 1
                 continue
             if stop_at_marker is not None and node == stop_at_marker:
@@ -185,6 +193,16 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                     uid = args[1].get('int')
                     if uid in unit_map:
                         args[1] = {'int': unit_map[uid]}
+                elif op == 0x301B and len(args) >= 5:
+                    uid = args[1].get('int')
+                    if uid in unit_map:
+                        new_u = unit_map[uid]
+                        args[1] = {'int': new_u}
+                        kit = UNIT_KITS.get(new_u)
+                        if kit is not None:
+                            args[2] = {'int': 0}
+                            if len(args) >= 6:
+                                args[5] = {'int': kit}
                 elif op == 0x301A and len(args) >= 4:
                     uid = args[1].get('int')
                     if uid in unit_map:

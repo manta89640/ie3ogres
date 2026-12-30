@@ -127,7 +127,15 @@ def rewrite_zodiac_event(script, messages, *, unit_map=None, lines=None, speaker
         while i < len(nodes):
             node = nodes[i]
             if 'block' in node:
+                was_nonempty = bool(node['block'])
                 walk(node['block'])
+                if was_nonempty and not node['block'] and i > 0:
+                    prev_op = nodes[i - 1].get('op')
+                    next_op = nodes[i + 1].get('op') if i + 1 < len(nodes) else None
+                    if prev_op in (0x6009, 0x6013, 0x6014) or (prev_op == 0x6008 and next_op != 0x600C):
+                        del nodes[i - 1:i + 1]
+                        i -= 1
+                        continue
                 i += 1
                 continue
             if _is_voice_clip(node):

@@ -5,7 +5,10 @@ import gv_campaign as campaign
 import zodiacs_subplot
 from great_valley import UNITS, WEAR, YOROI
 from great_valley_story import call, expr, functions, ssd, text
-from gv_script import GV_HT_MARKER, GV_RECRUITS, GV_UNITS, UNIT_KITS, rewrite_script
+from gv_script import (
+    ACTOR_INSTANCES, GV_HT_MARKER, GV_RECRUITS, GV_UNITS, UNIT_KITS,
+    find_actor_helpers, rewrite_script,
+)
 from test_great_valley_recruits import archive
 
 FORBIDDEN_NAMES = (
@@ -57,6 +60,18 @@ def test_campaign():
 
             ch1_3_active = (code < 32040000 and code not in TRIAL_AND_SIDELINE) or code in (34010003, 34010006, 34010007)
 
+            tree = text.tree_from_insts(ins)
+            actor_helpers = find_actor_helpers(tree)
+
+            # Assert zero emptied while loops (allowing stock `while 1 {}` traps).
+            def check_no_empty_while(nodes):
+                for j, n in enumerate(nodes):
+                    if 'block' in n:
+                        if not n['block'] and j > 0 and nodes[j - 1].get('op') == 0x6009 and nodes[j - 1]['args'] != [{'int': 1}]:
+                            raise AssertionError((code, 'empty while loop', nodes[j - 1]))
+                        check_no_empty_while(n['block'])
+            check_no_empty_while(tree)
+
             # Check no muted voice clips, no leftover vanilla IJ actors, and valid kits before stop marker.
             for inst in ins:
                 if stop_inst is not None and inst == stop_inst:
@@ -64,7 +79,7 @@ def test_campaign():
                 if inst.op == 0x3017:
                     assert not any(isinstance(a[1], str) and a[1].startswith('V') and a[1].endswith('.SAD')
                                    for a in inst.args), (code, inst)
-                if inst.op == 0x301A and len(inst.args) >= 4 and inst.args[1][0] == 1:
+                if inst.op in (0x301A, 0x301B) and len(inst.args) >= 4 and inst.args[1][0] == 1:
                     u = inst.args[1][1]
                     assert u not in VANILLA_IJ_IDS, (code, 'leftover IJ portrait', u, inst)
                     if ch1_3_active:
@@ -72,8 +87,11 @@ def test_campaign():
                     kit = UNIT_KITS.get(u)
                     if kit is not None:
                         assert inst.args[2] == (1, 0), (code, u, inst)
-                        assert len(inst.args) >= 5 and inst.args[4] == (1, kit), (code, u, inst)
-                if inst.op in (0x3058, 0x3059) and len(inst.args) >= 2 and inst.args[0][0] == 1 and inst.args[1][1] >= 1:
+                        if inst.op == 0x301A:
+                            assert len(inst.args) >= 5 and inst.args[4] == (1, kit), (code, u, inst)
+                        elif len(inst.args) >= 6:
+                            assert inst.args[5] == (1, kit), (code, u, inst)
+                if (inst.op in (0x3058, 0x3059) or inst.op in actor_helpers) and len(inst.args) >= 2 and inst.args[0][0] == 1 and inst.args[1][0] == 1 and inst.args[1][1] in ACTOR_INSTANCES:
                     u = inst.args[0][1]
                     assert u not in VANILLA_IJ_IDS, (code, 'leftover IJ actor', u, inst)
                     if ch1_3_active:
