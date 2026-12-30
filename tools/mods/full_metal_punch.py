@@ -245,13 +245,31 @@ def dive(size):
     return j
 
 
+CUFF_PATH = kit.pose_track(
+    [
+        (0, [-9, 3, 12]),
+        (45, [-9, 3, 12]),
+        (54, [-15, 4, -2]),
+        (61, [-2, 5, -16]),
+        (70, [12, 6, -8]),
+        (86, [12, 6.5, -11.6]),
+        (99, [12, 6.5, -11.6]),
+        (101, [11, 13, 0]),
+        (102, [0, 14, 10]),
+        (103, [-6, 10, 15]),
+        (104, [-7, 4.5, 19.4]),
+        (121, [-7, 4.5, 19.4]),
+        (145, [-6, 2.5, 15]),
+    ],
+    keeper.FRAMES,
+)
+
+
 def mount(f):
     fist = keeper.right_fist_at(f)
     t = f if f < 202 else f - 96
-    extend = ramp(t, 31, 44) * (1 - ramp(t, 145, 162))
-    thrust, coil = drive_at(t), wind_at(t)
-    press = pulse(t, 107, 3, 3)
-    reach = [-6 + 2 * thrust + 18 * coil, 2.5 + 2 * thrust + 4 * coil, 8.4 - 20 * coil + 8 * thrust - 3 * press]
+    extend = ramp(t, 29, 40) * (1 - ramp(t, 149, 175))
+    reach = add3(CUFF_PATH[t], [0, 0, -3 * pulse(t, 107, 3, 3)])
     return add3(fist, scale3(reach, extend))
 
 
@@ -264,10 +282,17 @@ def machine():
         t = f if f < 202 else f - 96
         thrust = drive_at(t)
         lock = ramp(t, 44, 63)
-        twist = 38 * (1 - lock) + -10 * wind_at(t) - 9 * thrust
+        swing = pulse(t, 61, 12, 13)
+        twist = 38 * (1 - lock) - 10 * wind_at(t) - 9 * thrust
         joints[1]["r"][f] = mul3(
             kit.yaw(twist),
-            euler([59 + 7 * lock - 8 * thrust + 16 * wind_at(t), -30 + 15 * thrust + 48 * wind_at(t), 0]),
+            euler(
+                [
+                    59 + 7 * lock - 8 * thrust + 16 * wind_at(t) - 71 * swing,
+                    -30 + 15 * thrust + 48 * wind_at(t) + 40 * pulse(t, 69, 10, 13),
+                    0,
+                ]
+            ),
         )
         for i, spread in enumerate((-31, -1.3, -0.15, 1, 2)):
             base = 2 * i + 2
@@ -472,16 +497,18 @@ class FullMetalPunch(Move):
                     aim = add3(pivot, [0, 5 - 6 * u, 1])
                 elif i == 1:
                     u = kit.ease_out(span(f, 28, 52))
-                    eye = add3(pivot, [27 + 36 * u, 4 - 9 * u, 58 + 23 * u])
+                    orbit = 0.44 - 1.24 * ramp(f, 41, 61)
+                    radius = 68 + 29 * u
+                    eye = add3(pivot, [radius * sin(orbit), 4 - 9 * u, radius * cos(orbit)])
                     aim = kit.lerp3(pivot, add3(palm, [0, 13, 1]), 0.22 + 0.34 * u)
                 elif i == 2:
                     u = span(f, 60, 78)
-                    eye = add3(palm, [-57 + 28 * u, -15 + 9 * u, 46 + 22 * u])
+                    eye = add3(pivot, [83 - 42 * u, -7 + 6 * u, 17 + 62 * u])
                     aim = kit.lerp3(pivot, knuckles(hand, f), 0.54)
                 elif i == 3:
                     u = ramp(f, 78, 101)
                     strike = ramp(f, 100, 104)
-                    eye = add3(pivot, [67 + 21 * u - 27 * strike, 2 - 9 * u, 79 - 32 * u - 5 * strike])
+                    eye = add3(pivot, [50 - 26 * u + 37 * strike, 2 - 9 * u, 94 - 15 * u - 37 * strike])
                     target = kit.lerp3(pivot, knuckles(hand, f), 0.31 + 0.52 * strike)
                     aim = add3(target, [0, 0, 9 * ramp(f, 90, 100) * (1 - strike)])
                 elif i == 4:

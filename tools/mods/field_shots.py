@@ -1430,6 +1430,7 @@ def gigant_wall_growth():
 
 class Trident(PressureShot):
     side = "R"
+    plant = (3.2, 1.78, 4.1)
     contact_points = ((0, -1.3, 3.26), (0, -1.42, 3.32), (0, -1.28, 2.42))
     size = 3.6
     hit, release, hide, rush = 95, 107, 117, 145
@@ -1516,8 +1517,8 @@ class Trident(PressureShot):
             load = pulse(f, 19, 17, 10)
             stretch = pulse(f, 34, 14, 19)
             stamp = pulse(f, 65, 9, 15)
-            step = ramp(f, 47, 63)
-            lean = pulse(f, 55, 10, 8)
+            step = ramp(f, 52, 63)
+            lean = pulse(f, 51, 9, 10)
             wind = pulse(f, 84, 19, 10)
             draw = pulse(f, 12, 14, 12)
             surge = pulse(f, 30, 10, 11)
@@ -1526,9 +1527,10 @@ class Trident(PressureShot):
             follow = ramp(f, 107, 117)
             push = ramp(f, 95, 107)
             length = (height - 3.66) / 8.82
-            x = -1.6 * lean + step * origin[0] - 0.72 * draw + 0.45 * surge
-            y = height - 1.4 - length * (2.7 * load + 3.1 * stamp - 1.15 * stretch + 1.7 * wind)
-            z = step * origin[2] - length * (1.6 * load + 2.4 * wind + 1.4 * lean)
+            transfer = ramp(f, 54, 66)
+            x = -1.35 * lean + 1.15 * transfer - 0.72 * draw + 0.45 * surge
+            y = height - 1.4 - length * (2.7 * load + 3.1 * stamp - 1.15 * stretch + 1.7 * wind + 0.65 * lean)
+            z = 2.25 * transfer - length * (1.6 * load + 1.8 * wind)
             center = lerp3([x, y, z], origin, turn)
             center = add3(center, scale3(self.scoop(f), 1 / self.size))
             center = add3(
@@ -1590,14 +1592,16 @@ class Trident(PressureShot):
                 shoulder[f] = mul3(shoulder[f], euler([23 * brace, reach, sweep]))
                 curl = 26 * pulse(f, 21, 12, 8) + 33 * pulse(f, 83, 10, 10) + 37 * follow
                 elbow[f] = mul3(elbow[f], euler([0, -sign * curl, sign * 13 * lean]))
-                footstep = step if sign == 1 else 0
-                lift = pulse(f, 57, 9, 6) if sign == 1 else 0
-                ankle = [
-                    sign * (2.85 + footstep * 0.35 + 0.5 * lift),
-                    1.78 + 4.9 * length * lift + (1.7 * pulse(f, 70, 3, 3) if side == "R" else 0),
-                    sign * 1.25 + footstep * origin[2] + 1.6 * lift,
-                ]
-                kit.place_foot(j, side, f, ankle, 1, euler([14 * lift, sign * 16, 0]))
+                if side == "L":
+                    lift = pulse(f, 56, 8, 7)
+                    ankle = lerp3([2.85, 1.78, 1.25], self.plant, step)
+                    ankle[1] += 3.05 * length * lift
+                    pitch = 13 * pulse(f, 54, 6, 5) - 8 * pulse(f, 60, 4, 3)
+                    foot = euler([pitch, 16 - 9 * step, 0])
+                else:
+                    ankle = [-2.85, 1.78 + 1.7 * pulse(f, 70, 3, 3), -1.25]
+                    foot = euler([0, -16, 0])
+                kit.place_foot(j, side, f, ankle, 1, foot)
             if f >= 64:
                 before = [j[name]["r"][f] for name in ("leg1R", "leg2R", "leg3R")]
                 kick(f)
@@ -1650,7 +1654,7 @@ class Trident(PressureShot):
             u = span(f, 48, 71)
             return pressure_camera(
                 f,
-                [-12 - 21 * u, 8 + 17 * u, 110 - 23 * u],
+                [45 + 15 * u, 9 + 15 * u, 98 - 20 * u],
                 [2, 18 - 7 * ramp(f, 56, 63) + 7 * ramp(f, 63, 71), 13],
                 (63, 4.3),
             )
@@ -1707,10 +1711,16 @@ class Trident(PressureShot):
             spout.show(f, rise, billboard(rise, eye), [9 + 19 * thrown, 7 + 13 * thrown, 1], 30 * liquid)
             froth.show(f, rise, billboard(rise, eye, f * 2.5), 7 + 29 * thrown, 29 * liquid)
             stomp = span(f, 63, 80)
-            pos = [11, 2, 14]
+            pos = [self.size * self.plant[0], 2, self.size * self.plant[2]]
             face = billboard(pos, eye)
             droplets.show(f, pos, face, 7 + 62 * ease_out(stomp), 30 * pulse(f, 65, 2, 15))
-            crown.show(f, [12, 1 + 7 * stomp, 14], face, [7 + 38 * stomp, 3 + 11 * stomp, 1], 26 * pulse(f, 66, 3, 8))
+            crown.show(
+                f,
+                add3(pos, [0, 7 * stomp - 1, 0]),
+                face,
+                [7 + 38 * stomp, 3 + 11 * stomp, 1],
+                26 * pulse(f, 66, 3, 8),
+            )
             ring.show(f, pos, euler([90, 0, 0]), 4 + 70 * ease_out(stomp), 29 * pulse(f, 65, 2, 13))
             pool = ease_out(span(f, 1, 26))
             clear = ramp(f, 78, 98)

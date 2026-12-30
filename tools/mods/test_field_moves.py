@@ -130,6 +130,15 @@ def test_shots():
                 scales = player["root"]["s"]
                 assert scales[22][0] < 1.15 and scales[45][0] > 3.59
                 assert max(dist(m.camera(f)[0], m.camera(22)[0]) for f in range(22, 48)) < 24
+                lead = ["leg3L", "leg2L", "leg1L", "waist"]
+                step = [kit.world_point(player, lead, f) for f in range(48, 64)]
+                assert step[-1][2] > step[0][2] + 2.5
+                assert all(b[2] >= a[2] - 0.01 for a, b in pairwise(step))
+                assert 1.5 < max(p[1] for p in step) - step[0][1] < 3.2
+                for f in range(48, 68):
+                    assert dist(kit.world_point(player, chain[:-1], f), [-2.85, 1.78, -1.25]) < 0.01, (size, f)
+                for f in range(63, m.hit + 1):
+                    assert dist(kit.world_point(player, lead, f), m.plant) < 0.01, (size, f)
                 for f in range(63, 75):
                     for sole in (point, [0, -1.7, 2]):
                         assert kit.world_point(player, chain, f, sole)[1] >= -0.01, (m.slot, size, f, sole)
@@ -215,6 +224,8 @@ def test_flight():
 
 def test_gauntlet():
     keeper._compute_ref_hand_tracks(dive(0))
+    hand = joints(DATA / "effect3d/eff/eff10965001.pac/03.nsbca")
+    cuff = hand[1]
     for size in range(3):
         folder = DATA / f"model/char/pcm/pcm1096500{size}.pac"
         player = {n["name"]: j for n, j in zip(rig(size), joints(folder / "02.nsbca"), strict=True)}
@@ -237,13 +248,16 @@ def test_gauntlet():
         for f in range(40, 150):
             fist = kit.world_point(player, ["arm3R", "arm2R", "arm1R", "chest", "waist", "root"], f, [-1.2, 0, 0])
             assert dist(fist, keeper.right_fist_at(f)) < 2, (size, f, fist)
-    folder = DATA / "effect3d/eff/eff10965001.pac"
-    hand = joints(folder / "03.nsbca")
+        for f in (*range(31, 166), *range(202, 220)):
+            head = kit.world_point(player, ["head", "chest", "waist", "root"], f, [0, 3, 0])
+            chest = kit.world_point(player, ["chest", "waist", "root"], f)
+            gap = segment_gap(cuff["t"][f], knuckles(cuff, f), head, chest)
+            assert gap > 6 + 12 * cuff["s"][f][0], (size, f, gap)
     ball = joints(DATA / "model/pac/bal_pac/bal10965001.pac/02.nsbca")[2]["t"]
     for f in range(40, 149):
         assert dist(hand[1]["t"][f], mount(f)) < 0.001
     assert min(key[0] for key in hand[1]["s"][44:88]) > 0.8
-    assert hand[1]["t"][86][2] < hand[1]["t"][60][2] - 15
+    assert cuff["t"][86][2] < cuff["t"][47][2] - 30
     assert knuckles(hand[1], 104)[2] > knuckles(hand[1], 99)[2] + 35
     for f in range(40, 150):
         for tip in (5, 7, 9, 11):
