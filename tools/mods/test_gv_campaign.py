@@ -231,7 +231,7 @@ def test_campaign():
                     if u in UNIT_KITS:
                         assert u in triggers, (code, f'tail NPC {u} missing fn=4116 trigger in {fcode}')
 
-    # Verify playable Yoroi & Great Valley party from Chapter 1 start.
+    # Verify playable Yoroi & Great Valley party from Chapter 1 start and zero leftover IJ kind=0/40f4 ops across Ch 1-10.
     for code in gv_fields.PARTY_EVENTS:
         assert gv_fields.patch_playable_party(eve[code], code) == eve[code], f'party {code} not idempotent'
     ins_10100 = ssd.parse(eve[32010100], False)
@@ -242,6 +242,19 @@ def test_campaign():
     ins_10200 = ssd.parse(eve[32010200], False)
     recruits_10200 = [x.args[0][1] for x in ins_10200 if x.op == 0x403E]
     assert recruits_10200 == [358, 460, 3713], recruits_10200
+
+    for code in sorted(eve):
+        if not (32010000 <= code < 32110000):
+            continue
+        tree = text.tree_from_insts(ssd.parse(eve[code], False))
+        for _, fn, b in functions(tree):
+            if 0x2000 <= fn <= 0x2033:
+                continue
+            for inst in text.insts_from_tree([tree[b]]):
+                if inst.op == 0x40F4 and inst.args and inst.args[0][0] == 1:
+                    assert inst.args[0][1] not in FIELD_IJ_IDS, (code, hex(fn), 'leftover IJ 40f4', inst)
+                if 0x3058 <= inst.op <= 0x306F and inst.op != 0x3065 and len(inst.args) >= 2 and inst.args[1] == (1, 0) and inst.args[0][0] == 1:
+                    assert inst.args[0][1] not in FIELD_IJ_IDS, (code, hex(fn), 'leftover IJ kind=0 op', inst)
 
     print(f'Great Valley campaign verified: {len(eve_specs)} events, {len(mch_specs)} matches, {total_rewritten_lines} rewritten lines')
 

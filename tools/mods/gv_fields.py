@@ -3,7 +3,7 @@ import tempfile
 from pathlib import Path
 
 from great_valley import TEAM, WEAR, YOROI
-from great_valley_story import encode, functions, set_starting_lineup, ssd, story, text
+from great_valley_story import encode, expr, functions, set_starting_lineup, ssd, story, text
 from gv_script import (
     BIANCA, DREAM, GEMINI, KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX,
     SANZOU, SHITOU, SUMA, TAJIN, TRICK, UNIT_KITS, VISUAL_ACTOR_OPS,
@@ -226,6 +226,186 @@ FIELD_CHAT_SPECS = {
     32068200: dict(
         unit_map={3001: NANRIKU},
         lines={0: '試合、頑張ってきてください！|みんなならきっと勝てますよ！'},
+    ),
+    # Map blocker events (320X9xxx & 32108200)
+    32019000: dict(
+        unit_map={1: YOROI},
+        lines={0: '商店街はこっちじゃねえな。|道を戻ろう。'},
+    ),
+    32019100: dict(
+        unit_map={1: YOROI},
+        lines={0: '今は学校から出られねえな。|響木さんが来るまで|他の連中と話しておくか。'},
+    ),
+    32019110: dict(
+        unit_map={1: YOROI},
+        lines={0: '……閉まってるな。|仕方ねえ、別の場所を回るか。'},
+    ),
+    32019200: dict(
+        lines={0: 'よろいくん、私たちは|雷門グラウンドで特訓しましょう。'},
+    ),
+    32029000: dict(
+        unit_map={1: YOROI},
+        lines={0: '今は合宿所から出られねえな。|……久遠監督は何を考えてるんだ。'},
+    ),
+    32059120: dict(
+        unit_map={3: TAJIN},
+        lines={
+            0: 'あれっ、よろいさん？|橋の向こうは外ですよ～！|早く決めてくださいね～！',
+            1: 'そうだぜ、よろい！|ひとりだけ逃げようなんて|なしだぞ！！',
+        },
+    ),
+    32059200: dict(
+        unit_map={3: TAJIN},
+        lines={
+            0: 'よろいくん、どこへ行くの？',
+            1: 'よろいさん、どこへ行くんですか？',
+            2: 'よろいくん、どこへ行くの？',
+            3: 'よろい、どこ行くんだよ？',
+        },
+    ),
+    32059300: dict(
+        unit_map={1: YOROI},
+        lines={
+            0: 'まだパーティの途中だな。|正装に着替えて来いと言われたが…|アキに聞けばわかるか。',
+            2: 'エドガーと勝負か…。|フィディオやテレスとも違う、|どんな蹴球をしてくるのか見ものだ。',
+        },
+    ),
+    32069000: dict(
+        unit_map={1: YOROI, 30: BIANCA},
+        lines={
+            0: 'チームＫは目の前だ。|フィディオたちの分まで|俺たちが止めに行くぞ。',
+            1: 'ええ、影山の企みはここで断つわ。|退くわけにはいかないわね！',
+        },
+    ),
+    32079000: dict(
+        unit_map={1: YOROI},
+        lines={0: '冬花は面会謝絶なんだよな…。|気にかかるが、今は|久遠監督に任せるしかねえ。'},
+    ),
+    32099100: dict(
+        unit_map={1: YOROI},
+        lines={0: 'まずいな…ガルシルドの手下に|囲まれるところだった。|さっきのやつの後を追うか。'},
+    ),
+    32108200: dict(
+        unit_map={1: YOROI},
+        lines={3: '天高き塔……か。|……なるほどな。'},
+    ),
+    # Reachable town NPC & sideline chats across Chapters 1-10
+    32018210: dict(
+        lines={0: 'レオくーん、がんばるズラ～。|みんなで応援してるズラよ～！'},
+    ),
+    32018220: dict(
+        lines={0: 'うおおお！|ビアンカさんもレオも|がんばるのだあぁぁ！！！'},
+    ),
+    32018240: dict(
+        lines={0: 'おいおい、なんで|ビアンカのチームに|あの荒くれ者がいるんだよ…。'},
+    ),
+    32018250: dict(
+        lines={0: 'あっ、お久しぶりです！|どうです、かりゅうは？|代表になれそうですか？'},
+    ),
+    32018260: dict(
+        lines={0: '地元の仲間がめいじくんの応援に|来ているそうなんです！|また色々お話したいなあ。'},
+    ),
+    32018270: dict(
+        lines={3: '「よろい、絶対に日本代表に|なってね！|あたしも応援しているから。」'},
+    ),
+    32028100: dict(
+        lines={0: 'やっぱりグレイトヴァリーの|サッカーは最高だね！'},
+    ),
+    32028500: dict(
+        lines={
+            0: 'おっ、よろい！|グレイトヴァリーの調子はどうだ？|この部室も立派になったよなあ。',
+            1: 'そういえばさっき、|音無さんと部員が２人で|部室に入って行ったぜ。',
+        },
+    ),
+    32038100: dict(
+        lines={0: 'なんりくがこんなに大勢|お友だちを連れてくるなんて…。'},
+    ),
+    32038300: dict(
+        lines={0: 'おう、よろい！　カツ丼うまかったぜ。|虎ノ屋のボウズとおかみさんにも|よろしく伝えといてくれ。'},
+    ),
+    32048000: dict(
+        lines={
+            0: 'ゆげさん！　決勝戦サイコーでした。|やっぱりゆげさんは|オレのヒーローっす！',
+            1: 'ゆげさんなら世界一になれます！|そして、てっぺんからの景色を|聞かせてくださいよ。',
+        },
+    ),
+    32048030: dict(
+        lines={
+            0: 'なんりくが楽しそうに|サッカーをするのを見ていたら|わたしも元気が出てきました。',
+            1: 'おかげで今はすっかり|体調も良くなったんですよ。|みなさん、なんりくをお願いしますね。',
+        },
+    ),
+    32048040: dict(
+        lines={0: 'なんりく…そのさ、|今までひどいこと言ってごめんな。|世界大会がんばってこいよ！'},
+    ),
+    32048050: dict(
+        lines={0: 'なんりく！　オレたちもがんばるよ。|帰ってきたらまた一緒に|サッカーしような。'},
+    ),
+    32048080: dict(
+        lines={0: 'フレー！　フレー！|グレイトヴァリー！|お土産たくさん買ってきてね！'},
+    ),
+    32048130: dict(
+        lines={0: 'めいじに会いたくて修行の途中で|山を降りてきてしまいました…。|みなさん、めいじをお願いいたします。'},
+    ),
+    32058013: dict(
+        lines={0: 'ねえねえ、よろいさん！|グレイトヴァリーも|写真を作りましょうよ！'},
+    ),
+    32058100: dict(
+        lines={1: 'きっとあなたのおかげでしょうね。|無名のグレイトヴァリーが|アジア予選で優勝できたのも。'},
+    ),
+    32058110: dict(
+        lines={0: 'こら、めいじくん！|そんなにたくさん取っても|食べきれないでしょう？'},
+    ),
+    32058350: dict(
+        lines={0: 'よろいくん！|いよいよ本戦開始だね。|準備はできてる？'},
+    ),
+    32068300: dict(
+        lines={0: 'さっきねっ、グレイトヴァリーの|選手を見たよ！|すごくかっこよかったなぁ。'},
+    ),
+    32068400: dict(
+        lines={0: 'グレイトヴァリー！|イギリスに勝ったそうだが|オレたちはそうはいかないぜ。'},
+    ),
+    32068420: dict(
+        lines={0: 'グレイトヴァリー…。|アジアも最近力をつけてきたというが|お手並み拝見といこうか！'},
+    ),
+    32078100: dict(
+        lines={0: 'よろいくん…もう少し休んだら|宿舎に帰るから心配しないで|先に帰っててね。'},
+    ),
+    32078400: dict(
+        lines={0: 'よろい…わかってるだろう？|オレの全力はまだまだ|あんなものじゃない。'},
+    ),
+    32078460: dict(
+        lines={0: '一之瀬と土門は本来ならば|日本代表の一員として|共に戦ったかもしれん。'},
+    ),
+    32088010: dict(
+        lines={1: 'グレイトヴァリー…。|あの人ならこの試合、|絶対に出たいはずなのに…！'},
+    ),
+    32098100: dict(
+        lines={0: 'よろい。この証拠のつづきは|ロココとやらが|持っていそうなんだろ？'},
+    ),
+    32098200: dict(
+        lines={0: 'ちょっと、よろいくん！|その書類を早く鬼瓦さんに|渡さなければならないんでしょう！？'},
+    ),
+    32098520: dict(
+        lines={0: 'キミたちがグレイトヴァリーか！|話は聞いているよ！|本当に色々とありがとう…！'},
+    ),
+    32098570: dict(
+        lines={0: 'よろいくん！|さっきの証拠は鬼瓦さんに任せて|試合に集中してね…！'},
+    ),
+    32098590: dict(
+        lines={0: 'よろい。相手に何があろうと|決して手を抜こうなどと考えるなよ。'},
+    ),
+    32108400: dict(
+        lines={
+            0: 'よろいくん！　決勝戦だね！|本当に色んなことがあったけど…|でもあっという間にも感じる。',
+            1: 'グレイトヴァリーのみんなとの出会い。|世界の最強チームとの戦い…。',
+        },
+    ),
+    32108410: dict(
+        lines={1: 'でも、そんな私を大介さんは|グレイトヴァリーへ帰した。|最強の日本代表と戦うために。'},
+    ),
+    32108550: dict(
+        lines={0: 'ひさしぶりだな、よろい。|オレもマークたちと一緒に|ガルシルドの悪事を探っていたんだ。'},
     ),
 }
 
@@ -471,6 +651,64 @@ def patch_playable_party(script, code):
 
                 _walk_all(tree[b]['block'], fix_11800)
 
+    elif code == 32011850:
+        for _, fn, b in functions(tree):
+            if fn in (0x2035, 0x2036):
+
+                def fix_11850(node):
+                    op, args = node.get('op'), node.get('args', [])
+                    if op == 0x40F4 and args:
+                        if args[0] == {'int': 1}:
+                            args[0] = {'int': YOROI}
+                        elif args[0] == {'int': 30}:
+                            args[0] = {'int': BIANCA}
+                    elif op == 0x40CF and args:
+                        if args[0] == {'int': 1}:
+                            args[0] = {'int': YOROI}
+                        elif args[0] == {'int': 30}:
+                            args[0] = {'int': BIANCA}
+                    elif op == 0x2034 and len(args) == 4:
+                        vals = [a.get('int') for a in args]
+                        if vals == [1, 3, 11, 2338]:
+                            node['args'] = [{'int': u} for u in (YOROI, TAJIN, TRICK, LEO)]
+                        elif vals == [30, 2, 10, 2381]:
+                            node['args'] = [{'int': u} for u in (BIANCA, NARITA, SHITOU, KARYU)]
+                        elif vals == [1, 3, 30, 10]:
+                            node['args'] = [{'int': u} for u in (YOROI, TAJIN, BIANCA, TRICK)]
+
+                _walk_all(tree[b]['block'], fix_11850)
+
+    elif code == 32061850:
+        for _, fn, b in functions(tree):
+            if fn != 0x1017:
+                continue
+
+            def fix_61850(node):
+                op, args = node.get('op'), node.get('args', [])
+                if op in (0x40CF, 0x40F4) and args and args[0] == {'int': 1}:
+                    args[0] = {'int': YOROI}
+
+            _walk_all(tree[b]['block'], fix_61850)
+
+    elif code == 32069000:
+        for _, fn, b in functions(tree):
+            if fn != 0x1023:
+                continue
+            _walk_all(tree[b]['block'], lambda n: _remap_party_actor(n, {1: YOROI, 30: BIANCA}, kits=()))
+
+    elif code in LEADER_KIND0_EVENTS:
+        leader_expr = expr(0x4045, 0)
+        for _, fn, b in functions(tree):
+            if 0x2000 <= fn <= 0x2033:
+                continue
+
+            def fix_leader_kind0(node):
+                op, args = node.get('op'), node.get('args', [])
+                if op in VISUAL_ACTOR_OPS and len(args) >= 2 and args[0] == {'int': 1} and args[1] == {'int': 0}:
+                    args[0] = leader_expr
+
+            _walk_all(tree[b]['block'], fix_leader_kind0)
+
     elif code in (32061550, 32061730):
         split_map = {1: YOROI, 30: BIANCA, 31: SANZOU, 3005: SHITOU}
         fallback_map = {2: NARITA, 3004: ROBOTEX}
@@ -502,9 +740,15 @@ def patch_playable_party(script, code):
     return encode(tree)
 
 
+LEADER_KIND0_EVENTS = (
+    32030500, 32040800, 32041000, 32050800, 32058100,
+    32059100, 32059110, 32059120, 32070600,
+)
+
 PARTY_EVENTS = (
     32010100, 32010150, 32010200, 32010300, 32010400,
-    32011000, 32011700, 32011800, 32061550, 32061730,
+    32011000, 32011700, 32011800, 32011850, 32061550,
+    32061730, 32061850, 32069000, *LEADER_KIND0_EVENTS,
 )
 
 
