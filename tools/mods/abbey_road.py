@@ -1203,7 +1203,7 @@ def add_hissatsu():
         "partner2Param": 23,
         "partner2Value": 1,
         "flags": 0,
-        "growthType": 102,
+        "growthType": 202,
         "actCode": ACT,
         "actCodeAlt": 0,
     })

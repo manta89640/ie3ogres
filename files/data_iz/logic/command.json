@@ -13998,7 +13998,7 @@
       "partner2Value": 0,
       "catchType": 1,
       "flags": 0,
-      "growthType": 1,
+      "growthType": 201,
       "reserved15": [
         0,
         0,
@@ -14525,7 +14525,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 101,
+      "growthType": 201,
       "reserved15": [
         0,
         0,
@@ -14680,7 +14680,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 1,
-      "growthType": 1,
+      "growthType": 101,
       "reserved15": [
         0,
         0,
@@ -14835,7 +14835,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 1,
-      "growthType": 2,
+      "growthType": 102,
       "reserved15": [
         0,
         0,
@@ -14990,7 +14990,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 2,
-      "growthType": 202,
+      "growthType": 102,
       "reserved15": [
         0,
         0,
@@ -15052,7 +15052,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 2,
-      "growthType": 103,
+      "growthType": 203,
       "reserved15": [
         0,
         0,
@@ -15145,7 +15145,7 @@
       "partner2Value": 1,
       "catchType": 0,
       "flags": 0,
-      "growthType": 102,
+      "growthType": 202,
       "reserved15": [
         0,
         0,
@@ -15269,7 +15269,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 1,
+      "growthType": 201,
       "reserved15": [
         0,
         0,
@@ -15331,7 +15331,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 203,
+      "growthType": 103,
       "reserved15": [
         0,
         0,
@@ -15424,7 +15424,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 4,
-      "growthType": 2,
+      "growthType": 202,
       "reserved15": [
         0,
         0,
@@ -15579,7 +15579,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 102,
+      "growthType": 202,
       "reserved15": [
         0,
         0,
@@ -15610,7 +15610,7 @@
       "partner2Value": 0,
       "catchType": 0,
       "flags": 0,
-      "growthType": 101,
+      "growthType": 201,
       "reserved15": [
         0,
         0,

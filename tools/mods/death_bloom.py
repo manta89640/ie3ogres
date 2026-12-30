@@ -2199,7 +2199,7 @@ def add_hissatsu():
     entry = dict(commands[233])
     entry.update({"id": SLOT, "name": NAME, "description": DESCRIPTION, "category": 7, "element": 2, "tpCost": 61,
                   "power": 113, "conditionIdx": 0, "partnerCount": 0, "partner1Param": 0, "partner1Value": 0,
-                  "partner2Param": 0, "partner2Value": 0, "flags": 1, "growthType": 2, "actCode": ACT, "actCodeAlt": 0})
+                  "partner2Param": 0, "partner2Value": 0, "flags": 1, "growthType": 102, "actCode": ACT, "actCodeAlt": 0})
     commands[SLOT] = entry
     return game.save_commands(commands)
 

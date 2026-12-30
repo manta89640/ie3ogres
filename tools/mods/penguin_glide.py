@@ -580,7 +580,7 @@ def main():
     store = Store()
     for act in (ACT, ACT+1):
         (store.save if act in store.codes() else store.create)(act, script(act))
-    commands[SLOT] = dict(commands[325], id=SLOT, name="ペンギングライド", actCode=ACT, growthType=102, tpCost=24, power=18,
+    commands[SLOT] = dict(commands[325], id=SLOT, name="ペンギングライド", actCode=ACT, growthType=202, tpCost=24, power=18,
                           description="[風/かぜ]　ＴＰ２４　[１人/ひとり]\nオフェンス[技/わざ]")
     game.save_commands(commands)
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mod recipe for キャッスルウォール (Castle Wall):
-Earth (山) TP 30 Power 33 solo Block + Shoot Block (no body-size restriction, 改 growth).
+Earth (山) TP 30 Power 33 solo Block + Shoot Block (no body-size restriction, V growth).
 
 Choreography:
   Normal Block (act 109840):
@@ -1791,7 +1791,7 @@ def add_hissatsu(player_arg=None, slot_arg=None):
         "partner2Param": 0,
         "partner2Value": 0,
         "flags": 2,           # Shoot Block (block move)
-        "growthType": 103,    # 改 growth (like The Wall)
+        "growthType": 203,
         "actCode": ACT,
         "actCodeAlt": BLOCK_ACT,
     })

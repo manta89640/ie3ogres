@@ -46,10 +46,20 @@ def test_move_growth():
         assert len(steps) == 5 and move["power"] == base, slot
         assert steps[-1] == (uses, maximum - base), slot
 
-    assert custom[499]["growthType"] == commands[102]["growthType"]  # Shippuu Dash
+    expected = {
+        101: (470,),
+        102: (475, 480),
+        103: (491,),
+        201: (448, 465, 489, 500),
+        202: (485, 494, 499),
+        203: (482,),
+    }
+    for kind, slots in expected.items():
+        for slot in slots:
+            assert custom[slot]["growthType"] == kind, custom[slot]["name"]
+
     assert custom[503]["growthType"] == commands[263]["growthType"]  # Tsunami Boost
     assert custom[467]["growthType"] == commands[208]["growthType"]  # The Galaxy
-    assert custom[491]["growthType"] == commands[121]["growthType"]  # Demon Cut
 
 
 if __name__ == "__main__":
