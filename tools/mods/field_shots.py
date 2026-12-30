@@ -2,7 +2,7 @@
 
 from functools import cache
 from itertools import pairwise
-from math import cos, exp, hypot, pi, sin, tau
+from math import cos, dist, exp, hypot, pi, sin, tau
 from typing import ClassVar
 
 import gindan_meteor_art as meteor
@@ -1436,7 +1436,7 @@ class Trident(PressureShot):
     hit, release, hide, rush = 95, 107, 117, 145
     banner = 15
     EFFECTS: ClassVar = {1: range(6), 2: (4, 5, 6, 7), 3: (3, 4, 5, 6, 7)}
-    speedlines = (1, 4, 6, 7)
+    speedlines = (1, 4)
     bank = TRIDENT_BANK
     sounds = TRIDENT
     cues: ClassVar = [
@@ -1773,15 +1773,15 @@ class Trident(PressureShot):
             length = size * (1 + 0.42 * pulse(f, 115, 6, 7))
             spear.show(f, b, twist, [size, length, size], 31)
             flash = pulse(f, 114, 6, 10)
-            forging.show(f, b, billboard(b, eye, f * 3), 10 + 26 * ease_out(span(f, 109, 124)), 30 * flash)
+            forge = sub3(b, scale3(axis, 12 + 26 * turn))
+            forging.show(f, forge, billboard(forge, eye, f * 3), 7 + 19 * turn, 30 * flash)
             departure.show(f, sub3(b, scale3(axis, 8)), kit.aim(axis), 5 + 30 * span(f, 109, 122), 30 * flash)
             for i, tr in enumerate(jewels):
-                p = add3(b, apply3([(i - 1) * 9 * size, (14 if i == 1 else 9) * length, 0], twist))
-                tr.show(f, p, billboard(p, eye, 9 * f), size * (4 + 1.2 * sin(0.47 * f + i) + 3 * flash), 30)
-                glow = sub3(p, scale3(axis, (11 + 4 * sin(f * 0.8 + i)) * size))
-                flashes[i].show(
-                    f, glow, kit.ribbon(glow, p, eye), [2.4 * size, 13 * size, 1], size * (19 + 10 * flash)
-                )
+                p = add3(b, apply3([(i - 1) * 9 * size, (4 if i == 1 else 1) * length, 0], twist))
+                tr.show(f, p, billboard(p, eye, 9 * f), size * (2.8 + 0.8 * sin(0.47 * f + i) + flash), 30)
+                half = (9 + 3 * sin(f * 0.8 + i)) * size
+                glow = sub3(p, scale3(axis, half))
+                flashes[i].show(f, glow, kit.ribbon(glow, p, eye), [1.7 * size, half, 1], size * (19 + 10 * flash))
         fx.save(texture)
         fx = Effect(self, 3, "riptide")
         streams = [
@@ -1806,12 +1806,13 @@ class Trident(PressureShot):
             b = self.spear(f)
             eye, _ = self.camera(f)
             power = pulse(f, self.hit, 1, 9)
-            crush = ramp(f, 96, 105)
+            crush = ramp(f, 96, 105) * (1 - ramp(f, self.release, 114))
             press = span(f, 95, 107)
-            face = billboard(b, eye)
-            shine.show(f, add3(b, scale3(face[6:], 3)), face, 11 + 1.7 * sin(f * 0.78), 23 * crush)
+            origin = self.spear(min(f, self.release))
+            face = billboard(origin, eye)
+            shine.show(f, add3(origin, scale3(face[6:], 3)), face, 11 + 1.7 * sin(f * 0.78), 23 * crush)
             shock.show(f, b, face, 5 + 27 * ease_out(press), 30 * power)
-            glint.show(f, b, billboard(b, eye, 15 * f), 8 + 9 * crush, 30 * pulse(f, 107, 9, 16))
+            glint.show(f, origin, billboard(origin, eye, 15 * f), 8 + 9 * crush, 30 * pulse(f, 107, 9, 10))
             crash.show(f, b, billboard(b, eye, f * 6), 12 + 42 * power, 30 * power)
             dust.show(
                 f, b, billboard(b, eye, f * 2), 24 + 55 * ease_out(span(f, self.hit, self.release + 3)), 31 * power
@@ -1822,11 +1823,11 @@ class Trident(PressureShot):
             amount = ease_out(span(f, self.release, self.release + 11))
             age = f - self.release
             frame = kit.aim(axis)
-            p = self.spear(max(self.release, f - 5))
-            foam.show(f, p, billboard(p, eye, 9 * f), 39 + 9 * cos(f * 0.49), 24 * amount)
+            p = self.spear(max(self.release, f - 6))
+            foam.show(f, p, billboard(p, eye, 9 * f), amount * (22 + 5 * cos(f * 0.49)), 24 * amount)
             skim = ramp(f, 131, 138)
-            skim_point = [-4, 1, b[2] - 17 - 5 * sin(f * 1.1)]
-            wake.show(f, skim_point, billboard(skim_point, eye), [50, 10 + 5 * sin(f * 0.45), 1], 27 * skim)
+            skim_point = [-4, 1, b[2] - 43 - 4 * sin(f * 1.1)]
+            wake.show(f, skim_point, billboard(skim_point, eye), [28, 10 + 5 * sin(f * 0.45), 1], 27 * skim)
             spray.show(f, skim_point, billboard(skim_point, eye), [22, 5 + 2 * sin(f * 0.71), 1], 21 * skim)
             for i, tr in enumerate(rings):
                 phase = ((f - self.release) / 7 + 0.5 * i) % 1
@@ -1835,17 +1836,19 @@ class Trident(PressureShot):
             for i, current in enumerate(currents):
                 angle = age * 0.39 + i * tau / 3
                 radius = 4 + 2 * sin(age * 0.53 + i)
-                tip = add3(b, apply3([radius * cos(angle), radius * sin(angle), -7], frame))
+                tip = add3(b, apply3([radius * cos(angle), radius * sin(angle), -13], frame))
                 tail = self.spear(max(self.release, f - 8 - 2 * i))
                 tail = add3(tail, apply3([9 * cos(angle - 2), 8 * sin(angle - 2), 0], frame))
                 center = lerp3(tail, tip, 0.5)
                 length = kit.dot(sub3(tip, tail), axis)
+                if length < 1:
+                    continue
                 current.show(
-                    f, center, kit.ribbon(tail, tip, eye), [5 + 2 * cos(angle), max(1, length), 1], 24 * amount
+                    f, center, kit.ribbon(tail, tip, eye), [5 + 2 * cos(angle), dist(tip, tail) / 2, 1], 24 * amount
                 )
                 drift = (age / 10 + i / 3) % 1
-                crest = self.spear(max(self.release, f - 1 - drift * 9))
-                roll = mul3(euler([90, 120 * i + 270 * drift, 0]), frame)
+                crest = sub3(self.spear(max(self.release, f - 1 - drift * 9)), scale3(axis, 12))
+                roll = mul3(euler([90, 0, 120 * i + 270 * drift]), frame)
                 width = 0.58 + 1.5 * drift
                 whitecaps[i].show(f, crest, roll, [width, 0.55 + drift, width], 30 * amount * sin(pi * drift))
             for i, flecks in enumerate(spindrift):
@@ -1853,15 +1856,17 @@ class Trident(PressureShot):
                 angle = (age - 8 * drift) * 0.49 + i * 2.4
                 radius = 7 + 21 * drift
                 point = self.spear(max(self.release, f - 1 - 8 * drift))
-                point = add3(point, apply3([radius * cos(angle), radius * sin(angle) - 9 * drift**2, 0], frame))
+                point = add3(point, apply3([radius * cos(angle), radius * sin(angle) - 9 * drift**2, -15], frame))
                 flecks.show(
                     f, point, billboard(point, eye, 180 * drift), 7 + 22 * drift, 31 * amount * sin(pi * drift)
                 )
             for i, tr in enumerate(streams):
                 phase = age * 0.51 + i * pi
                 width = 0.95 + 0.24 * sin(phase)
-                rotation = mul3(euler([90, (24 - i * 11) * age, 0]), frame)
-                tr.show(f, p, rotation, [width, amount * (1.1 + 0.2 * cos(phase)), width], 27)
+                rotation = mul3(euler([90, 0, (24 - i * 11) * age]), frame)
+                stretch = amount * (1.1 + 0.2 * cos(phase))
+                center = sub3(b, scale3(axis, 12 + 38 * stretch))
+                tr.show(f, center, rotation, [width, stretch, width], 27)
         fx.save(texture)
 
 

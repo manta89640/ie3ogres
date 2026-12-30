@@ -1,6 +1,7 @@
 """Lock an articulated gauntlet around the keeper’s fist for Full Metal Punch."""
 
 import re
+import struct
 from math import cos, dist, sin, tau
 
 import hissatsu_kit as kit
@@ -11,7 +12,7 @@ from field_shots import ICE, Effect, texture, zeal
 from hissatsu_kit import DATA, add3, apply3, billboard, pulse, scale3, span, sub3
 from keeper_lightning import lightning_texture, wrist_bolts
 from miniature_heaven_art import stock_texture
-from nitro import author, model
+from nitro import author, model, nsbmd
 from nitro.author import euler, motion, mul3
 from zeal_beyond import ramp
 
@@ -57,9 +58,30 @@ def sleeve(radius, width):
     return mesh
 
 
+def shorten_wrist(display):
+    # The stock palm's matrix slot also carries a long forearm below the wrist.
+    commands = bytearray(display)
+    cursor = slot = 0
+    while cursor < len(commands):
+        group = commands[cursor : cursor + 4]
+        cursor += 4
+        for opcode in group:
+            if opcode == 0x14:
+                slot = commands[cursor] & 31
+            elif slot == 0 and opcode in (0x23, 0x27):
+                height = cursor + (2 if opcode == 0x23 else 0)
+                y = struct.unpack_from("<h", commands, height)[0]
+                if y < 0:
+                    struct.pack_into("<h", commands, height, round(y * 0.16))
+            cursor += 4 * nsbmd.GX_ARGS[opcode]
+    return bytes(commands)
+
+
 def hand_model():
     doc = model.decode((SOURCE / "01.nsbmd").read_bytes())
     doc["models"][0]["name"] = "steelHand"
+    palm = doc["models"][0]["shapes"][0]
+    palm["dl"] = shorten_wrist(palm["dl"])
     bank = doc["tex0"]
     bank["palData"] = keeper.art._pack_rgb555(STEEL)
     pixels = bytearray(bank["texData"])
@@ -117,11 +139,11 @@ PUNCH = kit.pose_track(
         (27, [-21, 19, -42, 62]),
         (40, [8, 28, -44, 48]),
         (48, [-4, 24, -46, 44]),
-        (62, [-51, 48, -53, 65]),
-        (76, [-65, 59, -55, 81]),
-        (86, [-73, 54, -62, 85]),
-        (94, [-61, 49, -60, 80]),
-        (99, [-46, 52, -58, 73]),
+        (62, [-38, 37, -57, 65]),
+        (76, [-49, 43, -68, 77]),
+        (86, [-54, 41, -77, 84]),
+        (94, [-49, 43, -71, 80]),
+        (99, [-41, 44, -59, 73]),
         (101, [-25, 39, -47, 64]),
         (104, [6, 12, -26, 0]),
         (107, [-3, 14, -25, 3]),
@@ -142,7 +164,7 @@ def guard_arm(j, f, t):
     drive = ramp(t, 86, 105) * (1 - ramp(t, 111, 134))
     turn = ramp(t, 92, 105) * (1 - ramp(t, 115, 146))
     waist = mul3(j["waist"]["r"][f], j["root"]["r"][f])
-    chest = euler([5 + 13 * wind + 42 * drive, -42 - 16 * wind + 42 * turn, -6 - 11 * drive])
+    chest = euler([5 + 10 * wind + 42 * drive, -42 - 9 * wind + 42 * turn, -3 - 17 * wind - 14 * drive])
     head = euler([5 - 9 * drive, -33 - 7 * wind + 8 * turn, -4 - 12 * drive])
     upper, elevation, bearing, _ = PUNCH[t]
     arm = mul3(euler([0, 0, -upper]), kit.yaw(90 + bearing - 32 * wind))
@@ -287,7 +309,7 @@ def gauntlet_rotation(t):
 def mount(f):
     t = f if f < 202 else f - 96
     extend = ramp(t, 29, 40) * (1 - ramp(t, 155, 177))
-    reach = 17 + 4 * ramp(t, 46, 72) - 3 * pulse(t, 107, 3, 3) - 6 * ramp(t, 121, 146)
+    reach = 4 + 1.2 * ramp(t, 99, 104) - pulse(t, 107, 3, 3) - 1.2 * ramp(t, 121, 146)
     return add3(keeper.right_fist_at(f), scale3(gauntlet_rotation(t)[3:6], reach * extend))
 
 
@@ -296,8 +318,9 @@ def machine():
     for f in range(keeper.FRAMES):
         joints[1]["t"][f] = mount(f)
         scale_key = round(kit.lerp(33, 58, span(f, 30, 44))) if 30 <= f < 58 else f
-        joints[1]["s"][f] = scale3(joints[1]["s"][scale_key], 0.71)
         t = f if f < 202 else f - 96
+        drive = ramp(t, 98, 104) * (1 - ramp(t, 115, 139))
+        joints[1]["s"][f] = scale3(joints[1]["s"][scale_key], 0.36 + 0.35 * drive)
         joints[1]["r"][f] = gauntlet_rotation(t)
         for i, spread in enumerate((-31, -1.3, -0.15, 1, 2)):
             base = 2 * i + 2
@@ -314,9 +337,20 @@ def knuckles(hand, f):
     return add3(hand["t"][f], add3(offset, [0, 0, 2.6]))
 
 
-def broken_plates(joints, f):
-    from nitro import nsbmd
+def forearm_fittings(player, f, cuff, scale):
+    elbow = kit.world_point(player, ["arm2R", "arm1R", "chest", "waist", "root"], f)
+    shoulder = kit.world_point(player, ["arm1R", "chest", "waist", "root"], f)
+    axis = kit.unit(sub3(cuff, elbow))
+    hinge = kit.unit(kit.cross(sub3(elbow, shoulder), axis))
+    joint = kit.basis(axis, hinge, kit.cross(axis, hinge))
+    radius = min(1.0, scale / 0.42)
+    return (
+        ("brace", elbow, kit.ribbon(elbow, cuff, shoulder), [scale, dist(cuff, elbow), scale]),
+        ("elbow", elbow, joint, [radius] * 3),
+    )
 
+
+def broken_plates(joints, f):
     mesh = nsbmd.parse(hand_model())["models"][0]
     parents, slots, draws = nsbmd.run_sbc(mesh)
     tris = nsbmd.run_display_list(mesh["shapes"][0]["dl"], mesh["posScale"], draws[0]["slot"])
@@ -393,15 +427,9 @@ def fragments(move, joints):
         piece(f"hinge{i}", "wash", sleeve(r, 1.28), world(link), mul3(hinge["r"][f], rot), size)
     piece("wrist", "wash", sleeve(8.1, 2.6), pos, rot, size)
     piece("socket", "wash", sleeve(5.6, 1.15), world([0, 9, 5.3]), mul3(euler([90, 0, 0]), rot), size)
-    origin = keeper.right_fist_at(f)
-    piece(
-        "brace",
-        "wash",
-        bracer(),
-        origin,
-        kit.ribbon(origin, pos, add3(origin, [50, 50, 0])),
-        [sc, dist(pos, origin), sc],
-    )
+    for name, origin, rotation, scale in forearm_fittings(move.keeper, f, pos, sc):
+        mesh = bracer() if name == "brace" else sleeve(1.8, 1.45)
+        piece(name, "wash", mesh, origin, rotation, scale)
 
     def material(name):
         if name == "steel":
@@ -503,17 +531,17 @@ class FullMetalPunch(Move):
                 elif i == 1:
                     u = kit.ease_out(span(f, 28, 52))
                     orbit = 0.72 + 0.55 * ramp(f, 33, 61)
-                    radius = 68 + 29 * u
+                    radius = 48 + 10 * u
                     eye = add3(pivot, [radius * sin(orbit), 4 - 9 * u, radius * cos(orbit)])
-                    aim = kit.lerp3(pivot, add3(palm, [0, 13, 1]), 0.22 + 0.34 * u)
+                    aim = kit.lerp3(pivot, add3(palm, [0, 6, 1]), 0.22 + 0.34 * u)
                 elif i == 2:
                     u = span(f, 60, 78)
-                    eye = add3(pivot, [58 + 15 * u, 34 - 15 * u, 49 - 12 * u])
+                    eye = add3(pivot, [20 + 7 * u, 18 - 10 * u, 47 - 6 * u])
                     aim = kit.lerp3(pivot, knuckles(hand, f), 0.38)
                 elif i == 3:
                     u = ramp(f, 78, 101)
                     strike = ramp(f, 100, 104)
-                    eye = add3(pivot, [96 - 20 * u - 13 * strike, 1 - 8 * u, 52 - 22 * u + 10 * strike])
+                    eye = add3(pivot, [48 + 12 * u - 6 * strike, 1 - 8 * u, 56 - 23 * u + 9 * strike])
                     target = kit.lerp3(pivot, knuckles(hand, f), 0.44 + 0.39 * strike)
                     aim = add3(target, [0, 0, 9 * ramp(f, 90, 100) * (1 - strike)])
                 elif i == 4:
@@ -558,7 +586,10 @@ class FullMetalPunch(Move):
             for i, r in enumerate((3.65, 3.16, 3.04, 2.9, 2.52))
         ]
         wrist = fx.part("cuff", "wash", sleeve(8.1, 2.6), opaque=True)
-        armour = fx.part("bracer", "wash", bracer(), opaque=True)
+        armour = {
+            "brace": fx.part("bracer", "wash", bracer(), opaque=True),
+            "elbow": fx.part("elbow", "wash", sleeve(1.8, 1.45), opaque=True),
+        }
         socket = fx.part("socket", "wash", sleeve(5.6, 1.15), opaque=True)
         core = fx.part("core", "sea_bubble")
         lamp = fx.part("lamp", "sea_glow")
@@ -655,16 +686,10 @@ class FullMetalPunch(Move):
             socket.show(f, center, mul3(euler([90, 0, 0]), rot), sc, alpha)
             core.show(f, world([0, 9, 6.7]), rot, sc * 5.3, alpha)
             lamp.show(f, world([0, 9, 6.9]), rot, sc * 7.2, alpha * 0.91)
+            for name, anchor, rotation, scale in forearm_fittings(self.keeper, f, pos, sc):
+                armour[name].show(f, anchor, rotation, scale, alpha)
             origin = keeper.right_fist_at(f)
-            length = max(0.1, kit.dot(sub3(pos, origin), sub3(pos, origin)) ** 0.5)
-            if length > 0.05:
-                armour.show(
-                    f,
-                    origin,
-                    kit.ribbon(origin, pos, add3(origin, [50, 50, 0])),
-                    [sc, length, sc],
-                    alpha,
-                )
+            length = dist(pos, origin)
             if length > 1:
                 for i, tr in enumerate(bolts):
                     tr.show(

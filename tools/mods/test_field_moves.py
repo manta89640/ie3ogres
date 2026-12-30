@@ -22,8 +22,9 @@ from field_sfx import (
     metal_cues,
 )
 from field_shots import BrainForce, Trident, ZealRocket, ZealShadow
-from full_metal_punch import dive, knuckles, mount
+from full_metal_punch import broken_plates, dive, knuckles, mount
 from great_valley import MANUAL_ICONS, ieutil
+from nitro import nsbmd
 from stop_delay import StopDelay
 from test_custom_move_staging import clips, joints
 from zeal_beyond import TOE_LENGTH
@@ -234,10 +235,41 @@ def test_flight():
         assert max(depths) - min(depths) > 40, name
 
 
+def test_spear_clearance():
+    move = Trident()
+    for slot in (2, 3):
+        folder = DATA / f"effect3d/eff/eff1096000{slot}.pac"
+        mesh = nsbmd.parse((folder / "01.nsbmd").read_bytes())["models"][0]
+        tracks = joints(folder / "03.nsbca")
+        materials = nsbma.decode((folder / "04.nsbma").read_bytes())["anims"][0]["materials"]
+        start = clips(folder / "02.ctb")["05_ef"][0]
+        for draw in nsbmd.run_sbc(mesh)[2]:
+            name = mesh["nodes"][draw["node"]]["name"]
+            if name == "fork":
+                continue
+            track = tracks[draw["node"]]
+            alpha = materials[draw["material"]]["alpha"]["data"]
+            shape = mesh["shapes"][draw["shape"]]
+            tris = nsbmd.run_display_list(shape["dl"], mesh["posScale"], draw["slot"])
+            vertices = {v[0] for triangle in tris for v in triangle}
+            for f in range(move.release + 1, move.FRAMES):
+                key = start + f - move.release
+                if not alpha[key]:
+                    continue
+                axis = kit.unit(kit.sub3(move.spear(f + 1), move.spear(f - 1)))
+                local = kit.apply3(axis, kit.transpose(track["r"][key]))
+                scaled = [a * b for a, b in zip(local, track["s"][key], strict=True)]
+                center = kit.sub3(kit.scale3(track["t"][key], 32), move.spear(f))
+                front = kit.dot(center, axis) + 32 * max(kit.dot(p, scaled) for p in vertices)
+                limit = 14 * tracks[1]["s"][key][1] if slot == 2 else 0
+                assert front <= limit, (name, f, front, limit)
+
+
 def test_gauntlet():
     keeper._compute_ref_hand_tracks(dive(0))
     hand = joints(DATA / "effect3d/eff/eff10965001.pac/03.nsbca")
     cuff = hand[1]
+    vertices = {}
     for size in range(3):
         folder = DATA / f"model/char/pcm/pcm1096500{size}.pac"
         player = {n["name"]: j for n, j in zip(rig(size), joints(folder / "02.nsbca"), strict=True)}
@@ -262,8 +294,9 @@ def test_gauntlet():
             assert dist(fist, keeper.right_fist_at(f)) < 2, (size, f, fist)
             elbow = kit.world_point(player, ["arm2R", "arm1R", "chest", "waist", "root"], f)
             forearm = kit.unit(kit.sub3(fist, elbow))
-            sleeve = kit.unit(kit.sub3(cuff["t"][f], fist))
-            assert kit.dot(forearm, sleeve) > 0.99, (size, f)
+            sleeve = kit.unit(kit.sub3(cuff["t"][f], elbow))
+            assert kit.dot(forearm, sleeve) > 0.98, (size, f)
+            assert dist(cuff["t"][f], fist) < 5.8, (size, f)
             assert kit.dot(forearm, cuff["r"][f][3:6]) > 0.999, (size, f)
             if 74 <= f <= 90:
                 shoulder = kit.world_point(player, ["arm1R", "chest", "waist", "root"], f)
@@ -271,12 +304,19 @@ def test_gauntlet():
         for f in (*range(31, 166), *range(202, 220)):
             head = kit.world_point(player, ["head", "chest", "waist", "root"], f, [0, 3, 0])
             chest = kit.world_point(player, ["chest", "waist", "root"], f)
-            gap = segment_gap(cuff["t"][f], knuckles(cuff, f), head, chest)
-            assert gap > 6 + 12 * cuff["s"][f][0], (size, f, gap)
+            if f not in vertices:
+                plates = broken_plates(hand, f)
+                vertices[f] = {tuple(p) for tris in plates.values() for tri in tris for p, _, _ in tri}
+            for point in (head, chest):
+                local = kit.apply3(kit.sub3(point, cuff["t"][f]), kit.transpose(cuff["r"][f]))
+                scale = cuff["s"][f][0]
+                normal = kit.unit(kit.sub3(kit.scale3([0, 9, 3], scale), local))
+                gap = scale * min(kit.dot(p, normal) for p in vertices[f]) - kit.dot(local, normal)
+                assert gap > 4.5, (size, f, gap)
     ball = joints(DATA / "model/pac/bal_pac/bal10965001.pac/02.nsbca")[2]["t"]
     for f in range(40, 149):
         assert dist(hand[1]["t"][f], mount(f)) < 0.001
-    assert min(key[0] for key in hand[1]["s"][44:88]) > 0.8
+    assert 0.4 < cuff["s"][86][0] < 0.5 and cuff["s"][104][0] > 0.8
     assert cuff["r"][86][1] > 0.5 and cuff["r"][104][7] < -0.95
     assert knuckles(hand[1], 104)[2] > knuckles(hand[1], 99)[2] + 35
     for f in range(40, 150):
@@ -292,7 +332,7 @@ def test_gauntlet():
     debris = DATA / "effect3d/eff/eff10965003.pac"
     assert set(clips(debris / "02.ctb")) == {"04_ef_1"}
     parts = kit.node_list("effect3d/eff/eff10965003.pac/01.nsbmd")[1:]
-    assert {"wrist", "brace", "socket", "hinge0", "hinge4"} <= {p["name"] for p in parts}
+    assert {"wrist", "brace", "elbow", "socket", "hinge0", "hinge4"} <= {p["name"] for p in parts}
     assert sum(p["name"].startswith("plate") for p in parts) >= 10
     start = keeper.k(keeper.FAIL_SHATTER_DT)
     pieces = joints(debris / "03.nsbca")[1:]
@@ -389,5 +429,6 @@ if __name__ == "__main__":
     test_manuals()
     test_shots()
     test_flight()
+    test_spear_clearance()
     test_gauntlet()
     print("Six field moves passed")
