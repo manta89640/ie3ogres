@@ -310,7 +310,15 @@ class Move:
             lines.extend("    " + c for c in commands)
 
         dribble = any(suffix.startswith("_df") for _, _, suffix in self.cast)
-        if dribble:
+        paired_dribble = dribble and any(suffix == "_at_s1" for _, _, suffix in self.cast)
+        if paired_dribble:
+            add(
+                "set &L1, op_4011(1, 0)",
+                "set &L3, op_4011(2, 0)",
+                "set &L4, op_4012(1)",
+                f"set &L2, op_408b(L1, {self.slot}, 0)",
+            )
+        elif dribble:
             add(
                 "set &L1, op_4011(1, 0)",
                 "set &L2, op_4011(2, 0)",
@@ -439,7 +447,8 @@ class Move:
             "nameplate_destroy",
         )
         if dribble:
-            add("switch op_401a() {", "    case 2, 1, 2, 8", "    op_304d L1, L2", "    break 2", "}")
+            opponent = "L3" if paired_dribble else "L2"
+            add("switch op_401a() {", "    case 2, 1, 2, 8", f"    op_304d L1, {opponent}", "    break 2", "}")
         if self.hide_stage:
             add("op_3071 0.0, 0.0, 0.0, 0.0 &")
         add("op_304c")

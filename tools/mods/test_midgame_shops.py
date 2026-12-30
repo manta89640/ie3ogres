@@ -15,7 +15,7 @@ def test_shop_manuals():
     for shop, item, command, price, icon, text in (
         (10, 862, 503, 2600, 0xa3d, "風　ＴＰ４０\n１人ロングシュート"),
         (13, 863, 500, 3600, 0xa3d, "林　ＴＰ４６\n１人シュート"),
-        (13, 876, 509, 3800, 0xa3d, "山　ＴＰ４６\n１人シュート"),
+        (13, 876, 509, 3800, 0xa3f, "山　ＴＰ３８\n２人オフェンス"),
         (25, 875, 507, 10000, 0xa3e, "林　ＴＰ５０\n１人キャッチ"),
     ):
         assert [i for i, row in enumerate(shops) if item in row] == [shop]

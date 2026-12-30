@@ -1,0 +1,187 @@
+"""Joint-driven steel links, ochre anchor rings and the burst between the palms."""
+
+from math import cos, dist, sin, tau
+
+import hissatsu_kit as kit
+from chainmail import CINCH, CLAP, END, FALL, LEFT, RIGHT, attacker, defender
+from field_shots import shadow_texture, texture
+from hissatsu_kit import add3, billboard, lerp3, pulse, world_point
+from nitro.author import euler, mul3
+from zeal_beyond import ramp
+from zeal_beyond_art import Effect
+
+STEEL = (
+    (0.12, 0.10, 0.18),
+    (0.29, 0.32, 0.46),
+    (0.66, 0.77, 0.87),
+    (0.99, 1, 1),
+    (0.34, 0.42, 0.61),
+    (0.15, 0.16, 0.28),
+    (0.96, 0.83, 0.54),
+    (0.52, 0.41, 0.28),
+)
+BRONZE = (
+    (0.19, 0.08, 0.04),
+    (0.57, 0.25, 0.08),
+    (0.97, 0.62, 0.17),
+    (1, 0.96, 0.66),
+    (0.87, 0.45, 0.08),
+    (0.29, 0.12, 0.04),
+    (1, 0.79, 0.33),
+    (0.58, 0.37, 0.21),
+)
+UV = ((0, 1), (1, 1), (1, 0), (0, 0))
+
+
+def link(mesh, center, turn, rx, ry, band, palette, bevel=True):
+    def point(i, rim, depth):
+        a = i * tau / 8
+        local = [(rx - rim) * cos(a), (ry - rim) * sin(a), depth]
+        return add3(center, kit.apply3(local, turn))
+
+    ridge = band * (0.48 if bevel else 1)
+    depth = band * (0.5 if bevel else 0.2)
+    edges = (0, band) if bevel else (0,)
+    for i, tone in enumerate(palette):
+        for front in edges:
+            pos = [
+                point(i, front, 0),
+                point(i + 1, front, 0),
+                point(i + 1, ridge, depth),
+                point(i, ridge, depth),
+            ]
+            rim = palette[0] if front == 0 else palette[1]
+            glint = palette[(i + 1) % 8]
+            mesh.append(list(zip(pos, UV, [rim, rim, glint, tone], strict=True)))
+
+
+def cable(count, offset):
+    mesh = []
+    for i in range(count):
+        link(
+            mesh,
+            [0, i * 2.15, 0],
+            kit.yaw(-42 if (i + offset) % 2 else 19),
+            1.28,
+            1.82,
+            0.76,
+            STEEL,
+            bevel=i == 1 and count >= 3,
+        )
+    return mesh
+
+
+def ring(radius):
+    mesh = []
+    link(mesh, [0, 0, 0], euler([90, 0, 0]), radius, radius, 0.84, BRONZE, bevel=radius > 3)
+    return mesh
+
+
+def mount(j, f, side, part):
+    if part == "boot":
+        return world_point(j, ["leg3" + side, "leg2" + side, "leg1" + side, "waist", "root"], f, [0, 0.75, 0])
+    if part == "belt":
+        return world_point(j, ["waist", "root"], f, [0, 1.4, 0])
+    return world_point(j, ["chest", "waist", "root"], f, [1.35 if side == "L" else -1.35, 0.52, 0])
+
+
+def chain_point(anchor, stop, side, t, f, snap, slack):
+    unload = ramp(f, FALL, FALL + 5)
+    p = lerp3(anchor, stop, t)
+    bow = 4 * t * (1 - t)
+    wave = pulse(snap, 3 - 2 * t, 2, 6)
+    settle = pulse(f, FALL + 2 + 6 * t, 4, 5)
+    p[1] = max(0.54, p[1] + bow * (1.9 * wave - slack - unload * 2.4 + 3.6 * settle))
+    p[0] += bow * (0.6 * slack + 1.2 * wave + 1.3 * unload) * (1 if side == "L" else -1)
+    return p
+
+
+def chain(effect, rig, side, part, anchor, begin, end, count):
+    label = part + side
+    sections = []
+    for i in range(3):
+        start, stop = i * count // 3, (i + 1) * count // 3
+        segment = effect.part(label + str(i), "wash", cable(stop - start, start), opaque=True)
+        sections.append((segment, start, stop))
+    socket = effect.part(label + "pin", "wash", ring(2.9), opaque=True)
+    flash = effect.part(label + "glint", "gold_blaze")
+    for f in range(begin, END):
+        pos = mount(rig, f, side, part)
+        u = 1 if begin == end else kit.span(f, begin - 1, end)
+        eye = effect.move.camera(f)[0]
+        stop = lerp3(anchor, pos, u)
+        stop[1] += 5.6 * sin(u * tau * 0.5)
+        slack = 0.67 if part == "boot" else 4.7 * (1 - ramp(f, end - 5, end))
+        snap = f - end
+        for segment, start, finish in sections:
+            a = chain_point(anchor, stop, side, start / count, f, snap, slack)
+            b = chain_point(anchor, stop, side, finish / count, f, snap, slack)
+            direction = kit.sub3(b, a)
+            if dist(a, b) < 0.05:
+                continue
+            center = add3(a, kit.scale3(direction, 0.5 / (finish - start)))
+            turn = kit.ribbon(a, b, eye)
+            segment.show(f, center, turn, [1, dist(a, b) / (2.15 * (finish - start)), 1])
+        socket.show(f, anchor, sc=0.8 + 0.2 * u)
+        if end > begin and f <= end + 6:
+            flash.show(
+                f, stop, billboard(stop, eye, f * 17), 3 + 4 * pulse(f, end, 4, 5), 27 * (1 - ramp(f, end, end + 6))
+            )
+
+
+def restraints(move):
+    rig = defender(0)
+    legs = Effect(move, 2, "shackles")
+    arms = Effect(move, 3, "fetters")
+    waist = Effect(move, 4, "cinch")
+    for side, s in (("L", -1), ("R", 1)):
+        chain(legs, rig, side, "boot", [13 * s, 0.3, 9], 132, 132, 5)
+        cuff = legs.part("cuff" + side, "wash", ring(2.15), opaque=True)
+        for f in legs.keys:
+            cuff.show(f, mount(rig, f, side, "boot"))
+        start = (LEFT if side == "L" else RIGHT) - 10
+        chain(arms, rig, side, "arm", [s * 18, 0.3, -5], start, start + 10, 9)
+    chain(waist, rig, "R", "belt", [10, 0.35, -14], CINCH - 12, CINCH - 2, 10)
+    chain(waist, rig, "L", "belt", [-10, 0.35, -14], CINCH - 10, CINCH, 10)
+    belt = waist.part("belt", "wash", ring(3.85), opaque=True)
+    for f in range(CINCH - 4, END):
+        torso = mul3(rig["chest"]["r"][f], rig["waist"]["r"][f])
+        belt.show(
+            f, mount(rig, f, "L", "belt"), mul3(torso, rig["root"]["r"][f]), 1.35 - 0.35 * ramp(f, CINCH - 4, CINCH + 2)
+        )
+    for i in range(5):
+        dust = waist.part(f"dust{i}", "dust")
+        for f in range(FALL - 2 + i, END):
+            u = kit.span(f, FALL - 2 + i, FALL + 17 + i)
+            p = [(i - 2) * (1 + 5 * kit.ease_out(u)), 1 + 3 * u, -5 + sin(i * 7) * 5 * u]
+            dust.show(f, p, billboard(p, move.camera(f)[0], i * 79 + 45 * u), 3 + 10 * u, 31 * (1 - u))
+    for i, part in enumerate(waist.parts):
+        part["polyId"] = 48 + i
+    legs.save(texture, timing)
+    arms.save(texture, timing)
+    waist.save(lambda name: shadow_texture(name) if name == "dust" else texture(name), timing)
+
+
+def timing(clips, speed):
+    return kit.clip_table(clips, speed * 2)
+
+
+def touches(move):
+    effect = Effect(move, 1, "clap")
+    spark = effect.part("strike", "gold_blaze")
+    flare = effect.part("echo", "gold_pulse")
+    hero = attacker(0)
+    for f in effect.keys:
+        eye = move.camera(f)[0]
+        if CLAP <= f < CLAP + 8:
+            hands = world_point(hero, ["arm3L", "arm2L", "arm1L", "chest", "waist", "root"], f)
+            pos = lerp3([0, hands[1], hands[2]], eye, 0.09)
+            u = kit.span(f, CLAP, CLAP + 7)
+            spark.show(f, pos, billboard(pos, eye, f * 7), 5 * (1 - u * 0.56), 24 * (1 - u) ** 2)
+            flare.show(f, pos, billboard(pos, eye, 36 * u), 2 + 10 * kit.ease_out(u), 28 * (1 - u))
+    effect.save(texture, timing)
+
+
+def build(move):
+    touches(move)
+    restraints(move)

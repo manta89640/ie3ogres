@@ -24,7 +24,7 @@ def install(game, manuals=MANUALS):
 
     for shop, item, command, price, shop_predecessor, predecessor in manuals:
         move = commands[command]
-        assert move['category'] in (7, 8) and move['element'] in (1, 2, 3, 4) and not move['partnerCount']
+        assert move['category'] in (5, 7, 8) and move['element'] in (1, 2, 3, 4)
         raw = bytearray()
         table.encode_record(schema, items['entries'][item], raw)
         record = bytearray(ieutil.decrypt_dat(raw, 44))
@@ -36,12 +36,15 @@ def install(game, manuals=MANUALS):
         desc = descriptions['entries'][item]
         assert desc['slot'] == int.from_bytes(record[42:], 'little')
         cost = str(move['tpCost']).translate(str.maketrans('0123456789', '０１２３４５６７８９'))
-        if move['category'] == 8:
+        if move['category'] == 5:
+            action = 'オフェンス'
+        elif move['category'] == 8:
             action = {0: 'キャッチ', 1: 'パンチング', 2: 'パンチング２'}[move['catchType']]
         else:
             action = 'ロングシュート' if move['flags'] & 1 else 'シュート'
         element = "　風林火山"[move['element']]
-        desc['text'] = f"{element}　ＴＰ{cost}\n１人{action}"
+        players = '１２３'[move['partnerCount']]
+        desc['text'] = f"{element}　ＴＰ{cost}\n{players}人{action}"
         assert len(desc['text'].encode('cp932')) < descriptions['align']
 
         row = list(SHOP.unpack_from(stock, shop * SHOP.size))
