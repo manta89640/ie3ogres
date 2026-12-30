@@ -373,7 +373,7 @@ def charge(move):
                 reach = 5 if t in TAPS else 20
                 r = 3 + reach * kit.ease_out(u)
                 rings[i % 3].show(f, move.ball(t), face, [r, r, 1], 24 * (1 - u))
-        if impact:
+        if impact or f == RELEASE + 4:
             for i, wisp in enumerate(wisps):
                 angle = tau * i / len(wisps) + 0.25 * (1 - impact)
                 direction = kit.apply3([cos(angle), sin(angle), 0], face)
@@ -400,7 +400,7 @@ def trail_mesh(bones, strand=None):
     rows = []
     for i, bone in enumerate(bones):
         u = trail_fraction(i)
-        radius = 2.6 + 16 * (sqrt(u + 0.015) - sqrt(0.015))
+        radius = 1.3 + 16 * sqrt(u)
         center, width = 0, radius
         if strand is not None:
             phase = tau * strand / 6
@@ -420,8 +420,9 @@ def trail_path(move, f, eye):
     axis = unit(sub3(move.ball(f + 1), move.ball(f - 1)))
     view = unit(sub3(eye, head))
     across = unit(kit.cross(view, axis))
-    clearance = 2.6 + 2.6 * max(0, -kit.dot(view, axis))
-    origin = sub3(head, add3(scale3(axis, clearance), scale3(view, 2)))
+    # Keep the tapered end behind the opaque ball even when the trail runs toward the eye.
+    depth = 1.5 + 5 * max(0, -kit.dot(view, axis)) ** 2
+    origin = sub3(head, scale3(view, depth))
     history = [move.ball(f - i / 2) for i in range(2 * (f - RELEASE) + 1)]
     lengths = [dist(a, b) for a, b in pairwise(history)]
     length = min(145, sum(lengths))
@@ -464,7 +465,7 @@ def flight(move):
         spark.show(f, sub3(b, scale3(view, 2.5)), billboard(b, eye, 18 * f), 9 + 1.4 * sin(f), 19)
         for i, wave in enumerate(bands):
             u = (f - RELEASE + 3 * i) % 9 / 9
-            index = 4 + u * (TRAIL_STEPS - 5)
+            index = 5 + u * (TRAIL_STEPS - 6)
             start, end = path[int(index) : int(index) + 2]
             r = 2 + 13 * u
             wave.show(f, lerp3(start, end, index % 1), kit.aim(sub3(start, end)), [r, r, 1], 28 * (1 - u))

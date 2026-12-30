@@ -13,6 +13,7 @@ from field_moves import foot, rig, stock
 from gamedata import GameData
 from great_valley import ieutil
 from hissatsu_kit import DATA, ROOT, read_png
+from nitro import nsbmd
 from test_custom_move_staging import ball_folder, camera_folder, clips, joints
 from test_field_moves import check_bank
 
@@ -140,13 +141,25 @@ def test_trail():
     move = ray.GorgeousRay()
     start = move.CUTS[4][1]
     ball = joints(ball_folder(ray.ACT) / "02.nsbca")[2]["t"]
-    wake = joints(DATA / f"effect3d/eff/eff{ray.ACT}03.pac/03.nsbca")[-ray.TRAIL_STEPS :]
+    eye = joints(camera_folder(ray.ACT) / "01.nsbca")[1]["t"]
+    sphere = joints(DATA / f"effect3d/eff/eff{ray.ACT}04.pac/03.nsbca")[1]
+    folder = DATA / f"effect3d/eff/eff{ray.ACT}03.pac"
+    wake = joints(folder / "03.nsbca")[-ray.TRAIL_STEPS :]
+    mesh = nsbmd.parse((folder / "01.nsbmd").read_bytes())["models"][0]
+    tips = []
+    for shape in mesh["shapes"]:
+        triangles = nsbmd.run_display_list(shape["dl"], mesh["posScale"], None)
+        tips.extend(abs(v[0][0]) * 32 for tri in triangles for v in tri if v[-1] == 1)
     for f in range(ray.RELEASE + 1, move.FRAMES):
         path = [kit.scale3(node["t"][f - start], 32) for node in wake]
         backward = kit.unit(kit.sub3(ball[f - 1], ball[f]))
         chord = kit.unit(kit.sub3(path[-1], path[0]))
         steps = [kit.unit(kit.sub3(b, a)) for a, b in itertools.pairwise(path)]
-        assert 2.5 < dist(path[0], ball[f]) < 3.5
+        view = kit.unit(kit.sub3(eye[f], ball[f]))
+        offset = kit.sub3(path[0], ball[f])
+        assert kit.dot(view, offset) < -1
+        lateral = dist(kit.cross(view, offset), [0, 0, 0])
+        assert lateral + max(tips) * wake[0]["s"][f - start][0] < min(sphere["s"][f])
         assert kit.dot(steps[0], backward) > 0.98
         assert all(kit.dot(a, b) > 0.95 for a, b in itertools.pairwise(steps))
         offsets = [kit.cross(chord, kit.sub3(point, path[0])) for point in path]
