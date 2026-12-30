@@ -1793,6 +1793,10 @@
         {
             "name": "mbv_c504.pac_",
             "file": "mbv_c504.png"
+        },
+        {
+            "name": "mbv_c507.pac_",
+            "file": "mbv_c507.png"
         }
     ]
 }

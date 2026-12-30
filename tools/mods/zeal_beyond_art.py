@@ -119,7 +119,7 @@ class Effect:
         index = len(self.parts)
         alpha = 31 if opaque else 30
         self.parts.append(dict(name=name, texture=tex, polygons=mesh or billboard_quad(1, 1),
-                               quadStrips=True, polyId=(12, 24, 38, 51)[self.slot-1]+index, alpha=alpha,
+                               quadStrips=True, polyId=(12, 24, 38, 51, 24)[self.slot-1]+index, alpha=alpha,
                                repeat=(False, bool(scroll))))
         track = Track(name, self.move.FRAMES*self.samples, max_alpha=alpha, scroll_v=scroll)
         self.tracks.append(track)

@@ -1,0 +1,435 @@
+"""Build デッキランス, a keeper's single draw cut through an incoming shot."""
+
+from functools import cache
+from math import atan2, cos, sin, tau
+from pathlib import Path
+
+from PIL import Image
+
+import hissatsu_kit as kit
+from field_moves import GLYPHS, Move, body, lettering
+from gamedata import GameData
+from hissatsu_kit import DATA, add3, apply3, cross, lerp3, scale3, span, sub3, unit
+from miniature_heaven_art import stock_texture
+from nitro import effectmodel
+from nitro.author import euler, mul3
+from zeal_beyond import ramp
+from zeal_beyond_art import Effect, texture
+
+SLOT, ACT = 507, 109590
+NAME = "デッキランス"
+GRAB, HIT, MISS = 74, 110, 196
+ORIGIN = [0, 0, -488]
+BALL = "model/obj/ball_nsbmd/ball00000001.nsbmd"
+ARM = ["arm3R", "arm2R", "arm1R", "chest", "waist", "root"]
+CUT = unit([1, -0.6, 0])
+NORMAL = [-CUT[1], CUT[0], 0]
+
+
+def fist(joints, f):
+    return kit.world_point(joints, ARM, f, [-1.25, 0, 0])
+
+
+def time(f):
+    return f if f < MISS else HIT + f - MISS
+
+
+def aim_arm(joints, f, side, direction, bend):
+    sign = -1 if side == "R" else 1
+    axis = scale3(unit(direction), sign)
+    back = unit(cross(axis, [0, 1, 0]))
+    local = kit.basis(axis, cross(back, axis), back)
+    torso = mul3(joints["chest"]["r"][f], joints["waist"]["r"][f])
+    upper = mul3(kit.yaw(sign * bend * 0.55), local)
+    joints["arm1" + side]["r"][f] = mul3(upper, kit.transpose(torso))
+    joints["arm2" + side]["r"][f] = kit.yaw(-sign * bend)
+
+
+class DeckLance(Move):
+    slot, act = SLOT, ACT
+    cast = (("L1", 0, "_df_s0"),)
+    CUTS = [("00", 0, 35), ("01", 36, 69), ("02", 70, 89), ("03", 90, 109),
+            ("04", HIT, 151), ("05", 152, MISS - 1), ("06", MISS, MISS + 14)]
+    FRAMES = MISS + 15
+    EFFECTS = {1: range(2), 2: range(2), 3: range(2), 4: range(1, 7), 5: range(3, 7)}
+
+    def __init__(self):
+        self.right = kit.pose_track([
+            (0, [-0.12, -1, 0.35, 36]), (14, [0.43, 0.43, 1, 102]),
+            (25, [-0.35, 0.02, 1, 41]), (40, [-1, -0.24, 0.6, 17]),
+            (66, [-0.26, -0.69, 0.8, 67]), (74, [-1, 0.04, 0.6, 10]),
+            (85, [-1, 0.07, 0.5, 16]), (99, [-0.9, 0.85, 0.14, 48]),
+            (105, [-0.88, 1, 0.31, 52]), (110, [0.12, 0.1, 1, 8]),
+            (115, [1, -0.55, 0.48, 21]), (128, [1, -0.71, 0.51, 33]),
+            (155, [0.77, -0.55, 0.71, 46]), (169, [-0.28, 0.02, 1, 88]),
+            (181, [-0.67, 0.24, 0.86, 57]), (195, [-0.7, 0.18, 0.86, 64]),
+        ], MISS)
+        self.torso = kit.pose_track([
+            (0, [11.2, 9, -14, 3]), (15, [10.4, 12, 10, 2]), (37, [11.5, -6, -20, 0]),
+            (65, [11, 4, -6, -4]), (74, [10, 8, -26, 7]), (85, [10.6, 3, -17, 5]),
+            (104, [9.8, -6, -52, 10]), (110, [10, 7, 21, -4]), (116, [8.9, 22, 63, -11]),
+            (135, [9.2, 15, 52, -8]), (155, [10.2, 7, 35, -4]),
+            (170, [10.9, 4, 6, 0]), (181, [10.8, -5, -48, 7]), (195, [10.6, -2, -45, 6]),
+        ], MISS)
+        self.blade = kit.pose_track([
+            (0, [-0.53, 1, 0.12]), (74, [-0.53, 1, 0.12]), (86, [-0.75, 1, 0.3]),
+            (101, [-1, 0.68, -0.44]), (105, [-1, 0.6, -0.32]),
+            (110, [0, 0, 1]), (116, [1, -0.32, 0.12]), (130, [1, -0.28, -0.13]),
+            (155, [1, -0.25, 0.08]), (165, [0.79, 1, 0.31]), (173, [-0.32, 1, 0.15]),
+            (181, [-1, 0.26, -0.11]), (195, [-1, 0.22, -0.15]),
+        ], MISS)
+        self.keeper = self.player(0, 0)
+        self.contact = self.edge(HIT, 13)
+
+    def player(self, size, index):
+        if not size and hasattr(self, "keeper"):
+            return self.keeper
+        j = body(size, self.FRAMES)
+        scale = j["waist"]["t"][0][1] / 12.48
+        for f in range(self.FRAMES):
+            t = time(f)
+            h, lean, yaw, tilt = self.torso[t]
+            recoil = ramp(f, MISS + 2, MISS + 16)
+            lean -= 37 * recoil
+            j["root"]["t"][f] = add3(ORIGIN, [0, 0, -11 * recoil])
+            j["waist"]["t"][f] = scale3([yaw * 0.017, h, 0], scale)
+            j["waist"]["r"][f] = kit.yaw(yaw * 0.42)
+            j["chest"]["r"][f] = euler([lean, yaw * 0.58, tilt])
+            watch = kit.pulse(t, 64, 24, 21)
+            j["head"]["r"][f] = euler([-lean * 0.7 + 9 * (ramp(t, 118, 142) - ramp(t, 160, 177)),
+                                        -yaw * 0.89 - 24 * watch, -tilt * 0.68])
+            x, y, z, bend = self.right[t]
+            aim_arm(j, f, "R", [x, y + recoil, z], bend)
+            brace = ramp(t, 90, 104) - ramp(t, 105, 115)
+            settle = ramp(t, 144, 177)
+            aim_arm(j, f, "L", [1, -0.52 + brace + 0.47 * kit.pulse(t, 38, 24, 30) - settle,
+                                0.14 + brace * 1.3 - ramp(t, 107, 117) + 1.85 * settle], 28 + 43 * brace + 62 * settle)
+            for side, sign in (("R", -1), ("L", 1)):
+                kit.place_foot(j, side, f, scale3([3.95 * sign, 1.8, 2.45 * sign], scale),
+                               foot_frame=kit.yaw(26 * sign))
+            if size:
+                grip = fist(self.keeper, f)
+                shift = sub3(grip, fist(j, f))
+                j["root"]["t"][f] = add3(j["root"]["t"][f], shift)
+        return j
+
+    def weapon(self, f):
+        t = time(f)
+        grip = fist(self.keeper, max(GRAB, f))
+        axis = unit(self.blade[t])
+        turn = ramp(t, 98, 105) - ramp(t, 114, 122)
+        face = lerp3([0, 0, 1], scale3(NORMAL, -1), turn)
+        across = unit(cross(axis, face))
+        return grip, kit.basis(across, axis, cross(across, axis))
+
+    def edge(self, f, length):
+        grip, rot = self.weapon(f)
+        return add3(grip, scale3(rot[3:6], length))
+
+    def ball(self, f):
+        if f < HIT:
+            return add3(self.contact, [0, 0.18 * (HIT - f), (HIT - f) * 5.6])
+        if f < MISS:
+            return [0, -150, -488]
+        dt = f - MISS
+        return add3(self.contact, [dt * 0.36, 0.21 * dt - 0.009 * dt**2, -dt * 3.8])
+
+    def ball_scale(self, f):
+        return [0 if HIT <= f < MISS else 1.55 - 0.55 * ramp(f, MISS, MISS + 16)] * 3
+
+    def ball_rotation(self, f):
+        return euler([(time(f) - HIT) * 28, 0, 0])
+
+    def camera(self, f):
+        if f < 36:
+            u = ramp(f, 0, 38)
+            eye = [12 - 28 * u, 22 - 15 * u, 23 + 47 * u]
+            target = [0, 19 - 6 * u, 0]
+        elif f < 70:
+            u = span(f, 36, 70)
+            eye = [-24 + 33 * u, 40 - 17 * u, 61 + 8 * u]
+            target = [-7 - 3 * u, 17 + 5 * u, 3]
+        elif f < 90:
+            u = ramp(f, 75, 89)
+            eye = [-21 + 17 * u, 13 - 7 * u, 26 + 42 * u]
+            target = [-8 - 2 * u, 16 + 3 * u, 4]
+        elif f < HIT:
+            u = ramp(f, 90, 109)
+            eye = [64 - 31 * u, 9 + 6 * u, 68 - 17 * u]
+            target = lerp3([-7, 18, 0], sub3(self.contact, ORIGIN), u)
+        elif f < 152:
+            u = ramp(f, 114, 148)
+            target = add3(sub3(self.contact, ORIGIN), [0, -12 * u, 2 * u])
+            eye = add3(target, [9 - 16 * u, 6, 25 + 22 * u])
+        elif f < MISS:
+            u = ramp(f, 152, 194)
+            eye = [29 - 43 * u, 3 + 4 * u, 74 - 17 * u]
+            target = [6 - 13 * u, 13, 0]
+        else:
+            u = ramp(f, MISS, MISS + 17)
+            eye = [72 - 5 * u, 12, 24 - 8 * u]
+            target = [1, 14, 6 - 10 * u]
+        shake, offset = kit.shake_dual(f, GRAB if f < HIT else HIT if f < MISS else MISS, 1.35)
+        return add3(ORIGIN, add3(eye, shake)), add3(ORIGIN, add3(target, offset))
+
+    def roll(self, f):
+        return 8 * kit.pulse(f, 39, 39, 31) - 7 * kit.pulse(f, 99, 9, 11)
+
+
+@cache
+def paint(name):
+    if name == "leather":
+        return stock_texture(name, BALL, "ball01_00", "ball01_00_pl")
+    if name not in ("saber", "card"):
+        return texture(name)
+    image = Image.open(Path(__file__).with_name(f"deck_lance_{name}.png")).convert("RGB")
+    indexed = image.quantize(16)
+    colors = indexed.getpalette()
+    palette = [colors[i:i + 3] for i in range(0, 48, 3)]
+    if name == "card":
+        palette = [[min(255, int(v * 1.9)) for v in color] for color in palette]
+        palette[0] = [255, 200, 211]
+    indices = indexed.tobytes()
+    pixels = bytes(lo | hi << 4 for lo, hi in zip(indices[::2], indices[1::2]))
+    bank = effectmodel.texture(name, 1, 1, [0], [0], palette, effectmodel.FORMAT_A3I5)
+    height = 128 if name == "card" else 256
+    return dict(bank, width=64, height=height, format=3, palette=bank["palette"][:32],
+                texels=pixels.ljust(32 * height, b"\0"))
+
+
+WHITE = (1, 1, 1)
+ROSE = (1, 0.14, 0.35)
+RIM = (1, 0.69, 0.78)
+CARDS = 54
+STACK_START, STACK_END = 24, 54
+FORGE, READY = 61, 69
+
+
+def card_mesh():
+    corners = [(-3, -2), (3, -2), (3, 2), (-3, 2)]
+    faces = []
+    for side in (-1, 1):
+        faces.append([([x, y, side * 0.18], (0.5 + y * 0.245, 0.375 - x * 0.122), WHITE)
+                      for x, y in corners])
+    for i, (x, y) in enumerate(corners):
+        end = corners[(i + 1) % 4]
+        faces.append([([a, b, z], (0.5, 0.9), shade)
+                      for (a, b), z, shade in [((x, y), -0.18, ROSE), (end, -0.18, ROSE),
+                                               (end, 0.18, RIM), ((x, y), 0.18, RIM)]])
+    return faces
+
+
+def arrival(i):
+    return STACK_START + (STACK_END - STACK_START) * i / (CARDS - 1)
+
+
+def swarm(move):
+    grip, axis = move.weapon(GRAB)
+    for slot in range(1, 4):
+        deck = Effect(move, slot, f"swarm{slot}")
+        for i in range(slot - 1, CARDS, 3):
+            part = deck.part(f"seal{i}", "card", card_mesh(), opaque=True)
+            height = (i + 0.5) * 0.39 - 2.5
+            landing = add3(grip, scale3(axis[3:6], height))
+            for f in range(2 + i % 13, READY + 1):
+                angle = i * 2.4 + f * (0.09 + 0.012 * (i % 4))
+                radius = 15 + 2.8 * (i % 7)
+                p = add3(ORIGIN, [radius * cos(angle), 16 + 11 * sin(i * 3.8 + f * 0.12),
+                                  radius * 0.82 * sin(angle)])
+                u = ramp(f, arrival(i) - 13, arrival(i))
+                pos = lerp3(p, landing, u)
+                spin = euler([68 * sin(angle + i), 43 * cos(angle), 64 * sin(angle)])
+                target = mul3(euler([-90, 0, 0]), axis)
+                turn = kit.blend_rotation(spin, target, u)
+                glow = ramp(f, 2 + i % 13, 7 + i % 13)
+                squeeze = ramp(f, FORGE, READY)
+                taper = ramp(height, 14, 19)
+                pos = add3(pos, scale3(axis[3:6], squeeze * (height * 0.14 + 1)))
+                if f < READY - 2:
+                    part.show(f, pos, turn, [glow * (1 - squeeze * (0.41 + 0.59 * taper)),
+                                             glow * (1 - 0.95 * squeeze), glow * (1 - squeeze)],
+                              31 * (1 - ramp(f, FORGE + 3, READY - 2)))
+        deck.save(paint)
+
+
+def saber_mesh():
+    mesh = []
+
+    def vertex(x, y, z, light=1):
+        return ([x * 0.014, (1930 - y) * 0.0115, z * 0.8],
+                ((362 + x) / 724, y / 2172), (light,) * 3)
+
+    def bridge(a, b):
+        mesh.extend([p, q, s, r] for p, q, r, s in zip(a, a[1:], b, b[1:]))
+
+    for side in (-1, 1):
+        for front in (-1, 1):
+            def rail(y, width, thickness):
+                return [vertex(side * x * width, y, front * z * thickness)
+                        for x, z in [(0, 0.43), (46, 0.43), (53, 0.68), (90, 0.49), (124, 0)]]
+
+            base, shoulder = rail(1650, 1, 1), rail(273, 1, 1)
+            bridge(base, shoulder)
+            tip = vertex(0, 22, 0)
+            mesh.extend([a, b, tip] for a, b in zip(shoulder, shoulder[1:]))
+            wing = []
+            for x, top, bottom, depth in [
+                (0, 1596, 1829, 1.24), (62, 1640, 1820, 0.86), (77, 1640, 1778, 0.72),
+                (119, 1640, 1762, 0.68), (164, 1629, 1778, 0.61), (204, 1606, 1836, 0.55),
+                (224, 1530, 1775, 0.44), (256, 1560, 1735, 0.32), (288, 1630, 1737, 0.2),
+                (326, 1758, 1759, 0),
+            ]:
+                row = [vertex(x * side, y, z * front) for y, z in
+                       [(top, 0), (top + (bottom - top) * 0.35, depth), (bottom, 0)]]
+                if wing:
+                    bridge(wing, row)
+                wing = row
+            mesh.append([vertex(side * x, y, front * z) for x, y, z in
+                         [(204, 1606, 0), (176, 1444, 0), (256, 1560, 0), (224, 1530, 0.44)]])
+    previous = []
+    for y, radius in [(1790, 51), (1850, 46), (2025, 45), (2076, 68), (2155, 4)]:
+        ring = [vertex(radius * cos(i * tau / 8), y, radius * sin(i * tau / 8) * 0.019,
+                       0.77 + 0.23 * cos(i * tau / 8)) for i in range(9)]
+        if previous:
+            bridge(previous, ring)
+        previous = ring
+    return mesh
+
+
+def forge(move):
+    fx = Effect(move, 4, "bloodSteel")
+    blade = fx.part("lance", "saber", saber_mesh(), opaque=True)
+    inlay = []
+    for side in (-1, 1):
+        for i in range(7):
+            y = 3.5 + 2.2 * i
+            inlay.append([([x, y + dy, side * 0.4], (u, v), WHITE)
+                          for x, dy, u, v in [(-0.65, 0, 0, 0.74), (0.65, 0, 1, 0.74),
+                                              (0.65, 2.18, 1, 0), (-0.65, 2.18, 0, 0)]])
+    spine = fx.part("seals", "card", inlay, opaque=True)
+    spark = fx.part("spark", "blaze")
+    line = fx.part("shine", "point")
+    nimbus = fx.part("nimbus", "glow")
+    for f in range(FORGE, move.FRAMES):
+        grip, rot = move.weapon(f)
+        u = ramp(f, FORGE, READY)
+        size = [u, 0.84 + 0.16 * u, u]
+        blade.show(f, grip, rot, size)
+        spine.show(f, grip, rot, size)
+        if f < 88 or 174 < f < MISS:
+            p = move.edge(f, -2 + 24 * ramp(f, FORGE, 73) - 19 * ramp(f, 74, 79))
+            strength = kit.pulse(f, 70, 10, 6) + kit.pulse(f, GRAB + 3, 3, 9) + kit.pulse(f, 182, 6, 11)
+            spark.show(f, p, kit.billboard(p, move.camera(f)[0], f * 7), 8 * strength, 30 * strength)
+        if f < 86:
+            p = move.edge(f, 10)
+            strength = kit.pulse(f, 68, 7, 18)
+            nimbus.show(f, p, kit.billboard(p, move.camera(f)[0]), 18, 21 * strength)
+        if f < 76:
+            line.show(f, move.edge(f, 10), rot, [3, 16, 1], 28 * kit.pulse(f, 66, 6, 10))
+    fx.save(paint)
+
+
+def hemisphere(side):
+    mesh = kit.api.model_json(BALL)["meshes"][0]
+    shell, boundary = [], set()
+    for start in range(0, len(mesh["positions"]) // 3, 3):
+        triangle = []
+        for i in range(start, start + 3):
+            p = sub3(mesh["positions"][3*i:3*i+3], [0, 2, 0])
+            uv = mesh["uvs"][2*i:2*i+2]
+            triangle.append((p, uv, kit.dot(p, NORMAL) * side))
+        clipped = []
+        for j, (p, uv, d) in enumerate(triangle):
+            prev, tex, h = triangle[j-1]
+            if h * d < 0:
+                u = h / (h - d)
+                q = lerp3(prev, p, u)
+                clipped.append((q, lerp3(tex, uv, u)))
+                boundary.add(tuple(round(v, 5) for v in q))
+            if d >= 0:
+                clipped.append((p, uv))
+        if len(clipped) >= 3:
+            shell.append([(p, uv, [0.78 + 0.1 * p[1]] * 3) for p, uv in clipped])
+    rim = sorted(boundary, key=lambda p: atan2(p[2], kit.dot(CUT, p)))
+    cap = []
+    for i, p in enumerate(rim):
+        q = rim[i - 1]
+        cap.append([(v, (0.5, 0.5), color) for v, color in
+                    [(p, WHITE), (q, WHITE), (scale3(q, 0.9), RIM), (scale3(p, 0.9), RIM)]])
+        cap.append([(v, (0.5, 0.5), color) for v, color in
+                    [(scale3(p, 0.9), (0.19, 0.1, 0.16)), (scale3(q, 0.9), (0.19, 0.1, 0.16)),
+                     ([0, 0, 0], (0.035, 0.015, 0.06))]])
+    return shell, cap
+
+
+def impact(move):
+    fx = Effect(move, 5, "cleave")
+    for side, label in ((-1, "lower"), (1, "upper")):
+        shell, cap = hemisphere(side)
+        panel = fx.part(label, "leather", shell, opaque=True)
+        lining = fx.part(label + "Cut", "wash", cap, opaque=True)
+        for f in range(HIT, MISS):
+            dt = f - HIT
+            roll = ramp(dt, 0, 29)
+            lift = 3.4 * side * ramp(dt, 0, 10)
+            drop = 0.027 * dt**2
+            landing = 25 if side > 0 else 18
+            bounce = 1.2 * kit.pulse(dt, landing + 5, 5, 6)
+            p = add3(move.contact, [side * (0.27 * min(dt, 22) + roll), lift - drop, 4 * roll])
+            p[1] = max(3.05 + bounce, p[1])
+            angle = ramp(dt, 0, 12)
+            rot = euler([-side * (14 * angle + 5 * roll), side * 3 * roll,
+                         -side * 36 * roll + 8 * bounce])
+            for track in (panel, lining):
+                track.show(f, p, rot, 1.55)
+    slash = fx.part("cut", "point")
+    streak = fx.part("flash", "wash")
+    for f in range(HIT - 3, HIT + 9):
+        pos = add3(move.contact, [0, 0, 4])
+        rot = kit.basis(NORMAL, CUT, [0, 0, -1])
+        v = kit.pulse(f, HIT + 1, 4, 8)
+        slash.show(f, pos, rot, [2.4 * v, 32, 1], 30 * v)
+        streak.show(f, pos, rot, [0.34 * v, 26, 1], 30 * v)
+    for i in range(9):
+        spark = fx.part(f"ember{i}", "point")
+        for start, center in ((HIT, move.contact), (MISS, move.contact)):
+            for dt in range(14):
+                a = tau * i / 9
+                p = add3(center, [dt * 1.35 * cos(a), dt * sin(a) - 0.034 * dt**2, dt * 0.24])
+                pos = kit.billboard(p, move.camera(start + dt)[0], i * 40 - 90)
+                spark.show(start + dt, p, pos, [0.27, 2.1, 1], 30 * (1 - dt / 14))
+    fx.save(paint)
+
+
+def install():
+    game = GameData()
+    commands = game.load_commands()
+    players = game.load_players()
+    current = commands[SLOT]
+    if current["actCode"] != ACT and any(current[k] for k in ("name", "category", "actCode")):
+        raise ValueError(f"Occupied command {SLOT}")
+    commands[SLOT] = dict(commands[441], id=SLOT, name=NAME, element=1, power=80, tpCost=50,
+                          description="[風/かぜ]　ＴＰ５０　[１人/ひとり]　パンチング\nキーパー[技/わざ]", actCode=ACT)
+    keeper = next(p for p in players if p["unitNo"] == 3321)
+    if keeper["learn3Command"] not in (353, SLOT):
+        raise ValueError("Yamafuda's fourth move has changed")
+    keeper["learn3Command"] = SLOT
+    game.save_commands(commands)
+    game.save_players(players)
+    original = GLYPHS.copy()
+    try:
+        GLYPHS.update({"ッ": (175, 46, 65, 26, 34), "キ": (122, 0, 30, 0, 18),
+                       "ラン": (194, 0, 42, 0, 24)})
+        lettering(SLOT, NAME)
+    finally:
+        GLYPHS.clear()
+        GLYPHS.update(original)
+
+
+if __name__ == "__main__":
+    install()
+    move = DeckLance()
+    move.motion()
+    swarm(move)
+    forge(move)
+    impact(move)
