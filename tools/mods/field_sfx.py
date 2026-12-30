@@ -1,6 +1,9 @@
 """Time, steel, ocean and Brain Force cues mixed from the game's effects."""
 
+import struct
+import wave
 from math import cos, exp, sin, tanh, tau
+from pathlib import Path
 
 import hissatsu_kit as kit
 import twin_raion_art as audio
@@ -74,38 +77,68 @@ def sea_resonance(cue):
 
 
 METAL = (
-    ("plant", 0.28, 102, 0.1, [("4050", 8, 0.73, 1, 0), ("2680", 3, 0.76, 0.6, 0.02)]),
-    ("ratchet", 0.19, 93, 0.08, [("015", 51, 1.26, 0.54, 0), ("0950", 2, 1.5, 1, 0.034)]),
-    ("launch", 0.52, 110, 0.26, [("4220", 5, 1.05, 1, 0), ("0950", 3, 0.87, 0.8, 0.01)]),
-    ("steel", 0.81, 110, 0.32, [("010", 52, 1.11, 0.83, 0), ("015", 51, 0.89, 1, 0.012)]),
-    ("incoming", 0.56, 89, 0.14, [("064", 291, 1.3, 1, 0)]),
+    ("plant", 0.28, 96, [("1350", 11, 0.81, 1, 0)], [(0.23, 0.41, 0.84, 0.36, 0.02)]),
+    ("ratchet", 0.19, 96, [], [(0.49, 0.67, 1.07, 1, 0)]),
+    ("launch", 0.52, 113, [("2680", 5, 1.16, 0.54, 0.04)], [(2.66, 3.1, 0.87, 1, 0)]),
+    ("steel", 0.81, 110, [], [(0.15, 0.69, 0.75, 1, 0), (7.3, 7.63, 0.69, 0.58, 0.32)]),
+    ("motor", 0.56, 103, [], [(1.08, 1.56, 0.91, 1, 0), (0.74, 1.07, 1.28, 0.46, 0.23)]),
     (
         "clash",
         0.87,
         127,
-        0.36,
-        [("0950", 4, 0.76, 1, 0), ("010", 52, 0.73, 0.86, 0.015), ("3520", 4, 0.97, 0.65, 0.06)],
+        [("2680", 5, 0.7, 0.85, 0.01), ("065", 288, 0.74, 0.58, 0)],
+        [(5.15, 5.56, 0.77, 1, 0), (5.16, 5.55, 0.52, 0.58, 0.016)],
     ),
-    ("resist", 1.02, 89, 0.26, [("3520", 4, 0.83, 0.68, 0), ("3450", 3, 0.69, 1, 0.09)]),
-    ("lock", 0.47, 115, 0.23, [("1350", 16, 0.84, 1, 0), ("015", 51, 1.28, 0.71, 0.035)]),
-    ("retract", 0.57, 86, 0.21, [("0950", 3, 1.55, 0.5, 0), ("015", 51, 0.97, 0.73, 0.1)]),
+    ("resist", 1.02, 99, [], [(1.1, 1.55, 0.51, 0.82, 0), (7.76, 8.4, 0.76, 1, 0.12)]),
+    ("lock", 0.47, 112, [("4270", 11, 0.67, 0.48, 0.17)], [(0.76, 1.115, 0.84, 1, 0)]),
+    ("retract", 0.57, 95, [], [(1.07, 1.56, -1.17, 1, 0), (0.22, 0.41, 1.18, 0.9, 0.38)]),
+    ("clatter", 0.33, 88, [], [(7.3, 7.55, 1.1, 1, 0), (0.49, 0.68, 1.26, 0.48, 0.13)]),
     (
-        "clatter",
-        0.33,
-        89,
-        0.14,
-        [
-            ("1350", 16, 1.22, 0.38, 0),
-            ("015", 51, 1.6, 1, 0.013),
-            ("015", 51, 1.22, 0.45, 0.106),
-            ("010", 52, 1.47, 0.48, 0.139),
-        ],
+        "rupture",
+        0.85,
+        119,
+        [("2610", 4, 1.15, 0.58, 0.02)],
+        [(5.15, 5.5, 1.13, 1, 0), (7.3, 7.6, 0.63, 0.7, 0.14), (0.17, 0.64, 1.08, 0.57, 0.32)],
     ),
-    ("rupture", 0.85, 118, 0.28, [("2610", 4, 0.87, 1, 0), ("0950", 5, 0.94, 0.79, 0.017)]),
-    ("fail_break", 0.68, 123, 0.04, [("3550", 9, 1, 1, 0)]),
-    ("blast", 0.72, 120, 0.32, [("0950", 5, 0.85, 1, 0), ("3550", 7, 0.84, 0.7, 0.02), ("4050", 1, 0.76, 0.6, 0.05)]),
-    ("land", 0.55, 100, 0.26, [("4050", 8, 0.53, 0.9, 0), ("2680", 3, 0.62, 1, 0.06)]),
+    ("fail_break", 0.68, 123, [("3550", 9, 1, 1, 0)], []),
+    ("blast", 0.72, 115, [("4050", 1, 1.21, 0.7, 0.03)], [(2.75, 3.12, 0.58, 1, 0)]),
+    ("land", 0.55, 100, [("2680", 9, 0.79, 1, 0)], [(7.76, 8.4, 1.31, 0.68, 0.04)]),
 )
+
+
+def metal_cues(directory):
+    rate = wall_sfx.RATE
+    with wave.open(str(Path(__file__).with_name("punch_mechanism.wav"))) as source:
+        assert source.getparams()[:3] == (1, 2, rate)
+        mechanism = [sample for (sample,) in struct.iter_unpack("<h", source.readframes(source.getnframes()))]
+    entries = audio._bank_entries(directory)
+    cues = []
+    with (directory / "sound.pkb").open("rb") as archive:
+        for name, seconds, volume, stock, parts in METAL:
+            layers = []
+            for bank, sample, speed, gain, delay in stock:
+                layers.append((audio.ie3_wave(archive, entries, bank, sample, rate, speed), gain, delay))
+            for start, end, speed, gain, delay in parts:
+                raw = mechanism[round(start * rate) : round(end * rate)]
+                if speed < 0:
+                    raw.reverse()
+                samples = []
+                for i in range(int((len(raw) - 1) / abs(speed))):
+                    pos = i * abs(speed)
+                    index = int(pos)
+                    samples.append(kit.lerp(raw[index], raw[index + 1], pos - index))
+                layers.append((samples, gain, delay))
+            mix = [0.0] * round(seconds * rate)
+            for samples, gain, delay in layers:
+                offset = round(delay * rate)
+                count = min(len(samples), len(mix) - offset)
+                scale = gain / max(map(abs, samples))
+                for i in range(count):
+                    envelope = min(1, i / 32, (count - i - 1) / (rate * 0.04))
+                    mix[i + offset] += samples[i] * scale * envelope
+            cues.append((name, kit.dse_encode_adpcm(audio.normalise(mix, peak=28500)), rate, volume))
+    return cues
+
 
 CLOCK = (
     ("step", 0.21, 82, 0.07, [("1350", 11, 1, 1, 0)]),
@@ -270,8 +303,8 @@ def brain_cue(cue):
 
 
 def install():
-    wall_sfx.install_bank(METAL_BANK, METAL, reverb=False)
     directory = DATA / "sound"
+    audio.install_bank(directory, METAL_BANK, metal_cues(directory))
     cues = wall_sfx.render_bank(directory, CLOCK, reverb=False)
     cues = [clock_tone(cue) if cue[0] in ("tick", "tock", "chime") else cue for cue in cues]
     audio.install_bank(directory, CLOCK_BANK, cues)

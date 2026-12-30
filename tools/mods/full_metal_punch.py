@@ -110,12 +110,55 @@ def bracer():
     return mesh
 
 
-def drive_at(t):
-    return ramp(t, 101, 104) * (1 - ramp(t, 121, 145))
+# Shoulder pitch, forearm elevation, bearing, and palm turn.
+PUNCH = kit.pose_track(
+    [
+        (0, [-30, 15, -42, 62]),
+        (27, [-21, 19, -42, 62]),
+        (40, [8, 28, -44, 48]),
+        (48, [-4, 24, -46, 44]),
+        (62, [-51, 48, -53, 65]),
+        (76, [-65, 59, -55, 81]),
+        (86, [-73, 54, -62, 85]),
+        (94, [-61, 49, -60, 80]),
+        (99, [-46, 52, -58, 73]),
+        (101, [-25, 39, -47, 64]),
+        (104, [6, 12, -26, 0]),
+        (107, [-3, 14, -25, 3]),
+        (110, [9, 13, -23, 0]),
+        (121, [0, 16, -23, 6]),
+        (136, [-14, 23, -29, 23]),
+        (155, [-36, 19, -40, 55]),
+    ],
+    keeper.FRAMES,
+)
 
 
-def wind_at(t):
-    return ramp(t, 51, 86) * (1 - ramp(t, 99, 104))
+def guard_arm(j, f, t):
+    weight = ramp(t, 18, 30) * (1 - ramp(t, 156, 173)) * (1 - ramp(f, 218, 230))
+    if not weight:
+        return
+    wind = ramp(t, 46, 84) * (1 - ramp(t, 93, 104))
+    drive = ramp(t, 86, 105) * (1 - ramp(t, 111, 134))
+    turn = ramp(t, 92, 105) * (1 - ramp(t, 115, 146))
+    waist = mul3(j["waist"]["r"][f], j["root"]["r"][f])
+    chest = euler([5 + 13 * wind + 42 * drive, -42 - 16 * wind + 42 * turn, -6 - 11 * drive])
+    head = euler([5 - 9 * drive, -33 - 7 * wind + 8 * turn, -4 - 12 * drive])
+    upper, elevation, bearing, _ = PUNCH[t]
+    arm = mul3(euler([0, 0, -upper]), kit.yaw(90 + bearing - 32 * wind))
+    forearm = mul3(euler([0, 0, -elevation]), kit.yaw(90 + bearing))
+    lead = mul3(euler([0, 0, -42 + 13 * wind - 24 * drive]), kit.yaw(-99 - 8 * wind + 39 * drive))
+    for name, target in (
+        ("chest", mul3(chest, kit.transpose(waist))),
+        ("head", mul3(head, kit.transpose(chest))),
+        ("arm1R", mul3(arm, kit.transpose(chest))),
+        ("arm2R", mul3(forearm, kit.transpose(arm))),
+        ("arm3R", kit.IDENTITY),
+        ("arm1L", mul3(lead, kit.transpose(chest))),
+        ("arm2L", euler([0, 0, 90 - 30 * wind + 20 * drive])),
+    ):
+        keys = j[name]["r"]
+        keys[f] = kit.blend_rotation(keys[f], target, weight)
 
 
 def punch_pose(j, size, f, t, yaw):
@@ -138,6 +181,10 @@ def punch_pose(j, size, f, t, yaw):
             index = int(frame)
             hips = stock(act, size)["waist"]["t"]
             center = kit.lerp3(hips[index], hips[index + 1], frame - index)
+            if size and act == 103020:
+                reference = stock(act, 0)["waist"]["t"]
+                travel = kit.lerp3(reference[index], reference[index + 1], frame - index)
+                center[0], center[2] = travel[0], travel[2]
             pose(j, size, f, act, frame, center, weight, yaw)
 
 
@@ -214,20 +261,7 @@ def dive(size):
         if f < 202:
             j["waist"]["t"][f][1] -= compression * 0.8
         j["root"]["t"][f] = [x, y, z]
-        reach = ramp(t, 21, 38) * (1 - ramp(t, 43, 60))
-        if reach:
-            shoulder = mul3(j["chest"]["r"][f], mul3(j["waist"]["r"][f], kit.yaw(yaw)))
-            direction = [-0.86, 0.18 + 0.46 * pulse(t, 38, 15, 18), 0.86]
-            rotation = keeper._aim_right_arm(shoulder, direction)
-            for name, target in (
-                ("arm1R", rotation),
-                ("arm2R", euler([0, 8, -5])),
-                ("arm3R", kit.IDENTITY),
-            ):
-                j[name]["r"][f] = kit.blend_rotation(j[name]["r"][f], target, reach)
-        if 109 <= f < keeper.F_FAIL_0:
-            follow = pulse(t, 115, 6, 23)
-            j["chest"]["r"][f] = mul3(j["chest"]["r"][f], euler([7 * follow, 15 * follow, -6 * follow]))
+        guard_arm(j, f, t)
         if 152 <= f < keeper.F_FAIL_0:
             watch = ramp(f, 152, 179)
             j["head"]["r"][f] = mul3(j["head"]["r"][f], euler([-9 * watch, 8 * watch, 0]))
@@ -245,32 +279,16 @@ def dive(size):
     return j
 
 
-CUFF_PATH = kit.pose_track(
-    [
-        (0, [-9, 3, 12]),
-        (45, [-9, 3, 12]),
-        (54, [-15, 4, -2]),
-        (61, [-2, 5, -16]),
-        (70, [12, 6, -8]),
-        (86, [12, 6.5, -11.6]),
-        (99, [12, 6.5, -11.6]),
-        (101, [11, 13, 0]),
-        (102, [0, 14, 10]),
-        (103, [-6, 10, 15]),
-        (104, [-7, 4.5, 19.4]),
-        (121, [-7, 4.5, 19.4]),
-        (145, [-6, 2.5, 15]),
-    ],
-    keeper.FRAMES,
-)
+def gauntlet_rotation(t):
+    _, elevation, bearing, roll = PUNCH[t]
+    return mul3(kit.yaw(roll), euler([90 - elevation, bearing, 0]))
 
 
 def mount(f):
-    fist = keeper.right_fist_at(f)
     t = f if f < 202 else f - 96
-    extend = ramp(t, 29, 40) * (1 - ramp(t, 149, 175))
-    reach = add3(CUFF_PATH[t], [0, 0, -3 * pulse(t, 107, 3, 3)])
-    return add3(fist, scale3(reach, extend))
+    extend = ramp(t, 29, 40) * (1 - ramp(t, 155, 177))
+    reach = 17 + 4 * ramp(t, 46, 72) - 3 * pulse(t, 107, 3, 3) - 6 * ramp(t, 121, 146)
+    return add3(keeper.right_fist_at(f), scale3(gauntlet_rotation(t)[3:6], reach * extend))
 
 
 def machine():
@@ -280,20 +298,7 @@ def machine():
         scale_key = round(kit.lerp(33, 58, span(f, 30, 44))) if 30 <= f < 58 else f
         joints[1]["s"][f] = scale3(joints[1]["s"][scale_key], 0.71)
         t = f if f < 202 else f - 96
-        thrust = drive_at(t)
-        lock = ramp(t, 44, 63)
-        swing = pulse(t, 61, 12, 13)
-        twist = 38 * (1 - lock) - 10 * wind_at(t) - 9 * thrust
-        joints[1]["r"][f] = mul3(
-            kit.yaw(twist),
-            euler(
-                [
-                    59 + 7 * lock - 8 * thrust + 16 * wind_at(t) - 71 * swing,
-                    -30 + 15 * thrust + 48 * wind_at(t) + 40 * pulse(t, 69, 10, 13),
-                    0,
-                ]
-            ),
-        )
+        joints[1]["r"][f] = gauntlet_rotation(t)
         for i, spread in enumerate((-31, -1.3, -0.15, 1, 2)):
             base = 2 * i + 2
             tighten = ramp(t, 43 + 2 * i, 49 + 2 * i)
@@ -497,19 +502,19 @@ class FullMetalPunch(Move):
                     aim = add3(pivot, [0, 5 - 6 * u, 1])
                 elif i == 1:
                     u = kit.ease_out(span(f, 28, 52))
-                    orbit = 0.44 - 1.24 * ramp(f, 41, 61)
+                    orbit = 0.72 + 0.55 * ramp(f, 33, 61)
                     radius = 68 + 29 * u
                     eye = add3(pivot, [radius * sin(orbit), 4 - 9 * u, radius * cos(orbit)])
                     aim = kit.lerp3(pivot, add3(palm, [0, 13, 1]), 0.22 + 0.34 * u)
                 elif i == 2:
                     u = span(f, 60, 78)
-                    eye = add3(pivot, [83 - 42 * u, -7 + 6 * u, 17 + 62 * u])
-                    aim = kit.lerp3(pivot, knuckles(hand, f), 0.54)
+                    eye = add3(pivot, [58 + 15 * u, 34 - 15 * u, 49 - 12 * u])
+                    aim = kit.lerp3(pivot, knuckles(hand, f), 0.38)
                 elif i == 3:
                     u = ramp(f, 78, 101)
                     strike = ramp(f, 100, 104)
-                    eye = add3(pivot, [50 - 26 * u + 37 * strike, 2 - 9 * u, 94 - 15 * u - 37 * strike])
-                    target = kit.lerp3(pivot, knuckles(hand, f), 0.31 + 0.52 * strike)
+                    eye = add3(pivot, [96 - 20 * u - 13 * strike, 1 - 8 * u, 52 - 22 * u + 10 * strike])
+                    target = kit.lerp3(pivot, knuckles(hand, f), 0.44 + 0.39 * strike)
                     aim = add3(target, [0, 0, 9 * ramp(f, 90, 100) * (1 - strike)])
                 elif i == 4:
                     v = ramp(f, 109, 120)
@@ -790,23 +795,12 @@ class FullMetalPunch(Move):
         contact = round((self.hit - keeper.ALL_CUTS[3][1]) / keeper.SPEED)
         sounds = {name: i for i, (name, *_) in enumerate(METAL, 1)}
         for cut, beats in (
-            ("00_cm", [(6, "plant"), (40, "ratchet")]),
-            (
-                "01_cm",
-                [
-                    (4, "plant"),
-                    (14, "steel"),
-                    (20, "ratchet"),
-                    (35, "lock"),
-                ],
-            ),
-            ("02_cm", [(7, "ratchet"), (19, "lock")]),
-            ("03_cm", [(18, "launch"), (34, "incoming"), (50, "clash")]),
-            ("04_cm", [(4, "blast"), (21, "land"), (64, "retract"), (83, "plant")]),
-            (
-                "04_cm_1",
-                [(5, "resist"), (35, "rupture"), (55, "fail_break"), (70, "land"), (78, "clatter"), (94, "clatter")],
-            ),
+            ("00_cm", [(6, "plant"), (38, "ratchet")]),
+            ("01_cm", [(3, "steel"), (35, "motor")]),
+            ("02_cm", [(8, "lock")]),
+            ("03_cm", [(12, "launch"), (50, "clash")]),
+            ("04_cm", [(5, "blast"), (23, "land"), (67, "retract")]),
+            ("04_cm_1", [(4, "resist"), (33, "rupture"), (55, "fail_break"), (70, "land"), (83, "clatter")]),
         ):
             marker = f'                op_3048 "{cut}" &\n            }}'
             assert marker in script

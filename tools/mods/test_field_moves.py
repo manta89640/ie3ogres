@@ -19,6 +19,7 @@ from field_sfx import (
     METAL_BANK,
     TRIDENT,
     TRIDENT_BANK,
+    metal_cues,
 )
 from field_shots import BrainForce, Trident, ZealRocket, ZealShadow
 from full_metal_punch import dive, knuckles, mount
@@ -220,6 +221,17 @@ def test_flight():
     start = clips(folder / "02.ctb")["05_ef"][0]
     assert 32 * (spear["t"][start + 10][2] - spear["t"][start][2]) > 95
     assert dist(spear["r"][start + 11], spear["r"][start + 18]) > 2
+    wake = effects / "eff10960003.pac"
+    parts = kit.node_list("effect3d/eff/eff10960003.pac/01.nsbmd")
+    tracks = {node["name"]: track for node, track in zip(parts, joints(wake / "03.nsbca"), strict=True)}
+    first = clips(wake / "02.ctb")["06_ef"][0]
+    flight = clips(folder / "02.ctb")["06_ef"][0]
+    for name in ("curl0", "mist0"):
+        depths = [
+            32 * (a[2] - b[2])
+            for a, b in zip(spear["t"][flight : flight + 24], tracks[name]["t"][first : first + 24], strict=True)
+        ]
+        assert max(depths) - min(depths) > 40, name
 
 
 def test_gauntlet():
@@ -248,6 +260,14 @@ def test_gauntlet():
         for f in range(40, 150):
             fist = kit.world_point(player, ["arm3R", "arm2R", "arm1R", "chest", "waist", "root"], f, [-1.2, 0, 0])
             assert dist(fist, keeper.right_fist_at(f)) < 2, (size, f, fist)
+            elbow = kit.world_point(player, ["arm2R", "arm1R", "chest", "waist", "root"], f)
+            forearm = kit.unit(kit.sub3(fist, elbow))
+            sleeve = kit.unit(kit.sub3(cuff["t"][f], fist))
+            assert kit.dot(forearm, sleeve) > 0.99, (size, f)
+            assert kit.dot(forearm, cuff["r"][f][3:6]) > 0.999, (size, f)
+            if 74 <= f <= 90:
+                shoulder = kit.world_point(player, ["arm1R", "chest", "waist", "root"], f)
+                assert elbow[1] < min(shoulder[1], fist[1]) and fist[2] > elbow[2]
         for f in (*range(31, 166), *range(202, 220)):
             head = kit.world_point(player, ["head", "chest", "waist", "root"], f, [0, 3, 0])
             chest = kit.world_point(player, ["chest", "waist", "root"], f)
@@ -257,7 +277,7 @@ def test_gauntlet():
     for f in range(40, 149):
         assert dist(hand[1]["t"][f], mount(f)) < 0.001
     assert min(key[0] for key in hand[1]["s"][44:88]) > 0.8
-    assert cuff["t"][86][2] < cuff["t"][47][2] - 30
+    assert cuff["r"][86][1] > 0.5 and cuff["r"][104][7] < -0.95
     assert knuckles(hand[1], 104)[2] > knuckles(hand[1], 99)[2] + 35
     for f in range(40, 150):
         for tip in (5, 7, 9, 11):
@@ -282,7 +302,7 @@ def test_gauntlet():
     assert max(dist(a["t"][start + 10], b["t"][start + 10]) for a, b in pairwise(pieces)) > 1
 
 
-def check_bank(script, bank, sounds):
+def check_bank(script, bank, sounds, samples=None):
     assert f'load_se_bank 2, "{bank}"' in script
     entries = struct.iter_unpack("<4I", (DATA / "sound/sound.pkh").read_bytes())
     key = zlib.crc32(f"{bank.lower()}.sew".encode())
@@ -292,6 +312,14 @@ def check_bank(script, bank, sounds):
         directory = struct.unpack("<I", stream.read(4))[0]
         stream.seek(offset + directory + 48)
         count = struct.unpack("<H", stream.read(2))[0]
+        if samples:
+            stream.seek(offset + 8)
+            start, length = struct.unpack("<II", stream.read(8))
+            stream.seek(offset + start)
+            waves = stream.read(length)
+            pcm = waves.index(b"pcmd") + 16
+            expected = b"".join(data + bytes(-len(data) % 4) for _, data, _, _ in samples)
+            assert waves[pcm : pcm + len(expected)] == expected, bank
     assert count == len(sounds) + 1
     cues = {int(cue) for cue in re.findall(r"play_se 2, (\d+)", script)}
     assert cues and min(cues) > 0 and max(cues) < count
@@ -335,7 +363,7 @@ def test_script_assets():
     assert pair.count("create_player ") == 2 and pair.count("free_player ") == 2
     assert 'play_player_clip L2, 0, "00_at_s1"' in pair
     punch = (scripts / "act00109650.act").read_text()
-    check_bank(punch, METAL_BANK, METAL)
+    check_bank(punch, METAL_BANK, METAL, metal_cues(DATA / "sound"))
     contact = clips(DATA / "model/pac/bal_pac/bal10965001.pac/01.ctb")["03_bl"]
     for branch in punch.split('op_3048 "03_cm" &')[1:]:
         ticks = re.findall(r"at_frame (\d+) \{\s+op_3077 2 &", branch.split("timeline 0 {")[0])

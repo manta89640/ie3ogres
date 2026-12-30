@@ -1784,10 +1784,17 @@ class Trident(PressureShot):
                 )
         fx.save(texture)
         fx = Effect(self, 3, "riptide")
-        streams = [fx.part(f"tide{i}", "nami_sea", zeal.sweep(10 + i, 66, 9, 0.85, i * pi), -0.16) for i in range(2)]
+        streams = [
+            fx.part(f"tide{i}", "nami_sea", zeal.sweep(9 + 2 * i, 76, 8, 0.82 + i * 0.34, i * pi), -0.19 - i * 0.08)
+            for i in range(2)
+        ]
         dust = fx.part("foam", "nami_awa_b", zeal.spray(3, 32, True))
         crash = fx.part("blast", "sea_blaze")
-        core = fx.part("trail", "sea_jet")
+        currents = [fx.part(f"current{i}", "sea_jet") for i in range(3)]
+        whitecaps = [
+            fx.part(f"curl{i}", "nami_awa", zeal.sweep(8, 33, 6, 0.55, 0, count=12), -0.24) for i in range(3)
+        ]
+        spindrift = [fx.part(f"mist{i}", "nami_awa_b", zeal.spray(12 + i, 9, True)) for i in range(4)]
         shock = fx.part("impact", "gold_pulse")
         shine = fx.part("gold", "gold_glow")
         foam = fx.part("spray", "nami_awa_b", zeal.spray(6, 34, True))
@@ -1813,8 +1820,10 @@ class Trident(PressureShot):
                 continue
             axis = unit(sub3(self.spear(f + 1), self.spear(f - 1)))
             amount = ease_out(span(f, self.release, self.release + 11))
-            p = sub3(b, scale3(axis, 41 * amount))
-            foam.show(f, p, billboard(p, eye, 3 * f), 45 + 4 * cos(f * 0.49), 28 * amount)
+            age = f - self.release
+            frame = kit.aim(axis)
+            p = self.spear(max(self.release, f - 5))
+            foam.show(f, p, billboard(p, eye, 9 * f), 39 + 9 * cos(f * 0.49), 24 * amount)
             skim = ramp(f, 131, 138)
             skim_point = [-4, 1, b[2] - 17 - 5 * sin(f * 1.1)]
             wake.show(f, skim_point, billboard(skim_point, eye), [50, 10 + 5 * sin(f * 0.45), 1], 27 * skim)
@@ -1823,10 +1832,36 @@ class Trident(PressureShot):
                 phase = ((f - self.release) / 7 + 0.5 * i) % 1
                 center = sub3(b, scale3(axis, 4 + 71 * phase))
                 tr.show(f, center, kit.aim(axis), 9 + 15 * phase, 30 * amount * sin(pi * phase))
-            core.show(f, p, kit.ribbon(p, b, eye), [17 + 2 * sin(f * 0.74), 48 * amount, 1], 28)
+            for i, current in enumerate(currents):
+                angle = age * 0.39 + i * tau / 3
+                radius = 4 + 2 * sin(age * 0.53 + i)
+                tip = add3(b, apply3([radius * cos(angle), radius * sin(angle), -7], frame))
+                tail = self.spear(max(self.release, f - 8 - 2 * i))
+                tail = add3(tail, apply3([9 * cos(angle - 2), 8 * sin(angle - 2), 0], frame))
+                center = lerp3(tail, tip, 0.5)
+                length = kit.dot(sub3(tip, tail), axis)
+                current.show(
+                    f, center, kit.ribbon(tail, tip, eye), [5 + 2 * cos(angle), max(1, length), 1], 24 * amount
+                )
+                drift = (age / 10 + i / 3) % 1
+                crest = self.spear(max(self.release, f - 1 - drift * 9))
+                roll = mul3(euler([90, 120 * i + 270 * drift, 0]), frame)
+                width = 0.58 + 1.5 * drift
+                whitecaps[i].show(f, crest, roll, [width, 0.55 + drift, width], 30 * amount * sin(pi * drift))
+            for i, flecks in enumerate(spindrift):
+                drift = (age / 8 + i / 4) % 1
+                angle = (age - 8 * drift) * 0.49 + i * 2.4
+                radius = 7 + 21 * drift
+                point = self.spear(max(self.release, f - 1 - 8 * drift))
+                point = add3(point, apply3([radius * cos(angle), radius * sin(angle) - 9 * drift**2, 0], frame))
+                flecks.show(
+                    f, point, billboard(point, eye, 180 * drift), 7 + 22 * drift, 31 * amount * sin(pi * drift)
+                )
             for i, tr in enumerate(streams):
-                rotation = mul3(euler([90, 13 * f + i * 20, 0]), kit.aim(axis))
-                tr.show(f, p, rotation, [1, amount, 1], 29)
+                phase = age * 0.51 + i * pi
+                width = 0.95 + 0.24 * sin(phase)
+                rotation = mul3(euler([90, (24 - i * 11) * age, 0]), frame)
+                tr.show(f, p, rotation, [width, amount * (1.1 + 0.2 * cos(phase)), width], 27)
         fx.save(texture)
 
 
