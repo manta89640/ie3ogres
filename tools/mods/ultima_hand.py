@@ -8,6 +8,7 @@ import zlib
 
 import hissatsu_kit as kit
 import ultima_hand_art as art
+from keeper_lightning import wrist_bolts, wrist_mesh
 from hissatsu_kit import (
     DATA,
     IDENTITY,
@@ -717,7 +718,8 @@ def build_emerald_hand_pac():
     return {"code": ACT * 100 + 1, "file": pac_dir.name}
 
 
-CLASH_EYE = [50.0, 20.5, -402.0]
+CLASH_EYE = [76, 23, -429]
+CLASH_TARGET = [-1, 21, -467]
 
 
 def camera_at_frame(f):
@@ -742,9 +744,9 @@ def camera_at_frame(f):
             summon = ease_out(span(t, T_EMIT, T_CUT2), 1.8)
             arc = smooth(span(t, T_EMIT, T_SHOT_RUSH))
             close = smooth(span(t, T_SHOT_RUSH, T_SPLIT))
-            eye = [-18 - 4*plant + 82*arc, 13.7 - 2*plant + 9*summon, -457 + 5*plant + 82*summon]
+            eye = [-18 - 4*plant + 100*arc, 13.7 - 2*plant + 10*summon, -457 + 5*plant + 82*summon - 42*arc]
             eye = lerp3(eye, CLASH_EYE, close)
-            look = lerp3([0, 14.5, GK_Z + 6], HAND_PALM_HERO, summon)
+            look = lerp3([0, 14.5, GK_Z + 6], CLASH_TARGET, summon)
             for beat, power in ((T_STEP_PLANT, 2), (T_EMIT, 3.4), (T_IMPACT, 5.5)):
                 ed, ld = shake_dual(f, k(beat), power, .55 * power, decay=2.6, length=9)
                 eye, look = add3(eye, ed), add3(look, ld)
@@ -753,10 +755,10 @@ def camera_at_frame(f):
         if f < k(T_SUCC_HOLD):
             grip = smooth(span(t, T_SPLIT, T_CURL_CLOSED))
             transfer = smooth(span(t, T_DISSIPATE_START, T_SUCC_HOLD))
-            eye = lerp3(CLASH_EYE, [27, 22, -397], grip)
+            eye = lerp3(CLASH_EYE, [63, 24, -436], grip)
             eye = lerp3(eye, [28, 14.8, -444], transfer)
             presentation = lerp3([0, 14.6, GK_Z + 8], right_catch_ball_at(f), .38)
-            look = lerp3(HAND_PALM_HERO, ball_pos_at(f), grip)
+            look = lerp3(CLASH_TARGET, ball_pos_at(f), .45 * grip)
             look = lerp3(look, presentation, transfer)
             ed, ld = shake_dual(f, k(T_DEAD_STOP), 4.5, 2.2, decay=2.8, length=9)
             return add3(eye, ed), add3(look, ld)
@@ -771,9 +773,9 @@ def camera_at_frame(f):
     dt = fail_dt(f)
     u_strain = smooth(span(dt, 0.0, FAIL_SHATTER_DT))
     u_after = ease_out(span(dt, FAIL_SHATTER_DT, FAIL_DUR), 1.7)
-    eye = lerp3(CLASH_EYE, [36.0, 19.5, -394.0], u_strain)
+    eye = lerp3(CLASH_EYE, [68, 23, -421], u_strain)
     eye = lerp3(eye, [62.0, 24.5, -462.0], u_after)
-    look = lerp3([HAND_PALM_HERO[0], HAND_PALM_HERO[1], HAND_PALM_HERO[2]], [14.0, 18.0, GK_Z + 12.0], u_after)
+    look = lerp3(CLASH_TARGET, [14.0, 18.0, GK_Z + 12.0], u_after)
     look = lerp3(look, ball_pos_at(f), .67*u_after)
     ed1, ld1 = shake_dual(f, F_FAIL_0 + k(FAIL_CRACK_DT), 4.6, 2.8, decay=2.4, length=8)
     ed2, ld2 = shake_dual(f, F_FAIL_0 + k(FAIL_SHATTER_DT), 5.6, 3.4, decay=3.8, length=10)
@@ -806,15 +808,12 @@ def build_eff2_pac():
             scroll_specs[name] = scroll
 
     # 0) SPECIAL BACKGROUND: 100% SOLID OPAQUE cosmic emerald aurora sky dome (slowly swirling via NSBTA!)
-    add_part("bg_dome", "uh_bg", art.sky_cylinder_backdrop(radius=168.0, y_bottom=-10.0, y_top=175.0, segs=16),
-             poly_id=1, repeat=(True, False), alpha=31, depth_update=True, scroll=(0.07, 0.0))
+    add_part("bg_dome", "uh_bg", art.sky_cylinder_backdrop(radius=168.0, y_bottom=-10.0, y_top=175.0, segs=32),
+             poly_id=1, repeat=(True, False), alpha=31, depth_update=True, scroll=(0.018, 0.0))
     add_part("g_aura", "uh_ring", art.quad_xz(62.0, 62.0), poly_id=2)
-    # Surging energy projection beam connecting keeper's open right hand straight into the glowing hand's wrist!
-    add_part("arm_link", "uh_str_a", art.ray_quad(1.0, 9.0), poly_id=3, repeat=(False, True), scroll=(0.0, -3.2))
-
-    # 0b) Compact glowing wrist energy vortex connecting arm seamlessly into the hand's wrist (never fogs keeper!)
-    add_part("wr_fl", "uh_core", art.quad_xy(18.0, 18.0), poly_id=4)
-    add_part("wr_sw", "uh_swirl", art.quad_xy(24.0, 24.0), poly_id=5)
+    add_part("arm_link", "uh_str_a", wrist_mesh(), poly_id=3, repeat=(False, True), scroll=(0, -1.8))
+    for i in range(2):
+        add_part(f"bolt{i}", "uh_bolt", wrist_bolts(i), poly_id=4+i)
 
     # 1) Fist charge core + 3 charge spiral arcs (Cut 00)
     add_part("fist_core", "uh_core", art.quad_xy(13.0, 13.0), poly_id=6)
@@ -899,17 +898,21 @@ def build_eff2_pac():
             ga_pos = [0.0, 1.2, GK_Z + 20.0]
             set_part("g_aura", ef, ga_pos, author.euler([0.0, t * 52.0, 0.0]), (0.85 + 0.16 * math.sin(t * 10.0)) * bg_env, 24 * bg_env)
 
-        # ---- 0b) Surging energy beam & wrist vortex connecting Endou's hand seamlessly into the giant emerald hand ----
-        if not fail and T_EMIT <= t <= T_DISSIPATE_START and h_sc > 0.20:
-            l_env = ease_out(span(t, T_EMIT, T_EMIT + 0.14), 1.8) * (1.0 - smooth(span(t, T_CURL_CLOSED, T_DISSIPATE_START)))
-            d_vec = sub3(wrist_w, fist)
-            dist = math.sqrt(sum(c * c for c in d_vec))
-            if l_env > 0.02 and dist > 2.0:
-                set_part("arm_link", ef, fist, kit.ribbon(fist, wrist_w, eye), [0.80 + 0.18 * glow_01, dist + 2.0, 0.80 + 0.18 * glow_01], 21 * l_env)
-            if l_env > 0.02:
-                s_r = h_sc / HAND_SCALE_HERO
-                set_part("wr_fl", ef, wrist_w, kit.billboard(wrist_w, eye, spin=t * 140.0), (0.78 + 0.18 * glow_01) * s_r, 17 * l_env)
-                set_part("wr_sw", ef, wrist_w, kit.billboard(wrist_w, eye, spin=-t * 240.0), (0.85 + 0.15 * math.sin(t * 14.0)) * s_r, 20 * l_env)
+        if fail:
+            link = 1 - smooth(span(dt, FAIL_CRACK_DT, FAIL_SHATTER_DT))
+        else:
+            link = ease_out(span(t, T_EMIT, T_EMIT + .14), 1.8)
+            link *= 1 - smooth(span(t, T_DISSIPATE_START, T_DISSIPATE_END))
+        length = math.dist(fist, wrist_w)
+        if link > .02 and length > 2 and h_sc > .2:
+            rotation = kit.ribbon(fist, wrist_w, eye)
+            width = .78 * h_sc
+            scale = [width, length, width]
+            set_part("arm_link", ef, fist, rotation, scale, 16 * link)
+            for i in range(2):
+                charge = .5 + .5 * math.cos(t * 23 + i * math.pi)
+                set_part(f"bolt{i}", ef, fist, rotation, scale, (5 + 24*charge) * link)
+            set_part("fist_core", ef, fist, kit.billboard(fist, eye), .76, 26 * link)
 
         # ---- 1) Fist charge core + 3 spiral arcs (Cut 00) ----
         if not fail and T_COIL_START - 0.08 <= t <= T_EMIT + 0.10:

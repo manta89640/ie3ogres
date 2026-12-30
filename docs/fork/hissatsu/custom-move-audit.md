@@ -2,6 +2,14 @@
 
 **Reviewed revision** `736a39107` against `96ad90b30` on `custom-moves`. The tables below describe those two revisions.
 
+## Follow-up on four moves
+
+Dark Legacy holds a steady stance as the five voids open. The ball contracts evenly at impact and the beam settles to a constant width. The original five sound cues are back, with the landing aligned to the current animation. The Crest's gold trail curves into the ball across all five layers.
+
+Gehenna and Ultima project three lightning bolts from the glove into the giant wrist. The camera keeps both ends visible during the hold. Gehenna's crater rises once, with debris moving above the settled rim. Ultima uses a 256×128, 32-color aurora texture.
+
+The staging suite now has 11 checks including trail contact, crater height and the two hand connections. The lightning tests use the medium player rig that drives the shared effects. The melonDS review included the four main moves, The Crest's alternate shot and both keeper failures.
+
 ## Second review of 15 moves
 
 The 31 main sequences now total 201.32 seconds before loading and fades. The median remains 6.43 seconds. The second review used fresh melonDS recordings of all 15 revised moves and eight alternate outcomes.
@@ -12,7 +20,7 @@ The 31 main sequences now total 201.32 seconds before loading and fades. The med
 * Castle Wall keeps the support foot planted. Constructionman settles on impact. Fire Pillar holds a steady chamber and The Garrison's helpers turn their heads without rocking their torsos.
 * Gehenna holds one angle through the hammer strikes. Ultima follows the summon through contact and into either result.
 
-The staging suite now has eight checks. It covers the lion run, Crest ball shape, keeper camera transitions and blocking poses on all three body sizes in addition to the original checks.
+The second review brought the staging suite to eight checks. It covered the lion run, Crest ball shape, keeper camera transitions and blocking poses on all three body sizes in addition to the original checks.
 
 ## First repairs at `fd7dd8a51`
 

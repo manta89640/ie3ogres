@@ -56,8 +56,6 @@ T_IMPACT = snap(3.80)
 T_CONTACT = T_IMPACT
 T_ABSORB = T_CONTACT + 2 / KF
 T_ABSORBED = T_CONTACT + 8 / KF
-T_BURST = snap(3.84)
-T_BURST_END = snap(3.98)
 T_PRESSURE = snap(4.06)
 T_FOLLOW = snap(4.24)
 T_CUT4 = snap(4.34)
@@ -101,10 +99,8 @@ def ball_path(t):
         u_ctr = smooth(span(t, T_CUT1 + 0.14, T_CUT2))
         x = lerp(BALL_REST[0], IMPACT[0], u_ctr)
         z = lerp(BALL_REST[2], IMPACT[2], u_ctr)
-        hover = 1.4 * math.sin((t - T_CUT1) * 4.2) * (1.0 - u_pull)
-        tremble = 0.25 * math.sin(t * 78.0) * pulse(t, T_CONTACT - 0.08, 0.05, 0.08)
-        y = lerp(IMPACT[1] + 2.5, IMPACT[1], smooth(span(t, T_CUT2, T_CUT3 + 0.12))) + hover + tremble
-        return [x + tremble * 0.6, y, z]
+        y = lerp(IMPACT[1] + 2.5, IMPACT[1], smooth(span(t, T_CUT2, T_CONTACT)))
+        return [x, y, z]
     return list(IMPACT)
 
 
@@ -120,24 +116,15 @@ def ball_track():
     for f in range(FRAMES):
         t = f / KF
         pos.append(ball_path(t))
-        if t < T_STOMP:
-            rate = 0.0
-        elif t < T_CUT3:
-            rate = 580.0
-        elif t < T_IMPACT:
-            rate = lerp(580.0, 1200.0, span(t, T_CUT3, T_IMPACT))
-        else:
-            rate = lerp(1200, 1950, span(t, T_IMPACT, T_ABSORBED))
-        angle += rate / KF
-        spin.append(author.euler([angle % 360, angle * .45 % 360, 0]))
+        if T_STOMP <= t < T_IMPACT:
+            angle += lerp(580, 1200, span(t, T_CUT3, T_IMPACT)) / KF
+        spin.append(author.euler([angle % 360, 0, 0]))
         if t < T_CUT3:
             pop = pulse(t, T_STOMP + .04, .03, .15)
             scale.append([1 - .18*pop, 1 + .36*pop, 1 - .18*pop])
         else:
-            depth = 1 - .48 * smooth(span(t, T_IMPACT - 1/KF, T_ABSORB))
-            radius = 1 / math.sqrt(depth)
             remaining = 1 - smooth(span(t, T_ABSORB, T_ABSORBED))
-            scale.append(scale3([radius, radius, depth], remaining))
+            scale.append([remaining] * 3)
     return pos, spin, scale
 
 
@@ -160,12 +147,6 @@ UPPER_KEYS = [
     (T_STOMP, {"waist": [20, 14, -5], "chest": [10, -16, -3], **arms((44, -38, 36), (40, 46, 42))}),
     (T_STOMP + 0.10, {"waist": [28, 18, -7], "chest": [18, -18, -3], **arms((52, -48, 46), (50, 54, 50))}),
     (T_STOMP + 0.34, {"waist": [16, 6, -2], "chest": [8, -6, 0], **arms((48, -24, 32), (48, 22, 32))}),
-    # Cut 01: Active dark-void summoning surge (continuous arm flare & chest heave synced to 5 swirls -> 180° turn!)
-    (T_CUT1, {"waist": [10, -6, 0], "chest": [-2, 8, -2], **arms((42, 16, 48), (42, 16, 48))}),
-    (T_SWIRL0 + 0.20, {"waist": [4, 8, 3], "chest": [-12, -10, 3], **arms((20, -28, 30), (20, -28, 30))}),
-    (T_SWIRL0 + 0.42, {"waist": [12, -8, -3], "chest": [-16, 12, -3], **arms((10, -48, 22), (10, -48, 22))}),
-    (T_TURN, {"waist": [16, 10, 0], "chest": [-6, -12, 0], **arms((34, -14, 34), (34, -14, 34))}),
-    (T_CUT2, {"waist": [28, 12, 0], "chest": [16, -10, 0], **arms((54, 28, 52), (54, 22, 48))}),
     # Cut 02: Deep compression crouch -> explosive upward arm whip driving backward rotation!
     (T_COMPRESS, {"waist": [44, 0, 0], "chest": [28, 0, 0], **arms((64, -40, 68), (64, -40, 68))}),
     (T_LEAP, {"waist": [18, -8, -2], "chest": [6, 6, -2], **arms((-18, 66, 32), (-14, 58, 36))}),
@@ -175,7 +156,6 @@ UPPER_KEYS = [
     (T_COCK, {"waist": [-94, -26, -12], "chest": [-14, 24, -8], **arms((34, -52, 44), (-22, 38, 48))}),
     (T_ACCEL, {"waist": [-88, 2, -2], "chest": [-4, -8, 2], **arms((44, -12, 34), (16, 4, 36))}),
     (T_IMPACT, {"waist": [-102, 22, 8], "chest": [6, -22, 8], **arms((54, 46, 26), (38, -42, 28))}),
-    # Live hit-stop strain: waist/chest/arms actively drive deeper against the squashing ball!
     (T_IMPACT + 0.12, {"waist": [-105, 28, 11], "chest": [10, -26, 10], **arms((56, 54, 24), (44, -48, 26))}),
     (T_PRESSURE, {"waist": [-100, 34, 13], "chest": [14, -30, 12], **arms((58, 60, 22), (48, -54, 24))}),
     (T_FOLLOW, {"waist": [-88, 44, 14], "chest": [18, -34, 10], **arms((52, 66, 20), (52, -58, 22))}),
@@ -381,25 +361,16 @@ def player_track(body_nodes):
             ]
             waist_dy = lerp(0.4 * scale, 0.0, smooth(span(t, T_TOEOFF, T_TOEOFF + 0.14)))
         elif t < T_PRESSURE:
-            # Hit-stop impact pressure hold: body locked right on IMPACT with escalating micro-tremor strain!
-            u_p = span(t, T_IMPACT, T_PRESSURE)
-            amp = lerp(0.32, 0.52, u_p)
-            tx = amp * math.sin(t * 115.0)
-            ty = amp * 0.85 * math.cos(t * 140.0)
-            strain = add3(aerial_root, [tx, -0.25 * u_p + ty, -0.8 * u_p])
-            root_t = lerp3(strike_root(f), strain, smooth(span(t, T_BURST, T_BURST_END)))
+            load = smooth(span(t, T_IMPACT, T_PRESSURE))
+            root_t = add3(aerial_root, [0, -.25 * load, -.8 * load])
             waist_dy = 0.0
         elif t < T_CUT4:
-            # Violent release through follow-through right as the singularity detonates into Cut 04!
-            recoil = ease_out(span(t, T_PRESSURE, T_CUT4), 1.6)
-            tremble = 0.28 * math.sin(t * 120.0)
-            root_t = add3(aerial_root, [0.0, -0.25 - 0.55 * recoil + tremble, -0.8 - 1.6 * recoil])
+            recoil = ease_in(span(t, T_PRESSURE, T_CUT4), 1.6)
+            root_t = add3(aerial_root, [0, -.25 - .55 * recoil, -.8 - 1.6 * recoil])
             waist_dy = 0.0
         elif t < T_HANG:
-            # Slow-motion midair recoil pushback right beside the erupting beam muzzle so his kick clearly CAUSES it!
             u = ease_out(span(t, T_CUT4, T_HANG), 1.7)
-            tremble = 0.16 * math.sin(t * 88.0) * (1.0 - u)
-            root_t = add3(aerial_root, [0.6 * scale * u, -0.8 - 2.2 * u + tremble, -2.4 - 9.6 * u])
+            root_t = add3(aerial_root, [.6 * scale * u, -.8 - 2.2 * u, -2.4 - 9.6 * u])
             waist_dy = 0.0
         elif t < T_LAND:
             # Much slower dramatic descent (~1.04 s after hang!) onto forearm -> upper back/shoulders!
@@ -559,16 +530,14 @@ def camera_at(t):
     if t < T_CUT1:
         u = span(t, 0.0, T_CUT1)
         slam_punch = pulse(t, T_STOMP + 0.04, 0.04, 0.22)
-        j = kit.shake(t * KF, T_STOMP * KF, 4.2, decay=3.2, length=14)
-        eye = [lerp(-24.0, -16.0, u) + j[0], lerp(9.0, 6.2, smooth(span(t, T_LIFT, T_STOMP))) + j[1],
-               lerp(44.0, 48.0, u) - 5.0 * slam_punch + j[2]]
-        look_y = lerp(10.5, 22.0, ease_out(span(t, T_STOMP, T_CUT1), 2.0))
-        return eye, [0.0, look_y + 0.4 * j[1], 3.0]
+        eye = [lerp(-24, -16, u), lerp(9, 6.2, smooth(span(t, T_LIFT, T_STOMP))),
+               lerp(44, 48, u) - 4 * slam_punch]
+        look_y = lerp(10.5, 22, ease_out(span(t, T_STOMP, T_CUT1), 2))
+        return eye, [0, look_y, 3]
 
     if t < T_CUT2:
         u = span(t, T_CUT1, T_CUT2)
-        j = kit.shake(t * KF, T_SWIRL0 * KF, 0.7, decay=2.4, length=10)
-        eye = [lerp(-3.0, 3.0, smooth(u)) + j[0], lerp(13.5, 16.5, u) + j[1], lerp(58.0, 74.0, ease_out(u, 1.8)) + j[2]]
+        eye = [lerp(-3, 3, smooth(u)), lerp(13.5, 16.5, u), lerp(58, 74, ease_out(u, 1.8))]
         return eye, [0.0, lerp(18.5, 22.5, u), -4.0]
 
     if t < T_CUT3:
@@ -579,21 +548,15 @@ def camera_at(t):
     if t < T_CUT4:
         push = ease_in(span(t, T_CUT3, T_IMPACT), 1.8)
         hold_u = smooth(span(t, T_IMPACT, T_CUT4))
-        punch = pulse(t, T_BURST + 0.02, 0.02, 0.24)
-        j = kit.shake(t * KF, T_BURST * KF, 3.2, decay=2.4, length=16)
-        p_amp = 1.45 * ease_in(span(t, T_IMPACT + 0.14, T_CUT4), 1.4)
-        pj = [p_amp * math.sin(t * 92.0), p_amp * 0.8 * math.cos(t * 118.0), p_amp * 0.6 * math.sin(t * 78.0)]
-        eye = [lerp(46.0, 40.0, push) - 2.4 * punch - 2.8 * hold_u + j[0] + pj[0],
-               lerp(23.0, 19.0, push) + 1.0 * hold_u + j[1] + pj[1],
-               lerp(-4.0, 3.0, push) - 1.4 * punch - 1.4 * hold_u + j[2] + pj[2]]
-        return eye, [0.0, lerp(25.5, 28.0, push) + 0.35 * (j[1] + pj[1]), 4.0]
+        eye = [lerp(46, 40, push) - 2.8 * hold_u, lerp(23, 19, push) + hold_u,
+               lerp(-4, 3, push) - 1.4 * hold_u]
+        return eye, [0, lerp(25.5, 28, push), 4]
 
     u = span(t, T_CUT4, T_END)
-    j = kit.shake(t * KF, T_CUT4 * KF, 3.6, decay=3.0, length=16)
     surge = ease_in(span(u, 0.34, 1.0), 1.45)
-    eye_x = lerp(-38.0, -22.0, smooth(u)) + j[0]
-    eye_y = lerp(29.0, 35.0, smooth(u)) + j[1]
-    eye_z = lerp(-36.0, -48.0, smooth(span(u, 0.0, 0.34))) + 112.0 * surge + j[2]
+    eye_x = lerp(-38.0, -22.0, smooth(u))
+    eye_y = lerp(29.0, 35.0, smooth(u))
+    eye_z = lerp(-36.0, -48.0, smooth(span(u, 0.0, 0.34))) + 112.0 * surge
     target_z = lerp(42.0, beam_head(T_END)[2], smooth(u))
     target_y = lerp(26.0, 16.0, smooth(u))
     return [eye_x, eye_y, eye_z], [0.0, target_y, target_z]
@@ -892,8 +855,7 @@ def void_swirls_effect(eyes):
                 pop = ease_out(span(t, born, born + 0.16), 2.5)
                 if t < T_LEAP:
                     pos = swirl_arch_pos(i)
-                    pos[1] += 0.9 * math.sin(t * 4.5 + i * 1.1)
-                    sz = 13.8 * pop * (1.0 + 0.06 * math.sin(t * 8.0 + i))
+                    sz = 13.8 * pop
                     alpha = 29 * pop
                 else:
                     # Accelerate inward from T_LEAP -> T_IMPACT so the merge finishes at the EXACT moment of kick impact!
@@ -960,8 +922,7 @@ def warped_space_effect(eyes):
         def radial(angle, radius=1.0):
             return add3(scale3(right, radius * math.cos(angle)), scale3(up, radius * math.sin(angle)))
 
-        core_sz = lerp(4.0, 10.0, fuse) + 42.0 * impact + 34.0 * overload
-        core_sz += 12.0 * smooth(span(t, T_CONTACT, T_BURST))
+        core_sz = lerp(4, 10, fuse) + 32 * smooth(span(t, T_CONTACT, T_ABSORB)) + 14 * overload
         spin = (t - T_CUT3) * 210.0 + 180.0 * overload
         warp_veil.billboard(f, sub3(center, scale3(to_eye, 3.0)), eye, core_sz * 2.0, 18 * fuse)
         warp_core.billboard(f, center, eye, core_sz, 29 * fuse, -spin)
@@ -1097,7 +1058,7 @@ def void_beam_effect(eyes):
         tail_dist = max(0.0, head_dist - BEAM_MAX_LEN)
 
         len_s = min(1.0, max(0.08, head_dist / BEAM_MAX_LEN))
-        rad_s = lerp(0.74, 1.06, ease_out(span(dt, 0.0, 0.16), 1.8)) + 0.04 * math.sin(t * 32.0)
+        rad_s = lerp(0.74, 1.06, ease_out(span(dt, 0.0, 0.16), 1.8))
 
         # Keep baked top/bottom 3D directional lighting world-aligned on core_3d (no Z-spin flipping shadow upside-down!)
         core_3d.show(f, head_pos, rot_beam, [rad_s, rad_s, len_s], 31)
@@ -1334,59 +1295,45 @@ def build_motion_pacs():
 # ---------------------------------------------------------------- composite dark-void sound bank
 
 SOUND_BANK = "3D_9940"
-# Rich dark-void cues + short accent stabs (kgrp polyphony=16; SWD kept well below 138 KB DS limit!)
 SOUND_MIXES = [
-    # 1: Stomp lift whoosh
-    ("lift_whoosh", [("3D_3390", 2, 0, 0.78, 0.92, 220)]),
-    # 2: Crushing heavy seismic ground stomp + punchy shockwave ball launch
-    ("stomp_hit", [("3D_2560", 5, 0, 1.15, 1.00, 480), ("3D_4430", 4, 25, 0.85, 1.00, 440)]),
-    # 3: Individual dark-void swirl pop (triggered at ascending beats across Cut 01!)
-    ("swirl_pop", [("3D_4390", 6, 0, 0.94, 1.02, 220), ("3D_1470", 9, 0, 0.62, 1.05, 160)]),
-    # 4: Turnaround gravity surge
-    ("turn_surge", [("3D_3390", 3, 0, 0.86, 1.08, 300, "up")]),
-    # 5: Leap + 5-orb dark gravity vortex merge crescendoing into T_IMPACT
+    ("stomp_hit", [
+        ("3D_2560", 5,  0, 1.15),
+        ("3D_4430", 4, 25, 0.85),
+    ]),
+    ("swirls_5x", [
+        ("3D_4390", 6,   0, 0.85, 0.88, 280), ("3D_1470", 9,   0, 0.55, 0.90, 180),
+        ("3D_4390", 6, 135, 0.88, 0.95, 280), ("3D_1470", 9, 135, 0.58, 0.97, 180),
+        ("3D_4390", 6, 270, 0.92, 1.02, 280), ("3D_1470", 9, 270, 0.62, 1.04, 180),
+        ("3D_4390", 6, 405, 0.96, 1.10, 280), ("3D_1470", 9, 405, 0.66, 1.12, 180),
+        ("3D_4390", 6, 540, 1.05, 1.19, 580), ("3D_1470", 9, 540, 0.72, 1.20, 320),
+    ]),
     ("orb_merge", [
-        ("3D_3390", 2,   0, 0.95, 1.00, 380),
-        ("3D_4390", 3,   0, 1.18, 1.25, 760, "up"),
-        ("3D_3390", 3, 220, 0.78, 1.08, 540, "up"),
+        ("3D_3390", 2,   0, 0.95, 1.00, 460),
+        ("3D_4390", 3,   0, 1.20, 1.25, 940, "up"),
+        ("3D_3390", 3, 280, 0.75, 1.05, 660, "up"),
     ]),
-    # 6: Whip leg snap accent
-    ("whip_snap", [("3D_4300", 3, 0, 0.96, 1.12, 180)]),
-    # 7: Boot SLAM on T_IMPACT + rising dark-void pressure overload
     ("kick_pressure", [
-        ("3D_0780", 1,  0, 1.32, 0.92, 360),
-        ("3D_4300", 3,  0, 1.08, 0.95, 240),
-        ("3D_3410", 8, 60, 0.96, 1.12, 460, "up"),
+        ("3D_0780", 1,   0, 1.30, 0.92, 420),
+        ("3D_4300", 3,   0, 1.05, 0.95, 300),
+        ("3D_3410", 8,  90, 0.95, 1.10, 660, "up"),
+        ("3D_0850", 6, 140, 0.90, 1.05, 610, "up"),
     ]),
-    # 8: Unified dark-void beam eruption + sustain
     ("beam_release", [
-        ("3D_1470",  7, 0, 0.96, 1.00, 1050),
-        ("3D_0850", 12, 0, 0.94, 0.96, 1180),
-        ("3D_3390",  4, 0, 0.68, 0.95, 1180),
+        ("3D_1470",  7,    0, 0.95, 1.00, 1490),
+        ("3D_0850", 12,    0, 0.92, 0.96, 1750),
+        ("3D_3390",  4,    0, 0.68, 0.95, 1780),
+        ("3D_0780",  3,    0, 0.78, 1.00, 2370),
+        ("3D_4270", 11, round(1000 * (T_LAND - T_CUT4)), 0.70, 1.00,  220),
     ]),
-    # 9: Cut 05 beam surge whoosh
-    ("beam_surge", [("3D_0780", 3, 0, 0.92, 1.06, 920)]),
-    # 10: Athletic turf back-landing thud
-    ("land_thud", [("3D_4270", 11, 0, 0.84, 0.96, 220)]),
 ]
 SOUND_INDEX = {name: i + 1 for i, (name, _) in enumerate(SOUND_MIXES)}
 
-# 14 crisp SE cues synchronized to every physical beat!
 CUES = [
-    ("00", T_LIFT - 0.04, "lift_whoosh"),
-    ("00", T_STOMP - 0.03, "stomp_hit"),
-    ("01", T_SWIRL0, "swirl_pop"),
-    ("01", T_SWIRL0 + SWIRL_STEP * 1, "swirl_pop"),
-    ("01", T_SWIRL0 + SWIRL_STEP * 2, "swirl_pop"),
-    ("01", T_SWIRL0 + SWIRL_STEP * 3, "swirl_pop"),
-    ("01", T_SWIRL0 + SWIRL_STEP * 4, "swirl_pop"),
-    ("01", T_TURN, "turn_surge"),
-    ("02", T_LEAP - 0.02, "orb_merge"),
-    ("03", T_ACCEL, "whip_snap"),
-    ("03", T_IMPACT - 0.02, "kick_pressure"),
+    ("00", T_STOMP - 0.04, "stomp_hit"),
+    ("01", T_SWIRL0 - 0.03, "swirls_5x"),
+    ("02", T_LEAP - 0.03, "orb_merge"),
+    ("03", T_IMPACT - 0.04, "kick_pressure"),
     ("04", T_CUT4, "beam_release"),
-    ("05", T_CUT5, "beam_surge"),
-    ("05", T_LAND, "land_thud"),
 ]
 
 _IMA_INDEX = (-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8)

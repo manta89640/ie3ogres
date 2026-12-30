@@ -21,6 +21,7 @@ import ultima_hand
 from actscript.store import Store
 from gamedata import GameData
 from hissatsu_kit import DATA
+from nitro import model
 from nitro.author import ctb, motion
 
 
@@ -78,6 +79,7 @@ def test_void_conversion():
     assert min(ball["s"][hit]) > 0
     assert all(dist(p, ball["t"][hit]) < .001 for p in ball["t"][hit:])
     assert all(max(scale) == 0 for scale in ball["s"][absorbed:])
+    assert all(max(s) == min(s) for s in ball["s"][hit:absorbed])
     beam = DATA / f"effect3d/eff/eff{act}03.pac"
     core = joints(beam / "03.nsbca")[1]
     first, _, _ = clips(beam / "02.ctb")["04_ef"]
@@ -85,6 +87,10 @@ def test_void_conversion():
     assert min(core["s"][first]) > 0
     assert core["t"][end][2] > core["t"][first][2] > ball["t"][hit][2]
     assert dist(core["t"][end], dark_legacy.beam_head(dark_legacy.T_END)) < .1
+    radii = [s[0] for s in core["s"][first:end+1]]
+    assert radii == sorted(radii)
+    assert [name for _, _, name in dark_legacy.CUES] == [
+        "stomp_hit", "swirls_5x", "orb_merge", "kick_pressure", "beam_release"]
 
 
 def test_signature_beats():
@@ -116,6 +122,69 @@ def test_crest_shape():
         scales = joints(ball_folder(act) / "02.nsbca")[2]["s"]
         assert all(.90 <= min(s) and max(s) <= 1.13 for s in scales), act
         assert scales[-1] == [1, 1, 1]
+
+
+def test_crest_trail():
+    move = the_crest
+    ball = joints(ball_folder(move.ACT) / "02.nsbca")[2]["t"]
+    trail = joints(DATA / f"effect3d/eff/eff{move.ACT}03.pac/03.nsbca")
+    parts = move.trail_effect([move.primary_eye(f) for f in range(move.FRAMES)])
+    for part, track in zip(parts[:5], trail[1:6], strict=True):
+        tips = [p for poly in part.polygons for p, uv, colour in poly if p[2] > .92 * move.TRAIL_NOSE_LENGTH]
+        assert tips, part.name
+        for f in range(move.k(move.T_RELEASE)+1, move.FRAMES):
+            for p in tips:
+                scaled = [v*s for v, s in zip(p, track["s"][f])]
+                tip = kit.add3(track["t"][f], kit.apply3(scaled, track["r"][f]))
+                assert dist(tip, ball[f]) < 1, (part.name, f)
+
+
+def test_gehenna_ground():
+    folder = DATA / f"effect3d/eff/eff{gehenna.ACT}04.pac"
+    for layer in joints(folder / "03.nsbca")[2:4]:
+        height = [s[1] for s in layer["s"]]
+        assert height == sorted(height)
+        assert height[-1] == 1
+
+
+def test_keeper_lightning():
+    def tracks(act):
+        folder = DATA / f"effect3d/eff/eff{act}02.pac"
+        rig = model.decode((folder / "01.nsbmd").read_bytes())["models"][0]
+        motion_tracks = joints(folder / "03.nsbca")
+        by_name = {node["name"]: track for node, track in zip(rig["nodes"], motion_tracks, strict=True)}
+        return by_name["bolt0"], by_name["bolt1"]
+
+    def check(bolts, i, glove, wrist, scale):
+        for bolt in bolts:
+            base = kit.scale3(bolt["t"][i], scale)
+            axis = kit.apply3([0, bolt["s"][i][1], 0], bolt["r"][i])
+            assert dist(base, glove) < .02, i
+            assert dist(kit.add3(base, axis), wrist) < .1, i
+
+    pose = gehenna.keeper(0)
+    chain = ["arm3R", "arm2R", "arm1R", "chest", "waist", "root"]
+    bolts = tracks(gehenna.ACT)
+    for i, f in enumerate(gehenna.clip_frames(gehenna.EFFECTS[2])[0]):
+        if gehenna.OPEN <= f < gehenna.HIT:
+            glove = kit.world_point(pose, chain, f, [-1, 0, 0])
+            center, rot, size = gehenna.hand(f)
+            wrist = kit.add3(center, kit.apply3(kit.scale3([0, -6, -3.6], size), rot))
+            check(bolts, i, glove, wrist, 32)
+
+    move = ultima_hand
+    bolts = tracks(move.ACT)
+    nodes = kit.node_list("model/char/pbb/pbb000000.nsbmd")
+    move._compute_ref_hand_tracks(move.build_keeper_joints(nodes))
+    for i in range(move.ke(move.T_HAND_OPEN), move.EF_FRAMES):
+        f = move.ef_to_main_frame(i)
+        if move.is_fail_frame(f):
+            if move.fail_dt(f) >= move.FAIL_SHATTER_DT:
+                assert all(max(bolt["s"][i]) == 0 for bolt in bolts)
+                continue
+        elif f > move.k(move.T_DISSIPATE_START):
+            continue
+        check(bolts, i, move.right_fist_at(f), move.hand_state_at(f)[5], 1)
 
 
 def test_keeper_cameras():
@@ -170,6 +239,9 @@ if __name__ == "__main__":
     test_signature_beats()
     test_lion_run()
     test_crest_shape()
+    test_crest_trail()
+    test_gehenna_ground()
+    test_keeper_lightning()
     test_keeper_cameras()
     test_block_poses()
     print("Custom move staging checks passed")

@@ -614,6 +614,7 @@ def crest_effect(eyes):
 
 
 TRAIL_MESH_LENGTH = 240.0
+TRAIL_NOSE_LENGTH = 4.0
 IMPACT_PUFFS = 3
 WAKE_PUFFS = 9
 WHITE_GOLD = (1.0, 0.99, 0.90)
@@ -684,6 +685,25 @@ def helix_stream_polygons(specs, length, segs=12):
     return polys
 
 
+def round_trail_nose(polygons):
+    def vertex(edge, angle):
+        (x, y, z), (u, v), colour = edge
+        radius = math.cos(angle)
+        advance = TRAIL_NOSE_LENGTH * math.sin(angle)
+        return (x * radius, y * radius, z * radius + advance), (u, v - advance / 48), colour
+
+    nose = []
+    for left, right, _, _ in polygons:
+        if left[1][1] != 0:
+            continue
+        a, b = left, right
+        for angle in (math.pi / 6, math.pi / 3, math.radians(80)):
+            front_a, front_b = vertex(left, angle), vertex(right, angle)
+            nose.append([front_a, front_b, b, a])
+            a, b = front_a, front_b
+    return nose + polygons
+
+
 def trail_effect(eyes):
     outer_beam = Part("outer_beam", "crest_mantle",
                       beam_column_polygons(7.2, 14.4, 6.4, TRAIL_MESH_LENGTH, v_rep=5.0, planes=3,
@@ -714,6 +734,8 @@ def trail_effect(eyes):
                                           col_head=(1.0, 1.0, 0.96), col_tail=(1.0, 0.96, 0.80)),
                      44, scroll_v=-4.5, repeat=(False, True))
     beams = [outer_beam, surge_flares, helix_b, helix_a, core_beam]
+    for beam in beams:
+        beam.polygons = round_trail_nose(beam.polygons)
 
     impact = [Part(f"imp{i}", "crest_plume", square(1.0, GOLD_TINT if i == 0 else (1.0, 0.96, 0.88)), 46 + i)
               for i in range(IMPACT_PUFFS)]
@@ -729,15 +751,15 @@ def trail_effect(eyes):
         lift = kit.cross(direction, across)
         appear = span(t, T_RELEASE, T_RELEASE + 0.04)
 
-        head = sub3(b, kit.scale3(direction, 2.8))
-        chord = sub3(head, origin)
+        chord = sub3(b, origin)
         dist = math.sqrt(kit.dot(chord, chord))
         if dist >= 0.5:
             chord_dir = kit.unit(chord)
             blend = smooth(span(dist, TRAIL_MESH_LENGTH, TRAIL_MESH_LENGTH + 80.0))
             axis_dir = kit.unit(lerp3(chord_dir, direction, blend))
             rot_base = kit.aim(axis_dir)
-            len_s = min(1.0, dist / TRAIL_MESH_LENGTH)
+            len_s = min(1.0, dist / (TRAIL_MESH_LENGTH + TRAIL_NOSE_LENGTH))
+            head = sub3(b, kit.scale3(axis_dir, TRAIL_NOSE_LENGTH * len_s))
             dt = t - T_RELEASE
             rad_s = lerp(0.46, 1.0, ease_out(span(t, T_RELEASE, T_RELEASE + 0.24), 1.8)) + 0.04 * math.sin(t * 32)
             vis = smooth(span(t, T_RELEASE, T_RELEASE + 0.06))

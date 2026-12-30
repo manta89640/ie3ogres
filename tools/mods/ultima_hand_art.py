@@ -7,6 +7,7 @@ import math
 import struct
 
 from hissatsu_kit import DATA, clamp01
+from keeper_lightning import lightning_core
 from nitro import effectmodel, model as nmodel
 
 # 8-colour A5I3 ramps — smooth luminous radiant emerald -> blazing mint-white (no muddy dark bands!)
@@ -23,16 +24,9 @@ HAND_EMERALD = [
     (255, 255, 255),  # 7: pure radiant white energy edge
 ]
 
-# Deep dramatic cosmic emerald-obsidian -> glowing jade aurora -> luminous horizon light (high contrast behind hand!)
 BG_DIMENSION = [
-    (2, 8, 8),        # 0: deep midnight emerald-black zenith
-    (4, 22, 16),      # 1: dark cosmic pine-teal
-    (8, 44, 30),      # 2: deep mystical emerald sky
-    (14, 80, 50),     # 3: rich luminous forest-emerald
-    (24, 126, 74),    # 4: glowing jade aurora curtain
-    (48, 184, 110),   # 5: bright emerald aurora glow
-    (108, 232, 162),  # 6: luminous mint horizon light
-    (198, 255, 224),  # 7: radiant pale-mint starlight peak
+    (3, 7, 21), (6, 20, 38), (6, 40, 58), (5, 66, 75),
+    (7, 99, 93), (17, 141, 111), (52, 186, 141), (104, 219, 181), (215, 255, 237),
 ]
 
 EMERALD_GLOW = [
@@ -186,21 +180,36 @@ def paint(size, shader, samples=3, max_alpha=29):
     return indices, alphas
 
 
-def emerald_dimension_sky(u, v):
-    """Special dramatic cosmic emerald aurora sky backdrop (tileable in U; v=-1 horizon -> v=+1 zenith)."""
-    y = (v + 1.0) * 0.5
-    ang = (u + 1.0) * math.pi
-    curtain = (
-        0.5 + 0.25 * math.sin(ang * 3.0 + 1.4 * math.sin(y * 4.0))
-        + 0.16 * math.cos(ang * 5.0 - y * 2.5)
-        + 0.10 * math.sin(ang * 8.0 + 0.7)
-    )
-    n = fbm(u, v, seed=41, freq_x=4, freq_y=4, octaves=3)
-    horizon = clamp01(1.0 - y / 0.42) ** 1.6
-    aurora = clamp01(curtain * 0.72 + 0.35 * n - 0.18) * clamp01(1.0 - abs(y - 0.36) / 0.54)
-    stars = clamp01((n - 0.66) / 0.12) * clamp01((y - 0.40) / 0.40) * 0.55
-    heat = clamp01(0.05 + 0.58 * horizon + 0.44 * aurora + stars)
-    return heat, 1.0
+def aurora_texture():
+    width, height = 256, 128
+    palette = []
+    for i in range(32):
+        step = i * (len(BG_DIMENSION)-1) / 31
+        base = min(int(step), len(BG_DIMENSION)-2)
+        palette.append(tuple(round(a + (b-a)*(step-base))
+                             for a, b in zip(BG_DIMENSION[base], BG_DIMENSION[base+1])))
+    indices = []
+    for row in range(height):
+        y = 1 - (row+.5) / height
+        for col in range(width):
+            x = (col+.5) / width
+            angle = math.tau * (x+.04*y)
+            cloud = fbm(2*x-1, 2*y-1, seed=41, freq_x=9, freq_y=6, octaves=4)
+            light = .09 + .18*cloud + .28*math.exp(-8*y)
+            for layer in range(2):
+                a = angle + 2.4*layer
+                edge = .12 + .17*layer + .058*math.sin(3*a) + .031*math.cos(7*a + .5)
+                d = y - edge - .045*(cloud-.5)
+                curtain = math.exp(-abs(d)*(8 if d > 0 else 42))
+                folds = .33 + .36*_vnoise(74*x + 4*y, y*2, 74, 2, 59+layer)
+                folds += .12*math.sin(18*a+math.sin(7*a)) + .055*math.cos(111*a)
+                light += curtain * folds * (.71 - .26*layer)
+            star = _hash2(col, row, 331)
+            if star > .992:
+                light += .18 + 42*(star-.992)
+            indices.append(round(31*clamp01(light)))
+    return effectmodel.texture("uh_bg", width, height, indices, [7]*len(indices), palette,
+                               fmt=effectmodel.FORMAT_A3I5)
 
 
 def aura_halo(u, v):
@@ -502,7 +511,8 @@ def crystal_shard_mesh(length, width, thickness, asym=0.18):
 def build_eff2_textures():
     """All textures for eff2 (solid emerald dimension dome, halos, tileable scrolling light streams, rays, shockwaves, swirls, sparkles)."""
     return [
-        effectmodel.texture("uh_bg",     64, 64, *paint((64, 64), emerald_dimension_sky, max_alpha=31), BG_DIMENSION),
+        aurora_texture(),
+        effectmodel.texture("uh_bolt", 32, 8, *paint((32, 8), lightning_core), EMERALD_GLOW),
         effectmodel.texture("uh_halo",   32, 32, *paint((32, 32), aura_halo),                           EMERALD_GLOW),
         effectmodel.texture("uh_core",   32, 32, *paint((32, 32), aura_halo),                           FLASH_WHITE),
         effectmodel.texture("uh_str_a",  32, 64, *paint((32, 64), light_stream_tileable(19)),           LIGHT_STREAM),

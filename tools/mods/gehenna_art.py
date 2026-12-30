@@ -12,6 +12,7 @@ import ultima_hand_art as light
 from effects import nsbma, nsbta
 from hissatsu_kit import (DATA, IDENTITY, add3, apply3, clamp01, ease_out, lerp, pulse,
                           scale3, smooth, span, sub3)
+from keeper_lightning import lightning_core, wrist_bolts, wrist_mesh
 from kaen_ippitsu import Track, EFCT_HEADER
 from kaen_ippitsu_art import billboard_quad, ground_quad
 from miniature_heaven_art import stock_texture
@@ -93,6 +94,8 @@ def texture(name):
         "halo": ((64, 64), light.shock_ring, FLASH),
         "smash": ((128, 64), contact_flash, FLASH),
         "star": ((16, 16), light.spark_star, FLASH),
+        "conduit": ((64, 64), wrist_flame, HOT),
+        "bolt": ((32, 8), lightning_core, FLASH),
         "lash": ((32, 64), fire.seed_flame(43), HOT),
         "arc": ((64, 64), light.swirl_arc, HOT),
         "ember": ((16, 16), fire.spark, FLASH),
@@ -320,6 +323,16 @@ def vents(effect):
                     face(cloud, f, q, radius*1.2, radius, 28*opacity, 22*sin(phase)+sign*77*t)
 
 
+def wrist_flame(x, y):
+    h = .5 + .5*y
+    curve = x + .055*sin(11*h + 3*x)*sin(pi*h)
+    edge = abs(curve)
+    filament = .5 + .5*cos(23*curve + 3*sin(5*h + 6*curve))
+    heat = .22 + .66*(1-edge)**2 + .19*filament + .16*abs(y)
+    alpha = smooth((1-edge)/.65) * (.73 + .27*filament)
+    return heat, alpha * smooth(h/.1) * smooth((1-h)/.22)
+
+
 def summon(palms):
     effect = Effect(2)
     glow = effect.part("glow", "glow")
@@ -357,16 +370,22 @@ def summon(palms):
             track.show(f, mid, kit.ribbon(a, b, camera(f)[0]), [4.7, .7*hypot(*sub3(b, a)), 1],
                        26*ramp(f, move.SWING+2, HIT-1))
     vents(effect)
-    wrist = effect.part("wrist", "lash")
-    for f in range(38, move.SWING):
+    wrist = effect.part("wrist", "conduit", wrist_mesh())
+    cuff = effect.part("cuff", "glow")
+    bolts = [effect.part(f"bolt{i}", "bolt", wrist_bolts(i)) for i in range(2)]
+    for f in range(38, HIT+1):
         p, rot, size = hand(f)
-        root = add3(p, apply3(scale3([0, -7, -3.6], size), rot))
-        delta = sub3(root, palms[f])
-        length = hypot(*delta)
-        if length > .1:
-            mid = add3(palms[f], scale3(delta, .46))
-            wrist.show(f, mid, kit.ribbon(root, palms[f], camera(f)[0]),
-                       [5.6*size, length*.69, 1], 25*(1-ramp(f, 124, 135)))
+        root = add3(p, apply3(scale3([0, -6, -3.6], size), rot))
+        length = hypot(*sub3(root, palms[f]))
+        power = ramp(f, 38, move.OPEN) * (1-ramp(f, move.SWING+3, HIT))
+        if length > .1 and power > 0:
+            width = size * (.87 + .13*power)
+            rotation = kit.ribbon(palms[f], root, camera(f)[0])
+            wrist.show(f, palms[f], rotation, [width, length, width], 14*power)
+            for i, bolt in enumerate(bolts):
+                charge = .5 + .5*cos(f*1.45 + i*pi)
+                bolt.show(f, palms[f], rotation, [width, length, width], (4 + 26*charge)*power)
+            face(cuff, f, palms[f], 14*size, 16*size, 29*power)
     disintegrate(effect)
     effect.save()
 
@@ -604,11 +623,10 @@ def crater():
     for f in effect.keys:
         t = move.time(f)
         u = ease_out(span(t, LAND-1, LAND+5))
-        heave = u*(1+2.3*pulse(t, LAND+4, 4, 10))
         if u:
             ash.show(f, FLOOR, IDENTITY, [6*u, 1, 6*u])
-            pit.show(f, FLOOR, kit.yaw(22), [21*u, heave, 21*u])
-            cracks.show(f, FLOOR, kit.yaw(22), [21*u, heave, 21*u], (28+2*cos(t*.63))*(1-.63*ramp(t, move.REVEAL+9, FAIL-1)))
+            pit.show(f, FLOOR, kit.yaw(22), [21*u, u, 21*u])
+            cracks.show(f, FLOOR, kit.yaw(22), [21*u, u, 21*u], (28+2*cos(t*.63))*(1-.63*ramp(t, move.REVEAL+9, FAIL-1)))
             v = (t-LAND)%22/22
             cinders.show(f, FLOOR, kit.yaw(f*5), [u, 1+v, u], 24*(1-v))
             if f < FAIL:

@@ -242,14 +242,14 @@ def camera(f):
         return [-4-14*u, 15-4*u, 44-5*u], [-.7*u, 14.3-2.8*u, 1]
     if f < 75:
         u = .86*ease_out(span(f, 34, OPEN+1), 2) + .14*ramp(f, OPEN, 66)
-        eye = [-6+4*u, lerp(18, 60, u), lerp(48, 238, u)]
-        target = [-3, lerp(18, 69, u), 4]
+        eye = [-6+4*u, lerp(18, 60, u), lerp(48, 260, u)]
+        target = [-3, lerp(18, 59, u), 4]
         ed, ld = shake_dual(f, OPEN, 6.5, 4.5, 2.2, 8)
         return add3(eye, ed), add3(target, ld)
     if f < 123:
         u = smooth(span(f, 75, 110))
-        eye = [lerp(82, 56, u), lerp(52, 64, u), lerp(196, 158, u)]
-        target = [-2, lerp(68, 73, u), 4]
+        eye = [lerp(82, 56, u), lerp(52, 64, u), lerp(226, 194, u)]
+        target = [-2, lerp(58, 54, u), 4]
         ed, ld = shake_dual(f, GRIP, 6.8, 4.8, 2.2, 8)
         return add3(eye, ed), add3(target, ld)
     if f < SPLIT:
