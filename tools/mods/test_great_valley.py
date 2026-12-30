@@ -56,7 +56,8 @@ def check_items(game):
         record = ieutil.decrypt_dat(data, 44)
         assert struct.unpack_from('<BH', record, 29) == (15, command)
     bonus = game.doc('clbonus.json')['entries'][14]
-    assert bonus['dropItems'] == list(MANUALS) and bonus['dropRates'] == [100]*3
+    assert bonus['dropItems'] == [959, 979, 502]
+    assert bonus['dropRates'] == [100]*3 and bonus['extraDropRates'] == [0, 15, 0]
     games = (ROOT/'build/files/data_iz/logic/games.dat').read_bytes()
     assert struct.unpack_from('<H10xH', games, 24*48) == (55, 14)
 
@@ -152,8 +153,7 @@ def check_scripts(players):
     assert [i.args for i in selection if i.op == 0x412E] == [[(1, FORMATION)]]
     for item in (ITEM, 968):
         assert selection.count(ssd.Inst(0x404B, 1, [(1, item)])) == 1
-    for item in (959, 979, 502):
-        assert ssd.Inst(0x404B, 1, [(1, item)]) in ssd.parse(events[KINGDOM], False)
+    assert not any(i.op == 0x404B for i in ssd.parse(events[KINGDOM], False))
     grants = 0
     for match, code in EVENTS.items():
         scene = ssd.parse(matches[34010000 + match], False)

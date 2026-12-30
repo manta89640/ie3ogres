@@ -6,7 +6,7 @@ from pathlib import Path
 
 import story_archive as story
 from great_v import ITEM as GREAT_V_ITEM
-from great_valley import FORMATION, TEAM, WEAR, UNITS, YOROI, MANUALS, ROSTER_SLOTS, GameData, table
+from great_valley import FORMATION, TEAM, WEAR, UNITS, YOROI, ROSTER_SLOTS, GameData, table
 from actscript import ssd, text
 
 EVENTS = {6:32022000, 7:32031200, 9:32041600, 10:32052400, 11:32061700, 12:32061800, 15:32100800}
@@ -176,7 +176,7 @@ def encode(tree):
 
 
 def update_scripts(source):
-    rewards = {KINGDOM:[call(0x404B,i) for i in (959,979,502)]}
+    rewards = {}
     for name in ('mch','eve'):
         records = dict(story.read_archive(source/(name+'.pkb'),source/(name+'.pkh')))
         changed = 0
@@ -226,9 +226,7 @@ def game_data(rewards):
     game = GameData()
     players = game.load_players()
     by_no = {p['unitNo']:p for p in players}
-    for key, grants in rewards.items():
-        if key==KINGDOM:
-            continue
+    for grants in rewards.values():
         for grant in grants:
             if grant['op'] != 0x4059:
                 continue
@@ -256,10 +254,6 @@ def game_data(rewards):
     assert struct.unpack_from('<H',raw,24*48)[0]==55 and struct.unpack_from('<H',raw,24*48+12)[0]==14
     size = table.record_size(schema)
     game.save_simple('games.json',[table.decode_record(schema,raw,i) for i in range(0,len(raw),size)])
-    bonus = game.doc('clbonus.json')['entries']
-    assert bonus[14]['dropItems'] in ([959,979,502],list(MANUALS))
-    bonus[14].update(dropItems=list(MANUALS),dropRates=[100]*3,extraDropRates=[0]*3)
-    game.save_simple('clbonus.json',bonus)
 
 
 if __name__=='__main__':
