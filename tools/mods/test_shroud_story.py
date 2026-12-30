@@ -275,12 +275,26 @@ def test_mirror():
     for folder, prefix, scale in [('face2d/fac', 'fac', 100), ('pic3d/ih', 'ih', 1)]:
         images = [Image.open(DATA / folder / f'{prefix}{number * scale:0{8 if scale == 100 else 4}}.png')
                   for number in (LEO, MIRROR)]
-        assert images[0].tobytes() == images[1].tobytes()
         assert images[0].getpalette() != images[1].getpalette()
         if prefix == 'fac':
+            original, mirror = images
+            mask = [0] + [1]*255
+            assert original.point(mask).tobytes() == mirror.point(mask).tobytes()
+            hair = mirror.copy()
+            hair.paste(0, (16, 27, 48, 54))
+            for _, slot in hair.getcolors():
+                if slot:
+                    red, green, blue = hair.getpalette()[3*slot:3*slot+3]
+                    assert red <= green < blue, slot
+            portrait = mirror.convert('RGB')
+            for point in ((17, 39), (46, 40), (31, 45), (24, 45), (32, 53)):
+                red, green, blue = portrait.getpixel(point)
+                assert red > green > blue, point
             packed = dict(story.read_archive(*(built / (folder + ext) for ext in ('.pkb', '.pkh'))))
+            assert packed[MIRROR * scale] == (built / folder / f'fac{MIRROR:06}00.pac').read_bytes()
             assert packed[LEO * scale] != packed[MIRROR * scale]
         else:
+            assert images[0].tobytes() == images[1].tobytes()
             keys = (built / 'pic3d/ih.pkh').read_bytes()
             size, = struct.unpack_from('<I', keys, 28)
             count, = struct.unpack_from('<H', keys, 22)

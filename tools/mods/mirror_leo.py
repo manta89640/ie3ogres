@@ -1,6 +1,9 @@
 """Build a silver-haired variant of Leo from his DS palette slots."""
 import struct
 import zlib
+from io import BytesIO
+
+from PIL import Image
 
 from great_valley import DATA, UNITS
 from nitro import nsbtx
@@ -10,7 +13,7 @@ HAIR = (0x212142, 0x31315A, 0x41416A, 0x525289, 0x63639C, 0x7373AD, 0x8383BD, 0x
         0x9CA4DE, 0xACB4E6, 0xB4C5EE, 0xC5D5F6, 0xCDDEFF, 0xDEE6FF, 0xE6F6FF, 0xF6FFFF)
 BROWS = {8:4, 9:2, 10:11, 11:8}
 MINI = {6:2, 7:3, 10:5, 11:9, 12:13}
-PORTRAIT = {**dict(enumerate((0, 1, 3, 5, 7, 9, 11, 13), 2)), 11:2}
+PORTRAIT = dict(enumerate((0, 2, 4, 5, 7, 9, 11, 13), 2))
 
 
 def palette_word(shade):
@@ -44,17 +47,42 @@ def register(folder, code, filename):
     path.write_text(''.join(lines))
 
 
-def indexed_asset(source, target, shades):
-    data = bytearray(source.read_bytes())
-    start = data.index(b'PLTE')
-    size, = struct.unpack_from('>I', data, start-4)
-    assert size == 48
+def separate_hair(image):
+    # Leo shares his gold hair shadows with his skin and facial lines.
+    original = image.copy()
+    hair = {1: 2, 11: 3, 12: 3, 13: 4, 14: 5, 15: 6}
+    image.putdata([hair.get(slot, slot) for slot in original.tobytes()])
+    skin = {2: 1, 3: 11}
+
+    def restore_skin(top, spans):
+        for y, (left, right) in enumerate(spans, top):
+            for x in range(left, right + 1):
+                slot = original.getpixel((x, y))
+                image.putpixel((x, y), skin.get(slot, slot))
+
+    restore_skin(28, [(23, 23), (22, 26), (22, 28), (22, 29)])
+    restore_skin(27, [
+        (38, 38), (37, 39), (36, 40), (34, 40), (33, 41),
+        (22, 41), (22, 41), *[(22, 42)] * 8, (23, 43), (23, 43), (21, 44),
+        (21, 43), (21, 43), (22, 42), (23, 41), (24, 41), (25, 39),
+        (26, 37), (28, 36), (30, 34),
+    ])
+    restore_skin(39, [(16, 17), (16, 18), (16, 19), (17, 20), (18, 20)])
+    restore_skin(39, [(46, 47), (45, 47), (45, 47), (45, 47), (45, 46)])
+
+
+def indexed_asset(source, target, shades, edit=None):
+    image = Image.open(source)
+    palette = bytearray(image.getpalette())
+    assert len(palette) == 48
     for index, shade in shades.items():
-        offset = start + 4 + 3*index
-        data[offset:offset+3] = HAIR[shade].to_bytes(3, 'big')
-    end = start+4+size
-    struct.pack_into('>I', data, end, zlib.crc32(data[start:end]))
-    write(target, data)
+        palette[3*index:3*index+3] = HAIR[shade].to_bytes(3, 'big')
+    image.putpalette(palette)
+    if edit:
+        edit(image)
+    data = BytesIO()
+    image.save(data, format='PNG', bits=4)
+    write(target, data.getvalue())
 
 
 def install():
@@ -73,7 +101,7 @@ def install():
     register(icons, MIRROR, icon.name)
     faces = DATA/'face2d/fac'
     face = faces/f'fac{MIRROR:06}00.png'
-    indexed_asset(faces/f'fac{LEO:06}00.png', face, PORTRAIT)
+    indexed_asset(faces/f'fac{LEO:06}00.png', face, PORTRAIT, separate_hair)
     meson = faces/'meson.build'
     if face.name not in meson.read_text():
         rows = meson.read_text().splitlines(keepends=True)
