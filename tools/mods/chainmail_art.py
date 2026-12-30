@@ -3,7 +3,18 @@
 from math import cos, dist, sin, tau
 
 import hissatsu_kit as kit
-from chainmail import CINCH, CLAP, END, FALL, LEFT, RIGHT, Chainmail, attacker, defender
+from chainmail import (
+    CINCH,
+    CLAP,
+    END,
+    FALL,
+    LEFT,
+    OPEN_HANDS,
+    RIGHT,
+    Chainmail,
+    attacker,
+    defender,
+)
 from field_shots import shadow_texture, texture
 from hissatsu_kit import add3, billboard, lerp3, pulse, world_point
 from nitro.author import euler, mul3
@@ -79,10 +90,23 @@ def ring(radius):
 
 def mount(j, f, side, part):
     if part == "boot":
-        return world_point(j, ["leg3" + side, "leg2" + side, "leg1" + side, "waist", "root"], f, [0, 0.75, 0])
+        return world_point(j, ["leg3" + side, "leg2" + side, "leg1" + side, "waist", "root"], f, [0, 1.48, 0])
     if part == "belt":
-        return world_point(j, ["waist", "root"], f, [0, 1.4, 0])
-    return world_point(j, ["chest", "waist", "root"], f, [1.35 if side == "L" else -1.35, 0.52, 0])
+        return world_point(j, ["waist", "root"], f, [0, 0.65, 0])
+    return world_point(j, ["chest", "waist", "root"], f, [3.2 if side == "L" else -3.2, 1.85, 0])
+
+
+def shackle(effect, rig, side, anchor):
+    tether = effect.part("tether" + side, "wash", cable(4, 0), opaque=True)
+    socket = effect.part("pin" + side, "wash", ring(2.35), opaque=True)
+    cuff = effect.part("cuff" + side, "wash", ring(2.15), opaque=True)
+    for f in effect.keys:
+        ankle = mount(rig, f, side, "boot")
+        eye = effect.move.camera(f)[0]
+        center = lerp3(anchor, ankle, 1 / 8)
+        tether.show(f, center, kit.ribbon(anchor, ankle, eye), [1, dist(anchor, ankle) / (4 * 2.15), 1])
+        socket.show(f, anchor)
+        cuff.show(f, ankle)
 
 
 def chain_point(anchor, stop, side, t, f, snap, slack):
@@ -107,11 +131,11 @@ def chain(effect, rig, side, part, anchor, begin, end, count):
     flash = effect.part(label + "glint", "gold_blaze")
     for f in range(begin, END):
         pos = mount(rig, f, side, part)
-        u = 1 if begin == end else kit.span(f, begin - 1, end)
+        u = kit.span(f, begin - 1, end)
         eye = effect.move.camera(f)[0]
         stop = lerp3(anchor, pos, u)
         stop[1] += 5.6 * sin(u * tau * 0.5)
-        slack = 0.67 if part == "boot" else 4.7 * (1 - ramp(f, end - 5, end))
+        slack = 4.7 * (1 - ramp(f, end - 5, end))
         snap = f - end
         for segment, start, finish in sections:
             a = chain_point(anchor, stop, side, start / count, f, snap, slack)
@@ -123,9 +147,9 @@ def chain(effect, rig, side, part, anchor, begin, end, count):
             turn = kit.ribbon(a, b, eye)
             segment.show(f, center, turn, [1, dist(a, b) / (2.15 * (finish - start)), 1])
         socket.show(f, anchor, sc=0.8 + 0.2 * u)
-        if end > begin and f <= end + 6:
+        if f <= end + 6:
             flash.show(
-                f, stop, billboard(stop, eye, f * 17), 3 + 4 * pulse(f, end, 4, 5), 27 * (1 - ramp(f, end, end + 6))
+                f, stop, billboard(stop, eye, f * 17), 2 + 2.8 * pulse(f, end, 4, 5), 23 * (1 - ramp(f, end, end + 6))
             )
 
 
@@ -135,10 +159,7 @@ def restraints(move):
     arms = Effect(move, 3, "fetters")
     waist = Effect(move, 4, "cinch")
     for side, s in (("L", -1), ("R", 1)):
-        chain(legs, rig, side, "boot", [13 * s, 0.3, 9], 132, 132, 5)
-        cuff = legs.part("cuff" + side, "wash", ring(2.15), opaque=True)
-        for f in legs.keys:
-            cuff.show(f, mount(rig, f, side, "boot"))
+        shackle(legs, rig, side, [7.25 * s, 0.4, 5 - 6.5 * s])
         start = (LEFT if side == "L" else RIGHT) - 10
         chain(arms, rig, side, "arm", [s * 18, 0.3, -5], start, start + 10, 9)
     chain(waist, rig, "R", "belt", [10, 0.35, -14], CINCH - 12, CINCH - 2, 10)
@@ -182,11 +203,11 @@ def touches(move):
     echo = effect.part("chain", "wash", clap_chain())
     hero = attacker(0)
     hands = world_point(hero, ["arm3L", "arm2L", "arm1L", "chest", "waist", "root"], CLAP)
-    for f in range(CLAP, CLAP + 10):
+    for f in range(CLAP, OPEN_HANDS + 5):
         eye = move.camera(f)[0]
         pos = lerp3([0, hands[1] + 0.65, hands[2]], eye, 0.09)
-        u = kit.span(f, CLAP + 1, CLAP + 9)
-        strength = ramp(f, CLAP, CLAP + 2) * (1 - ramp(f, CLAP + 4, CLAP + 9))
+        u = kit.span(f, CLAP + 1, OPEN_HANDS + 4)
+        strength = ramp(f, CLAP, CLAP + 2) * (1 - ramp(f, OPEN_HANDS, OPEN_HANDS + 4))
         echo.show(f, pos, billboard(pos, eye, 12 * u), 0.48 + 0.33 * kit.ease_out(u), 23 * strength)
     effect.save(texture, timing)
 

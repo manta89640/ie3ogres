@@ -1,4 +1,4 @@
-"""チェインメイル, a lofted one-two with a delayed ankle-chain reveal."""
+"""チェインメイル, a lofted one-two with a chain-bound defender."""
 
 from math import pi, sin, sqrt
 from typing import ClassVar
@@ -15,8 +15,9 @@ from zeal_beyond import TOE_LENGTH, ramp
 NAME = "チェインメイル"
 SLOT, ACT, MANUAL = 509, 109570, 876
 CHIP, CLAP, TUG, TRAP = 24, 48, 78, 111
+OPEN_HANDS = CLAP + 7
 PASS, TAKE, FALL, END = 139, 151, 218, 249
-START = [-1.8, 2.16, -24]
+START = [-1.8, 2.16, -24.76]
 CUSHION = [-9, 2.35, 39]
 RELAY = [-6.9, 2.15, 45.9]
 RETURN = [10, 2.14, 43]
@@ -35,8 +36,8 @@ def clap(j, size, f, side, sign, weight):
     a, b = abs(lower["t"][f][0]), abs(hand["t"][f][0])
     wind = ramp(f, CLAP - 14, CLAP - 5)
     strike = span(f, CLAP - 6, CLAP) ** 2
-    rebound = ramp(f, CLAP + 2, CLAP + 7)
-    drive = ramp(f, CLAP + 5, CLAP + 14)
+    rebound = ramp(f, OPEN_HANDS, OPEN_HANDS + 5)
+    drive = ramp(f, OPEN_HANDS + 2, OPEN_HANDS + 10)
     reach = a + b
     ready = [
         shoulder[0] + sign * a * (0.45 + 0.82 * wind),
@@ -112,10 +113,10 @@ def kick(j, size, f, beat, weight, plant, strike, scoop):
     toe_yaw = 0 if scoop else -19
     contact = sub3(strike, kit.apply3([0, 0, TOE_LENGTH[size]], kit.yaw(toe_yaw)))
     if t == 0:
-        if size == 2 and scoop:
-            contact[2] -= 0.42
-            contact[0] += 0.35
-        kit.place_foot(j, "R", f, contact, 1, euler([4 if scoop else 0, toe_yaw, 0]))
+        if scoop:
+            contact[2] += (0.3, 0.2, -0.05)[size]
+            contact[0] += 0.35 if size == 2 else 0
+        kit.place_foot(j, "R", f, contact, 1, euler([-3 if scoop else 0, toe_yaw, 0]))
         return
     if t < 0:
         whip = ramp(t, -6, 0)
@@ -158,7 +159,7 @@ def attacker(size):
             if f < 30:
                 continue
             settle = ramp(f, 30, 42)
-            spring = ramp(f, 52, 62)
+            spring = ramp(f, OPEN_HANDS, 64)
             rest = height - (0.19, 0.24, 0.34)[size]
             hip = [0.3 - 0.55 * settle, rest - 0.46 * pulse(f, 40, 5, 7) - 1.24 * spring, 2.56 + 0.46 * spring]
             j["waist"]["t"][f] = lerp3(j["waist"]["t"][f], hip, settle)
@@ -168,7 +169,7 @@ def attacker(size):
                 "chest",
                 f,
                 [
-                    -8 + 12 * pulse(f, CLAP + 1, 6, 6) + spring * 20,
+                    -8 + 12 * pulse(f, CLAP + 1, 6, 10) + spring * 20,
                     6 + 13 * pulse(f, 41, 8, 7) - 14 * spring,
                     -4 * pulse(f, 42, 7, 6),
                 ],
@@ -179,8 +180,8 @@ def attacker(size):
             kit.place_foot(j, "R", f, [-2.23, 1.78, 3.85], settle, kit.yaw(-6))
             for side, sign in (("L", 1), ("R", -1)):
                 clap(j, size, f, side, sign, ramp(f, 30, 39))
-            if f >= 57:
-                run_out = ramp(f, 57, 67)
+            if f >= 59:
+                run_out = ramp(f, 59, 67)
                 jog(j, size, f, f - 57, run_out)
             continue
         u = span(f, 67, TAKE)
@@ -257,12 +258,15 @@ def defender(size):
         strain = pulse(f, TUG, 6, 12) + 0.4 * pulse(f, 94, 7, 8)
         rebound = pulse(f, 86, 7, 9)
         twist = ramp(f, 88, 118)
-        struggle = pulse(f, 136, 14, 11) + 0.56 * pulse(f, 153, 7, 6)
+        struggle = pulse(f, 136, 14, 11) - 0.76 * pulse(f, 151, 8, 10)
         look = ramp(f, 51, 72) - ramp(f, 94, 123)
         notice = ramp(f, 149, 163)
         drop = ramp(f, RIGHT, RIGHT + 6)
         slam = span(f, CINCH + 3, FALL) ** 2
         bounce = pulse(f, FALL + 3, 3, 6) + 0.24 * pulse(f, FALL + 11, 3, 5)
+        wrench = pulse(f, LEFT - 5, 6, 6)
+        resist = pulse(f, LEFT + 10, 7, 6)
+        heave = pulse(f, CINCH - 4, 7, 6)
         left = pulse(f, LEFT + 3, 3, 10)
         right = pulse(f, RIGHT + 3, 3, 9)
         pull = left - right
@@ -271,11 +275,15 @@ def defender(size):
         j["root"]["r"][f] = kit.yaw(180)
         length = (1, 0.84, 0.58)[size]
         rest = (0.2, 0.2, 0.51)[size]
-        height = h - length * (rest + 4 * crouch - 0.09 * strain + 2.7 * rebound + 0.92 * struggle)
-        height = kit.lerp(height, h - length * 4.4, drop) + length * (-2.0 * left - 1.26 * right + 1.45 * brace)
+        load = 0.92 * abs(struggle) + 1.6 * wrench + 1.44 * resist
+        height = h - length * (rest + 4 * crouch - 0.09 * strain + 2.7 * rebound + load)
+        height = kit.lerp(height, h - length * 4.4, drop) + length * (
+            -2.0 * left - 1.26 * right + 1.8 * heave + 0.5 * brace
+        )
         height = kit.lerp(height, 3.82, slam) + 1.24 * bounce + 1.7 * pulse(f, FALL - 7, 5, 4)
         travel = length * (-1.3 * crouch + 0.4 * strain + drop * 0.6 - 1.1 * brace) + slam * (h - 3.8)
-        j["waist"]["t"][f] = [1.87 * length * pull, height, travel]
+        shift = 1.87 * pull - 1.15 * wrench - 1.35 * resist + 1.14 * struggle + 0.82 * heave
+        j["waist"]["t"][f] = [length * shift, height, travel]
         face(
             j,
             "waist",
@@ -295,16 +303,30 @@ def defender(size):
                 - 18 * twist
                 + notice * 22
                 + 7 * slam
-                - 6 * bounce,
-                (42 * twist - 41 * notice) * (1 - drop),
-                6 * strain - 21 * pull + 6 * struggle,
+                - 6 * bounce
+                + 12 * wrench
+                - 24 * resist
+                - 29 * heave
+                + 10 * pulse(f, CINCH + 3, 4, 6),
+                (42 * twist - 41 * notice) * (1 - drop) + 22 * wrench - 27 * resist + 23 * heave - 16 * pull,
+                6 * strain - 21 * pull + 12 * struggle + 17 * wrench + 19 * resist - 13 * heave,
             ],
         )
-        face(j, "head", f, [-48 * look + 10 * crouch + 16 * notice - 34 * slam, 22 * twist + 22 * slam, -13 * pull])
+        glance = pulse(f, LEFT - 2, 11, 10) - pulse(f, RIGHT - 1, 7, 9)
+        face(
+            j,
+            "head",
+            f,
+            [
+                -48 * look + 10 * crouch + 16 * notice - 34 * slam - 23 * resist - 31 * heave + 11 * brace,
+                22 * (twist - notice) + 22 * slam + 31 * glance - 17 * heave,
+                9 * pull - 12 * resist,
+            ],
+        )
         for side, sign in (("L", 1), ("R", -1)):
             lock = LEFT if sign > 0 else RIGHT
             reach = ramp(f, lock - 5, lock + 1)
-            recoil = pulse(f, lock + 3, 3, 8)
+            recoil = pulse(f, lock + 2, 2, 8)
             kit.place_foot(j, side, f, [sign * 2.5, 1.76, 0], 1, kit.yaw(sign * 11))
             fall = ramp(f, FALL - 11, FALL - 1)
             if fall:
@@ -316,17 +338,30 @@ def defender(size):
                 knee[f] = mul3(euler([47 * pulse(f, FALL - 6, 4, 5), 0, 0]), knee[f])
                 pitch = -56 + 124 * ramp(f, FALL - 7, FALL - 2)
                 face(j, "leg3" + side, f, [pitch, sign * 5, 0], ramp(f, FALL - 12, FALL - 8))
+            haul = pulse(f, lock + 9, 6, 7)
+            guard = pulse(f, LEFT + 5, 9, 9) if side == "R" else pulse(f, RIGHT + 4, 6, 7)
+            fight = pulse(f, 145 + sign * 6, 11, 11) + pulse(f, 168 - sign * 2, 9, 7)
+            catch = ramp(f, CINCH + (3 if side == "L" else 6), FALL - 2)
+            elbow = 32 + 27 * strain - 22 * reach + 61 * haul + 53 * guard + 45 * fight + 38 * brace
+            lift = -57 + 67 * strain + 15 * crouch + 28 * reach - 27 * recoil + 49 * guard + 21 * fight
+            swing = 38 * crouch - 34 * strain - 20 * reach - 18 * guard + 25 * haul + sign * 23 * struggle
             face(
                 j,
                 "arm1" + side,
                 f,
                 [
                     0,
-                    sign * (38 * crouch - 34 * strain - 20 * reach + 36 * slam - 30 * recoil),
-                    sign * (-57 + 67 * strain + 15 * crouch + 28 * reach - 23 * slam + 39 * recoil),
+                    sign * kit.lerp(swing, -12 + 22 * slam, catch),
+                    sign * kit.lerp(lift, -18 - 31 * slam, catch),
                 ],
             )
-            face(j, "arm2" + side, f, [0, -sign * (32 + 27 * strain - 22 * reach), sign * 12])
+            face(
+                j,
+                "arm2" + side,
+                f,
+                [0, -sign * kit.lerp(elbow, 32 + 16 * slam, catch), sign * (12 + 29 * haul + 16 * guard)],
+            )
+            face(j, "arm3" + side, f, [0, sign * (14 * haul + 20 * catch), -sign * (24 * guard + 17 * fight)])
     return j
 
 
@@ -337,7 +372,7 @@ class Chainmail(Move):
     CUTS = (("00", 0, 34), ("01", 35, 59), ("02", 60, 98), ("03", 99, 131), ("04", 132, 163), ("05", 164, END - 1))
     FRAMES = END
     hit, release, banner = CLAP, 191, 35
-    EFFECTS: ClassVar = {1: (1,), 2: (4, 5), 3: (5,), 4: (5,)}
+    EFFECTS: ClassVar = {1: (1,), 2: (2, 3, 4, 5), 3: (5,), 4: (5,)}
     bank, sounds = sfx.BANK, sfx.SOUNDS
     cues = (
         (2, "step"),
@@ -389,7 +424,7 @@ class Chainmail(Move):
 
     def ball(self, f):
         if f < CHIP:
-            return add3(START, [0, 0.27 * abs(sin(pi * f / 8)), -1.58 * max(0, 17 - f) - 0.32 * (CHIP - f)])
+            return add3(START, [0, 0.27 * abs(sin(pi * f / 8)), -0.88 * max(0, 17 - f) - 0.32 * (CHIP - f)])
         if f <= TRAP:
             u = span(f, CHIP, TRAP)
             u += 0.065 * sin(2 * pi * u) + 0.085 * kit.ease_out(span(f, CHIP, CHIP + 5), 2) * (1 - u) ** 3
@@ -412,7 +447,7 @@ class Chainmail(Move):
     def ball_rotation(self, f):
         return euler(
             [
-                min(f, 17) * 42
+                min(f, 17) * 25
                 + min(f, CHIP) * 9
                 - 29 * min(max(f - CHIP, 0), TRAP - CHIP)
                 + 182 * kit.ease_out(span(f, TRAP, PASS), 1.55)
@@ -446,8 +481,8 @@ class Chainmail(Move):
             return add3(lerp3([24, 18, -8], [12, 15, -8], u), kit.shake(f, CLAP, 1.7)), [0, 14, -30]
         if f < 99:
             u = span(f, 60, 98)
-            eye = lerp3([-54, 12, -22], [-55, 10, -5], u)
-            target = lerp3([0, 17.8, 2], [0, 15.5, 17], u)
+            eye = lerp3([-61, 21, -24], [-62, 16, -4], u)
+            target = lerp3([0, 13.5, 2], [0, 15, 17], u)
             return add3(eye, kit.shake(f, TUG + 2, 1.4)), target
         if f < 132:
             u = span(f, 99, 131)
@@ -460,7 +495,8 @@ class Chainmail(Move):
             return add3(eye, a), add3(target, b)
         u = span(f, 164, END)
         eye = lerp3([-28, 8, -39], [26, 22, -28], u)
-        target = [0, 11 - 3 * ramp(f, RIGHT, RIGHT + 6) - 4 * ramp(f, 210, FALL), 3 - 7 * ramp(f, 204, FALL)]
+        target = [0, 11.6 - 2.6 * ramp(f, RIGHT, RIGHT + 6) - 5 * ramp(f, 210, FALL), 3 - 7 * ramp(f, 204, FALL)]
+        eye = lerp3(eye, target, -0.13 * (1 - ramp(f, 207, FALL)))
         eye = lerp3(eye, [6, 8, -29], 0.42 * pulse(f, CINCH, 10, 13))
         for beat, kick in ((LEFT, 1.8), (RIGHT, 2.2), (CINCH, 2.5), (FALL, 4.4)):
             recoil, jolt = kit.shake_dual(f, beat, kick, decay=3 if beat == FALL else 2)

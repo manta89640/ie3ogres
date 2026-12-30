@@ -10,7 +10,8 @@ from effects import nsbma
 from field_moves import rig
 from gamedata import GameData
 from great_valley import UNITS
-from hissatsu_kit import DATA, world_point
+from hissatsu_kit import DATA, blend_rotation, lerp3, world_point
+from tempest_break import boot_mesh
 from test_custom_move_staging import ball_folder, camera_folder, clips, joints
 from test_field_moves import check_bank
 from zeal_beyond import TOE_LENGTH
@@ -31,6 +32,8 @@ def test_command():
     assert len(technique.cues) == script.count("play_se 2,") == 32
     assert len(technique.sounds) == 16
     assert technique.EFFECTS[1] == (1,)
+    assert technique.EFFECTS[2] == (2, 3, 4, 5)
+    assert 'play_effect_clip 2, "02_ef", 2' in script
     check_bank(script, technique.bank, technique.sounds, move.sfx.samples())
 
 
@@ -48,6 +51,9 @@ def check_legs(player, size):
         return world_point(player, ["leg3" + side, "leg2" + side, "leg1" + side, "waist", "root"], f, [0, 0, length])
 
     for side in "LR":
+        start = 2 * move.END + 60
+        ankle = boot(side, start)
+        assert max(dist(ankle, boot(side, f)) for f in range(start, 2 * move.END + move.CINCH)) < 0.05
         knees = player["leg2" + side]["r"]
         for f in (move.CLAP, 2 * move.END + 164, 3 * move.END - 1):
             assert knees[f][4] > cos(radians(30))
@@ -72,6 +78,22 @@ def check_legs(player, size):
         assert player["leg2L"]["r"][hit + 6][4] > cos(radians(32))
 
 
+def check_approach(player, size, ball):
+    boot = boot_mesh(size)
+    leg = ["leg3R", "leg2R", "leg1R", "waist", "root"]
+    for f in range(move.CHIP - 1):
+        for fraction in (0, 0.25, 0.5, 0.75):
+            pose = {}
+            for name in leg:
+                joint = player[name]
+                pose[name] = {
+                    key: [blend(joint[key][f], joint[key][f + 1], fraction)]
+                    for key, blend in (("t", lerp3), ("r", blend_rotation))
+                }
+            front = max(world_point(pose, leg, 0, point)[2] for point in boot)
+            assert lerp3(ball[f], ball[f + 1], fraction)[2] - front > 2
+
+
 def test_motion():
     technique = move.Chainmail()
 
@@ -90,7 +112,11 @@ def test_motion():
     contact_key = move.CLAP - technique.CUTS[1][1]
     assert not any(opacity[: contact_key + 1])
     assert 0 < opacity[contact_key + 1] < max(opacity) < 25
-    assert not any(opacity[contact_key + 9 :])
+    assert opacity[contact_key + 7] == max(opacity) and opacity[-1] == 0
+    shackles = joints(DATA / f"effect3d/eff/eff{move.ACT}02.pac/03.nsbca")
+    for tether in (shackles[1], shackles[4]):
+        lengths = [scale[1] for scale in tether["s"][:39]]
+        assert min(lengths) > 0.97 and max(lengths) - min(lengths) < 0.002
     folder = ball_folder(move.ACT)
     assert clips(folder / "01.ctb") == tracks("_bl")
     ball = joints(folder / "02.nsbca")[2]["t"]
@@ -111,6 +137,7 @@ def test_motion():
         assert clips(folder / "01.ctb") == expected
         player = {n["name"]: j for n, j in zip(rig(size), joints(folder / "02.nsbca"), strict=True)}
         check_legs(player, size)
+        check_approach(player, size, ball)
 
         def hands(f, player=player):
             return dist(
@@ -120,8 +147,8 @@ def test_motion():
         contact = world_point(player, ["arm3L", "arm2L", "arm1L", "chest", "waist", "root"], move.CLAP)
         assert dist(contact, [0, 13.93, -25.95]) < 2
         assert hands(move.CLAP - 6) > 10 and hands(move.CLAP - 1) > 3
-        assert all(0.6 < hands(f) < 0.8 for f in range(move.CLAP, move.CLAP + 3))
-        assert hands(move.CLAP + 6) > 3 and hands(move.CLAP + 12) > 7
+        assert all(0.6 < hands(f) < 0.8 for f in range(move.CLAP, move.CLAP + 8))
+        assert hands(move.CLAP + 11) > 3 and hands(move.CLAP + 14) > 7
         for f, actor in [(move.CHIP, 0), (move.TRAP, 1), (move.PASS, 1), (move.TAKE, 0)]:
             toe = world_point(
                 player, ["leg3R", "leg2R", "leg1R", "waist", "root"], f + actor * move.END, [0, 0, TOE_LENGTH[size]]
@@ -134,6 +161,10 @@ def test_motion():
         assert head(move.TUG - 9) < 0.72 * head(move.TUG)
         assert head(move.TUG) < ball[move.TUG][1] - 7
         assert head(164) > 12 and head(move.FALL) < 4
+        for side, lock in (("L", move.LEFT), ("R", move.RIGHT)):
+            arm = ["arm3" + side, "arm2" + side, "arm1" + side, "chest", "waist", "root"]
+            before, pulled, resisted = (world_point(player, arm, 2 * move.END + lock + dt)[1] for dt in (0, 3, 10))
+            assert pulled + 4 < min(before, resisted)
 
 
 if __name__ == "__main__":
