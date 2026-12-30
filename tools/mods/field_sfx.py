@@ -29,43 +29,44 @@ TRIDENT = (
         0.18,
         [("2610", 4, 0.86, 1, 0), ("0950", 4, 1.17, 0.75, 0.01), ("2680", 5, 0.86, 0.77, 0.025)],
     ),
-    (
-        "prongs",
-        0.85,
-        108,
-        0.29,
-        [("1350", 16, 1.49, 0.8, 0), ("015", 51, 1.22, 0.78, 0.074), ("1350", 16, 1.85, 0.75, 0.136)],
-    ),
+    ("prongs", 0.23, 88, 0.05, [("4170", 0, 1.62, 1, 0), ("0450", 4, 1.18, 0.5, 0)]),
     (
         "pierce",
-        0.89,
-        116,
+        0.68,
+        124,
         0.32,
-        [("0950", 5, 0.92, 1, 0), ("4170", 1, 1.35, 0.92, 0.012), ("1350", 16, 0.71, 0.68, 0.017)],
+        [("2680", 11, 0.76, 1.1, 0), ("4170", 1, 1.76, 0.93, 0.018), ("0450", 0, 1.31, 0.76, 0.048)],
     ),
-    ("wake", 1.49, 89, 0.38, [("4170", 4, 0.97, 1, 0), ("0450", 0, 0.85, 0.69, 0.12), ("4170", 1, 1.39, 0.71, 0.56)]),
+    ("wake", 1.05, 89, 0.42, [("4170", 4, 0.97, 1, 0), ("0450", 0, 0.85, 0.69, 0.12), ("4170", 1, 1.39, 0.63, 0.38)]),
     (
         "pass",
         0.76,
         107,
         0.28,
-        [("0450", 4, 1.36, 1, 0), ("4170", 0, 1.31, 0.68, 0.07), ("015", 51, 0.74, 0.38, 0.09)],
+        [("0450", 4, 1.36, 1, 0), ("4170", 0, 1.31, 0.68, 0.07)],
     ),
 )
+
+
+def trident_cues(directory):
+    cues = wall_sfx.render_bank(directory, TRIDENT, reverb=False)
+    return [sea_resonance(cue) if cue[0] in ("tide", "spout", "prongs", "pierce") else cue for cue in cues]
 
 
 def sea_resonance(cue):
     name, data, rate, volume = cue
     samples = kit.dse_decode_adpcm(data)
     if name == "prongs":
-        samples = [0.34 * x for x in samples]
-        for delay, hz in ((0, 574), (0.074, 812), (0.136, 1194)):
-            start = round(rate * delay)
-            for i in range(start, len(samples)):
-                t = (i - start) / rate
-                phase = tau * hz * t
-                ring = sin(phase) + 0.42 * sin(2.73 * phase) + 0.25 * sin(4.19 * phase)
-                samples[i] += 8900 * ring * exp(-7 * t) * min(1, 550 * t)
+        samples.reverse()
+        for i, value in enumerate(samples):
+            samples[i] = value * (i / len(samples)) ** 1.6
+    elif name == "pierce":
+        for i, value in enumerate(samples):
+            t = i / rate
+            phase = tau * (81 * t + 5.4 * (1 - exp(-39 * t)))
+            thump = sin(phase) + 0.46 * sin(phase * 2)
+            pressure = min(1, 700 * t) * exp(-19 * t)
+            samples[i] = value * (0.31 + 0.36 * exp(-6 * t)) + 23500 * thump * pressure
     else:
         for drop in range(48):
             start = int(len(samples) * (0.06 + 0.8 * (drop * 0.618 % 1)))
@@ -311,6 +312,4 @@ def install():
     cues = wall_sfx.render_bank(directory, BRAIN, reverb=False)
     cues = [brain_cue(cue) for cue in cues]
     audio.install_bank(directory, BRAIN_BANK, cues)
-    cues = wall_sfx.render_bank(directory, TRIDENT, reverb=False)
-    cues = [sea_resonance(cue) if cue[0] in ("tide", "spout", "prongs") else cue for cue in cues]
-    audio.install_bank(directory, TRIDENT_BANK, cues)
+    audio.install_bank(directory, TRIDENT_BANK, trident_cues(directory))

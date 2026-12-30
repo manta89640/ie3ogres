@@ -98,7 +98,7 @@ function 1, 4097 {
                 play_effect_clip 2, "03_ef", 2 &
                 op_3048 "03_cm" &
             }
-            at_frame 12 {
+            at_frame 21 {
                 play_se 2, 3 &
             }
             at_frame 50 {
@@ -212,7 +212,7 @@ function 1, 4097 {
                 play_effect_clip 2, "03_ef", 2 &
                 op_3048 "03_cm" &
             }
-            at_frame 12 {
+            at_frame 21 {
                 play_se 2, 3 &
             }
             at_frame 50 {

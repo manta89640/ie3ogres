@@ -9,7 +9,7 @@ from math import dist
 import hissatsu_kit as kit
 import ultima_hand as keeper
 from effects import nsbma
-from field_moves import DATA, MOVES, GameData, rig
+from field_moves import DATA, MOVES, GameData, foot, rig
 from field_sfx import (
     BRAIN,
     BRAIN_BANK,
@@ -20,6 +20,7 @@ from field_sfx import (
     TRIDENT,
     TRIDENT_BANK,
     metal_cues,
+    trident_cues,
 )
 from field_shots import BrainForce, Trident, ZealRocket, ZealShadow
 from full_metal_punch import broken_plates, dive, knuckles, mount
@@ -281,6 +282,14 @@ def test_gauntlet():
             neck = kit.world_point(player, ["head", "chest", "waist"], f)
             hip = player["waist"]["t"][f]
             assert kit.unit(kit.sub3(neck, hip))[1] > 0.85, (size, f, neck, hip)
+        hips = [kit.world_point(player, ["waist", "root"], f)[1] for f in range(105)]
+        assert hips[78] - hips[87] > 3 and hips[94] - hips[87] > 7
+        for side, last in (("R", 86), ("L", 89)):
+            planted = [foot(player, side, f) for f in range(84, last + 1)]
+            assert max(dist(p, planted[0]) for p in planted) < 0.1, (size, side)
+            assert all(0 < p[1] < 0.5 for p in planted)
+        assert foot(player, "R", 89)[1] > 1
+        assert min(foot(player, side, 95)[1] for side in "RL") > 2
         assert max(speed[25:86]) < 1
         assert 4 < max(speed[87:104]) < 5.5
         assert min(p[1] for p in position[98:107]) > 6
@@ -393,7 +402,7 @@ def test_script_assets():
     stop = (scripts / "act00109620.act").read_text()
     check_bank(stop, CLOCK_BANK, CLOCK)
     trident = (scripts / "act00109600.act").read_text()
-    check_bank(trident, TRIDENT_BANK, TRIDENT)
+    check_bank(trident, TRIDENT_BANK, TRIDENT, trident_cues(DATA / "sound"))
     assert "3D_9740" not in trident
     pair = (scripts / "act00109630.act").read_text()
     check_bank(pair, BRAIN_BANK, BRAIN)

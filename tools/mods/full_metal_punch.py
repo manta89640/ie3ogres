@@ -2,11 +2,11 @@
 
 import re
 import struct
-from math import cos, dist, sin, tau
+from math import acos, cos, degrees, dist, sin, tau
 
 import hissatsu_kit as kit
 import ultima_hand as keeper
-from field_moves import Move, body, pose, save_script, stock
+from field_moves import Move, blend_transition, body, pose, save_script, stock
 from field_sfx import METAL, METAL_BANK
 from field_shots import ICE, Effect, texture, zeal
 from hissatsu_kit import DATA, add3, apply3, billboard, pulse, scale3, span, sub3
@@ -148,7 +148,8 @@ PUNCH = kit.pose_track(
         (104, [6, 12, -26, 0]),
         (107, [-3, 14, -25, 3]),
         (110, [9, 13, -23, 0]),
-        (121, [0, 16, -23, 6]),
+        (120, [-8, 9, -23, 6]),
+        (126, [-4, 18, -23, 10]),
         (136, [-14, 23, -29, 23]),
         (155, [-36, 19, -40, 55]),
     ],
@@ -164,7 +165,8 @@ def guard_arm(j, f, t):
     drive = ramp(t, 86, 105) * (1 - ramp(t, 111, 134))
     turn = ramp(t, 92, 105) * (1 - ramp(t, 115, 146))
     waist = mul3(j["waist"]["r"][f], j["root"]["r"][f])
-    chest = euler([5 + 10 * wind + 42 * drive, -42 - 9 * wind + 42 * turn, -3 - 17 * wind - 14 * drive])
+    load = pulse(t, 88, 8, 10) + pulse(f, 120, 5, 9)
+    chest = euler([5 + 10 * wind + 42 * drive + 15 * load, -42 - 9 * wind + 42 * turn, -3 - 17 * wind - 14 * drive])
     head = euler([5 - 9 * drive, -33 - 7 * wind + 8 * turn, -4 - 12 * drive])
     upper, elevation, bearing, _ = PUNCH[t]
     arm = mul3(euler([0, 0, -upper]), kit.yaw(90 + bearing - 32 * wind))
@@ -210,6 +212,72 @@ def punch_pose(j, size, f, t, yaw):
             pose(j, size, f, act, frame, center, weight, yaw)
 
 
+def plant_leg(j, side, f, ankle, boot, weight):
+    thigh, shin, foot = (j[bone + side] for bone in ("leg1", "leg2", "leg3"))
+    hip = kit.world_point(j, ["leg1" + side, "waist"], f)
+    upper, lower = -shin["t"][f][1], -foot["t"][f][1]
+    reach = min(dist(hip, ankle), (upper + lower) * 0.999)
+    bend = acos((reach**2 - upper**2 - lower**2) / (2 * upper * lower))
+    angle = acos((upper**2 + reach**2 - lower**2) / (2 * upper * reach))
+    up = kit.unit(sub3(hip, ankle))
+    lateral = kit.unit(kit.cross(up, boot[6:]))
+    plane = kit.basis(lateral, up, kit.cross(lateral, up))
+    leg = mul3(euler([-degrees(angle), 0, 0]), plane)
+    knee = euler([degrees(bend), 0, 0])
+    for joint, target in (
+        (thigh, mul3(leg, kit.transpose(j["waist"]["r"][f]))),
+        (shin, knee),
+        (foot, mul3(boot, kit.transpose(mul3(knee, leg)))),
+    ):
+        joint["r"][f] = kit.blend_rotation(joint["r"][f], target, weight)
+
+
+def push_off(j, size):
+    root = j["root"]
+    waist = j["waist"]
+    height = kit.pose_track(
+        [
+            (70, [8]),
+            (78, [9.2]),
+            (82, [8.4]),
+            (87, [6.0]),
+            (89, [6.6]),
+            (91, [9.3]),
+            (94, [14.2]),
+            (98, [17.6]),
+            (101, [18.4]),
+            (104, [18.1]),
+            (106, [16.8]),
+        ],
+        107,
+    )
+    for f in range(71, 106):
+        weight = ramp(f, 70, 78) * (1 - ramp(f, 103, 106))
+        target = height[f][0] - (0, 2.65, 1.05 * (1 - ramp(f, 93, 100)))[size]
+        root["t"][f][1] = kit.lerp(root["t"][f][1], target - waist["t"][f][1], weight)
+    for side, plant, lift in (("R", 85, 88), ("L", 90, 91)):
+        hip = kit.world_point(j, ["leg1" + side, "waist", "root"], plant)
+        far = side == "R"
+        stride = (1, 0.76, 0.45)[size]
+        anchor = add3(hip, scale3([-0.7, 0, -3.3] if far else [2.8, 0, 0.0], stride))
+        anchor[1] = 1.3
+        if size == 2:
+            anchor[0] += 0.8
+            anchor[2] += 1.25 if far else -0.3
+        for f in range(71, lift + 6):
+            weight = ramp(f, 70, 78) * (1 - ramp(f, lift + 1, lift + 6))
+            local = kit.transpose(root["r"][f])
+            rise = ramp(f, lift - 2, lift + 2)
+            clearance = 1.2 * rise + 3.4 * ramp(f, lift, lift + 3)
+            if not far:
+                clearance += pulse(f, lift, 2, 2)
+            ankle = add3(anchor, [0.6 * rise, clearance, -0.1 * rise])
+            target = apply3(sub3(ankle, root["t"][f]), local)
+            foot = mul3(euler([32 * rise, -62 if far else -35, 0]), local)
+            plant_leg(j, side, f, target, foot, weight)
+    blend_transition(j, "leg", 91, 98)
+
+
 def dive(size):
     j = body(size, keeper.FRAMES)
     path = kit.pose_track(
@@ -220,10 +288,12 @@ def dive(size):
             (40, [21, 0, -498, -47]),
             (56, [20, 0, -497, -39]),
             (76, [21, 0, -499, -27]),
-            (85, [23, 0, -501, -19]),
-            (88, [20, 0, -499, -24]),
-            (92, [7, 5, -491, -36]),
-            (98, [-14, 10, -477, -42]),
+            (85, [22, 0, -500, -24]),
+            (87, [21.5, 0, -499.5, -26]),
+            (89, [20, 0, -498, -31]),
+            (91, [16, 0, -495, -38]),
+            (95, [1, 7, -484, -44]),
+            (100, [-18, 10, -472, -42]),
             (104, [-33, 9, -462, -31]),
             (106, [-36, 8, -460, -27]),
             (109, [-38, 6.8, -458, -23]),
@@ -264,12 +334,12 @@ def dive(size):
                 j["chest"]["r"][f], euler([-2, -15 + 23 * ramp(t, 25, 45), 0]), guard
             )
         punch_pose(j, size, f, t, yaw)
-        flight = ramp(t, 87, 96) * (1 - ramp(t, 106, 119))
+        flight = ramp(t, 91, 98) * (1 - ramp(t, 106, 119))
         if flight:
             lower = {name: joint for name, joint in j.items() if name.startswith("leg")}
             pose(lower, size, f, 103530, 24 + 8 * span(t, 87, 111), [0, 0, 0], flight)
             j["waist"]["r"][f] = mul3(
-                j["waist"]["r"][f], euler([(36 + 19 * pulse(t, 95, 8, 8)) * flight, 0, -13 * flight])
+                j["waist"]["r"][f], euler([(42 + 15 * pulse(t, 98, 7, 7)) * flight, 0, -13 * flight])
             )
         if f >= 211:
             sample(97 + 14 * span(f, 212, 247), ramp(f, 211, 222))
@@ -298,6 +368,7 @@ def dive(size):
             contact = ramp(t, 23, 36) * (1 - ramp(t, 157, 170)) * (1 - ramp(f, 220, 241))
             offset[1] *= 0.58
             j["root"]["t"][f] = add3(j["root"]["t"][f], scale3(offset, contact))
+    push_off(j, size)
     return j
 
 
@@ -539,11 +610,14 @@ class FullMetalPunch(Move):
                     eye = add3(pivot, [20 + 7 * u, 18 - 10 * u, 47 - 6 * u])
                     aim = kit.lerp3(pivot, knuckles(hand, f), 0.38)
                 elif i == 3:
-                    u = ramp(f, 78, 101)
+                    track = ramp(f, 90, 101)
                     strike = ramp(f, 100, 104)
-                    eye = add3(pivot, [48 + 12 * u - 6 * strike, 1 - 8 * u, 56 - 23 * u + 9 * strike])
-                    target = kit.lerp3(pivot, knuckles(hand, f), 0.44 + 0.39 * strike)
-                    aim = add3(target, [0, 0, 9 * ramp(f, 90, 100) * (1 - strike)])
+                    drive = ramp(f, 88, 96)
+                    focus = add3(pivot, [-10 + 16 * drive, 0, 7 - 11 * drive])
+                    focus[1] = kit.lerp(9, pivot[1], track)
+                    eye = add3(focus, [65 - 5 * track - 6 * strike, 9 - 16 * track, 37 - 4 * track + 9 * strike])
+                    target = kit.lerp3(focus, knuckles(hand, f), 0.13 + 0.31 * track + 0.39 * strike)
+                    aim = add3(target, [0, 0, 5 * track * (1 - strike)])
                 elif i == 4:
                     v = ramp(f, 109, 120)
                     u = ramp(f, 120, 162)
@@ -561,7 +635,7 @@ class FullMetalPunch(Move):
                     aim = add3(pivot, [3, -2, 2])
                 for beat, power in (
                     (32, 1.1),
-                    (88, 2.4),
+                    (91, 1.7),
                     (119, 2.1),
                     (74, 1.6),
                     (104, 3.4),
@@ -635,12 +709,12 @@ class FullMetalPunch(Move):
                 )
 
             for i, puff in enumerate(dust):
-                start = (87 if f < 118 else 118) + i * (1 if f < 118 else 5)
+                start = (90 if f < 118 else 118) + i * (1 if f < 118 else 5)
                 if not start <= f < start + 21:
                     continue
                 u = span(f, start, start + 21)
                 sign = 1 if i % 2 else -1
-                floor = self.keeper["root"]["t"][87 if f < 118 else start]
+                floor = self.keeper["root"]["t"][91 if f < 118 else start]
                 center = add3(floor, [sign * (3 + 8 * u), 1 + 3 * u, -5 - 5 * u])
                 puff.show(
                     f,
@@ -823,7 +897,7 @@ class FullMetalPunch(Move):
             ("00_cm", [(6, "plant"), (38, "ratchet")]),
             ("01_cm", [(3, "steel"), (35, "motor")]),
             ("02_cm", [(8, "lock")]),
-            ("03_cm", [(12, "launch"), (50, "clash")]),
+            ("03_cm", [(21, "launch"), (50, "clash")]),
             ("04_cm", [(5, "blast"), (23, "land"), (67, "retract")]),
             ("04_cm_1", [(4, "resist"), (33, "rupture"), (55, "fail_break"), (70, "land"), (83, "clatter")]),
         ):
