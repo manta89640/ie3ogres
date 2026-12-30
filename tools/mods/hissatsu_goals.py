@@ -5,6 +5,7 @@ from math import cos, dist, pi, sin, tau
 
 import death_bloom as bloom
 import death_bloom_art as nightshade
+import field_shots
 import hissatsu_kit as kit
 import kaen_ippitsu_art as fire
 import raion_art as lightning
@@ -64,7 +65,10 @@ ZEAL = Goal(492, 120010, 3, zeal_beyond.BANK, tuple(sound[0] for sound in zeal_b
 TEMPEST = Goal(496, 120011, 2, tempest_break.BANK, tuple(sound[0] for sound in tempest_break.SOUNDS), tempest_break.FRAMES)
 INFERNO = Goal(487, 120012, 4, inferno.SOUND_BANK, tuple(inferno.SOUND_INDEX), raiou.FRAMES)
 BLOOM = Goal(bloom.SLOT, 120013, 3, bloom.SOUND_BANK, tuple(bloom.SOUND_INDEX), bloom.k(bloom.A_END), keeper_end=79)
-GOALS = (ZEAL, TEMPEST, INFERNO, BLOOM)
+SHADOW_SHOT = field_shots.ZealShadow()
+SHADOW = Goal(SHADOW_SHOT.slot, 120014, 4, SHADOW_SHOT.bank, tuple(cue[0] for cue in SHADOW_SHOT.sounds),
+              SHADOW_SHOT.FRAMES)
+GOALS = (ZEAL, TEMPEST, INFERNO, BLOOM, SHADOW)
 
 
 def bloom_net_energy(seconds):
@@ -98,6 +102,8 @@ def impact_audio(goal, keeper=False):
 
 
 NET_CUES = {
+    SHADOW: [(0,"torrent"), (12,"pass"), (NET*2,"kick"), (HIT*2,"break"), (44,"snarl"),
+             (63,"surge"), (78,"fold"), (96,"strain"), (114,"rush"), (126,"final")],
     ZEAL: [(0,"pass"), (10,"heart"), (NET*2-1,"kick"), (HIT*2,"break"),
            (42,"roar"), (57,"heart"), (67,"cross"), (81,"fold"),
            (96,"heart"), (108,"draw"), (118,"final")],
@@ -121,7 +127,7 @@ def impact_timelines(cues, keeper=False):
         if keeper:
             start.insert(0, 'play_player_clip L1, 0, "00_df_s0"')
         else:
-            clip = "goal00" if goal == INFERNO else "pressure"
+            clip = "goal00" if goal.variant == INFERNO.variant else "pressure"
             events[NET*2] = [f'op_3043 16, "{clip}"']
             events[HIT*2+8] = ["stop_bgm 0, 0, 1500"]
         _, sounds = impact_audio(goal, keeper)
@@ -206,7 +212,9 @@ def ball_path(goal):
             index = min(20, net_frame(f))
             i = int(index)
             contact = lerp3(recoil[i], recoil[min(i+1, 20)], index-i)
-            if goal == INFERNO:
+            if goal == SHADOW:
+                contact[2] -= 3.9*smooth(span(f, NET, HIT))
+            elif goal == INFERNO:
                 contact[2] -= smooth(span(f, NET, HIT))*(3.2+.18*surge(f-2))
             else:
                 key = net_frame(f)
@@ -223,7 +231,9 @@ def ball_path(goal):
             continue
         u = (NET-f)/NET
         depth = (NET-f)*(13-3*u)
-        if goal == ZEAL:
+        if goal == SHADOW:
+            offset = [0, -1.65*smooth(u*2), -depth]
+        elif goal == ZEAL:
             offset = [-.105*depth, .067*depth, -depth]
         elif goal == TEMPEST:
             a = tau*u
@@ -249,7 +259,9 @@ def camera(goal, positions, f):
     u = smooth(span(f, 0, NET))
     v = ease_out(span(f, NET, HIT+3), 2)
     w = smooth(span(f, HIT+1, END))
-    if goal == ZEAL:
+    if goal == SHADOW:
+        start, swing, pull, finish = [42, 16, -18], [39, 9, 6], [34, 13, 8], [27, 5, 2]
+    elif goal == ZEAL:
         start, swing, pull, finish = [10, -4, 21], [35, 4, -8], [32, 6, 6], [22, -3, 2]
     elif goal == TEMPEST:
         start, swing, pull, finish = [-19, 9, 20], [-38, -12, -12], [-31, -9, 3], [-22, -6, 8]
@@ -288,7 +300,7 @@ def bloom_camera(f, ball):
 def roll(goal, f):
     if goal == BLOOM:
         return 15*cos(pi*span(f, 0, HIT))*(1-.75*smooth(span(f, HIT, END))) - 7*pulse(f, BLOOM_CONTACT, 3, 4)+6*surge(f-1)
-    lean = {ZEAL: -12, TEMPEST: 31, INFERNO: -24}[goal]
+    lean = {SHADOW: 14, ZEAL: -12, TEMPEST: 31, INFERNO: -24}[goal]
     return lean*cos(pi*span(f, 0, HIT))*(1-smooth(span(f, NET, END))) + 5*pulse(f, HIT, 2, 8)
 
 
@@ -379,7 +391,7 @@ class Net:
         # Preserve the ball anchor and the trail's length. Only compress its cross section.
         for f, (x, y, z) in enumerate(path):
             track.t[f] = [x, y, z]
-            if f < NET-2:
+            if f < NET-2 and z < -8:
                 continue
             scale = track.s[f]
             limit = 1
@@ -408,13 +420,14 @@ class Net:
             track.s[f] = [scale[0]*limit, scale[1]*limit, scale[2]]
 
     def contain(self, track, polygons, path):
-        if track.name.startswith(("root", "tip", "flower")):
+        if track.name.startswith(("root", "tip", "flower", "rift")):
             return
         samples = {tuple(v) for poly in polygons for v, _, _ in poly}
         for poly in polygons:
             for p, q in zip(poly, poly[1:]+poly[:1]):
                 samples.add(tuple(lerp3(p[0], q[0], .5)))
-        if track.name in ("sun", "heat", "halo", "star", "shot_head", "shot_trail", "bolt0", "bolt1", "embers",
+        if track.name.startswith("vortex") or track.name in (
+                "umbra", "corona", "glint", "sun", "heat", "halo", "star", "shot_head", "shot_trail", "bolt0", "bolt1", "embers",
                           "contact", "arc0", "arc1", "inner", "outer", "core", "flare", "plume"):
             self.fit_attached(track, samples, path)
             return
@@ -473,7 +486,10 @@ def shock_front(goal):
     rows = []
     for i in range(count+1):
         a = tau*i/count
-        if goal == ZEAL:
+        if goal == SHADOW:
+            r = .92+.13*cos(8*a)
+            width = .14+.09*sin(4*a)
+        elif goal == ZEAL:
             r = 1+.22*(i%4 == 0)
             width = .11+.17*(i%4 == 0)
         elif goal == TEMPEST:
@@ -507,8 +523,8 @@ def bloom_impact():
 
 
 def discharge(fx, spray):
-    palette = {ZEAL: zeal.RED, TEMPEST: storm.ICE, INFERNO: storm.RED, BLOOM: nightshade.DUAL}[fx.goal]
-    tilt = {ZEAL: 0, TEMPEST: -13, INFERNO: 9, BLOOM: 0}[fx.goal]
+    palette = {SHADOW: field_shots.CRIMSON, ZEAL: zeal.RED, TEMPEST: storm.ICE, INFERNO: storm.RED, BLOOM: nightshade.DUAL}[fx.goal]
+    tilt = {SHADOW: 6, ZEAL: 0, TEMPEST: -13, INFERNO: 9, BLOOM: 0}[fx.goal]
     side = -1 if fx.goal == TEMPEST else 1
 
     def heat(x, y):
@@ -565,7 +581,7 @@ def discharge(fx, spray):
             pos = add3(b, [radius*.34*side, 0, -depth])
             height = radius if fx.goal.net == 3 else min(radius, 4+6*u)
             if fx.goal.net != 3:
-                pos[1] += (height-2)*(1 if fx.goal==INFERNO else -1)
+                pos[1] += (height-2)*(1 if fx.goal.net==4 else -1)
             tr.show(f, pos, euler([0, 48*side, spin]), [radius, height, radius], 30*pulse(age, 4, 4, 11))
 
 
@@ -640,7 +656,7 @@ def pressure(fx, wave, spray):
             elapsed = f-RELEASES[burst]+4
             age = max(0, elapsed-delay)
             release = max(0, age-6)
-            curl = {ZEAL: .03, TEMPEST: .32, INFERNO: -.054, BLOOM: -.13}[fx.goal]
+            curl = {SHADOW: -.19, ZEAL: .03, TEMPEST: .32, INFERNO: -.054, BLOOM: -.13}[fx.goal]
             def point(t):
                 a = angle + curl*t + .4*burst
                 r = 1.2+speed*(.69*t+.48*max(0,t-4))*(.85 if burst else 1)
@@ -650,7 +666,8 @@ def pressure(fx, wave, spray):
                     y += .45*t
                 if fx.goal == TEMPEST:
                     y -= .36*t
-                y = min(34.8, max(.75, y))
+                floor = 3.5 if fx.goal == SHADOW else .75
+                y = min(34.8, max(floor, y))
                 z = min(b[2], fx.net.depth(f,x,y)-1.1)
                 return [x,y,z-.095*max(0,t-6)**2]
             tip, root = point(age), point(max(0, age-4.6))
@@ -764,10 +781,97 @@ class TempestFlight:
         shot.pulse.show(f,b,kit.aim(axis),4+14*burst,30*burst)
 
 
+def shadow_impact_spine(mesh):
+    # Anchor the strip at the ball and start inside the opaque ink, past the texture fade.
+    def vertex(p, uv, color):
+        x, y, _ = p
+        u, v = uv
+        neck = .42+.58*smooth(span(v, 0, .16))
+        return (x*neck, 0, y-1), (u, .1+.9*v), color
+    return [[vertex(*v) for v in face] for face in mesh]
+
+
+class ShadowFlight:
+    def __init__(self, fx, path, contact):
+        self.start = fx.flight_start
+        self.path = path
+        self.contact = contact
+        self.sign = 1 if path[0][2] < path[contact][2] else -1
+        self.ring = field_shots.shadow_texture("pulse")
+        self.current = field_shots.shadow_texture("current")
+        self.spark = field_shots.shadow_texture("point")
+
+        def part(name, texture, mesh=None, scroll=0):
+            if scroll:
+                fx.scroll[name] = (False, scroll)
+            if name == "umbra":
+                mesh = shadow_impact_spine(mesh)
+            return fx.part(name, field_shots.shadow_texture(texture), mesh)
+
+        self.rings = [fx.part(f"wake{i}", self.ring) for i in range(2)]
+        self.trail = field_shots.ShadowTrail(part)
+        self.head = part("corona", "glow", zeal_cap())
+        self.eclipse = part("glint", "eclipse", zeal_cap())
+        self.rifts = [part(f"rift{i}", "shale", field_shots.furrow(i)) for i in range(1 if self.sign > 0 else 2)]
+        self.rocks = [part(f"clod{i}", "shale", field_shots.build_boulder_mesh()) for i in range(4)]
+        self.dust = [part(f"soil{i}", "dust", fire.billboard_quad(1, 1, (.73, .54, .47))) for i in range(2)]
+        for track in self.rifts+self.rocks:
+            track.max_alpha = 31
+
+    def ground(self, f, b, eye):
+        x, _, start = self.path[0]
+        for i, track in enumerate(self.rifts):
+            depth = start+self.sign*60*i
+            length = self.sign*(b[2]-depth)
+            if length > 0:
+                track.show(f, [x, 0, depth], kit.aim([0,0,self.sign]), [1,1,min(1,length/60)])
+        for i, track in enumerate(self.rocks):
+            age = (f+2*(i//2)) % 8
+            launch = f-age
+            if launch < 0 or launch >= self.contact-3:
+                continue
+            side = 1 if i % 2 else -1
+            size = .35+.21*(1+sin(launch*4+i))
+            pos = [x+side*(4+2.6*age), 1+age*(7-.83*age)*size, self.path[launch][2]+self.sign*age*2]
+            track.show(f, pos, euler([23*f,44*i,32*age*side]), size*(1-smooth(span(age,5,8))))
+        for i, track in enumerate(self.dust):
+            phase = (f+3*i)%6
+            if f-phase >= self.contact:
+                continue
+            side = 1 if i else -1
+            pos = [x+side*(9+2*phase), 2+.75*phase, self.path[max(0,f-phase)][2]]
+            track.show(f,pos,billboard(pos,eye,side*16*f),3.7+1.1*phase,16-2*phase)
+
+    def show(self, f, b, eye, axis, run, press, burst, stretch=1):
+        frame = self.start+f
+        age = frame-SHADOW_SHOT.release
+        width = 1-.37*press
+        radius = field_shots.eclipse_radius(frame)*width
+        glow = (8+4*burst)*width
+        self.head.show(f,b,billboard(b,eye),[glow,glow,2.8*stretch],25)
+        self.eclipse.show(f,b,billboard(b,eye,6*frame),[radius,radius,3*stretch],31)
+        forward = kit.aim(axis)
+        for i, ring in enumerate(self.rings):
+            u = (age/14+i*.5)%1
+            pos = sub3(b, scale3(axis,(3+31*u)*run))
+            ring.show(f,pos,forward,width*(4+19*ease_out(u)),28*(1-u))
+        rear = sub3(b,scale3(axis,76*run))
+        self.trail.show(f,age,b,rear,eye,forward,width=width)
+        core = self.trail.core
+        across = core.r[f][:3]
+        core.t[f] = list(b)
+        core.r[f] = kit.basis(across, kit.cross(axis, across), axis)
+        core.s[f] = [core.s[f][0], 1, core.s[f][1]]
+        self.ground(f,b,eye)
+
+
 def finish_flight(fx):
     if fx.goal == ZEAL:
         flight = ZealFlight(fx)
         pressure(fx, zeal.texture("pulse"), [zeal.texture("current"), zeal.texture("point")])
+    elif fx.goal == SHADOW:
+        flight = ShadowFlight(fx, fx.positions, NET)
+        pressure(fx, flight.ring, [flight.current, flight.spark])
     else:
         flight = TempestFlight(fx)
         pressure(fx, flight.ring, [flight.ice, flight.gold, flight.ice])
@@ -1128,6 +1232,10 @@ def main():
         else:
             finish_flight(fx)
         fx.write()
+    install_scripts()
+
+
+def install_scripts():
     store = Store()
     for code in (120000, 120001, 120002):
         header, body = store.source(code).split("\n", 1)

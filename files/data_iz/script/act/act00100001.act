@@ -25,6 +25,12 @@ function 1, 4097 {
         load_se_bank 2, "3D_9910"
         set &L4, 475
         break 2
+        case 2, 476
+        fade_out 1
+        op_304a 120024
+        load_se_bank 2, "3D_9730"
+        set &L4, 476
+        break 2
     }
     if ne(L4, 0) {
         if eq(op_4003(op_4009()), 1) {
@@ -48,6 +54,47 @@ function 1, 4097 {
         set_effect_pos 1, 0.0, 0.0, 0.0
         fade_in 1 &
         switch L4 {
+            case 3, 476
+            timeline 0 {
+                at_frame 0 {
+                    play_player_clip L1, 0, "00_df_s0" &
+                    play_ball_clip 0, "00_bl" &
+                    play_effect_clip 1, "00_ef", 2 &
+                    op_3048 "00_cm" &
+                    play_se 2, 14 &
+                }
+                at_frame 12 {
+                    play_se 2, 15 &
+                }
+                at_frame 20 {
+                    play_se 2, 19 &
+                }
+                at_frame 29 {
+                    play_se 2, 4 &
+                }
+                at_frame 43 {
+                    play_se 2, 20 &
+                }
+                at_frame 59 {
+                    play_se 2, 5 &
+                }
+                at_frame 74 {
+                    play_se 2, 7 &
+                }
+                at_frame 90 {
+                    play_se 2, 17 &
+                }
+                at_frame 106 {
+                    play_se 2, 21 &
+                }
+                at_frame 114 {
+                    play_se 2, 22 &
+                }
+                at_frame 120 {
+                    fade_out 1
+                }
+            }
+            break 3
             case 3, 492
             timeline 0 {
                 at_frame 0 {

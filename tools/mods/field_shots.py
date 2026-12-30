@@ -172,6 +172,42 @@ def shadow_vortex(phase, radius, width, turns):
     return [a + b[::-1] for a, b in pairwise(edges)]
 
 
+def eclipse_radius(f):
+    return 6.1 + 0.21 * sin(f * 0.51)
+
+
+class ShadowTrail:
+    def __init__(self, part, rupture=None):
+        self.core = part("umbra", "umbra", shadow_spine())
+        self.strands = [
+            part(f"vortex{i}", t, shadow_vortex(i * 2.4, r, w, n), speed)
+            for i, (t, r, w, n, speed) in enumerate(
+                (
+                    ("current", 2.8, 3.5, 1.35, -0.14),
+                    ("dark_current", 4.2, 3.1, 1.48, -0.19),
+                    ("flow", 5.7, 1.8, -1.31, -0.18),
+                    ("flow", 4.9, 1.4, 1.32, -0.21),
+                )
+            )
+        ]
+        if rupture:
+            rupture()
+        self.shards = [part(f"ash{i}", "point", zeal.spray(35 + i, 10)) for i in range(3)]
+
+    def show(self, f, age, b, rear, eye, forward, launch=1, width=1):
+        length = hypot(*sub3(b, rear))
+        ribbon = kit.ribbon(rear, b, eye)
+        self.core.show(f, lerp3(b, rear, 0.5), ribbon, [8.2 * width, length * 0.52, 1], 30)
+        for i, strand in enumerate(self.strands):
+            spin = (16 + 2 * i) * age * (-1 if i == 2 else 1)
+            rotation = mul3(euler([0, 0, spin]), forward)
+            strand.show(f, b, rotation, [launch * width, launch * width, length * (1 - 0.08 * i) / 58], 30)
+        for i, shard in enumerate(self.shards):
+            u = (age / 11 + i / 3) % 1
+            pos = lerp3(b, rear, u)
+            shard.show(f, pos, ribbon, [(5 + 12 * u) * width, (8 + 18 * u) * width, 5 * width], 28 * launch * sin(pi * u))
+
+
 class Shot(Move):
     sounds = beyond.SOUNDS
     size = 1
@@ -201,20 +237,7 @@ class Shot(Move):
         flash = fx.part("glint", "eclipse" if shadow else col + "blaze")
         rings = [fx.part(f"wake{i}", col + "pulse") for i in range(2)]
         if shadow:
-            core = fx.part("umbra", "umbra", shadow_spine())
-            strands = [
-                fx.part(f"vortex{i}", t, shadow_vortex(i * 2.4, r, w, n), speed)
-                for i, (t, r, w, n, speed) in enumerate(
-                    (
-                        ("current", 2.8, 3.5, 1.35, -0.14),
-                        ("dark_current", 4.2, 3.1, 1.48, -0.19),
-                        ("flow", 5.7, 1.8, -1.31, -0.18),
-                        ("flow", 4.9, 1.4, 1.32, -0.21),
-                    )
-                )
-            ]
-            self.rupture(fx)
-            shards = [fx.part(f"ash{i}", "point", zeal.spray(35 + i, 10)) for i in range(3)]
+            trail = ShadowTrail(fx.part, lambda: self.rupture(fx))
         else:
             jet = [fx.part(f"jet{i}", col + "jet") for i in range(5)]
             fragments = [fx.part(f"embers{i}", "gold_point", zeal.spray(i + 10, 14)) for i in range(3)]
@@ -247,7 +270,7 @@ class Shot(Move):
                     f,
                     add3(face, scale3(front[6:9], 0.2)),
                     billboard(b, eye, 6 * f),
-                    6.1 + 0.21 * sin(f * 0.51),
+                    eclipse_radius(f),
                     31 * burn,
                 )
             else:
@@ -269,17 +292,7 @@ class Shot(Move):
             if shadow:
                 reach = min(tail, 8, f - self.slam + 1) if f > self.slam else min(tail, 8)
                 rear = self.ball(f - reach)
-                length = hypot(*sub3(b, rear))
-                ribbon = kit.ribbon(rear, b, eye)
-                core.show(f, lerp3(b, rear, 0.5), ribbon, [8.2, length * 0.52, 1], 30)
-                for i, strand in enumerate(strands):
-                    spin = (16 + 2 * i) * age * (-1 if i == 2 else 1)
-                    rotation = mul3(euler([0, 0, spin]), forward)
-                    strand.show(f, b, rotation, [launch, launch, length * (1 - 0.08 * i) / 58], 30)
-                for i, shard in enumerate(shards):
-                    u = (age / 11 + i / 3) % 1
-                    pos = lerp3(b, rear, u)
-                    shard.show(f, pos, ribbon, [5 + 12 * u, 8 + 18 * u, 5], 28 * launch * sin(pi * u))
+                trail.show(f, age, b, rear, eye, forward, launch)
                 continue
             ignite = pulse(f, self.rush, 4, 4)
             ignition.show(f, face, billboard(b, eye, -9 * f), 15 + 12 * ignite, 28 * ignite)

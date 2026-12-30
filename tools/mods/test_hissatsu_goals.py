@@ -26,7 +26,7 @@ def test_impact_timing():
         assert keeper.CONTACT*2 <= 22 and keeper_path[0][2]-keeper_path[keeper.CONTACT][2] > 145
         assert keeper_path[keeper.BREAK][2]-keeper_path[keeper.BREAK+3][2] > 30
     for cues in (goals.NET_CUES, keeper.CUES):
-        signatures = {goals.ZEAL: "heart", goals.TEMPEST: "gale", goals.INFERNO: "elec_shock",
+        signatures = {goals.SHADOW: "torrent", goals.ZEAL: "heart", goals.TEMPEST: "gale", goals.INFERNO: "elec_shock",
                       goals.BLOOM: "snap" if cues is goals.NET_CUES else "rupture"}
         schedules = set()
         for goal in goals.GOALS:
@@ -192,6 +192,45 @@ def check_scroll(kick, keys, goal, code, name):
     start = 1 if code != goal.code else goal.keeper_end+2
     for f, key in enumerate(keys):
         assert abs(key-kick[-1]-(start+f)*rate) < 1.5, (code, name, f)
+
+
+def test_shadow_flight():
+    shot = goals.SHADOW_SHOT
+    kick, scroll, art = flight_parts(f"effect3d/eff/eff{shot.act}03.pac")
+    for code in (goals.SHADOW.code, goals.SHADOW.code+10):
+        path = effect_path(code)
+        meshes, offsets, textures = flight_parts(path)
+        alpha = {m["name"]: m["alpha"]["data"] for m in materials(path)}
+        joints = kit.api.motion_json(path+"/03.nsbca")["anims"][0]["joints"]
+        tracks = dict(zip(meshes, joints[1:], strict=True))
+        ball = kit.api.motion_json(f"model/pac/bal_pac/bal{code}01.pac/02.nsbca")
+        positions = ball["anims"][0]["joints"][2]["t"]
+        assert abs(positions[0][1]-shot.ball(shot.FRAMES-1)[1]) < .1
+        for name in ("corona", "glint", "umbra", "wake0", "wake1", "rift0", "soil0", "soil1",
+                     "clod0", "clod1", "clod2", "clod3", "ash0", "ash1", "ash2", *scroll):
+            assert textures[name] == art[name] and max(alpha[name]), (code, name)
+            if name in ("umbra", "corona", "glint") or name.startswith("vortex"):
+                assert tracks[name]["t"] == positions, (code, name)
+                assert min(alpha[name]) >= 25 and min(min(v) for v in tracks[name]["s"]) > 0
+            if name == "umbra":
+                mesh = meshes[name]
+                vertices = list(zip(*[iter(mesh["positions"])]*3, strict=True))
+                tip = [x for x,y,z in vertices if z == 0]
+                assert min(tip) < 0 < max(tip) and max(z for x,y,z in vertices) == 0
+                w,h,pixels = textures[name]
+                row = int(min(mesh["uvs"][1::2])*h)
+                assert pixels[4*(row*w+w//2)+3] == 255
+                for a,b,pos,rot,scale in visible_poses(tracks[name], alpha[name]):
+                    assert pos == kit.lerp3(positions[a], positions[b], .5)
+                    assert min(max(tip), -min(tip))*scale[0] > .5
+                continue
+            if name in ("corona", "glint"):
+                continue
+            assert meshes[name]["uvs"] == kick[name]["uvs"], (code, name)
+            for v,k in zip(meshes[name]["positions"],kick[name]["positions"],strict=True):
+                assert abs(v-32*k) < .01, (code, name)
+            if name in scroll:
+                check_scroll(scroll[name], offsets[name], goals.SHADOW, code, name)
 
 
 def test_inferno_flight():
@@ -387,7 +426,7 @@ def test_trails():
                 alpha = rgba[3::4]
                 assert max(alpha) and not any(alpha[(height-2)*width:]), (code, name)
             opacity = {m["name"]: m["alpha"]["data"] for m in materials(path)}
-            trail = {goals.ZEAL: "tail", goals.TEMPEST: "funnel0", goals.INFERNO: "shot_trail",
+            trail = {goals.ZEAL: "tail", goals.TEMPEST: "funnel0", goals.SHADOW: "umbra", goals.INFERNO: "shot_trail",
                      goals.BLOOM: "inner"}[goal]
             if code == goal.code:
                 assert len(opacity[trail]) == goals.END+1 and min(opacity[trail]) >= (18 if goal == goals.BLOOM else 19), code
@@ -479,7 +518,7 @@ def test_bloom_keeper_clearance():
 
 
 def test_keeper_clearance():
-    for goal in (goals.ZEAL, goals.TEMPEST, goals.BLOOM):
+    for goal in (goals.ZEAL, goals.SHADOW, goals.TEMPEST, goals.BLOOM):
         code = goal.code+10
         ball = kit.api.motion_json(f"model/pac/bal_pac/bal{code}01.pac/02.nsbca")
         path = ball["anims"][0]["joints"][2]["t"]
@@ -582,6 +621,7 @@ if __name__ == "__main__":
     test_zeal_head()
     test_flight_layers()
     test_inferno_flight()
+    test_shadow_flight()
     test_bloom_flight()
     test_trails()
     test_keeper_clearance()
