@@ -1,6 +1,6 @@
 """Time, steel and Brain Force cues mixed from the game's effects."""
 
-from math import cos, exp, tau
+from math import cos, exp, sin, tanh, tau
 
 import hissatsu_kit as kit
 import twin_raion_art as audio
@@ -39,6 +39,8 @@ METAL = (
         ],
     ),
     ("rupture", 0.85, 118, 0.28, [("2610", 4, 0.87, 1, 0), ("0950", 5, 0.94, 0.79, 0.017)]),
+    ("fail_break", 0.68, 123, 0.04, [("3550", 9, 1, 1, 0)]),
+    ("blast", 0.72, 120, 0.32, [("0950", 5, 0.85, 1, 0), ("3550", 7, 0.84, 0.7, 0.02), ("4050", 1, 0.76, 0.6, 0.05)]),
     ("land", 0.55, 100, 0.26, [("4050", 8, 0.53, 0.9, 0), ("2680", 3, 0.62, 1, 0.06)]),
 )
 
@@ -76,12 +78,12 @@ BRAIN = (
     ("whip", 0.31, 96, 0.09, [("4220", 5, 1.26, 1, 0), ("2330", 6, 1.1, 0.61, 0.14)]),
     (
         "crush",
-        0.6,
-        126,
-        0.29,
+        0.37,
+        123,
+        0.22,
         [("0950", 4, 0.93, 1, 0), ("1350", 16, 0.78, 0.89, 0.014), ("2610", 4, 1, 0.75, 0.019)],
     ),
-    ("fracture", 0.78, 107, 0.26, [("3460", 3, 1.17, 1, 0), ("3460", 6, 1.42, 0.8, 0.04)]),
+    ("fracture", 0.43, 89, 0.23, [("3460", 3, 1.17, 1, 0), ("3460", 6, 1.42, 0.8, 0.04)]),
     (
         "release",
         0.68,
@@ -89,7 +91,8 @@ BRAIN = (
         0.36,
         [("0950", 5, 1.21, 1, 0), ("3550", 7, 1.03, 0.96, 0.014), ("4050", 1, 0.72, 0.59, 0.026)],
     ),
-    ("strain", 0.33, 80, 0.17, [("1490", 10, 0.74, 1, 0), ("3510", 6, 0.75, 0.42, 0.065)]),
+    ("stretch", 0.41, 127, 0.04, [("1490", 10, 0.49, 1, 0), ("3510", 6, 0.48, 0.68, 0.023)]),
+    ("strain", 0.33, 87, 0.17, [("1490", 10, 0.74, 1, 0), ("3510", 6, 0.75, 0.42, 0.065)]),
     ("rush", 1.57, 92, 0.31, [("111", 200, 1.79, 1, 0), ("4220", 5, 0.77, 0.58, 0.05)]),
     ("pass", 0.59, 102, 0.34, [("4070", 3, 0.85, 1, 0), ("2610", 4, 1.52, 0.67, 0.05)]),
 )
@@ -116,10 +119,56 @@ def clock_tone(cue):
     return name, kit.dse_encode_adpcm(audio.normalise(blend, peak=21900)), rate, volume
 
 
+def tendon(cue):
+    name, data, rate, volume = cue
+    samples = kit.dse_decode_adpcm(data)
+    length = len(samples)
+    stretch = name == "stretch"
+    snap = name == "release"
+    tension = audio.lowpass(samples, rate, 1800)
+    bands = []
+    for ratio, decay in ((1, 0.017), (1.53, 0.009), (2.34, 0.006)):
+        last = now = 0
+        damping = exp(-1 / (rate * decay))
+        layer = []
+        for i, value in enumerate(tension):
+            t = i / rate
+            u = i / length
+            if stretch:
+                pitch = 97 + 252 * u**1.55 + 14 * sin(tau * (8 * t + 16 * t * t))
+                pull = 0.71 + 0.29 * cos(tau * (12 * t + 20 * t * t))
+            else:
+                pitch = 82 + (251 if snap else 116) * exp(-t * 21)
+                pull = exp(-t * (10 if snap else 6))
+            pole = 2 * damping * cos(tau * pitch * ratio / rate)
+            last, now = now, value + pole * now - damping * damping * last
+            layer.append((now - last) * pull * min(1, (1 - u) * 12))
+        bands.append(audio.normalise(layer, peak=20000 / ratio))
+    dry = 0.08 if stretch else 0.72 if snap else 0.17
+    mixed = []
+    phase = 0
+    for i, (value, *layers) in enumerate(zip(samples, *bands, strict=True)):
+        t = i / rate
+        u = i / length
+        rate_hz = 88 + 138 * u**1.35 if stretch else 86 + 218 * exp(-t * 23)
+        phase += tau * (rate_hz + 12 * sin(tau * t * 14)) / rate
+        pressure = min(1, t * 85, (1 - u) * 22)
+        if stretch:
+            pressure *= (0.55 + u) * (0.61 + 0.39 * cos(tau * (9 * t + 21 * t * t)))
+        else:
+            pressure *= exp(-t * (13 if snap else 9))
+        rasp = tanh(sum(layers) / 5200)
+        pull = sin(phase + 0.86 * rasp) + 0.33 * sin(2.04 * phase + 0.7 * rasp)
+        mixed.append(value * dry + pressure * (12500 * pull + 16200 * rasp))
+    return name, kit.dse_encode_adpcm(audio.normalise(mixed, peak=28300)), rate, volume
+
+
 def install():
     wall_sfx.install_bank(METAL_BANK, METAL, reverb=False)
     directory = DATA / "sound"
     cues = wall_sfx.render_bank(directory, CLOCK, reverb=False)
     cues = [clock_tone(cue) if cue[0] in ("tick", "tock", "chime") else cue for cue in cues]
     audio.install_bank(directory, CLOCK_BANK, cues)
-    wall_sfx.install_bank(BRAIN_BANK, BRAIN, reverb=False)
+    cues = wall_sfx.render_bank(directory, BRAIN, reverb=False)
+    cues = [tendon(cue) if cue[0] in ("stretch", "strain", "release") else cue for cue in cues]
+    audio.install_bank(directory, BRAIN_BANK, cues)

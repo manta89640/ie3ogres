@@ -166,7 +166,14 @@ class StopDelay(Move):
     def enemy(self, f, actor):
         if actor == 1:
             return [2, 0, 31 + 1.85 * max(0, 38 - f) - 1.5 * max(0, f - 97)]
-        return [0, 0, 146 + 1.74 * max(0, 134 - f) + 1.6 * pulse(f, 160, 8, 14)]
+        stumble = ramp(f, 191, 200)
+        chase = span(f, 201, 214) ** 1.6
+        pursuit = max(0, f - 214)
+        return [
+            -4.8 * stumble - 2 * chase + 4.8 * ramp(f, 214, 242),
+            0,
+            146 + 1.74 * max(0, 134 - f) + 1.6 * pulse(f, 160, 8, 14) + 2 * stumble + 13 * chase + 1.72 * pursuit,
+        ]
 
     def player(self, size, actor):
         j = body(size, self.FRAMES)
@@ -175,27 +182,92 @@ class StopDelay(Move):
             if actor:
                 x, _, z = self.enemy(f, actor)
                 phase = min(f, 38) + max(0, f - 97) if actor == 1 else min(f, 135)
-                run(j, size, f, phase + actor * 3, x, z, True)
+                stride = 1 + 0.96 * (f - 207) if actor == 2 and f >= 199 else phase + actor * 3
+                run(j, size, f, stride, x, z, True)
                 if actor == 2 and f >= 126:
-                    plant = ramp(f, 126, 137)
+                    plant = ramp(f, 126, 137) * (1 - ramp(f, 201, 210))
+                    load = pulse(f, 142, 10, 11)
+                    block = pulse(f, 152, 9, 9)
                     brace = pulse(f, 160, 11, 16)
-                    turn = ramp(f, 180, 205)
-                    pose(j, size, f, 101190, 91, [0, height - 1.8 - 1.6 * brace, 0], plant, 180)
+                    search = pulse(f, 173, 10, 11)
+                    shuffle = pulse(f, 183, 8, 10)
+                    glance = ramp(f, 184, 192)
+                    pivot = ramp(f, 191, 204)
+                    reach = pulse(f, 196, 7, 8)
+                    stagger = pulse(f, 201, 5, 8)
+                    chase = ramp(f, 201, 209)
+                    turn = glance - pivot
+                    center = [
+                        -0.75 * load + 0.98 * block - 0.72 * search + 1.15 * shuffle,
+                        height - 1.8 - 0.84 * load + 0.44 * block - 1.6 * brace + 0.36 * search - shuffle,
+                        1.06 * load - 0.6 * brace + 0.56 * shuffle,
+                    ]
+                    pose(j, size, f, 101190, 91, center, plant, 180)
                     j["root"]["t"][f] = [x, 0, z]
+                    j["root"]["r"][f] = kit.yaw(180 + 149 * pivot + 36 * ramp(f, 202, 217))
+                    j["waist"]["t"][f][1] += 1.35 * reach - 1.6 * stagger
                     for name, angles in (
-                        ("waist", [8 - 9 * brace, 16 * turn, 0]),
-                        ("chest", [9 - 41 * brace, 51 * turn, -8 * brace]),
-                        ("head", [17 * brace, 47 * ramp(f, 171, 196), 5 * turn]),
+                        (
+                            "waist",
+                            [
+                                8 + 6 * load - 9 * brace + 22 * stagger,
+                                12 * turn + 9 * block - 6 * search,
+                                -9 * reach - 6 * shuffle,
+                            ],
+                        ),
+                        (
+                            "chest",
+                            [
+                                9 + 8 * load - 11 * block - 41 * brace - 26 * reach + 11 * chase,
+                                29 * turn - 8 * load + 11 * block - 13 * search + 8 * shuffle,
+                                -8 * brace - 23 * reach + 17 * stagger + 7 * load - 9 * block,
+                            ],
+                        ),
+                        (
+                            "head",
+                            [
+                                -13 * load - 6 * block + 17 * brace + 13 * search - 19 * stagger,
+                                51 * turn + 18 * pivot - 10 * block - 16 * search + 11 * shuffle,
+                                12 * turn + 8 * search,
+                            ],
+                        ),
                     ):
                         j[name]["r"][f] = kit.blend_rotation(j[name]["r"][f], euler(angles), plant)
                     for sign, side in ((1, "L"), (-1, "R")):
+                        flail = reach if sign == 1 else stagger
+                        parry = block if sign == 1 else pulse(f, 156, 10, 9)
+                        spread = -55 + 63 * brace + 103 * flail + 13 * load + 17 * parry + 18 * shuffle
                         for part, angles in (
-                            (1, [0, -sign * 61, sign * (-55 + 63 * brace)]),
-                            (2, [0, -sign * 15, sign * 63 * brace]),
+                            (
+                                1,
+                                [
+                                    0,
+                                    -sign * (61 - 36 * reach - 19 * load - 16 * shuffle),
+                                    sign * spread + 17 * search,
+                                ],
+                            ),
+                            (
+                                2,
+                                [
+                                    0,
+                                    -sign * (15 + 28 * chase + 11 * load + 17 * search),
+                                    sign * (63 * brace + 29 * flail + 23 * parry - 14 * shuffle),
+                                ],
+                            ),
                         ):
                             track = j[f"arm{part}{side}"]["r"]
                             track[f] = kit.blend_rotation(track[f], euler(angles), plant)
-                        kit.place_foot(j, side, f, [sign * 3.5, 1.8, sign * 1.7], plant, kit.yaw(sign * 14))
+                        step = pulse(f, 195 if sign == 1 else 202, 5, 5)
+                        retreat = pulse(f, 154, 4, 5) if sign == 1 else pulse(f, 170, 5, 6)
+                        adjust = pulse(f, 181, 5, 4) if sign == 1 else pulse(f, 187, 4, 5)
+                        stance = ramp(f, 176 if sign == 1 else 183, 185 if sign == 1 else 192)
+                        foot = [
+                            sign * (3.5 + 1.8 * stagger) + 1.25 * stance * (1 - pivot),
+                            1.8 + 4 * step + 1.65 * retreat + 1.55 * adjust,
+                            sign * (1.7 - 5 * pivot) + 1.6 * pulse(f, 160, 8, 14),
+                        ]
+                        kit.place_foot(j, side, f, foot, plant, kit.yaw(sign * 14))
+
                 continue
             x, _, z = self.runner(f)
             phase = f + 13 if f < 55 else f - 51 if f < 170 else (f - 173) * 1.15 + 5
@@ -238,6 +310,18 @@ class StopDelay(Move):
                     target = lerp3(ankle, [-1.7, knee_height, 8.2], lift)
                     angle = -28 * kit.ease_out(span(f, 136, 148)) - 12 * lift
                     kit.place_foot(j, "R", f, target, 1, euler([angle, 5, 0]))
+                if 148 < f < 177:
+                    settle = ramp(f, 148, 161) * (1 - ramp(f, 166, 177))
+                    push = pulse(f, 169, 9, 8)
+                    j["waist"]["t"][f][1] -= 1.04 * push
+                    j["chest"]["r"][f] = mul3(j["chest"]["r"][f], euler([13 * settle + 10 * push, -13 * push, 0]))
+                    j["head"]["r"][f] = mul3(j["head"]["r"][f], euler([-8 * settle, -14 * push, 0]))
+                    ankle = kit.world_point(j, ["leg3R", "leg2R", "leg1R", "waist"], f)
+                    recovery = ramp(f, 148, 161) * (1 - ramp(f, 172, 177))
+                    target = lerp3(ankle, [-2.6, 1.8, 3.4], recovery)
+                    tilt = euler([-28 * (1 - settle), 5 - 14 * settle, 0])
+                    kit.place_foot(j, "R", f, target, 1 - ramp(f, 172, 177), tilt)
+                    kit.place_foot(j, "L", f, [2.7, 1.8, 0], settle, kit.yaw(13))
                 j["root"]["t"][f] = [x, 0, z]
             bearing = self.bearing(f)
             j["root"]["r"][f] = kit.yaw(bearing)
@@ -247,6 +331,8 @@ class StopDelay(Move):
             swing_arm(j, 11, 19)
             swing_arm(j, 52, 62)
             blend_transition(j, "leg", 129, 132)
+            blend_transition(j, "leg", 146, 154)
+            blend_transition(j, "leg", 168, 177)
         return j
 
     def flight(self, f):
@@ -316,7 +402,7 @@ class StopDelay(Move):
             return add3(eye, quake), add3([0, 14, 140 + 5 * ramp(f, 158, 176)], aim)
         if f < 210:
             u = span(f, 177, 210)
-            return [-67 + 8 * u, 16 + 14 * pulse(f, 194, 18, 16), 167 - 37 * u], [-4, 10, 130 + 36 * u]
+            return [-67 + 4 * u, 16 + 12 * pulse(f, 191, 15, 17), 167 - 31 * u], [-4, 10, 130 + 32 * u]
         u = span(f, 210, 243)
         return [-17 - 18 * u, 4 + 10 * u, z + 30 + 15 * u], [x, 4 + 7 * u, z + 8]
 

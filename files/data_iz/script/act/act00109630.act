@@ -140,13 +140,13 @@ function 1, 4097 {
             op_3077 2 &
         }
         at_frame 1 {
+            play_se 2, 12 &
+        }
+        at_frame 1 {
             play_se 2, 9 &
         }
         at_frame 2 {
             play_se 2, 10 &
-        }
-        at_frame 12 {
-            play_se 2, 12 &
         }
     }
     timeline 0 {
@@ -165,13 +165,13 @@ function 1, 4097 {
             play_se 2, 11 &
         }
         at_frame 6 {
-            play_se 2, 13 &
+            play_se 2, 14 &
         }
         at_frame 10 {
             move_sprite 0, -104, 162, 14 &
         }
-        at_frame 20 {
-            play_se 2, 12 &
+        at_frame 16 {
+            play_se 2, 13 &
         }
     }
     timeline 0 {
@@ -186,10 +186,10 @@ function 1, 4097 {
             op_3048 "06_cm" &
         }
         at_frame 22 {
-            play_se 2, 12 &
+            play_se 2, 13 &
         }
         at_frame 44 {
-            play_se 2, 12 &
+            play_se 2, 13 &
         }
     }
     timeline 0 {
@@ -204,7 +204,7 @@ function 1, 4097 {
             op_3048 "07_cm" &
         }
         at_frame 16 {
-            play_se 2, 14 &
+            play_se 2, 15 &
         }
         at_frame L5 {
             fade_out 1

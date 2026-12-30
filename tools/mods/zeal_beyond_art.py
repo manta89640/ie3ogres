@@ -241,7 +241,7 @@ def compression(move, f):
     return move.ramp(f, move.CROSS-10, move.CROSS+4)*(1-move.ramp(f, 97, move.ASCEND+5))
 
 
-def pressure(move, make_texture=texture, sky=(.31, 0, .048)):
+def pressure(move, make_texture=texture, sky=(.31, 0, .048), screen_tint=None):
     fx = Effect(move, 1, "lifeblood", samples=2)
     shadow = fx.part("redSky", "wash", billboard_quad(1, 1, sky))
     earth = fx.part("spring", "glow", ground_quad(1, 1, 0))
@@ -254,6 +254,11 @@ def pressure(move, make_texture=texture, sky=(.31, 0, .048)):
     for tick in fx.keys:
         f = tick/fx.samples
         eye, target = move.camera(f)
+        if screen_tint:
+            plane = add3(eye, scale3(unit(sub3(target, eye)), 13))
+            shadow.show(tick, plane, kit.billboard(target, eye), 36, screen_tint(f))
+            if f >= move.TRACK:
+                continue
         z = move.stride(f)
         y = move.lift(f)
         recoil = move.ramp(f, move.RELEASE, move.TRACK-1)
@@ -275,8 +280,9 @@ def pressure(move, make_texture=texture, sky=(.31, 0, .048)):
         front = kit.billboard(center, eye)
         toward = front[6:9]
         behind = sub3(center, scale3(toward, 6 + growth*3.7))
-        shadow.show(tick, add3(eye, scale3(unit(sub3(target,eye)), 232)), kit.billboard(target,eye),
-                    230, 28*power)
+        if not screen_tint:
+            shadow.show(tick, add3(eye, scale3(unit(sub3(target,eye)), 232)), kit.billboard(target,eye),
+                        230, 28*power)
         veil.show(tick, behind, kit.billboard(behind,eye, 3*sin(f*.11)-7*thrust),
                   [growth*(1.18+.11*sin(f*.23)+.12*breathe), growth*(1+.09*cos(f*.21)+.1*breathe), growth],
                   (20 if closeup else 29)*min(1, power*1.15))

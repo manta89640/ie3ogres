@@ -237,16 +237,26 @@ function 1, 4097 {
             set_player_pos L1, 0, 0.0, -500.0, 0.0 &
             play_ball_clip 0, "06_bl" &
             set_effect_mode 0, 0 &
-            set_effect_pos 1, 0.0, -500.0, 0.0 &
+            set_effect_pos 1, 0.0, 0.0, 0.0 &
+            play_effect_clip 1, "06_ef", 2 &
             set_effect_pos 2, 0.0, -500.0, 0.0 &
             set_effect_pos 3, 0.0, 0.0, 0.0 &
             play_effect_clip 3, "06_ef", 2 &
             op_3048 "06_cm" &
         }
-        at_frame 2 {
+        at_frame 1 {
             play_se 2, 23 &
         }
-        at_frame 28 {
+        at_frame 10 {
+            play_se 2, 19 &
+        }
+        at_frame 12 {
+            play_se 2, 14 &
+        }
+        at_frame 18 {
+            play_se 2, 4 &
+        }
+        at_frame 32 {
             play_se 2, 15 &
         }
     }
@@ -255,7 +265,8 @@ function 1, 4097 {
             set_player_pos L1, 0, 0.0, -500.0, 0.0 &
             play_ball_clip 0, "07_bl" &
             set_effect_mode 0, 4 &
-            set_effect_pos 1, 0.0, -500.0, 0.0 &
+            set_effect_pos 1, 0.0, 0.0, 0.0 &
+            play_effect_clip 1, "07_ef", 2 &
             set_effect_pos 2, 0.0, -500.0, 0.0 &
             set_effect_pos 3, 0.0, 0.0, 0.0 &
             play_effect_clip 3, "07_ef", 2 &

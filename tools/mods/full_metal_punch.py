@@ -111,11 +111,34 @@ def bracer():
 
 
 def drive_at(t):
-    return ramp(t, 100, 109) * (1 - ramp(t, 115, 135))
+    return ramp(t, 101, 104) * (1 - ramp(t, 121, 145))
 
 
 def wind_at(t):
-    return ramp(t, 74, 98) * (1 - ramp(t, 97, 107))
+    return ramp(t, 57, 98) * (1 - ramp(t, 99, 104))
+
+
+def punch_pose(j, size, f, t, yaw):
+    key = (
+        9
+        + 6 * span(t, 58, 79)
+        + 7 * ramp(t, 79, 94)
+        + 5 * span(t, 94, 99)
+        + 4 * span(t, 99, 104)
+        + 5 * span(t, 104, 108)
+        + 8 * span(t, 108, 111)
+        + 2 * span(t, 111, 128)
+    )
+    finish = ramp(t, 127, 153)
+    for act, frame, weight in (
+        (103020, key, ramp(t, 49, 74) * (1 - ramp(f, 208, 222))),
+        (103440, 126 + 6 * ramp(t, 135, 157) + 12 * span(t, 157, 200), finish if f < 202 else 0),
+    ):
+        if weight:
+            index = int(frame)
+            hips = stock(act, size)["waist"]["t"]
+            center = kit.lerp3(hips[index], hips[index + 1], frame - index)
+            pose(j, size, f, act, frame, center, weight, yaw)
 
 
 def dive(size):
@@ -131,20 +154,18 @@ def dive(size):
             (45, [-24, 2, -467, -51]),
             (50, [-28, 0, -465.5, -46]),
             (61, [-30, 0, -465, -47]),
-            (76, [-32, 0, -463, -53]),
-            (94, [-33, 0, -464, -67]),
-            (99, [-33.8, 0, -463, -56]),
-            (104, [-36.5, 0, -460, -34]),
-            (106, [-38, 0, -459, -26]),
-            (111, [-41, 1.5, -454, -15]),
-            (116, [-42, 0.9, -454, -17]),
-            (122, [-43, 0, -457, -20]),
-            (133, [-44, 0, -461, -25]),
-            (145, [-44, 0, -462, -25]),
-            (161, [-43, 0, -463, -22]),
-            (170, [-43, 0, -463, -13]),
-            (201, [-43, 0, -463, -8]),
-            (202, [-38, 0, -459, -26]),
+            (76, [-32, 0, -463, -31]),
+            (94, [-33, 0, -463.5, -5]),
+            (98, [-34.4, 0, -461.8, -8]),
+            (104, [-35.8, 0, -459.5, -18]),
+            (106, [-36, 0, -459.6, -18]),
+            (108, [-36, 0, -459.8, -18]),
+            (112, [-38, 0, -455.5, -14]),
+            (119, [-40, 0, -453.6, -15]),
+            (133, [-41, 0, -454, -19]),
+            (151, [-41, 0, -455, -27]),
+            (201, [-41, 0, -455, -27]),
+            (202, [-36, 0, -459.6, -18]),
             (217, [-42, 0, -485, -22]),
             (235, [-48, 0, -516, -33]),
             (249, [-53, 0, -526, -45]),
@@ -154,10 +175,8 @@ def dive(size):
     )
     for f, (x, y, z, yaw) in enumerate(path):
         t = f if f < 202 else f - 96
-        thrust, coil = drive_at(t), wind_at(t)
-        compression = pulse(t, 96, 12, 9) + pulse(t, 50, 7, 9) + pulse(t, 122, 6, 11)
+        compression = pulse(t, 50, 7, 9)
         drive = ramp(t, 21, 31)
-        landing = ramp(t, 77, 105)
 
         def sample(key, weight, f=f, yaw=yaw):
             hips = stock(103530, size)["waist"]["t"]
@@ -169,12 +188,9 @@ def dive(size):
         sample(20 + 2 * span(t, 14, 25), ramp(t, 12, 21))
         sample(24 + 8 * span(t, 28, 39), drive)
         sample(48 + 2 * span(t, 42, 52) + 2 * span(t, 68, 94), ramp(t, 39, 51))
-        sample(53 + 13 * span(t, 94, 138), landing)
-        j["chest"]["r"][f] = mul3(j["chest"]["r"][f], kit.yaw(-24 * coil + 38 * thrust))
+        punch_pose(j, size, f, t, yaw)
         if f >= 211:
             sample(97 + 14 * span(f, 212, 247), ramp(f, 211, 222))
-        if f < 202:
-            sample(2 + 9 * span(t, 156, 200), ramp(t, 142, 166))
         grounding = 1 - ramp(t, 24, 30) + ramp(t, 41, 50)
         if grounding and f <= 202:
             level = min(
@@ -184,52 +200,24 @@ def dive(size):
             j["waist"]["t"][f][1] += (1.8 - level) * grounding
         if f < 202:
             j["waist"]["t"][f][1] -= compression * 0.8
-        if 133 <= f < 202:
-            for sign, side in [(1, "L"), (-1, "R")]:
-                step = ramp(f, 141 if sign == 1 else 155, 155 if sign == 1 else 171)
-                planted = kit.lerp3(
-                    [sign * 4.3, 1.7, sign * 3.7 - 2.6],
-                    [sign * 4.3, 1.7, sign * 2.6],
-                    step,
-                )
-                planted[1] += 1.8 * sin(step * tau / 2)
-                kit.place_foot(
-                    j,
-                    side,
-                    f,
-                    apply3(planted, kit.yaw(-yaw)),
-                    ramp(f, 137, 145),
-                    kit.yaw(12 * sign - yaw),
-                )
         j["root"]["t"][f] = [x, y, z]
-        reach = ramp(t, 26, 48) * (1 - ramp(t, 141, 166)) * (1 - ramp(f, 211, 222))
+        reach = ramp(t, 26, 48) * (1 - ramp(t, 49, 74))
         if reach:
             shoulder = mul3(j["chest"]["r"][f], mul3(j["waist"]["r"][f], kit.yaw(yaw)))
-            recoil = pulse(t, 122, 7, 14)
-            direction = [
-                -0.86 + 0.45 * thrust - 0.65 * coil,
-                0.15 + 0.53 * pulse(t, 41, 14, 14) + 0.35 * thrust - 0.45 * recoil,
-                0.86 - 2.49 * coil,
-            ]
+            direction = [-0.86, 0.15 + 0.53 * pulse(t, 41, 14, 14), 0.86]
             rotation = keeper._aim_right_arm(shoulder, direction)
             for name, target in (
                 ("arm1R", rotation),
-                (
-                    "arm2R",
-                    euler(
-                        [
-                            0,
-                            8 + 68 * coil + 20 * recoil - 6 * thrust,
-                            -5 - 29 * coil - 23 * recoil,
-                        ]
-                    ),
-                ),
+                ("arm2R", euler([0, 8, -5])),
                 ("arm3R", kit.IDENTITY),
             ):
                 j[name]["r"][f] = kit.blend_rotation(j[name]["r"][f], target, reach)
-        if 125 <= f < keeper.F_FAIL_0:
-            watch = ramp(f, 125, 163)
-            j["head"]["r"][f] = mul3(j["head"]["r"][f], euler([-15 * watch, 12 * watch, 0]))
+        if 109 <= f < keeper.F_FAIL_0:
+            follow = pulse(t, 115, 6, 23)
+            j["chest"]["r"][f] = mul3(j["chest"]["r"][f], euler([7 * follow, 15 * follow, -6 * follow]))
+        if 152 <= f < keeper.F_FAIL_0:
+            watch = ramp(f, 152, 179)
+            j["head"]["r"][f] = mul3(j["head"]["r"][f], euler([-9 * watch, 8 * watch, 0]))
         if size:
             fist = kit.world_point(
                 j,
@@ -239,7 +227,7 @@ def dive(size):
             )
             offset = sub3(keeper.right_fist_at(f), fist)
             contact = ramp(t, 23, 36) * (1 - ramp(t, 157, 170)) * (1 - ramp(f, 220, 241))
-            offset[1] *= 0.36
+            offset[1] *= 0.58
             j["root"]["t"][f] = add3(j["root"]["t"][f], scale3(offset, contact))
     return j
 
@@ -249,7 +237,8 @@ def mount(f):
     t = f if f < 202 else f - 96
     extend = ramp(t, 31, 44) * (1 - ramp(t, 145, 162))
     thrust, coil = drive_at(t), wind_at(t)
-    reach = [-6 + 2 * thrust, 2.5 + 3 * thrust, 8.4 - 12 * coil + 6 * thrust]
+    press = pulse(t, 107, 3, 3)
+    reach = [-6 + 2 * thrust + 18 * coil, 2.5 + 2 * thrust + 4 * coil, 8.4 - 20 * coil + 8 * thrust - 3 * press]
     return add3(fist, scale3(reach, extend))
 
 
@@ -260,34 +249,18 @@ def machine():
         scale_key = round(kit.lerp(33, 58, span(f, 30, 44))) if 30 <= f < 58 else f
         joints[1]["s"][f] = scale3(joints[1]["s"][scale_key], 0.71)
         t = f if f < 202 else f - 96
-        roll = ramp(t, 61, 82)
         thrust = drive_at(t)
-        open_palm = euler([-9, -31, 48 - 34 * ramp(t, 47, 72)])
-        fist = mul3(
-            kit.yaw(36 - 44 * thrust),
-            euler(
-                [
-                    65 - 7 * thrust + 12 * wind_at(t),
-                    -24 + 10 * thrust - 28 * wind_at(t),
-                    0,
-                ]
-            ),
+        lock = ramp(t, 44, 63)
+        twist = 38 * (1 - lock) + -10 * wind_at(t) - 9 * thrust
+        joints[1]["r"][f] = mul3(
+            kit.yaw(twist),
+            euler([59 + 7 * lock - 8 * thrust + 16 * wind_at(t), -30 + 15 * thrust + 48 * wind_at(t), 0]),
         )
-        joints[1]["r"][f] = kit.blend_rotation(open_palm, fist, roll)
-        for i, spread in enumerate((-54, -26, -3, 20, 40)):
+        for i, spread in enumerate((-31, -1.3, -0.15, 1, 2)):
             base = 2 * i + 2
-            open_at = 43 + 4 * i
-            load = 1 - ramp(f, open_at, open_at + 3)
-            tip = 1 - ramp(f, open_at + 3, open_at + 5)
-            close = ramp(t, 70 - i, 74 - i) * (1 - ramp(f, 211, 221))
-            turn = max(load, close)
-            curl = max(tip, close)
-            if not i:
-                root = [33 + 21 * turn, -13, spread + 23 * turn]
-                end = [-15, -6, -10 + 85 * curl]
-            else:
-                root = [84 * turn, 0, spread * (1 - 0.95 * turn)]
-                end = [93 * curl, 0, 0]
+            tighten = ramp(t, 43 + 2 * i, 49 + 2 * i)
+            root = [54, -13, spread] if not i else [74 + 10 * tighten, 0, spread]
+            end = [-15, -6, 75] if not i else [88 + 5 * tighten, 0, 0]
             joints[base]["r"][f] = euler(root)
             joints[base + 1]["r"][f] = euler(end)
     return joints
@@ -295,7 +268,7 @@ def machine():
 
 def knuckles(hand, f):
     offset = apply3(scale3([0, 22.0, 3.8], hand["s"][f][0]), hand["r"][f])
-    return add3(hand["t"][f], offset)
+    return add3(hand["t"][f], add3(offset, [0, 0, 2.6]))
 
 
 def broken_plates(joints, f):
@@ -396,7 +369,27 @@ def fragments(move, joints):
 
 
 def clips(ranges, speed):
-    return kit.clip_table([("04_ef_1" if n == "06_ef" else n, a, b) for n, a, b in ranges], speed)
+    return author.build_ctb(
+        [
+            (
+                "04_ef_1" if n == "06_ef" else n,
+                a,
+                b,
+                speed
+                if n.startswith("06") or n.endswith("_1")
+                else {"01": 0.75, "02": 0.625, "04": 0.625, "05": 0.75}.get(n[:2], speed),
+            )
+            for n, a, b in ranges
+        ]
+    )
+
+
+def punch_clips(suffix):
+    ranges = []
+    for index, (name, start, end) in enumerate(keeper.ALL_CUTS):
+        pad = sum(b - a + 1 for _, a, b in keeper.ALL_CUTS[:index]) - start if suffix == "cm" else 0
+        ranges.append((keeper._clip_name(name, suffix), start + pad, end + pad))
+    return clips(ranges, keeper.SPEED)
 
 
 class FullMetalPunch(Move):
@@ -413,32 +406,41 @@ class FullMetalPunch(Move):
         tracks = motion.decode(ball["02.nsbca"])["anims"][0]["joints"]
         hand = joints[1]
         hit, release = 104, 109
+        shatter = keeper.F_FAIL_0 + keeper.k(keeper.FAIL_SHATTER_DT)
         self.ball = tracks[2]["t"]
         for f in range(78, keeper.FRAMES):
             contact = knuckles(hand, f)
             if f < hit:
-                distance = (hit - f) * 3.3
+                distance = (hit - f) * 5.2
                 self.ball[f] = add3(knuckles(hand, hit), [0.12 * distance, 0.05 * distance, distance])
             elif f <= release:
                 self.ball[f] = contact
             elif f >= keeper.F_FAIL_0:
-                shatter = keeper.F_FAIL_0 + keeper.k(keeper.FAIL_SHATTER_DT)
                 contact = knuckles(hand, min(f, shatter - 1))
                 self.ball[f] = kit.lerp3(contact, add3(self.ball[f], [-42, -6, 0]), span(f, shatter - 1, 233))
             else:
-                dt = min(54, f - release)
+                dt = min(37, f - release)
                 self.ball[f] = add3(
                     knuckles(hand, release),
-                    [1.5 * dt, (1.8 - 0.025 * dt) * dt, dt * (4.7 + 0.096 * dt)],
+                    [2.1 * dt, (3.4 - 0.04 * dt) * dt, dt * (14.2 - 0.075 * dt)],
                 )
                 tracks[2]["r"][f] = euler([42 * dt, 11, -26 * dt])
-            squash = pulse(f, hit + 1, 2, 4) - 0.56 * pulse(f, release + 2, 2, 5)
-            tracks[2]["s"][f] = [
-                1 + 0.24 * squash,
-                1 + 0.24 * squash,
-                1 - 0.37 * squash,
-            ]
+            squash = pulse(f, hit + 2, 3, 3) - 1.16 * pulse(f, release + 1, 1, 5)
+            inflate = 1 + 0.81 * pulse(f, hit + 2, 8, 9)
+            if f >= keeper.F_FAIL_0:
+                rebound = ramp(f, keeper.F_FAIL_0, shatter)
+                squash = 1 - rebound
+                inflate = 1.81 - 0.81 * rebound
+            tracks[2]["s"][f] = scale3(
+                [
+                    1 + 0.24 * squash,
+                    1 + 0.24 * squash,
+                    1 - 0.63 * squash,
+                ],
+                inflate,
+            )
         ball["02.nsbca"] = author.build_nsbca("punch", keeper.FRAMES, tracks)
+        ball["01.ctb"] = punch_clips("bl")
         self.pack("model/pac/bal_pac", "bal", 1, ball.items())
 
         camera = assets("model/pac/cmr/cmr10992000.pac")
@@ -459,28 +461,29 @@ class FullMetalPunch(Move):
                     aim = kit.lerp3(pivot, add3(palm, [0, 13, 1]), 0.22 + 0.34 * u)
                 elif i == 2:
                     u = span(f, 60, 78)
-                    eye = add3(palm, [19 - 32 * u, 20 + 5 * u, 64 + 12 * u])
-                    aim = kit.lerp3(add3(palm, [1, 11, 1]), knuckles(hand, f), u * 0.85)
+                    eye = add3(palm, [-44 + 27 * u, 14 - 15 * u, 51 + 21 * u])
+                    aim = kit.lerp3(palm, knuckles(hand, f), 0.56)
                 elif i == 3:
-                    u = ramp(f, 78, 103)
-                    eye = add3(pivot, [112 - 22 * u, 7 + 4 * u, 63 - 43 * u])
-                    target = kit.lerp3(pivot, knuckles(hand, f), 0.76)
-                    aim = kit.lerp3(target, self.ball[f], 0.41 * (1 - u))
+                    u = ramp(f, 78, 100)
+                    strike = ramp(f, 100, 104)
+                    eye = add3(pivot, [1 + 35 * u + 17 * strike, 5 - 13 * u, 71 - 4 * u - 17 * strike])
+                    target = kit.lerp3(pivot, knuckles(hand, f), 0.45 + 0.38 * strike)
+                    aim = add3(target, [0, 0, 9 * ramp(f, 90, 100) * (1 - strike)])
                 elif i == 4:
-                    u = ramp(f, 106, 127)
-                    eye = add3(pivot, [69 + 19 * u, 6 + 4 * u, 94 - 33 * u])
-                    follow = kit.lerp3(pivot, knuckles(hand, f), 0.63)
-                    extension = 0.55 * ramp(f, 106, 116) * (1 - ramp(f, 119, 138))
-                    aim = kit.lerp3(follow, self.ball[min(120, f)], extension)
-                    aim = kit.lerp3(aim, pivot, ramp(f, 143, 168))
+                    v = ramp(f, 109, 120)
+                    u = ramp(f, 120, 162)
+                    eye = add3(pivot, [42 + 52 * v - 63 * u, -12 + 22 * v - 9 * u, 53 + 14 * v - 17 * u])
+                    target = kit.lerp3(pivot, knuckles(hand, f), 0.94 - 0.58 * v)
+                    aim = add3(target, [0, 3 * v - 5 * u, 18 * pulse(f, 114, 5, 12)])
+                    aim = kit.lerp3(aim, add3(pivot, [2, -3, 0]), ramp(f, 140, 168))
                 elif i == 6:
                     eye = add3(pivot, [88, 2, 71])
                     aim = kit.lerp3(pivot, knuckles(hand, f), 0.67)
                     aim = kit.lerp3(aim, self.ball[f], ramp(f, 218, 252) * 0.78)
                 else:
                     u = span(f, 168, 200)
-                    eye = add3(pivot, [30 - 23 * u, -1, 38 + 10 * u])
-                    aim = add3(pivot, [0, 3, 1])
+                    eye = add3(pivot, [-27 + 16 * u, -10 + 4 * u, 36 - 4 * u])
+                    aim = add3(pivot, [3, -2, 2])
                 for beat, power in (
                     (29, 2.2),
                     (50, 2.8),
@@ -498,6 +501,7 @@ class FullMetalPunch(Move):
                 lens[1]["r"][index] = billboard(aim, eye)
                 lens[3]["t"][index] = aim
         camera["01.nsbca"] = author.build_nsbca("gauntlet", len(lens[1]["t"]), lens)
+        camera["02.ctb"] = punch_clips("cm")
         self.pack("model/pac/cmr", "cmr", 0, camera.items())
 
     def fittings(self, joints):
@@ -527,6 +531,7 @@ class FullMetalPunch(Move):
         dust = [fx.part(f"slide{i}", "turf") for i in range(6)]
         jets = [fx.part("plasma", "sea_jet"), fx.part("flame", "gold_jet")]
         rim = fx.part("rim", "gold_pulse")
+        thrust = [fx.part(f"vent{i}", "sea_jet" if i % 2 else "gold_jet") for i in range(4)]
         for f in fx.keys:
             if 79 <= f < 104 or 109 < f < 131:
                 rebound = f > 109
@@ -585,9 +590,7 @@ class FullMetalPunch(Move):
                     v = span(f, shatter + 2 * i, shatter + 14 + 4 * i)
                     if 0 < v < 1:
                         anchor = add3(point, [0, -14 * v * v, -10 * v])
-                        spray.show(
-                            f, anchor, billboard(anchor, self.eyes[f], 55 * i), 9 + 42 * v, 31 * (1 - v * v)
-                        )
+                        spray.show(f, anchor, billboard(anchor, self.eyes[f], 55 * i), 9 + 42 * v, 31 * (1 - v * v))
                 continue
             if sc < 0.03:
                 continue
@@ -624,6 +627,19 @@ class FullMetalPunch(Move):
                         [0.42, length, 1],
                         alpha * 0.35,
                     )
+            if 97 < f < 124:
+                for i, jet in enumerate(thrust):
+                    phase = i * tau / 4 + (f - 99) * 0.145
+                    tip = world([9 * cos(phase), 6, 8 * sin(phase)])
+                    burst = max(pulse(f, 104, 6, 5), pulse(f, 111, 3, 13))
+                    tail = add3(tip, [8 + 10 * cos(phase), -6 + 8 * sin(phase), -54 * burst])
+                    jet.show(
+                        f,
+                        kit.lerp3(tail, tip, 0.5),
+                        kit.ribbon(tail, tip, self.eyes[f]),
+                        [2 + 5 * burst, 0.63 * dist(tail, tip), 1],
+                        30 * burst,
+                    )
             exhaust = pulse(f, 151, 6, 12)
             clash = max(
                 pulse(f, 104, 2, 6),
@@ -636,13 +652,13 @@ class FullMetalPunch(Move):
                 exhaust * 0.78,
                 max(pulse(f, 48 + 4 * i, 1, 3) for i in range(5)) * 0.38,
             )
-            impact = world([0, 9, 9]) if f < 70 else knuckles(base, f)
+            impact = knuckles(base, f)
             if 144 <= f < 166:
                 impact = kit.lerp3(impact, origin, ramp(f, 144, 153))
             eye = self.eyes.get(f, add3(impact, [50, 10, 70]))
             front = billboard(impact, eye)
             sparks.show(f, impact, front, 19 + 21 * flare, 31 * flare)
-            flash.show(f, impact, front, 9 + 26 * clash, 29 * flare)
+            flash.show(f, impact, front, 9 + 34 * clash, 31 * flare)
             for i, spray in enumerate(filings):
                 age = (f - 31 - i * 4) % 14
                 u = age / 14
@@ -665,7 +681,7 @@ class FullMetalPunch(Move):
                     default=0,
                 )
                 u = span(f, beat + 4 * i, beat + 4 * i + 16)
-                ring.show(f, impact, front, 6 + 30 * kit.ease_out(u), 26 * (1 - u))
+                ring.show(f, impact, front, 6 + (59 if 104 <= beat <= 109 else 30) * kit.ease_out(u), 30 * (1 - u))
             steam.show(
                 f,
                 impact,
@@ -697,7 +713,7 @@ class FullMetalPunch(Move):
                 size,
                 [
                     ("00.bin", b""),
-                    ("01.ctb", keeper.clips("df_s0")),
+                    ("01.ctb", punch_clips("df_s0")),
                     (
                         "02.nsbca",
                         author.build_nsbca("dive", keeper.FRAMES, list(player.values())),
@@ -710,6 +726,7 @@ class FullMetalPunch(Move):
         joints = machine()
         parts = {p.name: p.read_bytes() for p in sorted(SOURCE.iterdir()) if p.is_file()}
         parts["01.nsbmd"] = hand_model()
+        parts["02.ctb"] = punch_clips("ef")
         parts["03.nsbca"] = author.build_nsbca("steelHand", keeper.FRAMES, joints)
         self.pack("effect3d/eff", "eff", 1, parts.items())
         self.motion(joints)
@@ -734,18 +751,18 @@ class FullMetalPunch(Move):
                 [
                     (4, "plant"),
                     (14, "steel"),
-                    (33, "ratchet"),
-                    (41, "ratchet"),
-                    (45, "land"),
-                    (49, "ratchet"),
-                    (57, "ratchet"),
+                    (20, "ratchet"),
+                    (28, "land"),
+                    (35, "lock"),
                 ],
             ),
-            ("02_cm", [(10, "ratchet"), (19, "ratchet"), (27, "lock")]),
-            ("03_cm", [(17, "incoming"), (50, "clash")]),
-            ("04_cm", [(4, "launch"), (31, "land"), (80, "retract"), (109, "plant")]),
-            ("05_cm", [(12, "plant")]),
-            ("04_cm_1", [(5, "resist"), (35, "rupture"), (66, "land"), (78, "clatter"), (94, "clatter")]),
+            ("02_cm", [(7, "ratchet"), (19, "lock")]),
+            ("03_cm", [(20, "incoming"), (40, "launch"), (50, "clash")]),
+            ("04_cm", [(4, "blast"), (26, "land"), (64, "retract"), (83, "plant")]),
+            (
+                "04_cm_1",
+                [(5, "resist"), (35, "rupture"), (55, "fail_break"), (70, "land"), (78, "clatter"), (94, "clatter")],
+            ),
         ):
             marker = f'                op_3048 "{cut}" &\n            }}'
             assert marker in script

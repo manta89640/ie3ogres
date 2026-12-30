@@ -8,6 +8,7 @@ from math import dist
 
 import hissatsu_kit as kit
 import ultima_hand as keeper
+from effects import nsbma
 from field_moves import DATA, MOVES, GameData, rig
 from field_sfx import BRAIN, BRAIN_BANK, CLOCK, CLOCK_BANK, METAL, METAL_BANK
 from field_shots import BrainForce, Trident, ZealRocket, ZealShadow
@@ -151,6 +152,36 @@ def test_shots():
                 other = keys[0]["t"][2 * m.FRAMES :]
                 assert keys[0]["t"][m.vanish][2] < other[m.vanish][2] < keys[0]["t"][m.return_ball][2]
                 assert m.return_ball - m.vanish >= 50
+                assert other[200][0] < other[190][0] - 4
+                assert other[210][2] > other[200][2] + 6
+                facing = player["root"]["r"][2 * m.FRAMES :]
+                assert facing[188][8] < -0.9 and facing[207][8] > 0.85
+
+
+def test_flight():
+    effects = DATA / "effect3d/eff"
+    shadow = ZealShadow()
+    folder = effects / "eff10961001.pac"
+    layer = joints(folder / "03.nsbca")[1]
+    materials = nsbma.decode((folder / "04.nsbma").read_bytes())["anims"][0]["materials"]
+    tint = next(row["alpha"]["data"] for row in materials if row["name"] == "redSky")
+    for f in range(shadow.FRAMES):
+        eye, aim = shadow.camera(f)
+        offset = kit.sub3(kit.scale3(layer["t"][2 * f], 32), eye)
+        assert kit.dot(kit.unit(offset), kit.unit(kit.sub3(aim, eye))) > 0.999
+        assert 8 < dist([0, 0, 0], offset) < min(layer["s"][2 * f]) / 2
+    assert min(tint[2 * shadow.hit :]) >= 14
+    path = joints(DATA / "model/pac/bal_pac/bal10961001.pac/02.nsbca")[2]["t"]
+    assert path[shadow.slam - 1][1] > path[shadow.slam][1] + 5
+    assert max(p[1] for p in path[shadow.slam :]) < 5
+    assert path[-1][2] - path[shadow.slam][2] > 320
+    assert all(b[2] > a[2] for a, b in pairwise(path[shadow.slam :]))
+
+    folder = effects / "eff10960002.pac"
+    spear = joints(folder / "03.nsbca")[1]
+    start = clips(folder / "02.ctb")["05_ef"][0]
+    assert 32 * (spear["t"][start + 10][2] - spear["t"][start][2]) > 95
+    assert dist(spear["r"][start + 11], spear["r"][start + 18]) > 2
 
 
 def test_gauntlet():
@@ -174,11 +205,15 @@ def test_gauntlet():
     ball = joints(DATA / "model/pac/bal_pac/bal10965001.pac/02.nsbca")[2]["t"]
     for f in range(40, 149):
         assert dist(hand[1]["t"][f], mount(f)) < 0.001
-    for f in range(104, 110):
+    assert hand[1]["t"][95][2] < hand[1]["t"][60][2] - 15
+    assert knuckles(hand[1], 104)[2] > knuckles(hand[1], 99)[2] + 35
+    for f in range(40, 150):
         for tip in (5, 7, 9, 11):
             assert dist(hand[tip]["r"][f], kit.IDENTITY) > 1.9
+    for f in range(104, 110):
         assert dist(ball[f], knuckles(hand[1], f)) < 0.02
     assert ball[103][2] > ball[104][2] < ball[110][2]
+    assert ball[113][2] > ball[109][2] + 50
     assert ball[125][2] > ball[109][2] + 90
     assert ball[245][2] < -520
 
@@ -219,6 +254,10 @@ def test_script_assets():
     check_bank((scripts / "act00109630.act").read_text(), BRAIN_BANK, BRAIN)
     punch = (scripts / "act00109650.act").read_text()
     check_bank(punch, METAL_BANK, METAL)
+    fail_index = next(i for i, cue in enumerate(METAL, 1) if cue[0] == "fail_break")
+    success, failure = punch.split('op_3048 "04_cm_1"')
+    fail_sound = f"play_se 2, {fail_index} &"
+    assert fail_sound not in success and failure.count(fail_sound) == 1
     assert "op_304a 109920" not in punch
     assert punch.count("play_effect_clip 3,") == 1 and 'play_effect_clip 3, "04_ef_1"' in punch
     assert 'load_se_bank 2, "3D_9730"' in shadow and 'load_se_bank 2, "3D_9730"' in rocket
@@ -233,5 +272,6 @@ if __name__ == "__main__":
     test_script_assets()
     test_manuals()
     test_shots()
+    test_flight()
     test_gauntlet()
     print("Six field moves passed")
