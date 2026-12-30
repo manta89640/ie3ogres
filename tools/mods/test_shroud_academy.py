@@ -33,8 +33,8 @@ def test_route():
     results = list(struct.iter_unpack('<9H', packed('logic/PracticeDataF.dat').read_bytes()))
     games = (BUILT / 'logic/games.dat').read_bytes()
     teams = {row['code']: row for row in GameData().load_teams()}
-    order = (0, 21, 22, 26, 23, 24, 27, 28, 29, 25)
-    assert [route[i][8] for i in order[1:]] == [700, 701, 703, 702, 0, 704, 705, 715, 0]
+    order = (0, 21, 22, 26, 23, 24, 27, 28, 30, 29, 25)
+    assert [route[i][8] for i in order[1:]] == [700, 701, 703, 702, 0, 704, 705, 716, 715, 0]
     assert len({route[i][2:4] for i in order}) == len(order)
     for a, b in zip(order, order[1:]):
         assert route[b][9] == a and (a == 0 or route[a][10] == b)
@@ -75,6 +75,7 @@ def test_rewards():
     for match, bonus, drops, rate in (
         (702, BONUS, [859, 858, 857], 25),
         (705, REMATCH_BONUS, [859, 858, 857], 50),
+        (716, 498, [934, 753, 873], 25),
         (715, GHOST_BONUS, [864, 865, 866], 50),
     ):
         assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == bonus] == [match]

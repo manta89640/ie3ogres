@@ -155,6 +155,7 @@ def indexed(club, size, count=15):
 LABELS = ('po_t', 'po_n', 'gmdn_s', 'mgu_td', 'po_s', 'pkup_t')
 SOUTHAMPTON = 'サウサンプトン'
 GLYPHS = {
+    'ズ': (604, (89,106), (75,90), (85,100), (79,88), (148,156), (37,44)),
     'ゴ': (630, (4,20), (3,15), (4,16), (14,24), (116,124), (36,44)),
     'サ': (650, (33,49), (24,35), (31,47), (38,48), (129,139), (19,26)),
     'ウ': (527, (5,19), (7,17), (5,18), (20,29), (105,112), (1,6)),
@@ -185,6 +186,13 @@ PICKUP = {'ゴ': 643, 'サ': 660, 'ホ': 61, 'ツ': 577, 'ラ': 488, 'セ': 636,
 
 def glyph(kind, char):
     index = LABELS.index(kind)
+    if char == 'ヴ':
+        base = glyph(kind, 'ヴァ')
+        width, cutoff = ((19, 9), (14, 0), (18, 0), (15, 0), (13, 0), (10, 8))[index]
+        mask = base.crop((0, 0, width, base.height))
+        if cutoff:
+            mask.paste(0, (width-3, cutoff, width, mask.height))
+        return mask
     if char == 'ポ':
         # No stock label has ポ. Combine ホ with the handakuten from プ.
         base = glyph(kind, 'ホ')
