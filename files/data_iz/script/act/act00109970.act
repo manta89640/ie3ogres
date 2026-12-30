@@ -48,8 +48,6 @@ function 1, 4097 {
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "00_at_s0" &
-            play_player_clip L2, 0, "00_at_s1" &
-            play_player_clip L3, 0, "00_at_s2" &
             play_ball_clip 0, "00_bl" &
             play_effect_clip 1, "00_ef", 2 &
             play_effect_clip 2, "00_ef", 2 &
@@ -91,14 +89,12 @@ function 1, 4097 {
         at_frame 2 {
             play_se 2, 4 &
         }
-        at_frame 36 {
+        at_frame 32 {
             play_se 2, 3 &
         }
     }
     timeline 0 {
         at_frame 0 {
-            play_player_clip L1, 0, "02_at_s0" &
-            play_player_clip L2, 0, "02_at_s1" &
             play_player_clip L3, 0, "02_at_s2" &
             play_ball_clip 0, "02_bl" &
             play_effect_clip 1, "02_ef", 2 &
@@ -116,9 +112,7 @@ function 1, 4097 {
     }
     timeline 0 {
         at_frame 0 {
-            play_player_clip L1, 0, "03_at_s0" &
             play_player_clip L2, 0, "03_at_s1" &
-            play_player_clip L3, 0, "03_at_s2" &
             play_ball_clip 0, "03_bl" &
             play_effect_clip 1, "03_ef", 2 &
             play_effect_clip 2, "03_ef", 2 &
@@ -161,25 +155,28 @@ function 1, 4097 {
         at_frame 18 {
             play_se 2, 6 &
         }
-        at_frame 42 {
+        at_frame 30 {
             play_se 2, 7 &
         }
-        at_frame 44 {
+        at_frame 32 {
             play_se 2, 8 &
         }
-        at_frame 64 {
+        at_frame 52 {
             play_se 2, 3 &
         }
     }
     timeline 0 {
         at_frame 0 {
-            play_player_clip L1, 0, "05_at_s0" &
-            play_player_clip L2, 0, "05_at_s1" &
-            play_player_clip L3, 0, "05_at_s2" &
             play_ball_clip 0, "05_bl" &
             play_effect_clip 1, "05_ef", 2 &
             play_effect_clip 2, "05_ef", 2 &
             play_effect_clip 3, "05_ef", 2 &
+            set_player_pos L1, 0, 0.0, -400.0, 0.0 &
+            op_3083 L1, 0, 0 &
+            set_player_pos L2, 0, 0.0, -400.0, 0.0 &
+            op_3083 L2, 0, 0 &
+            set_player_pos L3, 0, 0.0, -400.0, 0.0 &
+            op_3083 L3, 0, 0 &
             op_3048 "05_cm" &
         }
         at_frame 0 {

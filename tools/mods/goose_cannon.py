@@ -51,21 +51,21 @@ def k(seconds):
     return round(seconds * KF)
 
 
-T_CUT1 = 26 / KF
-T_COCK_BACK = 1.05
-T_COCK_FWD = 1.32
-T_CUT2 = 56 / KF
-T_AIM_LOCK = 2.38
-T_FIRE = 80 / KF
-T_BUTT = 90 / KF
-T_CUT3 = 110 / KF
-T_IMPACT = 140 / KF
-T_CUT4 = 180 / KF
-T_OPP_LAND = T_CUT4 + 0.28
-T_CUT5 = 216 / KF
-AFTER_LEN = 68 / KF
+T_CUT1 = 15 / KF
+T_COCK_BACK = 0.62
+T_COCK_FWD = 0.84
+T_CUT2 = 34 / KF
+T_AIM_LOCK = 1.48
+T_FIRE = 54 / KF
+T_BUTT = 62 / KF
+T_CUT3 = 72 / KF
+T_IMPACT = 91 / KF
+T_CUT4 = 114 / KF
+T_OPP_LAND = T_CUT4 + 0.22
+T_CUT5 = 135 / KF
+AFTER_LEN = 21 / KF
 T_BLOCK_END = T_CUT5 + AFTER_LEN
-T_SB_END = 186 / KF
+T_SB_END = 118 / KF
 
 SHARED_CUTS = [
     ("00", 0, k(T_CUT1)),
@@ -163,11 +163,11 @@ def kick(t):
 
 def salute(t_a):
     """0 dazed, 1 saluting; the hand overshoots the brow a little on the snap."""
-    return ease_out(span(t_a, 0.36, 0.47), 2.6)
+    return ease_out(span(t_a, 0.16, 0.34), 2.6)
 
 
 def dazed(tau):
-    return 8.0 * math.sin((tau - 0.46) * 12.0) * smooth(span(tau, 0.44, 0.58))
+    return 8.0 * math.sin((tau - 0.36) * 12.0) * smooth(span(tau, 0.34, 0.48))
 
 
 def torso(t, is_sb, small=0.0, scale=1.0, waist_y=WAIST_REST, hip_y=-1.88):
@@ -175,55 +175,65 @@ def torso(t, is_sb, small=0.0, scale=1.0, waist_y=WAIST_REST, hip_y=-1.88):
     up = 1.0 if is_shoulder_cut(t, is_sb) else 0.0
     pull, snap = pump(t)
     if t < T_FIRE:
-        heft = (1.0 - ease_out(span(t, 0.0, 0.44), 2.4)) if t < T_CUT1 else 0.0
-        sh_in = (1.0 - ease_out(span(t, T_CUT2, T_CUT2 + 0.26), 2.4)) if t >= T_CUT2 else 0.0
-        yaw = -36.0 * up - 14.0 * heft + 7.0 * pull - 8.0 * snap
-        pitch = 5.0 + 12.0 * heft + 5.0 * pull - 4.0 * snap + 6.0 * sh_in
-        drop = 0.50 + 1.15 * heft + 0.62 * up + 0.45 * sh_in + 0.28 * pull - small * (0.25 + .50 * up)
-        brace = smooth(span(t, T_AIM_LOCK, T_FIRE - .03))
-        drop += .65 * brace
-        pitch += 7 * brace
+        heft = (1.0 - ease_out(span(t, 0.0, T_CUT1), 1.9)) if t < T_CUT1 else 0.0
+        sh_in = (1.0 - ease_out(span(t, T_CUT2, T_CUT2 + 0.26), 2.0)) if t >= T_CUT2 else 0.0
+        pre_hoist = smooth(span(t, T_COCK_FWD + 0.06, T_CUT2)) if T_CUT1 <= t < T_CUT2 else 0.0
+        sway = math.sin(t * 7.5)
+        yaw = -36.0 * up - 16.0 * heft + 9.0 * pull - 11.0 * snap - 12.0 * pre_hoist + 3.0 * sway
+        pitch = 5.0 + 16.0 * heft + 8.0 * pull - 6.0 * snap + 9.0 * sh_in - 6.0 * pre_hoist + 2.5 * sway
+        drop = 0.50 + 1.45 * heft + 0.62 * up + 0.55 * sh_in + 0.35 * pull + 0.40 * pre_hoist - small * (0.25 + .50 * up)
+        brace = smooth(span(t, T_AIM_LOCK, T_FIRE - .02))
+        drop += .85 * brace
+        pitch += 10.0 * brace
         root_r = kit.yaw(yaw)
         root_t = [-0.36 * up - small * 0.34 * up, -drop * scale, stance_z(t)]
         return {
             "root_t": root_t, "root_r": root_r, "yaw": yaw,
-            "waist_r": author.euler([pitch, -4.0 * up - 4.0 * pull, 4.0 * up + 3.0 * snap]),
-            "chest_r": author.euler([2.0 + 6.0 * heft + 3.0 * pull, -11.0 * up - 10.0 * pull + 11.0 * snap, 5.0 * up]),
-            "head_r": author.euler([6.0 + 8.0 * heft - 10.0 * up + 6.0 * pull - 5.0 * snap,
-                                    46.0 * up + 10.0 * heft + 6.0 * pull, -12.0 * up + 5.0 * snap]),
+            "waist_r": author.euler([pitch, -4.0 * up - 6.0 * pull + 4.0 * pre_hoist, 4.0 * up + 5.0 * snap]),
+            "chest_r": author.euler([2.0 + 10.0 * heft + 6.0 * pull - 8.0 * pre_hoist, -11.0 * up - 12.0 * pull + 13.0 * snap, 5.0 * up + 3.0 * sway]),
+            "head_r": author.euler([6.0 + 10.0 * heft - 10.0 * up + 8.0 * pull - 6.0 * snap - 5.0 * pre_hoist,
+                                    46.0 * up + 12.0 * heft + 8.0 * pull, -12.0 * up + 7.0 * snap]),
             "waist_w": add3(apply3([0.0, waist_y, 0.0], root_r), root_t),
         }
 
     tau = t - T_FIRE
     t_a = t - after_start(is_sb)
     seat_y = 2.25 * scale - 0.93 * hip_y
-    lean = keyed(tau, [(0.0, 0.0), (0.15, ROOT_LEAN - 12.0), (0.34, ROOT_LEAN)])
+    lean = keyed(tau, [(0.0, 0.0), (0.14, ROOT_LEAN - 14.0), (0.30, ROOT_LEAN)])
+    blast = pulse(t, T_IMPACT + 0.06, 0.05, 0.32)
+    blast_wob = math.sin((t - T_IMPACT) * 18.0) * smooth(span(t, T_IMPACT, T_IMPACT + 0.12)) * (1.0 - smooth(span(t, T_CUT4 + 0.25, T_CUT5)))
     if t_a >= 0.0:
         sal = salute(t_a)
-        shake_h = 13.0 * math.sin((t_a - 0.20) * 40.0) * pulse(t_a, 0.27, 0.06, 0.07)
-        yaw = lerp(4.0, 10.0, sal)
-        pitch = lerp(20.0, 30.0, sal) + 2.0 * pulse(t_a, 0.50, 0.03, 0.10)
-        twist, roll = lerp(-4.0, 3.0, sal), lerp(-3.0, 2.0, sal)
-        chest = [lerp(3.0, 9.0, sal) - 4.0 * pulse(t_a, 0.47, 0.03, 0.12), lerp(5.0, -5.0, sal), 0.0]
-        head = [lerp(10.0, -3.0, sal), lerp(6.0, -4.0, sal) + shake_h,
-                lerp(dazed(0.46 + t_a), 9.0, smooth(span(t_a, 0.20, 0.47)))]
-        waist_w = [0.0, seat_y, SEAT_Z]
+        shake_h = 15.0 * math.sin((t_a - 0.04) * 42.0) * pulse(t_a, 0.10, 0.05, 0.08)
+        settle_breath = math.sin(t_a * 8.5)
+        yaw = lerp(2.0, 14.0, sal) + 3.5 * settle_breath
+        pitch = lerp(18.0, 32.0, sal) + 4.0 * pulse(t_a, 0.36, 0.04, 0.12) + 2.5 * settle_breath
+        twist, roll = lerp(-6.0, 6.0, sal), lerp(-5.0, 5.0, sal)
+        chest = [lerp(2.0, 13.0, sal) - 6.0 * pulse(t_a, 0.34, 0.04, 0.14) + 2.0 * settle_breath, lerp(7.0, -7.0, sal), 3.0 * settle_breath]
+        head = [lerp(12.0, -6.0, sal), lerp(8.0, -7.0, sal) + shake_h,
+                lerp(dazed(0.46 + t_a), 11.0, smooth(span(t_a, 0.06, 0.34)))]
+        waist_w = [0.25 * settle_breath, seat_y + 0.22 * sal, SEAT_Z]
     else:
-        yaw = keyed(tau, [(0.0, -36.0), (0.30, -22.0), (0.60, -16.0)])
-        pitch = keyed(tau, [(0.0, 12.0), (0.07, 3.0), (0.15, -5.0), (0.34, 8.0), (0.41, 26.0), (0.52, 15.0), (0.66, 21.0)])
-        twist = keyed(tau, [(0.0, -4.0), (0.18, 7.0), (0.40, -4.0), (0.62, 2.0)])
-        roll = keyed(tau, [(0.0, 4.0), (0.18, -7.0), (0.36, 6.0), (0.62, 0.0)])
-        chest = [keyed(tau, [(0.0, 2.0), (0.05, -12.0), (0.20, -5.0), (0.36, 12.0), (0.46, 1.0), (0.60, 6.0)]),
-                 keyed(tau, [(0.0, -11.0), (0.30, -4.0)]), keyed(tau, [(0.0, 5.0), (0.3, 0.0)])]
-        head = [keyed(tau, [(0.0, -4.0), (0.05, 20.0), (0.22, 6.0), (0.36, -18.0), (0.46, 12.0), (0.60, 5.0)]),
-                keyed(tau, [(0.0, 46.0), (0.25, 14.0), (0.50, 6.0)]),
-                keyed(tau, [(0.0, -12.0), (0.30, 3.0)]) + dazed(tau)]
+        wob = math.sin(tau * 11.0) * smooth(span(tau, 0.36, 0.55))
+        recover = smooth(span(t, T_CUT4, T_CUT5))
+        yaw = keyed(tau, [(0.0, -36.0), (0.28, -22.0), (0.55, -14.0)]) - 10.0 * blast + 8.0 * wob + 14.0 * recover
+        pitch = keyed(tau, [(0.0, 12.0), (0.07, 2.0), (0.14, -7.0), (0.30, 8.0), (0.38, 28.0), (0.48, 14.0), (0.60, 21.0)]) - 24.0 * blast + 7.0 * blast_wob + 5.0 * wob + 8.0 * recover
+        twist = keyed(tau, [(0.0, -4.0), (0.18, 9.0), (0.36, -6.0), (0.55, 4.0)]) + 14.0 * blast + 6.0 * wob
+        roll = keyed(tau, [(0.0, 4.0), (0.18, -9.0), (0.34, 8.0), (0.55, 0.0)]) - 12.0 * blast + 6.0 * blast_wob
+        chest = [keyed(tau, [(0.0, 2.0), (0.05, -14.0), (0.18, -6.0), (0.34, 14.0), (0.44, 0.0), (0.56, 7.0)]) - 20.0 * blast + 6.0 * wob + 5.0 * recover,
+                 keyed(tau, [(0.0, -11.0), (0.28, -3.0)]) + 12.0 * blast + 6.0 * blast_wob,
+                 keyed(tau, [(0.0, 5.0), (0.28, 0.0)]) - 9.0 * blast]
+        head = [keyed(tau, [(0.0, -4.0), (0.05, 22.0), (0.20, 6.0), (0.34, -20.0), (0.44, 13.0), (0.56, 5.0)]) + 18.0 * blast + 5.0 * wob,
+                keyed(tau, [(0.0, 46.0), (0.22, 14.0), (0.46, 6.0)]) - 12.0 * blast_wob,
+                keyed(tau, [(0.0, -12.0), (0.28, 3.0)]) + dazed(tau) + 10.0 * blast]
         h0 = waist_y - (1.77 - 0.75 * small) * scale
-        air = span(tau, 0.0, 0.34)
-        wy = lerp(h0, seat_y, ease_in(span(tau, 0.03, 0.34), 1.8))
+        air = span(tau, 0.0, 0.30)
+        wy = lerp(h0, seat_y, ease_in(span(tau, 0.03, 0.30), 1.8))
         wy += scale * (0.65 * math.sin(math.pi * air) * (1.0 - air)
-                       - 0.45 * pulse(tau, 0.355, 0.015, 0.05) + 0.5 * pulse(tau, 0.43, 0.05, 0.08))
-        waist_w = [lerp(-0.36, 0.0, air), wy, blown_z(tau)]
+                       - 0.45 * pulse(tau, 0.32, 0.015, 0.05) + 0.55 * pulse(tau, 0.40, 0.05, 0.08)
+                       + 0.85 * blast + 0.18 * wob)
+        wz = blown_z(tau) - 1.45 * blast - 0.35 * smooth(span(t, T_IMPACT, T_CUT4))
+        waist_w = [lerp(-0.36, 0.0, air) + 0.45 * blast_wob, wy, wz]
     return {
         "root_t": sub3(waist_w, [0.0, waist_y, 0.0]), "root_r": IDENTITY, "yaw": yaw,
         "waist_r": author.mul3(author.mul3(author.euler([pitch, twist, roll]), author.euler([lean, 0.0, 0.0])), kit.yaw(yaw)),
@@ -334,9 +344,9 @@ def planted_paw(origin, target, pole, hind=False):
     return segment(origin, joint, knee), segment(joint, target, toes)
 
 
-GROOM_LONG = .58
-GROOM_SHORT = 1.33
-GROOM_FINAL = 1.94
+GROOM_LONG = .18
+GROOM_SHORT = .46
+GROOM_FINAL = .64
 
 
 def grooming_dip(age):
@@ -564,7 +574,7 @@ def _sample_ch(arr, f_float, default, is_rot=False):
 
 
 RUN_LOOP = (51.0, 57.0)
-RUN_SPEED = 48.0
+RUN_SPEED = 42.0
 
 
 def run_frame(t, rate):
@@ -573,17 +583,14 @@ def run_frame(t, rate):
 
 
 def opponent_volcano_mapping(t):
-    """Map the run, launch and landing to Volcano Cut frames."""
-    if t < T_CUT3:
-        jog = 0.62
-        return run_frame(t, jog), ("world", 0.0, 185.0 - RUN_SPEED * jog * max(0.0, t - T_CUT2))
+    """Map the continuous run, launch and landing to Volcano Cut frames with zero treadmill or teleports."""
     if t < T_IMPACT:
         return run_frame(t, 1.0), ("world", 0.0, 99.0 + RUN_SPEED * (T_IMPACT - t))
     if t < T_CUT4:
         tau = t - T_IMPACT
-        return lerp(85.0, 90.0, ease_out(span(tau, 0.0, 0.50), 1.6)), ("offset", 0.0, 99.0 - 236.7)
+        return lerp(85.0, 90.0, ease_out(span(tau, 0.0, 0.48), 1.6)), ("offset", 0.0, 99.0 - 236.7)
     if t < T_CUT5:
-        return lerp(91.0, 108.0, clamp01(span(t, T_CUT4, T_CUT5) / 0.90)), ("offset", -20.7, 8.0 + LAUNCH_DISTANCE)
+        return lerp(91.0, 108.0, clamp01(span(t, T_CUT4, T_CUT5) / 0.88)), ("offset", -20.7, 8.0 + LAUNCH_DISTANCE)
     return 108.0, ("offset", -20.7, 8.0 + LAUNCH_DISTANCE)
 
 
@@ -596,15 +603,18 @@ def opp_waist_world_z(t):
 
 
 def build_opponent_joints(body_nodes, bt):
-    """Retargets REAL Level-5 Volcano Cut (pcm102330) 22-joint animation 1:1 for body type `bt`."""
+    """Retargets REAL Level-5 Volcano Cut (pcm102330) 22-joint animation 1:1 for body type `bt`,
+    with smooth impact pose blend, Cut 4 crash hair dynamics, and Cut 5 dazed twitch."""
     vol = _load_volcano(bt)
     v_joints = vol["joints"]
     joints = {n["name"]: {"t": [list(n["t"]) for _ in range(BLOCK_FRAMES)], "r": [n["r"]] * BLOCK_FRAMES}
               for n in body_nodes}
 
+    T_HIT_BLEND = 0.14
     for f in range(BLOCK_FRAMES):
         t = f / KF
         src_f, place = opponent_volcano_mapping(t)
+        hit_w = smooth(span(t, T_IMPACT, T_IMPACT + T_HIT_BLEND)) if T_IMPACT <= t < T_IMPACT + T_HIT_BLEND else 1.0
         for ji, node in enumerate(body_nodes):
             nm = node["name"]
             vj = v_joints[ji]
@@ -615,17 +625,44 @@ def build_opponent_joints(body_nodes, bt):
                     start = _sample_ch(vj["t"], run_frame(T_IMPACT, 1.), node["t"])
                     land = _sample_ch(vj["t"], 91., node["t"])
                     pt = lerp3([0., start[1], 99.], add3(land, [-20.7, 0., 8. + LAUNCH_DISTANCE]), u)
-                    pt[1] += 56*u*(1 - u)
+                    pt[1] += 54.0 * u * (1.0 - u)
                 elif nm == "waist" and place[0] == "world":
                     pt = [place[1], pt[1], place[2]]
                 elif nm == "waist":
                     pt = [pt[0] + place[1], pt[1], pt[2] + place[2]]
+                if nm == "waist" and t >= T_CUT5:
+                    ta = t - T_CUT5
+                    pt = [pt[0], pt[1] + 0.18 * math.sin(ta * 10.0), pt[2]]
                 joints[nm]["t"][f] = pt
             if vj.get("r"):
-                joints[nm]["r"][f] = _sample_ch(vj["r"], src_f, node["r"], is_rot=True)
-                if nm == "waist" and T_IMPACT + 0.12 <= t < T_CUT4:
-                    flip = -360.0 * ease_out(span(t, T_IMPACT + 0.12, T_CUT4), 1.4)
-                    joints[nm]["r"][f] = author.mul3(joints[nm]["r"][f], author.euler([flip, 0.0, 0.0]))
+                rot = _sample_ch(vj["r"], src_f, node["r"], is_rot=True)
+                if T_IMPACT <= t < T_IMPACT + T_HIT_BLEND:
+                    run_r = _sample_ch(vj["r"], run_frame(t, 1.0), node["r"], is_rot=True)
+                    rot = blend_rotation(run_r, rot, hit_w)
+                if nm == "waist" and T_IMPACT + 0.08 <= t < T_CUT4:
+                    flip = -360.0 * ease_out(span(t, T_IMPACT + 0.08, T_CUT4), 1.45)
+                    rot = author.mul3(rot, author.euler([flip, 0.0, 0.0]))
+                if t >= T_CUT5 and nm in ("chest", "head", "arm1L", "arm1R", "leg2L"):
+                    ta = t - T_CUT5
+                    tw = math.sin(ta * 11.5) * 9.0
+                    if nm == "head":
+                        rot = author.mul3(rot, author.euler([tw * 0.8, tw * 1.4, tw * 0.5]))
+                    elif nm == "chest":
+                        rot = author.mul3(rot, author.euler([tw * 0.9, 0.0, tw * 0.5]))
+                    else:
+                        rot = author.mul3(rot, author.euler([tw * 1.1, 0.0, 0.0]))
+                if nm in ("hailL", "hairR", "hair_buck", "mant1", "mant2"):
+                    if T_IMPACT <= t < T_CUT4:
+                        gust = 16.0 * math.sin((t - T_IMPACT) * 16.0)
+                        rot = author.mul3(rot, author.euler([gust, 0.0, gust * 0.3]))
+                    elif T_CUT4 <= t < T_CUT5:
+                        crash = 22.0 * pulse(t, T_OPP_LAND + 0.04, 0.08, 0.30)
+                        whip = (11.0 + crash) * math.sin((t - T_CUT4) * 14.0)
+                        rot = author.mul3(rot, author.euler([whip, 0.0, whip * 0.25]))
+                    elif t >= T_CUT5:
+                        w = 8.0 * math.sin((t - T_CUT5) * 11.0)
+                        rot = author.mul3(rot, author.euler([w, 0.0, 0.0]))
+                joints[nm]["r"][f] = rot
     return joints
 
 
@@ -637,39 +674,32 @@ def ball_track():
     for f in range(TOTAL_FRAMES):
         is_sb, t = frame_info(f)
         if not is_sb:
-            if t < T_CUT2:
-                pos = [0.0, BALL_RADIUS, 147.0]
-                sc = [1.0, 1.0, 1.0]
-            elif t < T_IMPACT:
-
+            if t < T_IMPACT:
                 oz = opp_waist_world_z(t)
                 lead = 4.6 + 1.6 * (math.sin(t * 11.0) ** 2)
                 hop = 0.5 * abs(math.sin(t * 11.0))
                 pos = [0.0, BALL_RADIUS + hop, max(IMPACT_Z_NORMAL, oz - lead)]
-                spin_ang -= 14.0
+                spin_ang -= 18.0
                 sc = [1.0, 1.0, 1.0]
             elif t < T_CUT5:
-
                 u = span(t, T_IMPACT, T_CUT5)
-                z = lerp(IMPACT_Z_NORMAL, 12.0, ease_out(u, 1.6))
-                if u < 0.50:
-                    y = BALL_RADIUS + 26.0 * math.sin(math.pi * (u / 0.50))
-                elif u < 0.78:
-                    y = BALL_RADIUS + 8.0 * math.sin(math.pi * ((u - 0.50) / 0.28))
+                z = lerp(IMPACT_Z_NORMAL, 10.0, ease_out(u, 2.35))
+                if u < 0.52:
+                    y = BALL_RADIUS + 26.0 * math.sin(math.pi * (u / 0.52))
+                elif u < 0.80:
+                    y = BALL_RADIUS + 7.5 * math.sin(math.pi * ((u - 0.52) / 0.28))
                 else:
-                    y = BALL_RADIUS + 2.0 * math.sin(math.pi * ((u - 0.78) / 0.22))
+                    y = BALL_RADIUS + 2.0 * math.sin(math.pi * ((u - 0.80) / 0.20))
                 pos = [0.0, y, z]
-                spin_ang -= 28.0 * (1.0 - 0.6 * u)
-                sq = pulse(t, T_IMPACT + 0.03, 0.02, 0.10)
-                sc = [1.0 + 0.32 * sq, 1.0 + 0.32 * sq, 1.0 - 0.32 * sq]
+                spin_ang -= 42.0 * (1.0 - 0.55 * u)
+                sc = kit.ball_impact_scale(t, T_IMPACT + 0.02, squash=1.95, stretch=1.50, hold=0.14, launch_dur=0.24, axis="z")
             else:
-                u = ease_out(span(t, T_CUT5, T_CUT5 + 0.75), 2.2)
-                back = 0.6 * pulse(t, T_CUT5 + 0.80, 0.06, 0.25)
-                pos = [lerp(1.0, -4.2, u), BALL_RADIUS, lerp(10.0, -2.6, u) + back]
-                spin_ang -= 9.0 * (1.0 - u)
+                u = ease_out(span(t, T_CUT5, T_BLOCK_END), 1.8)
+                back = 0.6 * pulse(t, T_CUT5 + 0.45, 0.06, 0.18)
+                pos = [lerp(1.0, -4.4, u), BALL_RADIUS, lerp(10.0, -3.0, u) + back]
+                spin_ang -= 16.0 * (1.0 - 0.5 * u)
                 sc = [1.0, 1.0, 1.0]
         else:
-
             if t < T_IMPACT:
                 u = span(t, T_CUT2, T_IMPACT)
                 z = lerp(310.0, IMPACT_Z_SB, ease_in(u, 1.15))
@@ -678,14 +708,12 @@ def ball_track():
                 spin_ang -= 44.0
                 sc = [0.92, 0.92, 1.24]
             else:
-                # Keeps forward momentum through the explosion until fade-out (works for Power Down & Block)
                 tau = t - T_IMPACT
-                z = IMPACT_Z_SB - 46.0 * tau + 6.0 * (1.0 - math.exp(-tau * 9.0))
+                z = IMPACT_Z_SB - 52.0 * tau + 6.0 * (1.0 - math.exp(-tau * 9.0))
                 y = IMPACT_Y_SB - 5.0 * tau + 2.5 * math.sin(min(tau * 6.0, math.pi))
                 pos = [1.5 * math.sin(tau * 3.0), max(BALL_RADIUS, y), z]
-                spin_ang -= 30.0
-                sq = pulse(t, T_IMPACT + 0.03, 0.02, 0.12)
-                sc = [1.0 + 0.38 * sq, 1.0 + 0.38 * sq, 1.0 - 0.38 * sq]
+                spin_ang -= 36.0
+                sc = kit.ball_impact_scale(t, T_IMPACT + 0.02, squash=2.05, stretch=1.55, hold=0.14, launch_dur=0.24, axis="z")
         positions.append(pos)
         rots.append(author.euler([spin_ang % 360.0, 0.0, 0.0]))
         scales.append(sc)
@@ -695,51 +723,52 @@ def ball_track():
 def camera_at(f):
     is_sb, t = frame_info(f)
 
-
     if t < T_CUT1:
-        u = ease_out(span(t, 0.0, T_CUT1), 2.1)
-        eye = lerp3([-21.0, 12.8, 39.5], [-11.5, 17.6, 31.5], u)
+        u = ease_out(span(t, 0.0, T_CUT1), 1.9)
+        eye = lerp3([-26.0, 11.8, 37.0], [-14.0, 16.8, 29.5], u)
         look = lerp3([0.8, 13.8, 3.0], [0.2, 16.0, 4.8], u)
         return eye, look
 
-    # Cut 01 (0.85 -> 1.85 s): HARD CUT — Dynamic punch-in close-up focused right on Goose being cocked (full nose & tail!)
     if t < T_CUT2:
-        u_in = ease_out(span(t, T_CUT1, T_COCK_FWD + 0.10), 2.2)
-        u_hold = smooth(span(t, T_COCK_FWD + 0.10, T_CUT2))
-        eye = lerp3([-5.0, 17.0, 27.1], [-1.5, 16.0, 23.9], u_in)
-        eye = add3(eye, [1.2 * u_hold, 0.3 * u_hold, -0.5 * u_hold])
-        look = lerp3([-.05, 15.9, 5.2], [-.40, 15.9, 5.2], u_in)
-        eye = add3(eye, shake(f, k(T_COCK_BACK), 0.65, decay=1.8, length=5))
-        eye = add3(eye, shake(f, k(T_COCK_FWD), 1.15, decay=2.0, length=7))
+        u_in = ease_out(span(t, T_CUT1, T_COCK_FWD + 0.08), 2.0)
+        u_hold = smooth(span(t, T_COCK_FWD + 0.08, T_CUT2))
+        eye = lerp3([11.5, 17.8, 26.5], [4.0, 15.6, 22.8], u_in)
+        eye = add3(eye, [-2.8 * u_hold, 0.6 * u_hold, -1.6 * u_hold])
+        look = lerp3([-.05, 15.9, 5.2], [-.50, 15.9, 5.0], u_in)
+        ed1, ld1 = kit.shake_dual(f, k(T_COCK_BACK), 0.9, 0.5, decay=1.8, length=5)
+        ed2, ld2 = kit.shake_dual(f, k(T_COCK_FWD), 1.5, 0.9, decay=2.0, length=7)
+        eye = add3(add3(eye, ed1), ed2)
+        look = add3(add3(look, ld1), ld2)
         return eye, look
 
     if t < T_CUT3:
-        aim = ease_out(span(t, T_CUT2, T_AIM_LOCK), 2.0)
+        aim = ease_out(span(t, T_CUT2, T_AIM_LOCK), 1.9)
         charge = smooth(span(t, T_AIM_LOCK, T_FIRE))
-        eye = lerp3([-14.5, 21.4, -25.0], [-11.8, 19.4, -19.8], aim)
-        eye = add3(eye, [0.0, 0.0, 1.8 * charge])
-        look = [-1.6, (20.4 if is_sb else 14.2) - 1.6 * kick(t), lerp(29.0, 43.0, aim)]
+        eye = lerp3([-14.5, 21.4, -25.0], [-11.5, 19.2, -19.2], aim)
+        eye = add3(eye, [0.0, -0.5 * charge, 2.2 * charge])
+        look = [-1.6, (20.4 if is_sb else 14.2) - 1.6 * kick(t), lerp(29.0, 44.0, aim)]
         fire = k(T_FIRE) if not is_sb else sb_frame(T_FIRE)
-        eye = add3(eye, shake(f, fire, 1.65, decay=2.6, length=9))
+        ed, ld = kit.shake_dual(f, fire, 2.4, 1.5, decay=2.4, length=9)
+        eye, look = add3(eye, ed), add3(look, ld)
         if t >= T_FIRE:
             tau = t - T_FIRE
             body = torso(t, is_sb)["waist_w"]
-            wide = ease_out(span(tau, 0.0, 0.16), 2.4)
+            wide = ease_out(span(tau, 0.0, 0.14), 2.2)
             eye_wide = lerp3(eye, [-16.0, 20.0, -43.0], wide)
             look_wide = lerp3(look, [0.0, 6.6, 6.0], wide)
             centre = [0.0, 0.0, -6.0]
             start = sub3(eye_wide, centre)
             a0, r0 = math.atan2(start[0], start[2]), math.hypot(start[0], start[2])
             a1, r1 = math.atan2(-40.0, 10.0), math.hypot(-40.0, 10.0)
-            orbit = smooth(span(tau, .27, .83))
+            orbit = smooth(span(tau, 0.16, T_CUT3 - T_FIRE))
             ang, rad = lerp(a0, a1, orbit), lerp(r0, r1, orbit)
-            height = lerp(eye_wide[1], 11.0, orbit) - 2.0 * smooth(span(tau, 0.72, 1.00))
+            height = lerp(eye_wide[1], 11.0, orbit) - 1.8 * smooth(span(tau, 0.42, T_CUT3 - T_FIRE))
             eye = add3(centre, [rad * math.sin(ang), height, rad * math.cos(ang)])
             eye = add3(eye, [-1.5 * kick(t), 1.0 * kick(t), -2.0 * kick(t)])
             look = lerp3(look_wide, [0.0, 0.7 * body[1] + 3.2, body[2] + 1.5], orbit)
             beat = k(T_BUTT) if not is_sb else sb_frame(T_BUTT)
-            eye = add3(eye, shake(f, beat, 1.6, decay=2.0, length=8))
-            look = add3(look, shake(f, beat, 0.7, decay=2.0, length=8))
+            ed2, ld2 = kit.shake_dual(f, beat, 2.0, 1.1, decay=2.0, length=8)
+            eye, look = add3(eye, ed2), add3(look, ld2)
         return eye, look
 
     exp_end = T_SB_END + 0.1 if is_sb else T_CUT4
@@ -750,45 +779,53 @@ def camera_at(f):
             sh = shell_world_pos(t, is_sb)
             ride = add3(sh, [13.0, 1.5, -21.0])
             ride_look = add3(sh, [0.0, 0.2, 6.0])
-            frame_it = smooth(span(t, T_IMPACT - .39, T_IMPACT))
+            frame_it = smooth(span(t, T_IMPACT - 0.30, T_IMPACT))
             eye = lerp3(ride, [40.0, imp_y + 5.0, imp_z - 11.0], frame_it)
             look = lerp3(ride_look, [0.0, imp_y, imp_z], frame_it)
         else:
-
-            pull_end = T_IMPACT + .91
-            u = ease_out(span(t, T_IMPACT, pull_end), 1.9)
-            eye = lerp3([40.0, imp_y + 5.0, imp_z - 11.0], [103.0, imp_y + 16., imp_z - 70.0], u)
-            look = lerp3([0., imp_y, imp_z], [0., imp_y + 13., imp_z + 5.], u)
+            u = ease_out(span(t, T_IMPACT, exp_end), 1.65)
+            eye = lerp3([40.0, imp_y + 5.0, imp_z - 11.0], [106.0, imp_y + 18.0, imp_z - 74.0], u)
+            look = lerp3([0.0, imp_y, imp_z], [0.0, imp_y + 14.0, imp_z + 6.0], u)
             beat = k(T_IMPACT) if not is_sb else SB_BASE + (k(T_IMPACT) - SB_BRANCH_START)
-            eye = add3(eye, shake(f, beat, 3.4, decay=3.4, length=14))
-            look = add3(look, shake(f, beat, 1.4, decay=3.4, length=10))
+            ed, ld = kit.shake_dual(f, beat, 4.4, 2.4, decay=3.2, length=12)
+            eye, look = add3(eye, ed), add3(look, ld)
         return eye, look
 
     if not is_sb and t < T_CUT5:
-        u = ease_out(span(t, T_CUT4, T_CUT5), 1.8)
-        eye = lerp3([40.0, 18.0, 78.0], [26.0, 10.5, 88.0], u)
-        look = lerp3([0.0, 14.0, 100.0], [0.0, 4.5, 110.0], u)
+        u = ease_out(span(t, T_CUT4, T_CUT5), 1.6)
+        eye = lerp3([-34.0, 19.0, 86.0], [-20.0, 9.5, 96.0], u)
+        look = lerp3([0.0, 13.5, 102.0], [0.0, 4.2, 112.0], u)
         eye[2] += LAUNCH_DISTANCE
         look[2] += LAUNCH_DISTANCE
-        eye = add3(eye, shake(f, k(T_OPP_LAND), 2.8, decay=2.2, length=8))
+        ed, ld = kit.shake_dual(f, k(T_OPP_LAND), 3.2, 1.8, decay=2.2, length=8)
+        eye, look = add3(eye, ed), add3(look, ld)
         return eye, look
 
     t_a = t - after_start(is_sb)
-    u = ease_out(span(t_a, 0.0, AFTER_LEN), 1.6)
-    eye = lerp3([.5, 11.6, 28.8], [1.9, 9.1, 24.4], u)
-    look = lerp3([4.7, 8.45, -10.5], [4.7, 8.38, -10.5], u)
+    u = ease_out(span(t_a, 0.0, AFTER_LEN), 1.45)
+    eye = lerp3([-6.5, 12.6, 33.0], [4.5, 8.8, 22.8], u)
+    look = lerp3([4.7, 8.6, -10.5], [4.2, 8.1, -10.0], u)
     return eye, look
 
 
 def roll_degrees(f):
     is_sb, t = frame_info(f)
     if t < T_CUT1:
-        return lerp(-2.5, 0.0, ease_out(span(t, 0.0, T_CUT1), 2.0))
-    if T_CUT2 <= t < T_CUT3:
-        return lerp(-1.4 + 4.5 * kick(t), 0., smooth(span(t, T_FIRE + 0.1, T_FIRE + 0.5)))
-    if T_IMPACT <= t < T_IMPACT + 0.34:
-        return 3.0 * math.sin((t - T_IMPACT) * 44.0) * math.exp(-(t - T_IMPACT) * 4.8)
-    return 0.0
+        return lerp(-6.0, -10.5, ease_out(span(t, 0.0, T_CUT1), 1.8))
+    if t < T_CUT2:
+        return lerp(7.0, 12.0, smooth(span(t, T_CUT1, T_COCK_FWD))) + 3.0 * pulse(t, T_COCK_FWD, 0.04, 0.14)
+    if t < T_CUT3:
+        base = lerp(-8.0, -12.0, smooth(span(t, T_CUT2, T_FIRE)))
+        return lerp(base - 5.5 * kick(t), -6.0, smooth(span(t, T_FIRE + 0.12, T_CUT3)))
+    if t < (T_SB_END + 0.1 if is_sb else T_CUT4):
+        if t < T_IMPACT:
+            return lerp(10.0, 15.0, smooth(span(t, T_CUT3, T_IMPACT)))
+        tau = t - T_IMPACT
+        return lerp(-15.5, -8.0, smooth(span(tau, 0.0, 0.65))) + 4.5 * math.sin(tau * 42.0) * math.exp(-tau * 4.5)
+    if not is_sb and t < T_CUT5:
+        return lerp(12.5, 6.0, smooth(span(t, T_CUT4, T_CUT5)))
+    t_a = t - after_start(is_sb)
+    return lerp(-8.5, -3.5, smooth(span(t_a, 0.0, AFTER_LEN)))
 
 
 # ---------------------------------------------------------------- defender IK
@@ -991,7 +1028,13 @@ def build_defender_joints(body_nodes):
             prop = add3([ww[0], 0.55, ww[2]], apply3([3.2 * scale, 0.0, -3.4 * scale], body_yaw))
             arm_ik(joints, "L", f, prop, apply3([0.7, 0.0, -1.0], body_yaw))
 
-        flutter = 12.0 * pump(t)[1] + 26.0 * kick(t - 0.04) + 18.0 * pulse(tau, T_BUTT - T_FIRE + 0.04, 0.03, 0.14)
+        flutter = (
+            6.0 * math.sin(t * 14.0)
+            + 14.0 * pump(t)[1]
+            + 28.0 * kick(t - 0.04)
+            + 20.0 * pulse(tau, T_BUTT - T_FIRE + 0.04, 0.03, 0.14)
+            + 28.0 * pulse(t, T_IMPACT + 0.06, 0.05, 0.30)
+        )
         for name in ("hailL", "hairR", "hair_buck", "mant1", "mant2"):
             if name in joints:
                 joints[name]["r"][f] = author.mul3(joints[name]["r"][f], author.euler([flutter, 0.0, 0.0]))
@@ -1443,10 +1486,9 @@ SHARED_CUES = [
 ]
 BLOCK_CUES = SHARED_CUES + [
     ("04", T_OPP_LAND, "opp_splat"),
-    ("05", T_CUT5 + .46, "salute_ting"),
+    ("05", T_CUT5 + .26, "salute_ting"),
     ("05", T_CUT5 + GROOM_LONG, "groom_long"),
     ("05", T_CUT5 + GROOM_SHORT, "groom_short"),
-    ("05", T_CUT5 + GROOM_FINAL, "groom_short"),
 ]
 SOUND_INDEX = {name: i for i, name in enumerate(dict.fromkeys(cue[2] for cue in BLOCK_CUES), 1)}
 
@@ -1545,7 +1587,7 @@ def block_act_script():
             imp_tick = round((T_IMPACT - T_CUT3) * KF / SPEED)
             ev.append((imp_tick, "op_3077 1 &"))
         elif nn == "05":
-            ev.append((16, "move_sprite 0, -104, 162, 18"))
+            ev.append((6, "move_sprite 0, -104, 162, 14"))
         extras = _format_at_frames(ev)
         if nn == "05":
             extras += "        at_frame L5 {\n            fade_out 1\n        }\n"
@@ -1766,10 +1808,9 @@ def add_hissatsu(player_arg=None):
         "actCodeAlt": BLOCK_ACT,
     })
     commands[SLOT] = entry
-    written = game.save(doc)
-
-    target_player = player_arg if player_arg is not None else str(DEFAULT_PLAYER)
-    teach.teach_move(target_player, SLOT, slot_idx=DEFAULT_SLOT, level=1, min_tp=80)
+    written = game.save_commands(commands)
+    if player_arg is not None:
+        teach.teach_move(player_arg, SLOT, slot_idx=DEFAULT_SLOT, level=1, min_tp=80)
     return written
 
 

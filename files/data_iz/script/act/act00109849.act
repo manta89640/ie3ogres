@@ -19,6 +19,7 @@ function 1, 4097 {
     set_effect_mode 0, 0
     set_effect_pos 0, 128.0, 96.0, -150.0
     set_effect_scale 0, 8.0
+    play_effect_clip 0, "00", 1
     load_effect 1, 1
     set_effect_pos 1, 0.0, 0.0, 0.0
     load_effect 2, 2
@@ -56,6 +57,7 @@ function 1, 4097 {
             play_effect_clip 2, "00_ef_1", 2 &
             play_effect_clip 3, "00_ef_1", 2 &
             op_3048 "00_cm_1" &
+            set_effect_mode 0, 0 &
         }
         at_frame 1 {
             play_se 2, 10 &
@@ -69,6 +71,7 @@ function 1, 4097 {
             play_effect_clip 2, "01_ef_1", 2 &
             play_effect_clip 3, "01_ef_1", 2 &
             op_3048 "01_cm_1" &
+            set_effect_mode 0, 0 &
             op_3081 0, 0 &
         }
         at_frame 2 {
@@ -86,14 +89,15 @@ function 1, 4097 {
             play_effect_clip 2, "02_ef", 2 &
             play_effect_clip 3, "02_ef", 2 &
             op_3048 "02_cm" &
+            set_effect_mode 0, 4 &
         }
         at_frame 0 {
             play_se 2, 3 &
         }
-        at_frame 26 {
+        at_frame 24 {
             play_se 2, 4 &
         }
-        at_frame 28 {
+        at_frame 26 {
             op_3077 1 &
         }
     }
@@ -105,14 +109,15 @@ function 1, 4097 {
             play_effect_clip 2, "03_ef_1", 2 &
             play_effect_clip 3, "03_ef_1", 2 &
             op_3048 "03_cm_1" &
+            set_effect_mode 0, 4 &
         }
         at_frame 2 {
             play_se 2, 5 &
         }
-        at_frame 10 {
+        at_frame 8 {
             play_se 2, 6 &
         }
-        at_frame 47 {
+        at_frame 44 {
             play_se 2, 7 &
         }
     }
@@ -124,24 +129,25 @@ function 1, 4097 {
             play_effect_clip 2, "04_ef_1", 2 &
             play_effect_clip 3, "04_ef_1", 2 &
             op_3048 "04_cm_1" &
+            set_effect_mode 0, 4 &
             op_3081 0, 1 &
         }
         at_frame 0 {
             play_se 2, 11 &
         }
-        at_frame 25 {
+        at_frame 22 {
             play_se 2, 12 &
         }
-        at_frame 26 {
+        at_frame 24 {
             op_3077 1 &
         }
-        at_frame 32 {
+        at_frame 30 {
             move_sprite 1, 48, 157, 10
         }
-        at_frame 84 {
+        at_frame 82 {
             move_sprite 0, -104, 135, 18
         }
-        at_frame 84 {
+        at_frame 82 {
             move_sprite 1, -160, 157, 18
         }
         at_frame L2 {

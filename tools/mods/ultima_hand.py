@@ -63,6 +63,7 @@ from hissatsu_kit import (
     pulse,
     scale3,
     shake,
+    shake_dual,
     smooth,
     span,
     sub3,
@@ -109,59 +110,61 @@ GK_Z = -500.0
 
 # ---------------------------------------------------------------- tight, punchy Level-5 master timeline (seconds)
 
-T_CUT1 = 1.20           # Cut 00 -> Cut 01 boundary
-T_CUT2 = 2.22           # Cut 01 -> Cut 02 boundary (snappy reveal of giant hand before fast ball rush!)
+T_CUT1 = 0.76           # Cut 00 -> Cut 01 boundary
+T_CUT2 = 1.50           # Cut 01 -> Cut 02 boundary (snappy reveal of giant hand before fast ball rush!)
 
-T_COIL_START = 0.24     # Keeper coils sharply as camera whips from ball to keeper
-T_COIL_PEAK = 0.98      # Right fist snapped shut with emerald spiral flare
+T_COIL_START = 0.02     # Keeper coils immediately as camera whips from ball to keeper
+T_COIL_PEAK = 0.72      # Right fist snapped shut with emerald spiral flare
 
-T_STEP_START = 1.26     # Crisp single forward lunge begins right after Cut 01 hard cut
-T_STEP_PLANT = 1.46     # Front cleat slams down into grounded forward lunge (+7.5 u)
-T_EMIT = 1.48           # Right arm rockets UP & FORWARD unballing fist -> emerald sky & glowing hand erupt!
-T_HAND_OPEN = 1.92      # Giant glowing hand explodes to heroic scale with all 5 fingers snapped wide open
+T_STEP_START = 0.78     # Crisp single forward lunge begins right after Cut 01 hard cut
+T_STEP_PLANT = 0.96     # Front cleat slams down into grounded forward lunge (+7.5 u)
+T_EMIT = 0.98           # Right arm rockets UP & FORWARD unballing fist -> emerald sky & glowing hand erupt!
+T_HAND_OPEN = 1.36      # Giant glowing hand explodes to heroic scale with all 5 fingers snapped wide open
 
-T_SHOT_RUSH = 2.66      # Brief 0.44 s front-left light-stream showcase -> speedlines SNAP ON & cut to side-3/4 clash!
-T_IMPACT = 3.05         # Ball SMASHES squarely onto the front surface of the glowing palm!
-T_SPLIT = 3.55          # Branch point (0.50 s explosive initial impact recoil before outcome cut)
+T_SHOT_RUSH = 1.94      # Cut 02 -> Cut 03 clean timeline cut: speedlines SNAP ON & ball rockets into palm!
+T_IMPACT = 2.30         # Ball SMASHES squarely onto the front surface of the glowing palm!
+T_SPLIT = 2.74          # Branch point (0.44 s explosive initial impact recoil before outcome cut)
 
-# Success milestones (Cut 03: 3.55 -> 6.05 s; Cut 04: 6.05 -> 7.45 s)
-T_CURL_START = 4.60     # Full 1.55 s fierce sustained ball-vs-palm clash before all 5 fingers SNAP shut!
-T_CURL_CLOSED = 4.78    # Lightning-fast 0.18 s bear-trap curl slams shut — THAT snap kills the shot dead!
-T_DEAD_STOP = 4.78      # INSTANT DEAD-STOP on finger closure: shockwave, clench SFX, speedlines & spin snap to ZERO!
-T_DISSIPATE_START = 5.52  # Full 0.74 s emphatic dead-stop hold on the glowing clenched fist before dissolving!
-T_DISSIPATE_END = 6.02  # Hand & emerald sky dissolve cleanly into swirling emerald arcs
-T_SUCC_HOLD = 6.05      # Cut 04 begins: clean, naturally-proportioned 3/4 hero shot of keeper + stopped ball!
-T_CATCH_SNAP = 6.14     # Crisp victory catch glint & triumphant chime!
-T_END = 7.45            # End of success branch (1.40 s iconic "STOPPED!" hold)
+# Success milestones (Cut 04: 2.74 -> 4.18 s; Cut 05: 4.18 -> 4.80 s)
+T_CURL_START = 3.32     # Fierce sustained ball-vs-palm clash before all 5 fingers SNAP shut!
+T_CURL_CLOSED = 3.50    # Lightning-fast 0.18 s bear-trap curl slams shut — THAT snap kills the shot dead!
+T_DEAD_STOP = 3.50      # INSTANT DEAD-STOP on finger closure: shockwave, clench SFX, speedlines & spin snap to ZERO!
+T_DISSIPATE_START = 3.74  # Crisp dead-stop hold on the glowing clenched fist before immediate active pull-in!
+T_DISSIPATE_END = 4.16  # Hand & emerald sky dissolve cleanly into swirling emerald arcs
+T_SUCC_HOLD = 4.18      # Cut 05 begins: clean, naturally-proportioned 3/4 hero shot of keeper + stopped ball!
+T_CATCH_SNAP = 4.26     # Crisp victory catch glint & triumphant chime!
+T_END = 4.80            # End of success branch (0.62 s active iconic "STOPPED!" finish)
 
-# Failure milestones (local seconds after T_SPLIT — 1.20 s total fierce clash before shatter!)
-FAIL_DUR = 1.95
-FAIL_CRACK_DT = 0.34    # Razor crystal crack sound + blazing palm fracture lightning
-FAIL_SHATTER_DT = 0.70  # True crystal-glass explosion + 24 tumbling 3D shining shards!
-FAIL_NET_DT = 1.72      # Ball rockets straight through into the goal net
+# Failure milestones (local seconds after T_SPLIT)
+FAIL_DUR = 1.86
+FAIL_CRACK_DT = 0.30    # Razor crystal crack sound + blazing palm fracture lightning
+FAIL_SHATTER_DT = 0.60  # True crystal-glass explosion + 24 tumbling 3D shining shards!
+FAIL_NET_DT = 1.62      # Ball rockets straight through into the goal net
 
 MAIN_CUTS = [
     ("00", k(0.00), k(T_CUT1)),
     ("01", k(T_CUT1), k(T_CUT2)),
-    ("02", k(T_CUT2), k(T_SPLIT)),
-    ("03", k(T_SPLIT), k(T_SUCC_HOLD)),
-    ("04", k(T_SUCC_HOLD), k(T_END)),
+    ("02", k(T_CUT2), k(T_SHOT_RUSH)),
+    ("03", k(T_SHOT_RUSH), k(T_SPLIT)),
+    ("04", k(T_SPLIT), k(T_SUCC_HOLD)),
+    ("05", k(T_SUCC_HOLD), k(T_END)),
 ]
 F_FAIL_0 = MAIN_CUTS[-1][2] + 2
 F_FAIL_1 = F_FAIL_0 + k(FAIL_DUR)
-ALL_CUTS = MAIN_CUTS + [("03_1", F_FAIL_0, F_FAIL_1)]
+ALL_CUTS = MAIN_CUTS + [("04_1", F_FAIL_0, F_FAIL_1)]
 FRAMES = F_FAIL_1 + 2
 
 EF_MAIN_CUTS = [
     ("00", ke(0.00), ke(T_CUT1)),
     ("01", ke(T_CUT1), ke(T_CUT2)),
-    ("02", ke(T_CUT2), ke(T_SPLIT)),
-    ("03", ke(T_SPLIT), ke(T_SUCC_HOLD)),
-    ("04", ke(T_SUCC_HOLD), ke(T_END)),
+    ("02", ke(T_CUT2), ke(T_SHOT_RUSH)),
+    ("03", ke(T_SHOT_RUSH), ke(T_SPLIT)),
+    ("04", ke(T_SPLIT), ke(T_SUCC_HOLD)),
+    ("05", ke(T_SUCC_HOLD), ke(T_END)),
 ]
 EF_FAIL_0 = EF_MAIN_CUTS[-1][2] + 2
 EF_FAIL_1 = EF_FAIL_0 + ke(FAIL_DUR)
-EF_ALL_CUTS = EF_MAIN_CUTS + [("03_1", EF_FAIL_0, EF_FAIL_1)]
+EF_ALL_CUTS = EF_MAIN_CUTS + [("04_1", EF_FAIL_0, EF_FAIL_1)]
 EF_FRAMES = EF_FAIL_1 + 2
 
 # Giant glowing emerald hand world anchor — DIRECTLY ALIGNED ahead of centered keeper's raised right arm!
@@ -214,43 +217,61 @@ def _keeper_pose_main(t):
     p_emit_snap = pulse(t, T_EMIT + 0.06, 0.06, 0.22)
     p_step_lift = pulse(t, T_STEP_START + 0.10, 0.09, 0.09)
 
-    p_imp_shock = pulse(t, T_IMPACT + 0.08, 0.05, 0.28)
-    p_skid = ease_out(span(t, T_IMPACT, T_IMPACT + 0.44), 1.9)
-    p_strain = smooth(span(t, T_IMPACT, T_IMPACT + 0.10)) * (1.0 - smooth(span(t, T_DEAD_STOP - 0.08, T_DEAD_STOP + 0.04)))
-    p_curl_grip = ease_out(span(t, T_CURL_START, T_CURL_CLOSED), 2.1) * (1.0 - smooth(span(t, T_DISSIPATE_START + 0.08, T_SUCC_HOLD)))
-    p_stop_clench = pulse(t, T_DEAD_STOP + 0.03, 0.04, 0.18)
-    p_settle = smooth(span(t, T_DISSIPATE_START + 0.04, T_SUCC_HOLD + 0.02))
-    p_catch_snap = pulse(t, T_CATCH_SNAP, 0.05, 0.16)
+    p_imp_shock = pulse(t, T_IMPACT + 0.08, 0.05, 0.26)
+    p_skid = ease_out(span(t, T_IMPACT, T_IMPACT + 0.42), 1.9)
+    p_strain = smooth(span(t, T_IMPACT, T_IMPACT + 0.08)) * (1.0 - smooth(span(t, T_DEAD_STOP - 0.06, T_DEAD_STOP + 0.04)))
+    p_curl_grip = ease_out(span(t, T_CURL_START, T_CURL_CLOSED), 2.1) * (1.0 - smooth(span(t, T_DISSIPATE_START + 0.06, T_SUCC_HOLD)))
+    p_stop_clench = pulse(t, T_DEAD_STOP + 0.04, 0.04, 0.24)
+    p_settle = smooth(span(t, T_DISSIPATE_START, T_SUCC_HOLD + 0.02))
+    p_catch_snap = pulse(t, T_CATCH_SNAP, 0.06, 0.20)
+    p_channel = ease_out(span(t, T_EMIT, T_SHOT_RUSH), 1.3) * (1.0 - smooth(span(t, T_IMPACT - 0.04, T_IMPACT + 0.04)))
+    p_brace_in = ease_in(span(t, T_SHOT_RUSH, T_IMPACT), 1.5) * (1.0 - smooth(span(t, T_IMPACT, T_IMPACT + 0.14)))
+    p_hero_rise = span(t, T_SUCC_HOLD, T_END)
 
-    breath = math.sin(t * 2.8)
-    vib = (math.sin(t * 94.0) + 0.42 * math.cos(t * 132.0)) * p_strain
+    breath = math.sin(t * 4.2)
+    channel_surge = math.sin((t - T_EMIT) * 11.5) * p_channel
+    vib = (math.sin(t * 74.0) + 0.42 * math.cos(t * 108.0)) * p_strain
 
     root_x = 0.0
-    root_z = GK_Z + 7.5 * p_lunge - 3.5 * p_skid + 2.0 * p_settle
+    root_z = GK_Z + 7.5 * p_lunge + 0.9 * p_brace_in - 3.8 * p_skid + 2.2 * p_settle + 0.6 * p_hero_rise
 
     wy = (
-        lerp(10.5, 8.7, p_coil)
-        - 0.9 * p_ant
-        + 0.4 * p_lunge
+        lerp(10.3, 8.6, p_coil)
+        - 0.85 * p_ant
+        + 0.35 * p_lunge
+        - 0.85 * p_channel + 0.45 * channel_surge
+        - 0.95 * p_brace_in
         - 0.65 * p_imp_shock
         - 0.35 * p_strain
-        + 0.55 * p_settle
-        - 0.25 * p_catch_snap
-        + 0.04 * breath * (1.0 - p_strain)
+        - 0.55 * p_stop_clench
+        + 0.42 * p_settle
+        - 0.40 * p_catch_snap
+        + 0.15 * p_hero_rise
+        + 0.08 * breath * (1.0 - p_strain)
     )
-    wz = -0.7 * p_coil - 0.5 * p_ant + 1.3 * p_lunge - 1.1 * p_imp_shock + 0.8 * p_settle
+    wz = -0.7 * p_coil - 0.5 * p_ant + 1.3 * p_lunge + 0.5 * p_brace_in - 1.1 * p_imp_shock + 0.8 * p_settle + 0.4 * p_hero_rise
 
     waist_x = (
         lerp(12.0, 20.0, p_coil) + 10.0 * p_ant - 6.0 * p_lunge + 4.0 * p_emit_snap
-        - 12.0 * p_imp_shock - 4.0 * p_strain + 8.0 * p_settle + 3.0 * p_catch_snap
+        + 10.0 * p_channel + 7.5 * channel_surge + 11.0 * p_brace_in
+        - 12.0 * p_imp_shock - 4.0 * p_strain + 8.0 * p_stop_clench + 8.0 * p_settle + 6.0 * p_catch_snap - 9.0 * p_hero_rise
     )
-    waist_y = -32.0 * p_coil * (1.0 - p_lunge) - 8.0 * p_ant + 20.0 * p_lunge * (1.0 - p_settle) + 14.0 * p_settle
-    waist_z = -4.0 * p_coil * (1.0 - p_lunge) + 3.0 * p_lunge * (1.0 - p_settle) + 2.0 * p_settle
+    waist_y = (
+        -32.0 * p_coil * (1.0 - p_lunge) - 8.0 * p_ant + 20.0 * p_lunge * (1.0 - p_settle)
+        + 16.0 * p_channel - 14.0 * p_brace_in + 10.0 * p_stop_clench + 14.0 * p_settle - 14.0 * p_hero_rise
+    )
+    waist_z = -4.0 * p_coil * (1.0 - p_lunge) + 3.0 * p_lunge * (1.0 - p_settle) + 6.0 * p_channel + 2.0 * p_settle - 5.0 * p_hero_rise
 
-    chest_x = lerp(8.0, 12.0, p_coil) + 6.0 * p_ant - 4.0 * p_lunge - 8.0 * p_imp_shock + 4.0 * p_settle
-    chest_y = -18.0 * p_coil * (1.0 - p_lunge) + 12.0 * p_lunge * (1.0 - p_settle) + 8.0 * p_settle
+    chest_x = (
+        lerp(8.0, 12.0, p_coil) + 6.0 * p_ant - 4.0 * p_lunge
+        + 9.0 * p_channel + 7.5 * channel_surge + 8.0 * p_brace_in - 8.0 * p_imp_shock + 7.0 * p_stop_clench + 4.0 * p_settle - 8.0 * p_hero_rise
+    )
+    chest_y = (
+        -18.0 * p_coil * (1.0 - p_lunge) + 12.0 * p_lunge * (1.0 - p_settle)
+        + 14.0 * p_channel - 10.0 * p_brace_in + 8.0 * p_settle - 11.0 * p_hero_rise
+    )
 
-    head_x = lerp(-12.0, -18.0, p_coil) - 6.0 * p_lunge + 6.0 * p_imp_shock - 10.0 * p_settle + 4.0 * p_catch_snap
+    head_x = lerp(-12.0, -18.0, p_coil) - 6.0 * p_lunge - 5.0 * p_brace_in + 6.0 * p_imp_shock - 10.0 * p_settle + 6.0 * p_catch_snap - 6.0 * p_hero_rise
     head_y = -0.68 * (waist_y + chest_y)
 
     a1R_ready = [14.0, 26.0, 34.0]
@@ -266,13 +287,18 @@ def _keeper_pose_main(t):
 
     arm_aim_w = p_lunge
     aim_dir = lerp3([-0.02, 0.34, 1.0], [-0.10, 0.24, 1.0], p_settle)
-    aim_dir = add3(aim_dir, [0.04 * vib, -0.08 * p_imp_shock + 0.05 * p_emit_snap + 0.05 * p_catch_snap + 0.03 * vib, 0.0])
+    aim_dir = add3(aim_dir, [
+        0.04 * vib + 0.08 * p_channel - 0.10 * p_hero_rise,
+        -0.08 * p_imp_shock + 0.05 * p_emit_snap + 0.08 * p_channel + 0.05 * channel_surge - 0.06 * p_brace_in + 0.06 * p_catch_snap + 0.09 * p_hero_rise + 0.03 * vib,
+        0.0,
+    ])
 
     a2R = lerp3(a2R_ready, a2R_coil, p_coil)
     a2R = add3(a2R, [0.0, 14.0 * p_ant, 0.0])
     a2R_target = [
         0.0,
-        lerp(6.0, 16.0, p_settle) + 28.0 * p_curl_grip + 14.0 * p_stop_clench + 22.0 * p_imp_shock + 10.0 * p_strain + 2.6 * vib - 6.0 * p_catch_snap,
+        lerp(6.0, 16.0, p_settle) + 18.0 * p_channel + 10.0 * channel_surge + 14.0 * p_brace_in + 28.0 * p_curl_grip + 16.0 * p_stop_clench
+        + 22.0 * p_imp_shock + 10.0 * p_strain + 2.6 * vib - 8.0 * p_catch_snap + 20.0 * p_hero_rise,
         0.0,
     ]
     a2R = lerp3(a2R, a2R_target, p_lunge)
@@ -302,17 +328,21 @@ def _keeper_pose_main(t):
     a1L = lerp3(a1L, a1L_emit, p_lunge)
     a2L = lerp3(a2L, a2L_emit, p_lunge)
     a3L = lerp3(a3L, a3L_emit, p_lunge)
+    a1L = add3(a1L, [14.0 * p_channel + 10.0 * channel_surge - 10.0 * p_brace_in, -26.0 * p_channel - 18.0 * p_brace_in, -18.0 * p_channel])
+    a2L = add3(a2L, [0.0, -28.0 * p_channel - 12.0 * channel_surge - 22.0 * p_brace_in, 0.0])
     a1L = lerp3(a1L, a1L_hold, p_settle)
     a2L = lerp3(a2L, a2L_hold, p_settle)
     a3L = lerp3(a3L, a3L_hold, p_settle)
+    a1L = add3(a1L, [14.0 * p_hero_rise, -34.0 * p_hero_rise, 12.0 * p_hero_rise])
+    a2L = add3(a2L, [0.0, -34.0 * p_hero_rise, 0.0])
 
     blast_wind = (
-        pulse(t, T_EMIT + 0.30, 0.10, 0.80) * 62.0
-        + smooth(span(t, T_HAND_OPEN, T_HAND_OPEN + 0.35)) * (1.0 - smooth(span(t, T_DEAD_STOP, T_DISSIPATE_END))) * 38.0
-        + pulse(t, T_IMPACT + 0.25, 0.08, 0.75) * 68.0
-        + pulse(t, T_DEAD_STOP + 0.04, 0.04, 0.28) * 44.0
+        pulse(t, T_EMIT + 0.24, 0.10, 0.55) * 44.0
+        + smooth(span(t, T_HAND_OPEN, T_HAND_OPEN + 0.25)) * (1.0 - smooth(span(t, T_DEAD_STOP, T_DISSIPATE_END))) * 28.0
+        + pulse(t, T_IMPACT + 0.20, 0.08, 0.55) * 48.0
+        + pulse(t, T_DEAD_STOP + 0.04, 0.04, 0.22) * 32.0
     )
-    flutter = math.sin(t * 38.0) * (2.5 + 0.42 * blast_wind) * (1.0 - 0.75 * p_settle)
+    flutter = math.sin(t * 20.0) * (2.5 + 0.22 * blast_wind) * (1.0 - 0.65 * p_settle)
 
     fl_x = lerp(4.0, 3.1, p_lunge) + 0.2 * p_settle
     fl_y = 1.45 + 2.4 * p_step_lift
@@ -368,10 +398,11 @@ def _keeper_pose_fail(dt):
     roll = lerp(0.0, -195.0, ease_in(u, 1.15))
 
     u_arm = ease_out(span(dt, FAIL_SHATTER_DT, FAIL_SHATTER_DT + 0.25), 2.0)
-    a1L = lerp3([-24.0, 48.0, -26.0], [-62.0, 52.0, 34.0], u_arm)
-    a2L = lerp3([0.0, -28.0, 0.0], [0.0, -14.0, 0.0], u_arm)
-    a1R = lerp3([-14.0, 62.0, -16.0], [-56.0, -54.0, -28.0], u_arm)
-    a2R = lerp3([4.0, 24.0, 0.0], [0.0, 18.0, 0.0], u_arm)
+    flail = math.sin((dt - FAIL_SHATTER_DT) * 14.0)
+    a1L = lerp3([-24.0, 48.0, -26.0], [-62.0 + 18.0 * flail, 52.0, 34.0 + 14.0 * flail], u_arm)
+    a2L = lerp3([0.0, -28.0, 0.0], [0.0, -18.0 - 20.0 * flail, 0.0], u_arm)
+    a1R = lerp3([-14.0, 62.0, -16.0], [-56.0 - 18.0 * flail, -54.0, -28.0 - 14.0 * flail], u_arm)
+    a2R = lerp3([4.0, 24.0, 0.0], [0.0, 22.0 + 20.0 * flail, 0.0], u_arm)
 
     l1L = [lerp(-22.0, -80.0, air_arc) + 18.0 * kick_osc, 0.0, 32.0 * u_blast]
     l2L = [lerp(32.0, 94.0, air_arc), 0.0, 0.0]
@@ -571,22 +602,27 @@ def hand_state_at(f):
 def ball_pos_at(f):
     if not is_fail_frame(f):
         t = f / KF
-        if t < T_CUT1:
+        if f <= k(T_CUT1):
             u = span(t, 0.0, T_CUT1)
             return [
                 lerp(-3.0, -1.5, u),
-                lerp(27.0, 23.0, u) + 1.4 * math.sin(u * math.pi),
-                lerp(-160.0, -310.0, ease_out(u, 1.25)),
+                lerp(27.0, 24.0, u) + 1.2 * math.sin(u * math.pi),
+                lerp(-120.0, -230.0, ease_out(u, 1.2)),
             ]
-        if t < T_SHOT_RUSH:
-            return [HAND_PALM_HERO[0], HAND_PALM_HERO[1] + 2.0, -235.0]
+        if f < k(T_SHOT_RUSH):
+            u = span(t, T_CUT1, T_SHOT_RUSH)
+            return [
+                HAND_PALM_HERO[0],
+                lerp(24.0, HAND_PALM_HERO[1] + 2.0, u),
+                lerp(-230.0, -290.0, u),
+            ]
 
         _, _, _, _, palm_front, _, _, _, _, _ = hand_state_at(f)
         contact_pos = add3(palm_front, [0.0, 0.0, BALL_SURFACE_GAP])
 
-        if t < T_IMPACT:
-            u = ease_in(span(t, T_SHOT_RUSH, T_IMPACT), 1.45)
-            return lerp3([HAND_PALM_HERO[0], HAND_PALM_HERO[1] + 2.0, -235.0], contact_pos, u)
+        if f < k(T_IMPACT):
+            u = ease_in(span(t, T_SHOT_RUSH, T_IMPACT), 1.35)
+            return lerp3([HAND_PALM_HERO[0], HAND_PALM_HERO[1] + 2.0, -290.0], contact_pos, u)
         if t < T_DISSIPATE_START:
             vib = 0.0 if t >= T_DEAD_STOP else 1.05 * (1.0 - 0.5 * smooth(span(t, T_CURL_START, T_CURL_CLOSED)))
             return add3(contact_pos, [vib * math.sin(f * 29.0), vib * 0.7 * math.cos(f * 23.0), 0.0])
@@ -726,121 +762,116 @@ def build_emerald_hand_pac():
 def camera_at_frame(f):
     if not is_fail_frame(f):
         t = f / KF
-        if t < T_CUT1:
-            # Cut 00 (1.20 s): Fast 0.68 s whip straight down the pitch from ball -> tight push-in on fist clench!
-            u_whip = ease_out(span(t, 0.0, 0.68), 2.3)
-            u_push = smooth(span(t, 0.68, T_CUT1))
+        if f < k(T_CUT1):
+            # Cut 00 (0.76 s): Smooth whip from midfield ball down into tight fist-clench hero framing!
+            u_whip = smooth(span(t, 0.0, 0.56))
+            u_push = smooth(span(t, 0.56, T_CUT1))
             bpos = ball_pos_at(f)
             gk_fist = add3(right_fist_at(f), [1.2, 1.4, 0.0])
             eye = [
-                lerp(8.0, -14.0, u_whip) - 3.0 * u_push,
-                lerp(27.0, 14.2, u_whip) - 0.6 * u_push,
-                lerp(-140.0, -456.0, u_whip) - 5.0 * u_push,
+                lerp(18.0, -14.0, u_whip) - 4.0 * u_push,
+                lerp(24.0, 14.5, u_whip) - 0.8 * u_push,
+                lerp(-290.0, -452.0, u_whip) - 5.0 * u_push,
             ]
-            look = lerp3(bpos, lerp3([0.0, 14.0, GK_Z], gk_fist, 0.45), smooth(span(t, 0.08, 0.64)))
-            eye = add3(eye, shake(f, k(T_COIL_PEAK - 0.08), 1.4, decay=2.0, length=6))
-            return eye, look
+            look = lerp3(bpos, lerp3([0.0, 14.0, GK_Z], gk_fist, 0.45), smooth(span(t, 0.06, 0.54)))
+            ed, ld = shake_dual(f, k(T_COIL_PEAK - 0.08), 2.4, 1.6, decay=2.0, length=6)
+            return add3(eye, ed), add3(look, ld)
 
-        if t < T_CUT2:
-            # Cut 01 (1.02 s): HARD CUT to low 3/4 front-right angle -> snappy pull-back revealing the lunging keeper
-            # + raised aligned arm + erupting giant glowing emerald hand!
+        if f < k(T_CUT2):
+            # Cut 01 (0.74 s): HARD CUT to low 3/4 front-right angle -> snappy pull-back revealing lunge & glowing hand!
             u_coil = smooth(span(t, T_CUT1, T_EMIT))
-            u_pull = ease_out(span(t, T_EMIT, T_CUT2 - 0.04), 2.2)
+            u_pull = ease_out(span(t, T_EMIT, T_CUT2), 1.9)
             eye = [
-                lerp(-26.0, -30.0, u_coil) + lerp(0.0, -12.0, u_pull),
-                lerp(13.5, 12.5, u_coil) + lerp(0.0, 9.0, u_pull),
-                lerp(-456.0, -452.0, u_coil) + lerp(0.0, 82.0, u_pull),
+                lerp(-34.0, -38.0, u_coil) + lerp(0.0, -12.0, u_pull),
+                lerp(12.5, 11.8, u_coil) + lerp(0.0, 9.5, u_pull),
+                lerp(-452.0, -448.0, u_coil) + lerp(0.0, 76.0, u_pull),
             ]
             look = [
                 lerp(0.0, -1.0, u_pull),
                 lerp(14.5, 22.0, u_pull),
                 lerp(GK_Z + 6.0, GK_Z + 32.0, u_pull),
             ]
-            eye = add3(eye, shake(f, k(T_STEP_PLANT), 2.8, decay=2.8, length=8))
-            eye = add3(eye, shake(f, k(T_EMIT + 0.03), 5.0, decay=3.0, length=12))
-            look = add3(look, shake(f, k(T_EMIT + 0.03), 2.2, decay=2.8, length=10))
+            ed1, ld1 = shake_dual(f, k(T_STEP_PLANT), 3.6, 2.2, decay=2.4, length=7)
+            ed2, ld2 = shake_dual(f, k(T_EMIT + 0.03), 6.2, 3.8, decay=2.6, length=10)
+            return add3(add3(eye, ed1), ed2), add3(add3(look, ld1), ld2)
+
+        if f < k(T_SHOT_RUSH):
+            # Cut 02 (0.44 s): HARD CUT to dramatic front-left hero showcase of glowing hand & pouring light streams!
+            u = smooth(span(t, T_CUT2, T_SHOT_RUSH))
+            eye = lerp3([44.0, 17.5, -366.0], [26.0, 20.5, -384.0], u)
+            look = lerp3([-1.5, 23.0, GK_Z + 36.0], [-1.5, 23.5, GK_Z + 38.0], u)
             return eye, look
 
-        if t < T_SPLIT:
-            # Cut 02 (1.33 s):
-            # 2.22..2.66 s: Brief 0.44 s punchy front-left hero showcase of the glowing hand & streaming light!
-            # 2.66..3.55 s: SHARP SNAP CUT to crisp 3/4 side-clash angle as speedlines kick in and the ball
-            #               rockets across the frame and SMASHES squarely onto the front of the palm (3.05 s)!
-            if t < T_SHOT_RUSH:
-                u = smooth(span(t, T_CUT2, T_SHOT_RUSH))
-                eye = lerp3([34.0, 17.5, -366.0], [26.0, 19.5, -378.0], u)
-                look = lerp3([-1.5, 23.0, GK_Z + 36.0], [-1.5, 23.5, GK_Z + 38.0], u)
-                return eye, look
-            u_imp = ease_out(span(t, T_SHOT_RUSH, T_IMPACT + 0.12), 1.7)
-            eye = lerp3([-62.0, 21.5, -402.0], [-56.0, 21.0, -412.0], u_imp)
+        if f < k(T_SPLIT):
+            # Cut 03 (0.80 s): CLEAN TIMELINE CUT to crisp 3/4 side-right clash angle as speedlines fire & ball SMASHES palm!
+            u_imp = smooth(span(t, T_SHOT_RUSH, T_SPLIT))
+            eye = lerp3([-68.0, 20.5, -398.0], [-52.0, 22.0, -418.0], u_imp)
             _, _, _, _, palm_front, _, _, _, _, _ = hand_state_at(f)
             look = add3(palm_front, [0.0, 0.0, 2.0])
-            eye = add3(eye, shake(f, k(T_IMPACT), 6.5, decay=3.4, length=14))
-            look = add3(look, shake(f, k(T_IMPACT), 2.8, decay=3.0, length=12))
-            if t >= T_IMPACT + 0.10:
-                eye = add3(eye, [1.1 * math.sin(f * 24.0), 0.9 * math.cos(f * 20.0), 0.0])
+            ed, ld = shake_dual(f, k(T_IMPACT), 8.0, 4.8, decay=3.0, length=12)
+            eye, look = add3(eye, ed), add3(look, ld)
+            if t >= T_IMPACT + 0.08:
+                eye = add3(eye, [1.2 * math.sin(f * 24.0), 1.0 * math.cos(f * 20.0), 0.0])
             return eye, look
 
-        if t < T_SUCC_HOLD:
-            # Cut 03 (2.05 s — SUCCESS): Fierce 3/4 clash -> snappy camera punch-in on the lightning-fast 0.18 s
-            # finger curl slam -> dead-stop impact jolt & emphatic 0.78 s clenched-fist hold -> smooth dissolve!
+        if f < k(T_SUCC_HOLD):
+            # Cut 04 (1.44 s — SUCCESS): HARD CUT to high-left clash angle -> bear-trap punch-in -> dead-stop jolt -> dissolve!
             u_clash = smooth(span(t, T_SPLIT, T_CURL_START))
-            u_curl = ease_out(span(t, T_CURL_START, T_CURL_CLOSED), 2.3)
+            u_curl = ease_out(span(t, T_CURL_START, T_CURL_CLOSED), 2.1)
             u_hold = smooth(span(t, T_CURL_CLOSED, T_DISSIPATE_START))
             u_diss = smooth(span(t, T_DISSIPATE_START, T_SUCC_HOLD))
 
-            eye1 = lerp3([-54.0, 21.5, -408.0], [-42.0, 22.5, -400.0], u_clash)
-            eye2 = lerp3(eye1, [-27.0, 22.8, -393.0], u_curl)
-            eye3 = lerp3(eye2, [-23.0, 22.5, -401.0], u_hold)
-            eye = lerp3(eye3, [20.0, 16.5, -448.0], u_diss)
+            eye1 = lerp3([54.0, 25.5, -394.0], [38.0, 23.5, -390.0], u_clash)
+            eye2 = lerp3(eye1, [26.0, 22.0, -396.0], u_curl)
+            eye3 = lerp3(eye2, [21.0, 21.0, -405.0], u_hold)
+            eye = lerp3(eye3, [-24.0, 16.5, -446.0], u_diss)
 
             bpos = ball_pos_at(f)
             look = lerp3(bpos, [-0.5, 15.5, GK_Z + 10.0], u_diss * 0.72)
 
             if t < T_DEAD_STOP:
-                amp = 1.15 * (1.0 - 0.3 * u_curl)
+                amp = 1.25 * (1.0 - 0.3 * u_curl)
                 eye = add3(eye, [amp * math.sin(f * 25.0), amp * 0.8 * math.cos(f * 21.0), 0.0])
-            eye = add3(eye, shake(f, k(T_DEAD_STOP), 5.2, decay=3.0, length=10))
-            return eye, look
+                look = add3(look, [amp * 0.55 * math.cos(f * 23.0), amp * 0.45 * math.sin(f * 19.0), 0.0])
+            ed, ld = shake_dual(f, k(T_DEAD_STOP), 7.2, 4.6, decay=2.8, length=9)
+            return add3(eye, ed), add3(look, ld)
 
-        # Cut 04 (1.40 s — SUCCESS): HARD CUT to clean, naturally-proportioned medium 3/4 hero shot (~46 u distance!)
-        # framing Endou leaning forward in front of the real goal holding the stopped ball proudly at chest height!
-        u = ease_out(span(t, T_SUCC_HOLD, T_END), 1.4)
-        eye = lerp3([23.0, 16.0, -446.0], [18.0, 15.5, -452.0], u)
+        # Cut 05 (0.62 s — SUCCESS): HARD CUT to clean medium 3/4 front-left hero shot of keeper holding stopped ball!
+        u = smooth(span(t, T_SUCC_HOLD, T_END))
+        eye = lerp3([28.0, 14.8, -444.0], [16.0, 16.2, -456.0], u)
         bpos = right_catch_ball_at(f)
-        look = lerp3([0.0, 14.8, GK_Z + 8.0], bpos, 0.36)
-        eye = add3(eye, shake(f, k(T_CATCH_SNAP), 1.0, decay=1.8, length=5))
-        return eye, look
+        look = lerp3([0.0, 14.6, GK_Z + 8.0], bpos, 0.38)
+        ed, ld = shake_dual(f, k(T_CATCH_SNAP), 2.4, 1.5, decay=1.8, length=5)
+        return add3(eye, ed), add3(look, ld)
 
-    # Failure branch (03_1): Tight side-3/4 clash -> violent crystal shatter shake -> wide knockback reveal!
+    # Failure branch (04_1): HARD CUT to front-left clash -> violent crystal shatter shake -> wide knockback reveal!
     dt = fail_dt(f)
     u_strain = smooth(span(dt, 0.0, FAIL_SHATTER_DT))
-    u_after = ease_out(span(dt, FAIL_SHATTER_DT, FAIL_DUR), 1.85)
-    eye = lerp3([-54.0, 21.5, -406.0], [-44.0, 20.5, -398.0], u_strain)
-    eye = lerp3(eye, [16.0, 24.0, -346.0], u_after)
+    u_after = ease_out(span(dt, FAIL_SHATTER_DT, FAIL_DUR), 1.7)
+    eye = lerp3([50.0, 20.5, -402.0], [36.0, 19.5, -394.0], u_strain)
+    eye = lerp3(eye, [-28.0, 24.5, -346.0], u_after)
     look = lerp3([HAND_PALM_HERO[0], HAND_PALM_HERO[1], HAND_PALM_HERO[2]], [14.0, 18.0, GK_Z + 12.0], u_after)
-    eye = add3(eye, shake(f, F_FAIL_0 + k(FAIL_CRACK_DT), 3.6, decay=2.5, length=9))
-    eye = add3(eye, shake(f, F_FAIL_0 + k(FAIL_SHATTER_DT), 8.5, decay=4.2, length=18))
-    look = add3(look, shake(f, F_FAIL_0 + k(FAIL_SHATTER_DT), 3.8, decay=3.6, length=15))
-    return eye, look
+    ed1, ld1 = shake_dual(f, F_FAIL_0 + k(FAIL_CRACK_DT), 4.6, 2.8, decay=2.4, length=8)
+    ed2, ld2 = shake_dual(f, F_FAIL_0 + k(FAIL_SHATTER_DT), 9.6, 5.8, decay=3.8, length=16)
+    return add3(add3(eye, ed1), ed2), add3(add3(look, ld1), ld2)
 
 
 def camera_roll_at_frame(f):
     if not is_fail_frame(f):
         t = f / KF
-        if t < T_CUT1:
-            return lerp(-6.0, 3.0, smooth(span(t, 0.0, 0.82)))
-        if t < T_CUT2:
-            return lerp(4.5, -3.0, smooth(span(t, T_CUT1, T_CUT2 - 0.06)))
-        if t < T_SHOT_RUSH:
-            return -3.0
-        if t < T_SPLIT:
-            return 4.5
-        if t < T_SUCC_HOLD:
-            return lerp(4.5, 0.0, smooth(span(t, T_CURL_START, T_DISSIPATE_END)))
-        return 0.0
+        if f < k(T_CUT1):
+            return lerp(-12.0, 5.0, smooth(span(t, 0.0, T_CUT1)))
+        if f < k(T_CUT2):
+            return lerp(15.0, -8.0, smooth(span(t, T_CUT1, T_CUT2)))
+        if f < k(T_SHOT_RUSH):
+            return lerp(-16.0, -6.0, smooth(span(t, T_CUT2, T_SHOT_RUSH)))
+        if f < k(T_SPLIT):
+            return lerp(18.0, 10.0, smooth(span(t, T_SHOT_RUSH, T_SPLIT)))
+        if f < k(T_SUCC_HOLD):
+            return lerp(-19.0, -5.0, smooth(span(t, T_SPLIT, T_SUCC_HOLD)))
+        return lerp(13.0, 4.0, smooth(span(t, T_SUCC_HOLD, T_END)))
     dt = fail_dt(f)
-    return lerp(4.5, -10.0, ease_out(span(dt, FAIL_SHATTER_DT, FAIL_DUR), 1.7))
+    return lerp(-14.0, 20.0, ease_out(span(dt, FAIL_SHATTER_DT, FAIL_DUR), 1.6))
 
 
 # ---------------------------------------------------------------- eff2: emerald dimension + live NSBTA scrolling light streams + wrist vortex + active glow (15 fps)
@@ -1385,10 +1416,10 @@ def build_eff4_pac():
 
         # ---- 5) MYSTICAL FLOATING EMERALD STARDUST & DIAMOND SPARKLES THROUGHOUT THE ENTIRE MOVE ----
         if not fail:
-            if 0.28 <= t <= T_END - 0.08:
+            if 0.12 <= t <= T_END - 0.06:
                 if t < T_CUT1:
                     # Cut 00: delicate mystical stardust spirals inward into Endou's charging fist
-                    u_c = span(t, 0.28, T_CUT1)
+                    u_c = span(t, 0.12, T_CUT1)
                     m_env = math.sin(min(1.0, u_c * 3.0) * math.pi * 0.5)
                     for nm, ang0, r_mult, y_off, spd_ang, _, ph in myst_specs:
                         u_cyc = (u_c * 1.35 + y_off) % 1.0
@@ -1838,14 +1869,14 @@ SEQ_SPECS = [
 SEQ_INDEX = {name: i + 1 for i, (name, *_) in enumerate(SEQ_SPECS)}
 
 MAIN_CUES = [
-    ("00", 0.42,                "fist_charge"),
+    ("00", 0.26,                "fist_charge"),
     ("01", T_STEP_PLANT - 0.02, "step_snap"),
     ("01", T_EMIT,              "hand_emit"),
     ("02", T_CUT2 + 0.03,       "light_streams"),
-    ("02", T_IMPACT - 0.02,     "ball_impact"),
-    ("03", T_SPLIT + 0.02,      "clash_strain"),
-    ("03", T_DEAD_STOP - 0.02,  "dead_stop"),
-    ("04", T_CATCH_SNAP - 0.02, "catch_finish"),
+    ("03", T_IMPACT - 0.02,     "ball_impact"),
+    ("04", T_SPLIT + 0.02,      "clash_strain"),
+    ("04", T_DEAD_STOP - 0.02,  "dead_stop"),
+    ("05", T_CATCH_SNAP - 0.02, "catch_finish"),
 ]
 FAIL_CUES = [
     (FAIL_CRACK_DT - 0.02,      "palm_crack"),
@@ -2160,17 +2191,16 @@ def act_script(preview_fail=False):
 
     def shared_cuts_blocks():
         out = []
-        for nn, start, _ in MAIN_CUTS[:3]:
+        for nn, start, _ in MAIN_CUTS[:4]:
             extra = ""
             if nn == "00":
-                extra = "            at_frame 16 {\n                move_sprite 0, 128, 162, 20\n            }\n"
+                extra = "            at_frame 10 {\n                move_sprite 0, 128, 162, 16\n            }\n"
             elif nn == "01":
                 tick_tp = max(0, round((T_EMIT * KF - start) / SPEED))
                 extra = f"            at_frame {tick_tp} {{\n                op_3077 2 &\n            }}\n"
-            elif nn == "02":
-                tick_spd = max(0, round((T_SHOT_RUSH * KF - start) / SPEED))
+            elif nn == "03":
                 extra = (
-                    f"            at_frame {tick_spd} {{\n"
+                    "            at_frame 0 {\n"
                     "                set_effect_mode 0, 4 &\n"
                     '                play_effect_clip 0, "00", 1 &\n'
                     "            }\n"
@@ -2178,10 +2208,10 @@ def act_script(preview_fail=False):
             out.append(_timeline_block(nn, start, extra, _sound_lines_main(nn, start)))
         return "\n".join(out)
 
-    c3_nn, c3_s, _ = MAIN_CUTS[3]
     c4_nn, c4_s, _ = MAIN_CUTS[4]
-    tick_spd_off = max(0, round((T_DEAD_STOP * KF - c3_s) / SPEED))
-    succ_03_extra = (
+    c5_nn, c5_s, _ = MAIN_CUTS[5]
+    tick_spd_off = max(0, round((T_DEAD_STOP * KF - c4_s) / SPEED))
+    succ_04_extra = (
         "            at_frame 0 {\n"
         "                set_effect_mode 0, 4 &\n"
         '                play_effect_clip 0, "00", 1 &\n'
@@ -2190,21 +2220,21 @@ def act_script(preview_fail=False):
         "                set_effect_mode 0, 0 &\n"
         "            }\n"
     )
-    succ_04_extra = (
+    succ_05_extra = (
         "            at_frame 0 {\n"
         "                set_effect_mode 0, 0 &\n"
         "            }\n"
-        "            at_frame 28 {\n"
-        "                move_sprite 0, -104, 162, 20\n"
+        "            at_frame 8 {\n"
+        "                move_sprite 0, -104, 162, 14\n"
         "            }\n"
         "            at_frame L3 {\n"
         "                fade_out 1\n"
         "            }\n"
     )
     succ_tail = (
-        _timeline_block(c3_nn, c3_s, succ_03_extra, _sound_lines_main(c3_nn, c3_s))
+        _timeline_block(c4_nn, c4_s, succ_04_extra, _sound_lines_main(c4_nn, c4_s))
         + "\n"
-        + _timeline_block(c4_nn, c4_s, succ_04_extra, _sound_lines_main(c4_nn, c4_s))
+        + _timeline_block(c5_nn, c5_s, succ_05_extra, _sound_lines_main(c5_nn, c5_s))
     )
 
     fail_sounds = "".join(
@@ -2216,14 +2246,14 @@ def act_script(preview_fail=False):
         "                set_effect_mode 0, 4 &\n"
         '                play_effect_clip 0, "00", 1 &\n'
         "            }\n"
-        "            at_frame 24 {\n"
-        "                move_sprite 0, -104, 162, 20\n"
+        "            at_frame 20 {\n"
+        "                move_sprite 0, -104, 162, 16\n"
         "            }\n"
         "            at_frame L3 {\n"
         "                fade_out 1\n"
         "            }\n"
     )
-    fail_tail = _timeline_block("03_1", F_FAIL_0, fail_extra, fail_sounds)
+    fail_tail = _timeline_block("04_1", F_FAIL_0, fail_extra, fail_sounds)
 
     branch_l2 = "1" if preview_fail else "0"
     return f"""function 1, 4097 {{
@@ -2265,13 +2295,13 @@ def act_script(preview_fail=False):
     setup_end &
     switch L2 {{
         case 2, 0
-        set &L3, sub(op_4005("04_cm"), 10)
+        set &L3, sub(op_4005("05_cm"), 10)
         fade_in 1 &
 {shared_cuts_blocks()}
 {succ_tail}
         break 2
         case 2, 1
-        set &L3, sub(op_4005("03_cm_1"), 10)
+        set &L3, sub(op_4005("04_cm_1"), 10)
         fade_in 1 &
 {shared_cuts_blocks()}
 {fail_tail}
@@ -2395,7 +2425,7 @@ def add_hissatsu():
         player[f"learn{index}Level"] = 1
         player[f"learn{index}Grade"] = 0
 
-    return game.save(doc)
+    return game.save_commands(doc["commands"])
 
 
 def main():

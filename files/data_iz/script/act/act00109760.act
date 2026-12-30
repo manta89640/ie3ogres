@@ -46,7 +46,7 @@ function 1, 4097 {
             move_sprite 0, 128, 162, 14 &
             op_3081 0, 0 &
         }
-        at_frame 23 {
+        at_frame 21 {
             play_se 2, 1 &
         }
     }
@@ -91,19 +91,19 @@ function 1, 4097 {
             op_3048 "03_cm" &
             set_effect_mode 0, 0 &
         }
-        at_frame 15 {
+        at_frame 8 {
             play_se 2, 4 &
         }
-        at_frame 23 {
+        at_frame 13 {
             play_se 2, 5 &
         }
-        at_frame 38 {
+        at_frame 21 {
             play_se 2, 6 &
         }
-        at_frame 76 {
+        at_frame 42 {
             play_se 2, 7 &
         }
-        at_frame 105 {
+        at_frame 58 {
             set_effect_mode 0, 4 &
             play_se 2, 8 &
         }
@@ -163,9 +163,9 @@ function 1, 4097 {
             play_se 2, 13 &
         }
     }
+    free_player L1, 0
     timeline 0 {
         at_frame 0 {
-            play_player_clip L1, 0, "07_at_s0" &
             play_ball_clip 0, "07_bl" &
             set_effect_pos 1, 0.0, 0.0, 0.0 &
             play_effect_clip 1, "07_ef", 2 &
@@ -180,7 +180,6 @@ function 1, 4097 {
             fade_out 1
         }
     }
-    free_player L1, 0
     free_ball 0
     free_effect 0
     free_effect 1

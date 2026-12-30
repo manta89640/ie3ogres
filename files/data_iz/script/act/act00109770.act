@@ -58,10 +58,10 @@ function 1, 4097 {
         at_frame 6 {
             play_se 2, 1 &
         }
-        at_frame 22 {
+        at_frame 20 {
             play_se 2, 1 &
         }
-        at_frame 38 {
+        at_frame 34 {
             play_se 2, 1 &
         }
     }
@@ -86,10 +86,10 @@ function 1, 4097 {
         at_frame 5 {
             move_sprite 0, 128, 162, 14
         }
-        at_frame 18 {
+        at_frame 12 {
             play_se 2, 5 &
         }
-        at_frame 40 {
+        at_frame 28 {
             play_se 2, 10 &
         }
     }
@@ -110,18 +110,18 @@ function 1, 4097 {
             op_3048 "02_cm" &
         }
         at_frame 4 {
+            play_se 2, 10 &
+        }
+        at_frame 4 {
             op_3077 1 &
         }
-        at_frame 6 {
+        at_frame 16 {
             play_se 2, 10 &
         }
-        at_frame 20 {
-            play_se 2, 10 &
-        }
-        at_frame 32 {
+        at_frame 26 {
             play_se 2, 6 &
         }
-        at_frame 46 {
+        at_frame 40 {
             play_se 2, 4 &
         }
     }
@@ -144,7 +144,7 @@ function 1, 4097 {
         at_frame 0 {
             play_se 2, 2 &
         }
-        at_frame 16 {
+        at_frame 12 {
             play_se 2, 11 &
         }
     }
@@ -167,10 +167,10 @@ function 1, 4097 {
         at_frame 0 {
             play_se 2, 3 &
         }
-        at_frame 20 {
+        at_frame 16 {
             play_se 2, 10 &
         }
-        at_frame 36 {
+        at_frame 30 {
             play_se 2, 8 &
         }
     }
@@ -196,28 +196,25 @@ function 1, 4097 {
         at_frame 12 {
             play_se 2, 3 &
         }
-        at_frame 32 {
+        at_frame 30 {
             play_se 2, 4 &
         }
-        at_frame 34 {
+        at_frame 32 {
             play_se 2, 12 &
         }
-        at_frame 44 {
+        at_frame 42 {
             play_se 2, 10 &
         }
-        at_frame 50 {
+        at_frame 44 {
             move_sprite 0, -115, 162, 16
         }
-        at_frame 72 {
+        at_frame 54 {
             play_se 2, 3 &
         }
-        at_frame 84 {
+        at_frame 60 {
             play_se 2, 13 &
         }
-        at_frame 92 {
-            play_se 2, 1 &
-        }
-        at_frame 108 {
+        at_frame 68 {
             play_se 2, 1 &
         }
         at_frame L3 {

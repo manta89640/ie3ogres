@@ -103,6 +103,58 @@ def shake(f, beat, amplitude, decay=1.4, length=6):
     return [k * math.sin(f * 7.3), k * math.cos(f * 5.1), k * math.sin(f * 3.7) * 0.5]
 
 
+def shake_dual(f, beat, eye_amp, lookat_amp=None, decay=1.8, length=8):
+    """Synchronized dual-channel (eye_delta, lookat_delta) camera shake for vanilla-grade impact punch."""
+    if f < beat or f > beat + length:
+        return [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]
+    if lookat_amp is None:
+        lookat_amp = eye_amp * 0.65
+    dt = f - beat
+    ke = eye_amp * math.exp(-dt / decay)
+    kl = lookat_amp * math.exp(-dt / decay)
+    eye_d = [ke * math.sin(f * 7.3 + 0.4), ke * math.cos(f * 5.7), ke * math.sin(f * 4.1) * 0.45]
+    look_d = [kl * math.cos(f * 6.9), kl * math.sin(f * 8.3 + 0.7), kl * math.cos(f * 3.9) * 0.35]
+    return eye_d, look_d
+
+
+def ball_impact_scale(t, hit_t, squash=1.65, stretch=1.45, hold=0.14, launch_dur=0.22, axis="z"):
+    """Volume-preserving ball squash-on-contact transitioning into flight elongation along `axis`."""
+    if t < hit_t - 0.03:
+        return [1.0, 1.0, 1.0]
+    if t < hit_t + hold:
+        u = clamp01((t - (hit_t - 0.03)) / (hold + 0.03))
+        env = math.sin(u * math.pi)
+        along = lerp(1.0, 1.0 / (squash ** 0.67), env)
+        perp = 1.0 / math.sqrt(max(0.25, along))
+    elif t < hit_t + hold + launch_dur:
+        u = clamp01((t - (hit_t + hold)) / launch_dur)
+        env = math.sin(u * math.pi)
+        along = lerp(1.0, stretch ** 0.67, env)
+        perp = 1.0 / math.sqrt(max(0.25, along))
+    else:
+        return [1.0, 1.0, 1.0]
+    if axis == "y":
+        return [perp, along, perp]
+    if axis == "x":
+        return [along, perp, perp]
+    return [perp, perp, along]
+
+
+def unwrap_euler_track(track):
+    """Unwrap sequential [rx, ry, rz] degree triples to prevent 360-degree gimbal flips."""
+    if not track:
+        return track
+    out = [list(track[0])]
+    for angles in track[1:]:
+        prev = out[-1]
+        cur = []
+        for a, p in zip(angles, prev):
+            d = (a - p + 180.0) % 360.0 - 180.0
+            cur.append(p + d)
+        out.append(cur)
+    return out
+
+
 def pulse(f, beat, rise, fall):
     """0..1..0 envelope peaking at beat."""
     if f < beat - rise or f > beat + fall:
@@ -262,6 +314,17 @@ def node_list(rel):
 
 def clip_table(ranges, speed):
     return author.build_ctb([(name, start, end, speed) for name, start, end in ranges])
+
+
+def camera_clip_table(cuts, speed, suffix="cm"):
+    """Clip table whose frame offsets match kit.camera_nsbca's 1-frame-per-cut padding."""
+    ranges, offset = [], 0
+    for nn, start, end in cuts:
+        clip_name = f"{nn[:2]}_{suffix}{nn[2:]}" if len(nn) > 2 else f"{nn}_{suffix}"
+        length = end - start
+        ranges.append((clip_name, offset, offset + length))
+        offset += length + 1
+    return clip_table(ranges, speed)
 
 
 # ---------------------------------------------------------------- 4bpp PNGs and banner lettering

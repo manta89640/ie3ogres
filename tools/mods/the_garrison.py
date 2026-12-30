@@ -46,42 +46,39 @@ def k(seconds):
 
 # ---------------------------------------------------------------- master timeline
 
-# Shared opening: 3 angled portraits (Left -> Right -> Center) -> Wide Stomp -> Castle Rise
-T_PORTRAIT_L_END = 0.70
-T_PORTRAIT_R_END = 1.18
-T_PORTRAIT_C_END = 1.72
-T_STOMP_PEAK = 2.10
-T_STOMP_HIT = 2.30
-T_CUT_RISE_START = 2.94
-T_RISE_START = 3.00
-T_RISE_PEAK = 4.10
-T_RISE_SETTLE = 4.32
+# Shared opening: 3 energized angled portraits (0.33s each) -> Wide Stomp -> Single Fortress Rise
+T_PORTRAIT_L_END = 10 / KF
+T_PORTRAIT_R_END = 20 / KF
+T_PORTRAIT_C_END = 31 / KF
+T_STOMP_PEAK = 41 / KF
+T_STOMP_HIT = 46 / KF
+T_CUT_RISE_START = 59 / KF
+T_RISE_START = 61 / KF
+T_RISE_PEAK = 83 / KF
+T_RISE_SETTLE = 89 / KF
 
-# Normal Block: Cut 05 ground-level eruption right in front of enemy (falls AS castle rises!) + Cut 06 2.50s hero hold
-T_CUT5_START = 4.82
-T_C5_RISE_START = 4.87
-T_C5_RISE_PEAK = 5.87
-T_C5_RISE_SETTLE = 6.09
-T_BLOCK_KNOCK = 5.23
-T_BLOCK_LAND = 5.95
-T_CUT6_START = 6.54
-T_BLOCK_END = 9.04
+# Normal Block: Cut 05 attacker crashes into ALREADY-RISEN fortress (no double ascent!) + Cut 06 crisp 0.80s hero sweep
+T_CUT5_START = 93 / KF
+T_BLOCK_KNOCK = 105 / KF
+T_BLOCK_LAND = 120 / KF
+T_CUT6_START = 131 / KF
+T_BLOCK_END = 155 / KF
 
 # Shoot Block branch local seconds (starts after BLOCK_FRAMES)
-T_SB_HIT = 0.72
-T_SB_CUT6 = 1.35
-T_SB_END = 2.75
+T_SB_HIT = 20 / KF
+T_SB_CUT6 = 38 / KF
+T_SB_END = 65 / KF
 
 SHARED_CUTS = [
-    ("00", 0, k(T_PORTRAIT_L_END) - 1),                   # Left partner angled portrait
-    ("01", k(T_PORTRAIT_L_END), k(T_PORTRAIT_R_END) - 1), # Right partner angled portrait
-    ("02", k(T_PORTRAIT_R_END), k(T_PORTRAIT_C_END) - 1), # Center user angled portrait
+    ("00", 0, k(T_PORTRAIT_L_END) - 1),                   # Left partner energized portrait
+    ("01", k(T_PORTRAIT_L_END), k(T_PORTRAIT_R_END) - 1), # Right partner energized portrait
+    ("02", k(T_PORTRAIT_R_END), k(T_PORTRAIT_C_END) - 1), # Center user energized portrait
     ("03", k(T_PORTRAIT_C_END), k(T_CUT_RISE_START) - 1), # Wide stomp + horizontal arm cross
-    ("04", k(T_CUT_RISE_START), k(T_CUT5_START) - 1),     # Castle rise, camera tracks 3 players straight up (disjoint end -> zero blink!)
+    ("04", k(T_CUT_RISE_START), k(T_CUT5_START) - 1),     # Single dramatic castle rise!
 ]
 BLOCK_CUTS = [
-    ("05", k(T_CUT5_START), k(T_CUT6_START) - 1),         # Enemy falls AS castle erupts!
-    ("06", k(T_CUT6_START), k(T_BLOCK_END)),              # 2.50 s breathing monumental hero hold!
+    ("05", k(T_CUT5_START), k(T_CUT6_START) - 1),         # Enemy crashes into the already-risen fortress!
+    ("06", k(T_CUT6_START), k(T_BLOCK_END)),              # Crisp 0.80 s sweeping monumental hero hold!
 ]
 BLOCK_FRAMES = BLOCK_CUTS[-1][2] + 1
 
@@ -104,17 +101,14 @@ SHOT_HEIGHT = 62.0
 
 def castle_y_at_time(t):
     """Vertical position of the castle base (0 = fully risen, -126 = underground).
-    Cut 04 tracks the players rising; Cut 05 shows the simultaneous ground-level eruption right in front of the enemy."""
-    if t < T_CUT5_START:
-        if t <= T_RISE_PEAK:
-            rise = ease_out(span(t, T_RISE_START, T_RISE_PEAK), 1.9)
-            return lerp(-126.0, RISE_OVERSHOOT, rise)
+    Rises ONCE in Cut 04 and stays firmly risen through Cuts 05 & 06 (zero duplicate ascent!)."""
+    if t <= T_RISE_PEAK:
+        rise = ease_out(span(t, T_RISE_START, T_RISE_PEAK), 1.85)
+        return lerp(-126.0, RISE_OVERSHOOT, rise)
+    if t < T_RISE_SETTLE:
         return RISE_OVERSHOOT * (1.0 - smooth(span(t, T_RISE_PEAK, T_RISE_SETTLE)))
-    if t < T_CUT6_START:
-        if t <= T_C5_RISE_PEAK:
-            rise = ease_out(span(t, T_C5_RISE_START, T_C5_RISE_PEAK), 1.85)
-            return lerp(-118.0, RISE_OVERSHOOT, rise)
-        return RISE_OVERSHOOT * (1.0 - smooth(span(t, T_C5_RISE_PEAK, T_C5_RISE_SETTLE)))
+    if T_BLOCK_KNOCK <= t <= T_BLOCK_KNOCK + 0.22:
+        return -1.4 * pulse(t, T_BLOCK_KNOCK + 0.04, 0.03, 0.16)
     return 0.0
 
 
@@ -126,10 +120,10 @@ def castle_transform(f):
         if t < T_RISE_START - 0.02:
             return [0.0, -132.0, 0.0], False
         vib = 0.0
-        if T_RISE_START <= t <= T_RISE_SETTLE + 0.15:
-            vib = 0.9 * (1.0 - smooth(span(t, T_RISE_PEAK, T_RISE_SETTLE + 0.15)))
-        elif T_C5_RISE_START <= t <= T_C5_RISE_SETTLE + 0.15:
-            vib = 1.0 * (1.0 - smooth(span(t, T_C5_RISE_PEAK, T_C5_RISE_SETTLE + 0.15)))
+        if T_RISE_START <= t <= T_RISE_SETTLE + 0.10:
+            vib = 0.95 * (1.0 - smooth(span(t, T_RISE_PEAK, T_RISE_SETTLE + 0.10)))
+        elif T_BLOCK_KNOCK <= t <= T_BLOCK_KNOCK + 0.30:
+            vib = 1.15 * (1.0 - smooth(span(t, T_BLOCK_KNOCK, T_BLOCK_KNOCK + 0.30)))
         jx = vib * math.sin(f * 13.7)
         jz = vib * 0.6 * math.cos(f * 11.3)
         return [jx, y, jz], True
@@ -160,82 +154,76 @@ def shot_contact(f):
 
 def camera_at(f):
     if f < k(T_PORTRAIT_L_END):
-        # Cut 00: Left partner angled headshot/bust portrait
+        # Cut 00: Left partner brisk angled bust snap
         u = ease_out(span(f / KF, 0.0, T_PORTRAIT_L_END), 1.6)
         lx = -art.TOWER_X
-        eye = lerp3([lx + 13.0, 17.8, CASTLE_Z_USER + 24.5], [lx + 10.2, 18.8, CASTLE_Z_USER + 19.5], u)
-        look = [lx, 19.0, CASTLE_Z_USER]
+        eye = lerp3([lx + 15.0, 16.8, CASTLE_Z_USER + 26.5], [lx + 9.5, 18.8, CASTLE_Z_USER + 17.5], u)
+        look = [lx, 18.8, CASTLE_Z_USER]
         return eye, look
 
     if f < k(T_PORTRAIT_R_END):
-        # Cut 01: Right partner mirrored angled headshot/bust portrait
+        # Cut 01: Right partner mirrored brisk angled bust snap
         u = ease_out(span(f / KF, T_PORTRAIT_L_END, T_PORTRAIT_R_END), 1.6)
         rx = art.TOWER_X
-        eye = lerp3([rx - 13.0, 17.8, CASTLE_Z_USER + 24.5], [rx - 10.2, 18.8, CASTLE_Z_USER + 19.5], u)
-        look = [rx, 19.0, CASTLE_Z_USER]
+        eye = lerp3([rx - 15.0, 16.8, CASTLE_Z_USER + 26.5], [rx - 9.5, 18.8, CASTLE_Z_USER + 17.5], u)
+        look = [rx, 18.8, CASTLE_Z_USER]
         return eye, look
 
     if f < k(T_PORTRAIT_C_END):
-        # Cut 02: Center / main user rock-solid heroic low-angle push-in (no lateral pan!)
+        # Cut 02: Center / main user heroic low-angle 3/4 push-in
         u = ease_out(span(f / KF, T_PORTRAIT_R_END, T_PORTRAIT_C_END), 1.6)
-        eye = lerp3([0.0, 15.8, CASTLE_Z_USER + 30.5], [0.0, 17.6, CASTLE_Z_USER + 23.0], u)
-        look = [0.0, 19.8, CASTLE_Z_USER]
+        eye = lerp3([12.5, 14.2, CASTLE_Z_USER + 31.0], [7.5, 17.4, CASTLE_Z_USER + 20.5], u)
+        look = [0.0, 19.6, CASTLE_Z_USER]
         return eye, look
 
     if f < k(T_CUT_RISE_START):
-        # Cut 03: Symmetrical low-angle wide shot framing all 3 defenders as the outer 2 stomp hard & cross arms
+        # Cut 03: Bold wide low-angle side-3/4 framing all 3 defenders as the outer 2 stomp hard & cross arms
         t = f / KF
         u = smooth(span(t, T_PORTRAIT_C_END, T_CUT_RISE_START))
-        eye = lerp3([0.0, 13.5, 118.0], [0.0, 11.5, 132.0], u)
+        eye = lerp3([-52.0, 10.5, 106.0], [-36.0, 12.5, 122.0], u)
         look = lerp3([0.0, 14.5, CASTLE_Z_USER], [0.0, 14.0, CASTLE_Z_USER], u)
-        eye = add3(eye, shake(f, k(T_STOMP_HIT), 3.6, decay=3.2, length=12))
-        look = add3(look, shake(f, k(T_STOMP_HIT), 1.8, decay=3.0, length=10))
-        return eye, look
+        ed, ld = kit.shake_dual(f, k(T_STOMP_HIT), 4.2, 2.2, decay=3.0, length=10)
+        return add3(eye, ed), add3(look, ld)
 
     if f < k(T_CUT5_START):
-        # Cut 04: CAMERA FOLLOWS THE 3 PLAYERS STRAIGHT UP as the castle rockets skyward beneath them!
+        # Cut 04: Bold opposite-side crane tracking the 3 defenders straight up as the castle erupts ONCE!
         t = f / KF
         y_top = max(0.0, castle_y_at_time(t) + art.ARCH_Y_CREST)
-        u_pan = smooth(span(t, T_CUT_RISE_START, T_CUT5_START))
+        u_pan = span(t, T_CUT_RISE_START, T_CUT5_START)
         u_climb = smooth(span(t, T_RISE_START, T_RISE_SETTLE))
         eye = [
-            lerp(-14.0, 14.0, u_pan),
-            y_top + lerp(12.0, -4.0, u_climb),
-            lerp(122.0, 166.0, u_climb),
+            lerp(56.0, 26.0, u_pan),
+            y_top + lerp(8.0, -8.0, u_climb) + lerp(0.0, 6.0, u_pan),
+            lerp(116.0, 168.0, u_pan),
         ]
         look = [
             0.0,
             y_top + lerp(14.0, 10.0, u_climb),
             CASTLE_Z_USER,
         ]
-        if T_RISE_START <= t <= T_RISE_PEAK + 0.16:
-            amp = 2.4 * (1.0 - 0.35 * span(t, T_RISE_START, T_RISE_PEAK))
+        if T_RISE_START <= t <= T_RISE_PEAK + 0.14:
+            amp = 2.6 * (1.0 - 0.30 * span(t, T_RISE_START, T_RISE_PEAK))
             eye = add3(eye, [amp * math.sin(f * 11.3), amp * 0.85 * math.cos(f * 9.1), 0.0])
-            look = add3(look, [amp * 0.45 * math.cos(f * 8.3), amp * 0.45 * math.sin(f * 10.7), 0.0])
-        eye = add3(eye, shake(f, k(T_RISE_PEAK), 4.0, decay=3.4, length=12))
-        return eye, look
+            look = add3(look, [amp * 0.50 * math.cos(f * 8.3), amp * 0.50 * math.sin(f * 10.7), 0.0])
+        ed, ld = kit.shake_dual(f, k(T_RISE_PEAK), 4.2, 2.1, decay=3.0, length=10)
+        return add3(eye, ed), add3(look, ld)
 
     if f < k(T_CUT6_START):
-        # Cut 05 (Normal Block): Ground-level shot — enemy dribbles in and falls backward AS the castle erupts up!
+        # Cut 05 (Normal Block): Bold ground-level opposite-3/4 shot — enemy slams into the ALREADY-RISEN fortress!
         t = f / KF
-        u = smooth(span(t, T_CUT5_START, T_CUT6_START - 0.05))
-        eye = lerp3([36.0, 12.0, 122.0], [50.0, 18.0, 152.0], u)
-        look = lerp3([0.0, 14.0, 56.0], [-4.0, 26.0, 48.0], u)
-        if T_C5_RISE_START <= t <= T_C5_RISE_PEAK + 0.12:
-            amp = 2.6 * (1.0 - 0.35 * span(t, T_C5_RISE_START, T_C5_RISE_PEAK))
-            eye = add3(eye, [amp * math.sin(f * 12.1), amp * 0.8 * math.cos(f * 9.7), 0.0])
-        eye = add3(eye, shake(f, k(T_BLOCK_KNOCK), 4.2, decay=3.4, length=12))
-        eye = add3(eye, shake(f, k(T_BLOCK_LAND), 2.2, decay=2.4, length=8))
-        return eye, look
+        u = span(t, T_CUT5_START, T_CUT6_START)
+        eye = lerp3([-44.0, 10.5, 118.0], [-56.0, 18.5, 148.0], u)
+        look = lerp3([0.0, 14.0, 56.0], [4.0, 24.0, 52.0], u)
+        ed1, ld1 = kit.shake_dual(f, k(T_BLOCK_KNOCK), 4.6, 2.5, decay=3.0, length=11)
+        ed2, ld2 = kit.shake_dual(f, k(T_BLOCK_LAND), 2.8, 1.5, decay=2.4, length=8)
+        return add3(add3(eye, ed1), ed2), add3(add3(look, ld1), ld2)
 
     if f < SB_BASE:
-        # Cut 06 (Normal Block Finale): Breathing monumental hero hold (2.50 s)!
+        # Cut 06 (Normal Block Finale): Brisk 0.80 s sweeping monumental hero pull-out (high eSpd4 throughout!)
         t = f / KF
-        u_ease = ease_out(span(t, T_CUT6_START, T_CUT6_START + 1.00), 2.4)
-        u_drift = span(t, T_CUT6_START + 1.00, T_BLOCK_END)
-        eye = lerp3([-34.0, 15.0, 224.0], [-14.0, 22.0, 250.0], u_ease)
-        eye = add3(eye, [4.0 * u_drift, 1.5 * u_drift, 4.0 * u_drift])
-        look = lerp3([0.0, 56.0, 12.0], [0.0, 62.0, -2.0], u_ease)
+        u = ease_out(span(t, T_CUT6_START, T_BLOCK_END), 1.45)
+        eye = lerp3([44.0, 16.0, 206.0], [8.0, 28.0, 258.0], u)
+        look = lerp3([0.0, 52.0, 14.0], [0.0, 68.0, -4.0], u)
         return eye, look
 
     if f < SB_BASE + k(T_SB_CUT6):
@@ -243,43 +231,46 @@ def camera_at(f):
         t_sb = (f - SB_BASE) / KF
         if t_sb < T_SB_HIT:
             u = ease_in(span(t_sb, 0.0, T_SB_HIT), 1.35)
-            eye = lerp3([-26.0, 44.0, 350.0], [-36.0, 38.0, 128.0], u)
+            eye = lerp3([-26.0, 44.0, 340.0], [-36.0, 38.0, 128.0], u)
             look = lerp3([0.0, 52.0, 225.0], shot_contact(f), u)
         else:
-            u = ease_out(span(t_sb, T_SB_HIT, T_SB_CUT6), 2.0)
-            eye = lerp3([-36.0, 38.0, 128.0], [-22.0, 42.0, 156.0], u)
+            u = ease_out(span(t_sb, T_SB_HIT, T_SB_CUT6), 1.8)
+            eye = lerp3([-36.0, 38.0, 128.0], [-18.0, 44.0, 162.0], u)
             look = shot_contact(f)
-            eye = add3(eye, shake(f, SB_BASE + k(T_SB_HIT), 5.2, decay=4.2, length=16))
-            look = add3(look, shake(f, SB_BASE + k(T_SB_HIT), 2.2, decay=3.6, length=12))
+            ed, ld = kit.shake_dual(f, SB_BASE + k(T_SB_HIT), 5.4, 2.6, decay=3.8, length=14)
+            eye, look = add3(eye, ed), add3(look, ld)
         return eye, look
 
-    # Cut 06_1 (Shoot Block Finale): Square-on monumental front hero shot — ball spinning furiously through fade-out!
+    # Cut 06_1 (Shoot Block Finale): Square-on monumental front hero sweep — ball spinning furiously!
     t_sb = (f - SB_BASE) / KF
-    u = smooth(span(t_sb, T_SB_CUT6, T_SB_END))
-    eye = lerp3([0.0, 44.0, 264.0], [0.0, 48.0, 236.0], u)
+    u = span(t_sb, T_SB_CUT6, T_SB_END)
+    eye = lerp3([18.0, 42.0, 268.0], [-6.0, 52.0, 228.0], u)
     look = [0.0, 70.0, 0.0]
-    rumble = 0.85
+    rumble = 0.95
     eye = add3(eye, [rumble * math.sin(f * 17.3), rumble * 0.7 * math.cos(f * 14.1), 0.0])
     return eye, look
 
 
 def roll_degrees(f):
+    t = f / KF
     if f < k(T_PORTRAIT_L_END):
-        return -5.5
+        return lerp(-10.5, -14.5, span(t, 0.0, T_PORTRAIT_L_END))
     if f < k(T_PORTRAIT_R_END):
-        return 5.5
+        return lerp(10.5, 14.5, span(t, T_PORTRAIT_L_END, T_PORTRAIT_R_END))
     if f < k(T_PORTRAIT_C_END):
-        return 0.0
+        return lerp(-8.5, -12.5, span(t, T_PORTRAIT_R_END, T_PORTRAIT_C_END))
+    if f < k(T_CUT_RISE_START):
+        return lerp(10.0, 15.0, smooth(span(t, T_PORTRAIT_C_END, T_STOMP_HIT))) + 3.0 * pulse(t, T_STOMP_HIT, 0.04, 0.16)
     if f < k(T_CUT5_START):
-        return 0.0
+        return lerp(-15.5, -8.5, smooth(span(t, T_CUT_RISE_START, T_CUT5_START)))
     if f < k(T_CUT6_START):
-        return 2.6 * pulse(f / KF, T_BLOCK_KNOCK, 0.12, 0.55)
+        return lerp(11.0, 16.5, smooth(span(t, T_CUT5_START, T_BLOCK_KNOCK + 0.04))) - 6.0 * smooth(span(t, T_BLOCK_KNOCK + 0.10, T_CUT6_START))
     if f < SB_BASE:
-        return 0.0
+        return lerp(-13.5, -5.5, smooth(span(t, T_CUT6_START, T_BLOCK_END)))
     t_sb = (f - SB_BASE) / KF
     if t_sb < T_SB_CUT6:
-        return 3.2 * pulse(t_sb, T_SB_HIT, 0.10, 0.45)
-    return 0.0
+        return lerp(11.0, 16.5, smooth(span(t_sb, 0.0, T_SB_HIT)))
+    return lerp(-12.0, -5.0, smooth(span(t_sb, T_SB_CUT6, T_SB_END)))
 
 
 # ---------------------------------------------------------------- ball trajectory
@@ -296,26 +287,26 @@ def ball_track():
             t = f / KF
             if t < T_BLOCK_KNOCK:
                 u = span(t, T_CUT5_START, T_BLOCK_KNOCK)
-                z = lerp(74.0, 38.0, u)
+                z = lerp(76.0, 34.0, u)
                 bounce = abs(math.sin(u * math.pi * 2.5)) * 2.4
                 pos.append([1.2 * math.sin(u * 8.0), BALL_RADIUS + bounce, z])
-                spin_x -= 420.0 / KF
+                spin_x -= 640.0 / KF
                 rot.append(author.euler([spin_x % 360.0, 0.0, 0.0]))
-                scl.append([1.0, 1.0, 1.0])
+                scl.append(kit.ball_impact_scale(t, T_BLOCK_KNOCK + 0.01, squash=1.62, stretch=1.42, hold=0.12, launch_dur=0.20, axis="z"))
             else:
-                u = span(t, T_BLOCK_KNOCK, T_BLOCK_LAND + 0.55)
-                z = lerp(38.0, 58.0, ease_out(u, 1.6))
-                x = lerp(1.0, 24.0, ease_out(u, 1.6))
-                if u < 0.48:
-                    by = BALL_RADIUS + 13.0 * math.sin((u / 0.48) * math.pi)
-                elif u < 0.78:
-                    by = BALL_RADIUS + 3.6 * math.sin(((u - 0.48) / 0.30) * math.pi)
+                u = span(t, T_BLOCK_KNOCK, T_BLOCK_END)
+                z = lerp(34.0, 74.0, ease_out(u, 2.2))
+                x = lerp(1.0, 30.0, ease_out(u, 2.0))
+                if u < 0.42:
+                    by = BALL_RADIUS + 15.0 * math.sin((u / 0.42) * math.pi)
+                elif u < 0.72:
+                    by = BALL_RADIUS + 4.8 * math.sin(((u - 0.42) / 0.30) * math.pi)
                 else:
-                    by = BALL_RADIUS
+                    by = BALL_RADIUS + 1.4 * math.sin(((u - 0.72) / 0.28) * math.pi)
                 pos.append([x, by, z])
-                spin_x += 340.0 * (1.0 - u) / KF
+                spin_x += 720.0 * (1.0 - 0.55 * u) / KF
                 rot.append(author.euler([spin_x % 360.0, 0.0, 0.0]))
-                scl.append([1.0, 1.0, 1.0])
+                scl.append(kit.ball_impact_scale(t, T_BLOCK_KNOCK + 0.01, squash=1.62, stretch=1.42, hold=0.12, launch_dur=0.20, axis="z"))
         else:
             t_sb = (f - SB_BASE) / KF
             if t_sb < T_SB_HIT:
@@ -394,25 +385,25 @@ def add_wind_hair(joints, body_nodes, frames, intensity_fn):
 def defender_finish(guard, brace, recover, draw, lock, settle, delay=0):
     keys = []
     for base, hit, wide, tempo in (
-        (0, T_BLOCK_KNOCK, T_CUT6_START, 1.0),
-        (SB_BASE, T_SB_HIT, T_SB_CUT6, 0.65),
+        (0, T_BLOCK_KNOCK, T_CUT6_START, 0.48),
+        (SB_BASE, T_SB_HIT, T_SB_CUT6, 0.45),
     ):
         if base:
             keys.append((base, guard))
         keys.extend([
-            (base + k(hit - 0.12), guard),
-            (base + k(hit + 0.06 + delay * 0.3), brace),
-            (base + k(wide + delay), recover),
-            (base + k(wide + delay + 0.38 * tempo), draw),
-            (base + k(wide + delay + 0.68 * tempo), lock),
-            (base + k(wide + delay + 1.45 * tempo), settle),
+            (base + k(hit - 0.10), guard),
+            (base + k(hit + 0.06 + delay * 0.2), brace),
+            (base + k(wide + delay * 0.3), recover),
+            (base + k(wide + delay * 0.3 + 0.30 * tempo), draw),
+            (base + k(wide + delay * 0.3 + 0.65 * tempo), lock),
+            (base + k(wide + delay * 0.3 + 1.25 * tempo), settle),
             ((TOTAL_FRAMES if base else BLOCK_FRAMES) - 1, settle),
         ])
     return keys
 
 
 def main_defender_track(body_nodes):
-    """Pull the arch out of the ground, then brace for the block."""
+    """Energized portrait snap, pull the arch out of the ground, then brace atop the risen fortress."""
     frames = TOTAL_FRAMES
     rig = body_rig(body_nodes)
     joints = make_empty_joints(body_nodes, frames)
@@ -423,46 +414,50 @@ def main_defender_track(body_nodes):
             **arms(reach, reach),
         }
 
-    ready = pose(2, -2, -2, (60, 4, 20))
-    poised = pose(-2, -5, 4, (52, -6, 18))
-    crouch = pose(14, 18, 6, (72, 14, 68, -50, -110))
+    ready = pose(8, 6, 0, (66, 12, 34))
+    snap_in = pose(-6, -10, 4, (36, -18, 56))
+    poised = pose(-2, -5, 4, (52, -6, 22))
+    crouch = pose(16, 20, 6, (72, 14, 68, -50, -110))
     pull = pose(3, 3, 6, (48, 30, 82, -55, -100))
     press = pose(-3, -3, 6, (8, 28, 78, -66, -100))
     raised = pose(-4, -8, 8, (-54, 12, 14, -84, -90))
     stretch = pose(-2, -5, 10, (-68, 9, 10, -82, -86))
     sweep = pose(3, 4, 11, (-12, 10, 26, -58, -54))
-    catch_weight = pose(14, 13, 12, (46, -14, 52, -32))
+    catch_weight = pose(16, 15, 12, (46, -14, 52, -32))
     guard = pose(5, 3, 12, (55, -8, 42, -26))
-    brace = pose(10, 9, 12, (42, 12, 58, -28))
+    brace = pose(14, 12, 12, (36, 18, 66, -28))
     recover = pose(7, 6, 12, (41, 4, 32))
-    draw = pose(3, 1, 12, (17, -12, 56, -28))
-    lock = pose(6, 5, 12, (65, -15, 25, -20))
-    settle = pose(2, -2, 12, (56, -8, 32))
+    draw = pose(1, -2, 12, (12, -16, 60, -28))
+    lock = pose(8, 7, 12, (65, -15, 25, -20))
+    settle = pose(-1, -4, 12, (48, -6, 36))
 
-    crouch_frame = k(T_STOMP_HIT + 0.42)
-    lift_frame = k(T_RISE_START - 0.16)
-    pull_frame = k(T_RISE_START + 0.07)
-    press_frame = k(T_RISE_START + 0.23)
+    crouch_frame = k(T_STOMP_HIT + 0.20)
+    lift_frame = k(T_RISE_START - 0.04)
+    pull_frame = k(T_RISE_START + 0.10)
+    press_frame = k(T_RISE_START + 0.24)
     keys = [
         (0, ready),
+        (k(T_PORTRAIT_L_END), snap_in),
         (k(T_PORTRAIT_R_END), ready),
+        (k(T_PORTRAIT_R_END + 0.14), snap_in),
         (k(T_PORTRAIT_C_END), poised),
+        (k(T_STOMP_PEAK), ready),
         (k(T_STOMP_HIT), poised),
         (crouch_frame, crouch),
         (lift_frame, crouch),
         (pull_frame, pull),
         (press_frame, press),
-        (k(T_RISE_START + 0.55), raised),
-        (k(T_RISE_PEAK - 0.08), stretch),
-        (k(T_RISE_PEAK + 0.10), sweep),
-        (k(T_RISE_SETTLE + 0.06), catch_weight),
+        (k(T_RISE_START + 0.45), raised),
+        (k(T_RISE_PEAK - 0.06), stretch),
+        (k(T_RISE_PEAK + 0.08), sweep),
+        (k(T_RISE_SETTLE + 0.04), catch_weight),
         (k(T_CUT5_START) - 1, guard),
         *defender_finish(guard, brace, recover, draw, lock, settle),
     ]
     euler = {name: kit.pose_track([(f, p[name]) for f, p in keys], frames) for name in ready}
     for f in range(frames):
         t = f / KF
-        euler["chest"][f] = add3(euler["chest"][f], [-1.4 * math.sin(t * 2.8), 0.0, 0.0])
+        euler["chest"][f] = add3(euler["chest"][f], [-2.5 * math.sin(t * 5.2), 0.0, 0.0])
     apply_eulers(joints, body_nodes, euler)
 
     squat = author.track([
@@ -475,8 +470,8 @@ def main_defender_track(body_nodes):
         joints["root"]["r"][f] = IDENTITY
         t = f / KF if f < SB_BASE else (f - SB_BASE) / KF
         impact = t - (T_BLOCK_KNOCK if f < SB_BASE else T_SB_HIT)
-        landing = pulse(f / KF, T_RISE_SETTLE + 0.06, 0.24, 0.45)
-        dip = -2.8 * squat[f] - 2.6 * landing - 1.9 * pulse(impact, 0.06, 0.14, 0.48)
+        landing = pulse(f / KF, T_RISE_SETTLE + 0.04, 0.16, 0.28)
+        dip = -2.8 * squat[f] - 2.6 * landing - 2.2 * pulse(impact, 0.06, 0.12, 0.36)
         joints["waist"]["t"][f] = [
             0.0, joints["waist"]["t"][f][1] + (dip - 0.5) * rig["scale"],
             -(1.5 * squat[f] + 1.2 * landing) * rig["scale"],
@@ -487,15 +482,15 @@ def main_defender_track(body_nodes):
     def wind(f):
         if f < SB_BASE:
             t = f / KF
-            return 0.15 + 0.85 * pulse(t, T_RISE_START + 0.6, 0.5, 0.9) + 0.35 * smooth(span(t, T_RISE_PEAK - 0.1, T_CUT5_START))
-        return 0.55 + 0.45 * pulse((f - SB_BASE) / KF, T_SB_HIT + 0.1, 0.1, 0.8)
+            return 0.40 + 0.85 * pulse(t, T_RISE_START + 0.40, 0.35, 0.65) + 0.45 * pulse(t, T_BLOCK_KNOCK + 0.05, 0.08, 0.35)
+        return 0.55 + 0.55 * pulse((f - SB_BASE) / KF, T_SB_HIT + 0.1, 0.1, 0.7)
 
     add_wind_hair(joints, body_nodes, frames, wind)
     return joints
 
 
 def partner_defender_track(body_nodes, side):
-    """Hold the arms crossed from the stomp until bracing for impact."""
+    """Energized portrait arm-cross snap -> twin stomp -> active arm-brace ride -> fortress hold."""
     frames = TOTAL_FRAMES
     rig = body_rig(body_nodes)
     joints = make_empty_joints(body_nodes, frames)
@@ -503,9 +498,13 @@ def partner_defender_track(body_nodes, side):
     stomp_leg = "R" if side < 0 else "L"
     plant_leg = "L" if side < 0 else "R"
 
-    PORTRAIT = {
-        "waist": [4, -side * 6, 0], "chest": [4, -side * 8, 0], "head": [-2, -side * 12, 0],
-        **arms((62, 18, 42), (62, 18, 42)),
+    PORTRAIT_OPEN = {
+        "waist": [10, -side * 16, side * 5], "chest": [8, -side * 16, side * 4], "head": [-4, -side * 20, 0],
+        **arms((44, 6, 30), (44, 6, 30)),
+    }
+    PORTRAIT_SNAP = {
+        "waist": [-4, side * 8, -side * 4], "chest": [-4, side * 10, -side * 3], "head": [2, -side * 6, 0],
+        **arms((68, 36, 78), (68, 36, 78)),
     }
     READY = {
         "waist": [6, 0, 0], "chest": [4, 0, 0], "head": [0, 0, 0],
@@ -516,8 +515,8 @@ def partner_defender_track(body_nodes, side):
         **arms((52, 26, 52), (52, 26, 52)),
     }
     STOMP_SLAM = {
-        "waist": [22, side * 8, side * 5], "chest": [14, -side * 6, side * 3], "head": [6, 0, 0],
-        **arms((44, -22, 28), (44, -22, 28)),
+        "waist": [24, side * 10, side * 6], "chest": [16, -side * 8, side * 4], "head": [6, 0, 0],
+        **arms((40, -24, 28), (40, -24, 28)),
     }
 
     def stance(pitch, turn, lean, gaze, outer=None, inner=None):
@@ -533,33 +532,35 @@ def partner_defender_track(body_nodes, side):
         }
 
     crossed = stance(-11, 2, 0, -14)
-    ride = stance(9, 14, 4, 1)
-    climb = stance(-4, 20, 5, 6)
-    balance = stance(5, 8, -8, 12)
-    land = stance(27, 18, 9, 14)
-    guard = stance(8, 28, 3, 15)
-    brace = stance(21, 16, -5, 19, (32, 6, 37), (38, 32, 79, -26))
+    ride = stance(12, 16, 6, 2, (58, 28, 72, 42), (62, 34, 80, 48))
+    climb = stance(-6, 22, 6, 6, (44, 18, 56, 24), (50, 26, 66, 30))
+    balance = stance(6, 10, -9, 12, (66, 40, 88, 62), (70, 38, 86, 60))
+    land = stance(28, 18, 9, 14, (54, 16, 58, 18), (58, 28, 72, 36))
+    guard = stance(8, 28, 3, 15, (68, 42, 92, 68), (74, 38, 88, 68))
+    brace = stance(22, 16, -5, 19, (32, 6, 37), (38, 32, 79, -26))
     recover = stance(12, 24, 6, 16, (50, -12, 35), (55, 14, 45))
     draw = stance(2, 10, -3, 10, (22, 18, 54, 12), (42, 34, 68, 35))
-    lock = stance(8, 20, 2, 18)
-    settle = stance(-2, 13, 0, 10)
-    delay = 0.08 if side < 0 else 0.23
-    landing_time = T_RISE_SETTLE + delay * 0.5
+    lock = stance(8, 20, 2, 18, (64, 38, 86, 62), (68, 36, 84, 62))
+    settle = stance(-3, 12, 0, 10, (52, 22, 64, 38), (58, 24, 66, 40))
+    delay = 0.05 if side < 0 else 0.14
+    landing_time = T_RISE_SETTLE + delay * 0.4
 
     keys = [
-        (0, PORTRAIT),
-        (k(T_PORTRAIT_R_END), PORTRAIT),
+        (0, PORTRAIT_OPEN),
+        (k(T_PORTRAIT_L_END * 0.55), PORTRAIT_SNAP),
+        (k(T_PORTRAIT_L_END), PORTRAIT_OPEN),
+        (k(T_PORTRAIT_L_END + (T_PORTRAIT_R_END - T_PORTRAIT_L_END) * 0.55), PORTRAIT_SNAP),
+        (k(T_PORTRAIT_R_END), PORTRAIT_OPEN),
         (k(T_PORTRAIT_C_END), READY),
-        (k(T_PORTRAIT_C_END + 0.12), READY),
         (k(T_STOMP_PEAK), STOMP_UP),
-        (k(T_STOMP_HIT - 0.04), STOMP_UP),
+        (k(T_STOMP_HIT - 0.03), STOMP_UP),
         (k(T_STOMP_HIT), STOMP_SLAM),
-        (k(T_STOMP_HIT + 0.16), STOMP_SLAM),
-        (k(T_STOMP_HIT + 0.50), crossed),
+        (k(T_STOMP_HIT + 0.12), STOMP_SLAM),
+        (k(T_STOMP_HIT + 0.34), crossed),
         (k(T_CUT_RISE_START), crossed),
-        (k(T_RISE_START + 0.14), ride),
-        (k(T_RISE_START + 0.48 + delay), climb),
-        (k(T_RISE_PEAK - 0.13 + delay * 0.5), balance),
+        (k(T_RISE_START + 0.10), ride),
+        (k(T_RISE_START + 0.36 + delay), climb),
+        (k(T_RISE_PEAK - 0.10 + delay * 0.5), balance),
         (k(landing_time), land),
         (k(T_CUT5_START) - 1, guard),
         *defender_finish(guard, brace, recover, draw, lock, settle, delay),
@@ -576,33 +577,33 @@ def partner_defender_track(body_nodes, side):
         dip = -0.6
         if f < SB_BASE:
             t = f / KF
-            dip += 0.8 * pulse(t, T_STOMP_PEAK, 0.20, 0.16)
-            dip -= 3.2 * pulse(t, T_STOMP_HIT + 0.04, 0.06, 0.28)
-            dip -= 1.3 * pulse(t, T_RISE_START + 0.14, 0.08, 0.18)
-            dip -= 2.3 * pulse(t, landing_time, 0.24, 0.44)
+            dip += 0.8 * pulse(t, T_STOMP_PEAK, 0.16, 0.12)
+            dip -= 3.2 * pulse(t, T_STOMP_HIT + 0.03, 0.05, 0.22)
+            dip -= 1.4 * pulse(t, T_RISE_START + 0.10, 0.07, 0.14)
+            dip -= 2.3 * pulse(t, landing_time, 0.18, 0.32)
             impact = t - T_BLOCK_KNOCK
         else:
             impact = (f - SB_BASE) / KF - T_SB_HIT
-        dip -= 1.6 * pulse(impact, 0.06 + delay * 0.3, 0.14, 0.42)
+        dip -= 1.8 * pulse(impact, 0.05 + delay * 0.2, 0.10, 0.32)
         joints["waist"]["t"][f] = [0.0, joints["waist"]["t"][f][1] + dip * rig["scale"], 0.0]
 
         stomp_sign = -1 if stomp_leg == "R" else 1
         plant_sign = -stomp_sign
-        if k(T_PORTRAIT_C_END) <= f < k(T_STOMP_HIT + 0.48):
+        if k(T_PORTRAIT_C_END) <= f < k(T_STOMP_HIT + 0.34):
             t = f / KF
             if t < T_STOMP_HIT:
-                lift = ease_out(span(t, T_PORTRAIT_C_END + 0.08, T_STOMP_PEAK), 1.8) * (
-                    1.0 - ease_in(span(t, T_STOMP_PEAK + 0.04, T_STOMP_HIT), 2.4)
+                lift = ease_out(span(t, T_PORTRAIT_C_END + 0.04, T_STOMP_PEAK), 1.8) * (
+                    1.0 - ease_in(span(t, T_STOMP_PEAK + 0.03, T_STOMP_HIT), 2.4)
                 )
                 stomp_pos = [
-                    stomp_sign * (hip_x + 2.4 * rig["scale"] * span(t, T_PORTRAIT_C_END + 0.10, T_STOMP_HIT)),
+                    stomp_sign * (hip_x + 2.4 * rig["scale"] * span(t, T_PORTRAIT_C_END + 0.05, T_STOMP_HIT)),
                     1.45 + 9.2 * rig["scale"] * lift,
                     1.8 * rig["scale"] * lift,
                 ]
             else:
-                settle = smooth(span(t, T_STOMP_HIT + 0.20, T_STOMP_HIT + 0.48))
+                settle_s = smooth(span(t, T_STOMP_HIT + 0.12, T_STOMP_HIT + 0.34))
                 stomp_pos = [
-                    stomp_sign * lerp(hip_x + 2.4 * rig["scale"], hip_x, settle),
+                    stomp_sign * lerp(hip_x + 2.4 * rig["scale"], hip_x, settle_s),
                     1.45,
                     0.0,
                 ]
@@ -614,16 +615,15 @@ def partner_defender_track(body_nodes, side):
     def wind(f):
         if f < SB_BASE:
             t = f / KF
-            return 0.15 + 0.85 * pulse(t, T_RISE_START + 0.6, 0.45, 0.9) + 0.35 * smooth(span(t, T_RISE_PEAK - 0.1, T_CUT5_START))
-        return 0.50 + 0.45 * pulse((f - SB_BASE) / KF, T_SB_HIT + 0.1, 0.1, 0.8)
+            return 0.40 + 0.85 * pulse(t, T_RISE_START + 0.40, 0.35, 0.65) + 0.45 * pulse(t, T_BLOCK_KNOCK + 0.05, 0.08, 0.35)
+        return 0.50 + 0.55 * pulse((f - SB_BASE) / KF, T_SB_HIT + 0.1, 0.1, 0.7)
 
     add_wind_hair(joints, body_nodes, frames, wind)
     return joints
 
 
 def enemy_attacker_track(body_nodes):
-    """Enemy Attacker (Normal Block cuts 05 & 06): dribbles boldly toward the castle, gets blasted
-    backward by the seismic shockwave AS the castle rises, and falls onto the ground in front of the fortress!"""
+    """Enemy Attacker: active sprint approach -> slams into risen fortress -> airborne crash with hair physics -> dazed twitch."""
     frames = BLOCK_FRAMES
     rig = body_rig(body_nodes)
     joints = make_empty_joints(body_nodes, frames)
@@ -644,25 +644,29 @@ def enemy_attacker_track(body_nodes):
         "waist": [-68, 12, -4], "chest": [16, -6, 4], "head": [22, -8, 0],
         **arms((44, -38, 22), (56, 24, 58)),
     }
+    FALLEN_RECOIL = {
+        "waist": [-54, 6, -2], "chest": [26, 6, -2], "head": [8, 10, 4],
+        **arms((34, -22, 34), (48, 34, 66)),
+    }
     FALLEN_SETTLE = {
-        "waist": [-62, 10, -3], "chest": [20, -4, 3], "head": [16, -6, 0],
-        **arms((42, -34, 24), (58, 28, 54)),
+        "waist": [-62, 12, -4], "chest": [14, -6, 4], "head": [20, -10, -2],
+        **arms((46, -36, 20), (60, 22, 50)),
     }
 
     keys = [
         (0, RUN),
         (k(T_CUT5_START), RUN),
         (k(T_BLOCK_KNOCK - 0.04), RUN),
-        (k(T_BLOCK_KNOCK + 0.08), SHOCK),
+        (k(T_BLOCK_KNOCK + 0.07), SHOCK),
         (k((T_BLOCK_KNOCK + T_BLOCK_LAND) * 0.5), AIR_TUMBLE),
         (k(T_BLOCK_LAND), FALLEN),
-        (k(T_BLOCK_LAND + 0.52), FALLEN_SETTLE),
+        (k(T_CUT6_START + 0.28), FALLEN_RECOIL),
         (frames - 1, FALLEN_SETTLE),
     ]
     euler = {name: kit.pose_track([(f, p[name]) for f, p in keys], frames) for name in RUN}
-    for f in range(k(T_CUT5_START), k(T_BLOCK_KNOCK)):
+    for f in range(k(T_BLOCK_KNOCK)):
         t = f / KF
-        phase = (t - T_CUT5_START) * 15.0
+        phase = t * 15.0
         pump = 46.0 * math.sin(phase)
         euler["arm1L"][f] = add3(euler["arm1L"][f], [0, pump, 0])
         euler["arm1R"][f] = add3(euler["arm1R"][f], [0, pump, 0])
@@ -673,14 +677,21 @@ def enemy_attacker_track(body_nodes):
     for f in range(frames):
         t = f / KF
         if t < T_CUT5_START:
-            joints["root"]["t"][f] = [0.0, -150.0, 120.0]
+            phase = t * 15.0
+            bob = -1.2 * abs(math.sin(phase))
+            joints["root"]["t"][f] = [0.0, -150.0, 120.0 - 10.0 * t]
             joints["root"]["r"][f] = kit.yaw(180.0)
+            joints["waist"]["t"][f] = [0.0, joints["waist"]["t"][f][1] + (bob - 1.0) * rig["scale"], 0.0]
+            sL = math.sin(phase)
+            sR = -sL
+            kit.place_foot(joints, "L", f, [hip_x, 1.45 + max(0.0, sL) * 4.5 * rig["scale"], sL * 5.2 * rig["scale"]])
+            kit.place_foot(joints, "R", f, [-hip_x, 1.45 + max(0.0, sR) * 4.5 * rig["scale"], sR * 5.2 * rig["scale"]])
             continue
 
         if t < T_BLOCK_KNOCK:
             u = span(t, T_CUT5_START, T_BLOCK_KNOCK)
-            z = lerp(80.0, 44.0, u)
-            phase = (t - T_CUT5_START) * 15.0
+            z = lerp(80.0, 42.0, u)
+            phase = t * 15.0
             bob = -1.2 * abs(math.sin(phase))
             joints["root"]["t"][f] = [0.0, 0.0, z]
             joints["root"]["r"][f] = kit.yaw(180.0)
@@ -691,29 +702,37 @@ def enemy_attacker_track(body_nodes):
             kit.place_foot(joints, "R", f, [-hip_x, 1.45 + max(0.0, sR) * 4.5 * rig["scale"], sR * 5.2 * rig["scale"]])
         elif t < T_BLOCK_LAND:
             u = span(t, T_BLOCK_KNOCK, T_BLOCK_LAND)
-            z = lerp(44.0, 82.0, ease_out(u, 1.45))
+            z = lerp(42.0, 82.0, ease_out(u, 1.45))
             x = lerp(0.0, 5.5, u)
-            arc_y = 12.5 * math.sin(u * math.pi)
+            arc_y = 13.0 * math.sin(u * math.pi)
             joints["root"]["t"][f] = [x, arc_y, z]
             joints["root"]["r"][f] = kit.yaw(180.0 + 18.0 * u)
             joints["waist"]["t"][f] = [0.0, joints["waist"]["t"][f][1] * lerp(1.0, 0.42, u), 0.0]
             kit.place_foot(joints, "L", f, [hip_x + 1.8, 3.0 + 3.5 * math.sin(u * math.pi), 6.5 * rig["scale"]])
             kit.place_foot(joints, "R", f, [-hip_x - 1.2, 2.2 + 2.0 * math.sin(u * math.pi), 5.0 * rig["scale"]])
         else:
-            u = span(t, T_BLOCK_LAND, T_BLOCK_LAND + 0.55)
-            z = lerp(82.0, 90.0, ease_out(u, 2.2))
-            x = lerp(5.5, 7.0, ease_out(u, 2.0))
-            bounce_y = 1.6 * math.sin(span(t, T_BLOCK_LAND, T_BLOCK_LAND + 0.16) * math.pi) if t < T_BLOCK_LAND + 0.16 else 0.0
+            u = span(t, T_BLOCK_LAND, T_BLOCK_END)
+            z = lerp(82.0, 91.0, ease_out(u, 2.0))
+            x = lerp(5.5, 7.2, ease_out(u, 1.8))
+            bounce_y = 1.8 * math.sin(span(t, T_BLOCK_LAND, T_BLOCK_LAND + 0.16) * math.pi) if t < T_BLOCK_LAND + 0.16 else 0.0
             joints["root"]["t"][f] = [x, bounce_y, z]
             joints["root"]["r"][f] = kit.yaw(198.0 + 6.0 * ease_out(u, 2.0))
-            joints["waist"]["t"][f] = [0.0, 3.4 * rig["scale"], 0.0]
+            joints["waist"]["t"][f] = [0.0, (3.4 + 0.35 * math.sin((t - T_BLOCK_LAND) * 8.0)) * rig["scale"], 0.0]
             kit.place_foot(joints, "L", f, [hip_x + 2.2 * rig["scale"], 1.8, 9.5 * rig["scale"]])
             kit.place_foot(joints, "R", f, [-hip_x - 0.8 * rig["scale"], 1.8, 7.8 * rig["scale"]])
+
+    def attacker_hair(f):
+        t = f / KF
+        if t < T_BLOCK_KNOCK:
+            return 0.55
+        return 0.45 + 1.45 * pulse(t, T_BLOCK_KNOCK + 0.05, 0.06, 0.35) + 1.15 * pulse(t, T_BLOCK_LAND + 0.04, 0.06, 0.28)
+
+    add_wind_hair(joints, body_nodes, frames, attacker_hair)
     return joints
 
 
 def player_motion(body_nodes):
-    """Keep the stomp and fall at 30 Hz and sample slower shots at lower rates."""
+    """Sample all cuts smoothly at full or half rate so no actor is a frozen 1-kf statue."""
     actors = [
         ("df_s0", main_defender_track(body_nodes), "02"),
         ("df_s1", partner_defender_track(body_nodes, -1), "00"),
@@ -726,15 +745,10 @@ def player_motion(body_nodes):
         attacker = role == "at_s0"
         for cut, start, end in (SHARED_CUTS + BLOCK_CUTS if attacker else ALL_CUTS):
             span_frames = end - start
-            if attacker:
-                # One interval per second keeps fixed-point playback speeds accurate on long holds.
-                steps = span_frames if cut == "05" else math.ceil(span_frames / KF)
-            elif cut in ("00", "01", "02"):
-                steps = round(span_frames / 2) if portrait == cut else 1
-            elif cut == "03":
+            if cut in ("00", "01", "02", "03", "05"):
                 steps = span_frames
             else:
-                steps = round(span_frames / (3 if cut.startswith("06") else 2))
+                steps = max(6, round(span_frames / 2))
             first = len(samples)
             samples.extend((track, start + round(i * span_frames / steps)) for i in range(steps + 1))
             clips.append((f"{cut[:2]}_{role}{cut[2:]}", first, first + steps, SPEED * steps / span_frames))
@@ -983,23 +997,16 @@ def build_effect_pacs():
                 sx = lerp(18.0, 96.0, u)
                 sz = lerp(12.0, 48.0, u)
                 crack_c.show(f, [0.0, 0.42, 4.0], IDENTITY, [sx, 1.0, sz], 28)
-            # Upturned 3D grass-free raw earth/bedrock slabs heaving smoothly from underground and staying permanently wedged!
+            # Upturned 3D raw earth/bedrock slabs heave ONCE in Cut 04 and remain wedged through Cuts 05 & 06!
             for slab, (sx0, sz0, yaw_d, tilt_d, scx, scy, scz, dly) in zip(slabs, slab_specs):
-                if T_CUT5_START <= t < T_CUT6_START:
-                    if t >= T_C5_RISE_START + dly:
-                        u = ease_out(span(t, T_C5_RISE_START + dly, T_C5_RISE_START + dly + 0.42), 2.3)
-                        py = lerp(-16.0, -0.5, u)
-                        rot = author.euler([tilt_d * u, yaw_d, 0.0])
-                        slab.show(f, [sx0, py, sz0], rot, [scx, scy * (0.4 + 0.6 * u), scz], 31)
-                elif t >= T_RISE_START + dly:
-                    u = ease_out(span(t, T_RISE_START + dly, T_RISE_START + dly + 0.45), 2.4)
+                if t >= T_RISE_START + dly:
+                    u = ease_out(span(t, T_RISE_START + dly, T_RISE_START + dly + 0.42), 2.4)
                     py = lerp(-16.0, -0.5, u)
                     rot = author.euler([tilt_d * u, yaw_d, 0.0])
                     slab.show(f, [sx0, py, sz0], rot, [scx, scy * (0.4 + 0.6 * u), scz], 31)
-            # Boulders erupt from underground, arc, bounce once, and REST PERMANENTLY ON THE PITCH through Cut 06!
+            # Boulders erupt ONCE in Cut 04, bounce, and rest permanently around the risen fortress through Cut 06!
             for rock, (bx0, bz0, vx, vy, vz, bsc, dly, wsp) in zip(boulders, boulder_specs):
-                t0_rock = (T_C5_RISE_START + dly) if (t >= T_CUT5_START) else (T_RISE_START + dly)
-                age = t - t0_rock
+                age = t - (T_RISE_START + dly)
                 if age >= 0.0:
                     pos_r, rot_r = boulder_state(age, bx0, bz0, vx, vy, vz, bsc, wsp)
                     rock.show(f, pos_r, rot_r, bsc, 31)
@@ -1095,13 +1102,13 @@ def build_effect_pacs():
                     al = 24.0 * smooth(span(u, 0.0, 0.14)) * (1.0 - smooth(span(u, 0.62, 1.0)))
                     dp.billboard(f, [px, py, pz], eye, sz, al, (1 if i % 2 else -1) * u * 65.0 + i * 33.0)
                 elif T_CUT5_START <= t < T_CUT6_START:
-                    if i < 4 and t >= T_C5_RISE_START + dly:
-                        u = span(t, T_C5_RISE_START + dly, T_CUT6_START)
-                        px = dx * (1.0 + 0.28 * u)
-                        py = 8.0 + 30.0 * ease_out(u, 1.5)
-                        pz = dz + 24.0 * u
-                        al = 25.0 * smooth(span(u, 0.0, 0.12)) * (1.0 - 0.55 * u)
-                        dp.billboard(f, [px, py, pz], eye, lerp(14.0, 38.0, u), al, (1 if i % 2 else -1) * u * 60.0 + i * 31.0)
+                    if i < 4 and t >= T_BLOCK_KNOCK:
+                        u = span(t, T_BLOCK_KNOCK, T_CUT6_START)
+                        px = dx * (0.55 + 0.45 * u)
+                        py = 8.0 + 26.0 * ease_out(u, 1.5)
+                        pz = 28.0 + 20.0 * u
+                        al = 25.0 * smooth(span(u, 0.0, 0.12)) * (1.0 - 0.65 * u)
+                        dp.billboard(f, [px, py, pz], eye, lerp(12.0, 34.0, u), al, (1 if i % 2 else -1) * u * 60.0 + i * 31.0)
                     elif i >= 4 and T_BLOCK_LAND <= t <= T_CUT6_START:
                         u = span(t, T_BLOCK_LAND, T_CUT6_START)
                         ang = (i - 4) * math.pi + 0.4
@@ -1211,7 +1218,7 @@ SOUND_SPECS = [
 SOUND_INDEX = {name: i + 1 for i, (name, *_) in enumerate(SOUND_SPECS)}
 
 SHARED_CUES = [
-    ("00", 0.20, "cut_hit1"),
+    ("00", 0.08, "cut_hit1"),
     ("01", T_PORTRAIT_L_END, "cut_hit2"),
     ("02", T_PORTRAIT_R_END, "cut_boom"),
     ("03", T_STOMP_HIT - 0.03, "stomp"),
@@ -1219,7 +1226,6 @@ SHARED_CUES = [
     ("04", T_RISE_PEAK - 0.03, "lock"),
 ]
 BLOCK_CUES = SHARED_CUES + [
-    ("05", T_C5_RISE_START, "rise"),
     ("05", T_BLOCK_KNOCK - 0.03, "knock"),
     ("05", T_BLOCK_LAND - 0.03, "thud"),
     ("06", T_CUT6_START, "fortress"),
@@ -1334,11 +1340,16 @@ def block_act_script():
             ]
         ev = _cue_events(nn, start, BLOCK_CUES, sb=False)
         if nn == "02":
-            ev.append((8, "move_sprite 0, 128, 162, 20"))
+            ev.append((4, "move_sprite 0, 128, 162, 16"))
         if nn == "03":
-            ev.append((max(0, round((T_STOMP_HIT * KF - start) / SPEED)), "op_3077 1 &"))
+            stomp_tick = max(0, round((T_STOMP_HIT * KF - start) / SPEED))
+            ev.append((stomp_tick, "set_effect_mode 0, 4 &"))
+            ev.append((stomp_tick, 'play_effect_clip 0, "00", 1 &'))
+            ev.append((stomp_tick, "op_3077 1 &"))
+        if nn == "05":
+            body.append("            set_effect_mode 0, 0 &")
         if nn == "06":
-            ev.append((92, "move_sprite 0, -104, 162, 20"))
+            ev.append((20, "move_sprite 0, -104, 162, 16"))
         extras = _format_at_frames(ev)
         if nn == "06":
             extras += "        at_frame L5 {\n            fade_out 1\n        }\n"
@@ -1461,14 +1472,18 @@ def shoot_block_act_script(force_block_success=False):
             body.append("            op_3081 0, 1 &")
         ev = _cue_events(nn, start, SB_CUES, sb=True)
         if nn == "02":
-            ev.append((8, "move_sprite 0, 128, 135, 20"))
+            ev.append((4, "move_sprite 0, 128, 135, 16"))
         if nn == "03":
-            ev.append((max(0, round((T_STOMP_HIT * KF - start) / SPEED)), "op_3077 1 &"))
+            stomp_tick = max(0, round((T_STOMP_HIT * KF - start) / SPEED))
+            ev.append((stomp_tick, "set_effect_mode 0, 4 &"))
+            ev.append((stomp_tick, 'play_effect_clip 0, "00", 1 &'))
+            ev.append((stomp_tick, "op_3077 1 &"))
         if nn == "05_1":
-            ev.append((36, "move_sprite 1, 48, 157, 10"))
+            body.append("            set_effect_mode 0, 0 &")
+            ev.append((30, "move_sprite 1, 48, 157, 10"))
         if nn == "06_1":
-            ev.append((38, "move_sprite 0, -104, 135, 20"))
-            ev.append((38, "move_sprite 1, -160, 157, 20"))
+            ev.append((20, "move_sprite 0, -104, 135, 16"))
+            ev.append((20, "move_sprite 1, -160, 157, 16"))
         extras = _format_at_frames(ev)
         if nn == "06_1":
             extras += "        at_frame L4 {\n            fade_out 1\n        }\n"
@@ -1587,7 +1602,7 @@ def add_hissatsu():
         kabeyama["tpLv1"] = 99
     if kabeyama["tpLv99"] < 140:
         kabeyama["tpLv99"] = 140
-    return game.save(doc)
+    return game.save_commands(commands) + game.save_players(doc["players"])
 
 
 def main():

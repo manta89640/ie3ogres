@@ -73,11 +73,11 @@ def _burst(a, peak, rise, fall):
 
 def shot_speed(a):
     tau = max(0.0, a - T_RELEASE)
-    launch = 135.0 * math.exp(-tau / 0.16)
-    surge1 = 54.0 * _burst(a, T_SURGE1, 0.07, 0.16)
-    surge2 = 58.0 * _burst(a, T_SURGE2, 0.07, 0.16)
-    break_free = 185.0 * ease_in(span(a, T_LUNGE, A_END), 1.6)
-    return 202.0 + launch + surge1 + surge2 + break_free
+    launch = 100.0 * math.exp(-tau / 0.16)
+    surge1 = 80.0 * _burst(a, T_SURGE1, 0.07, 0.16)
+    surge2 = 95.0 * _burst(a, T_SURGE2, 0.07, 0.16)
+    break_free = 300.0 * ease_in(span(a, T_LUNGE, A_END), 1.6)
+    return 370.0 + launch + surge1 + surge2 + break_free
 
 
 def _distance_table(step=1 / 600):
@@ -216,8 +216,12 @@ def ball_scale(t, real_t=None):
         return [0.46 - 0.08 * u_rt - throb, 1.50 + 0.12 * u_rt + throb, 1.50 + 0.12 * u_rt + throb]
     if T_RELEASE <= t < T_RELEASE + 0.18:
         u = span(t, T_RELEASE, T_RELEASE + 0.18)
-        stretch = 0.88 * (1 - u) ** 1.4
+        stretch = lerp(0.88, 0.55, ease_out(u, 1.4))
         return [1 - 0.34 * stretch, 1 - 0.34 * stretch, 1 + stretch]
+    if t >= T_RELEASE + 0.18:
+        surge = 0.20 * (_burst(t, T_SURGE1, 0.07, 0.16) + _burst(t, T_SURGE2, 0.07, 0.16)
+                        + ease_in(span(t, T_LUNGE, A_END), 1.5))
+        return [0.82 - 0.05 * surge, 0.82 - 0.05 * surge, 1.55 + surge]
     return [1.0, 1.0, 1.0]
 
 
@@ -425,12 +429,25 @@ def player_track(nodes):
         return base
 
     hidden = [0.0, -3000.0, 0.0]
+    cut2_end = CUTS[2][2]
+    hs_windows = []
+    acc_hs = 0.0
+    for at_hs, dur_hs in HIT_STOPS:
+        hs_windows.append((at_hs + acc_hs, at_hs + acc_hs + dur_hs))
+        acc_hs += dur_hs
     for f in range(FRAMES):
         rt = f / KF
         a = action_times[f]
         r = turn(a)
         joints["root"]["r"][f] = r
-        joints["root"]["t"][f] = hidden if rt >= cut_time("02", 2) else sub3(centre(a, rt), kit.apply3(PIVOT, r))
+        joints["root"]["t"][f] = hidden if f > cut2_end else sub3(centre(a, rt), kit.apply3(PIVOT, r))
+        for hs_s, hs_e in hs_windows:
+            if hs_s <= rt < hs_e:
+                u_hs = span(rt, hs_s, hs_e)
+                joints["waist"]["r"][f] = author.mul3(author.euler([4.5 * u_hs, -4.0 * u_hs, 2.0 * u_hs]), joints["waist"]["r"][f])
+                joints["chest"]["r"][f] = author.mul3(author.euler([3.5 * u_hs, 3.0 * u_hs, 0.0]), joints["chest"]["r"][f])
+                joints["leg2R"]["r"][f] = author.mul3(author.euler([-5.0 * u_hs, 0.0, 0.0]), joints["leg2R"]["r"][f])
+                break
 
     def local(f, point):
         return kit.apply3(sub3(point, joints["root"]["t"][f]), kit.transpose(joints["root"]["r"][f]))
@@ -496,7 +513,7 @@ def player_track(nodes):
 
     for f in range(FRAMES):
         rt = f / KF
-        if rt >= cut_time("02", 2):
+        if f > cut2_end:
             continue
         gaze = ball_path(min(action_times[f], T_RELEASE + 0.25), rt)
         joints["head"]["r"][f] = kit.blend_rotation(joints["head"]["r"][f], look_at(joints, f, gaze), 0.8)
@@ -510,7 +527,7 @@ def player_nsbca(nodes):
 
 # ---------------------------------------------------------------- roots
 
-ROOT_STEP = 15.0
+ROOT_STEP = 22.0
 MASK_SPAN = 8.0
 MASK_SIGN = float(os.environ.get("DB_MASK_SIGN", "1"))
 LIGHT = kit.unit([-0.35, 0.85, 0.4])
@@ -913,9 +930,13 @@ def _roll_kick(t, beat, deg, decay=0.14):
     return deg * math.exp(-dt / decay) * math.cos(dt * 26.0)
 
 
+def _cut_start_t(idx):
+    return CUTS[idx][1] / KF - 1e-6
+
+
 def camera_at(t):
     a = action_time(t)
-    if t < cut_time("01", 1):
+    if t < _cut_start_t(1):
         u = span(a, 0.0, T_LIFT1)
         c = span(a, T_LIFT1, T_CROUCH + 0.12)
         j = span(a, T_JUMP + 0.01, act_cut_time("01", 1))
@@ -927,7 +948,8 @@ def camera_at(t):
             uc = span(a, T_CROUCH, T_JUMP)
             amp = 0.12 + 0.24 * ease_in(uc, 1.4)
             crouch_trem = [amp * math.sin(t * 110.0), amp * 0.7 * math.cos(t * 125.0), 0.0]
-        eye = add3(eye, add3(crouch_trem, kit.shake(t * KF, real_time(T_JUMP) * KF, 2.2, decay=2.2, length=12)))
+        e_sh, l_sh = kit.shake_dual(t * KF, real_time(T_JUMP) * KF, 2.5, 1.6, decay=2.2, length=12)
+        eye = add3(eye, add3(crouch_trem, e_sh))
         target = lerp3([0.0, 9.0, 4.0], [0.0, 12.8, 6.0], smooth(u))
         target = lerp3(target, [0.0, 7.6, 1.0], smooth(c))
         # Whip skyward cleanly on launch so his full body stays centered from push-off into the night sky.
@@ -935,8 +957,8 @@ def camera_at(t):
         eye = add3(eye, [6.0 * rise, EXTRA_LIFT * rise * 0.85 + 16.0 * ease_out(j, 1.8), 16.0 * rise])
         target = lerp3(target, [0.0, 32.0, 6.0], ease_out(j, 2.0))
         target[1] += EXTRA_LIFT * rise
-        return look(eye, target)
-    if t < cut_time("02", 1):
+        return look(eye, add3(target, l_sh))
+    if t < _cut_start_t(2):
         u = span(a, act_cut_time("01", 1), T_K1)
         orbit = smooth(span(a, T_FREEZE, act_cut_time("02", 1)))
         eye = lerp3([44.0, 24.0, -2.0], [37.0, 28.0, 2.5], smooth(u))
@@ -948,9 +970,9 @@ def camera_at(t):
         zoom = _punch_recoil(t, real_time(T_K1), punch_in=0.20, recoil=0.12, rise=0.04, hold=0.10, fall=0.28)
         target = add3(target, [0, 1.7, -1.2])
         eye = lerp3(eye, target, zoom - 0.17)
-        sh = kit.shake(t * KF, real_time(T_K1) * KF, 3.2, decay=2.4, length=14)
-        return look(add3(eye, sh), add3(target, scale3(sh, 0.35)))
-    if t < cut_time("03", 1):
+        e_sh, l_sh = kit.shake_dual(t * KF, real_time(T_K1) * KF, 3.6, 2.5, decay=2.4, length=14)
+        return look(add3(eye, e_sh), add3(target, l_sh))
+    if t < _cut_start_t(3):
         hit = [4.0, 34.5 + EXTRA_LIFT, 15.0]
         u = span(a, act_cut_time("02", 1), T_K2)
         hold = smooth(span(a, T_K2, T_RELEASE))
@@ -976,29 +998,30 @@ def camera_at(t):
             uh = span(t, real_time(T_K2), real_time(T_RELEASE))
             amp = 0.25 + 0.75 * ease_in(uh, 1.5)
             strain_sh = [amp * math.sin(t * 115), amp * math.cos(t * 130), 0.0]
-        sh = add3(add3(kit.shake(t * KF, real_time(T_K2) * KF, 2.8, decay=2.2, length=10),
-                       kit.shake(t * KF, real_time(T_RELEASE) * KF, 4.4, decay=2.5, length=14)), strain_sh)
-        return look(add3(eye, sh), add3(target, scale3(sh, 0.35)))
-    if t < cut_time("04", 1):
+        e1, l1 = kit.shake_dual(t * KF, real_time(T_K2) * KF, 3.2, 2.3, decay=2.2, length=10)
+        e2, l2 = kit.shake_dual(t * KF, real_time(T_RELEASE) * KF, 4.8, 3.4, decay=2.5, length=14)
+        return look(add3(eye, add3(add3(e1, e2), strain_sh)), add3(target, add3(add3(l1, l2), scale3(strain_sh, 0.5))))
+    if t < _cut_start_t(4):
         # Cut 03: Low worm's-eye oncoming front-3/4 track — roots tower overhead and bleed off-screen; blooms burst toward lens.
         d = shot_dist(a)
         u = span(a, act_cut_time("03", 1), act_cut_time("04", 1))
-        ahead = lerp(56.0, 36.0, smooth(u))
-        flank = lerp(49.0, 42.0, smooth(u))
+        ahead = lerp(74.0, 38.0, smooth(u))
+        flank = lerp(24.0, 44.0, smooth(u))
         height = lerp(6.2, 11.2, smooth(u))
         _, side, _ = path_frame(d)
         eye = add3(path(d + ahead), scale3(side, flank))
         eye[1] = height
         target = add3(path(max(0.0, d - lerp(10.0, 24.0, smooth(u)))), [0.0, lerp(4.0, 8.5, smooth(u)), 0.0])
-        sh = [0.0, 0.0, 0.0]
+        e_sh, l_sh = [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]
         for when, _, _ in GROUND_HITS:
-            sh = add3(sh, kit.shake(t * KF, real_time(when) * KF, 5.2, decay=2.4, length=12))
+            es, ls = kit.shake_dual(t * KF, real_time(when) * KF, 5.2, 3.4, decay=2.4, length=12)
+            e_sh, l_sh = add3(e_sh, es), add3(l_sh, ls)
             dt_g = t - real_time(when)
             if 0.0 <= dt_g < 0.26:
-                sh = add3(sh, [0.0, -5.5 * math.exp(-dt_g * 12.0) * math.sin(dt_g * 40.0), 0.0])
-        sh = add3(sh, kit.shake(t * KF, real_time(T_SURGE1) * KF, 3.8, decay=2.2, length=10))
-        return look(add3(eye, sh), add3(target, scale3(sh, 0.4)))
-    if t < cut_time("05", 1):
+                e_sh = add3(e_sh, [0.0, -5.5 * math.exp(-dt_g * 12.0) * math.sin(dt_g * 40.0), 0.0])
+        es, ls = kit.shake_dual(t * KF, real_time(T_SURGE1) * KF, 4.0, 2.8, decay=2.2, length=10)
+        return look(add3(eye, add3(e_sh, es)), add3(target, add3(l_sh, ls)))
+    if t < _cut_start_t(5):
         # Cut 04: Dramatic high-angle diving swoop — shows the entire coiling root-forest & blooming flowers tearing toward goal!
         d = shot_dist(a)
         u = span(a, act_cut_time("04", 1), act_cut_time("05", 1))
@@ -1010,10 +1033,12 @@ def camera_at(t):
         eye[1] = height
         target = add3(path(max(0.0, d + lerp(-16.0, 4.0, smooth(u)))), [0.0, lerp(5.0, 3.0, smooth(u)), 0.0])
         wobble = [0.45 * math.sin(t * 42.0), 0.35 * math.cos(t * 35.0), 0.0]
-        sh = add3(wobble, kit.shake(t * KF, real_time(T_SURGE2) * KF, 4.0, decay=2.2, length=10))
+        e_sh, l_sh = kit.shake_dual(t * KF, real_time(T_SURGE2) * KF, 4.2, 2.9, decay=2.2, length=10)
+        e_sh = add3(wobble, e_sh)
         for when, _, _ in GROUND_HITS:
-            sh = add3(sh, kit.shake(t * KF, real_time(when) * KF, 4.6, decay=2.2, length=10))
-        return look(add3(eye, sh), add3(target, scale3(sh, 0.3)))
+            es, ls = kit.shake_dual(t * KF, real_time(when) * KF, 4.6, 3.0, decay=2.2, length=10)
+            e_sh, l_sh = add3(e_sh, es), add3(l_sh, ls)
+        return look(add3(eye, e_sh), add3(target, l_sh))
     # Cut 05: Low apocalyptic oncoming finale — flared root canopy & giant blooming wreath fill frame as ball detonates into lens!
     u = span(a, act_cut_time("05", 1), A_END)
     d = shot_dist(a)
@@ -1022,32 +1047,32 @@ def camera_at(t):
     eye = add3(anchor, add3(scale3(side, lerp(18.0, 1.5, ease_out(u, 1.5))), scale3(up, lerp(-3.0, 1.5, smooth(u)))))
     eye[1] = max(6.2, eye[1])
     target = add3(path(max(0.0, D_STOP - lerp(12.0, -4.0, smooth(u)))), [0.0, lerp(7.0, 4.0, smooth(u)), 0.0])
-    sh = kit.shake(t * KF, real_time(T_LUNGE) * KF, 4.2, decay=2.4, length=14)
-    return look(add3(eye, sh), add3(target, scale3(sh, 0.25)))
+    e_sh, l_sh = kit.shake_dual(t * KF, real_time(T_LUNGE) * KF, 4.5, 3.0, decay=2.4, length=14)
+    return look(add3(eye, e_sh), add3(target, l_sh))
 
 
-ROLL_TRACK = author.track([(k(t_c), v) for t_c, v in (
-    (0.0, 0.0), (real_time(T_CROUCH), -3.0), (real_time(T_JUMP), 2.0), (cut_time("01", 1) - 0.02, 0.0),
-    (cut_time("01", 1), 6.0), (real_time(T_K1), -4.0), (cut_time("02", 1) - 0.02, 2.0),
-    (cut_time("02", 1), -5.0), (real_time(T_RELEASE), 4.0), (cut_time("03", 1) - 0.02, -8.0),
-    (cut_time("03", 1), -10.0), (cut_time("04", 1) - 0.02, -3.0),
-    (cut_time("04", 1), 7.0), (cut_time("05", 1) - 0.02, 2.0),
-    (cut_time("05", 1), -5.0), (T_END, 2.0))], FRAMES)
+ROLL_TRACK = author.track([
+    (0, 0.0), (k(real_time(T_CROUCH)), -6.0), (k(real_time(T_JUMP)), 5.0), (CUTS[1][1] - 1, 2.0),
+    (CUTS[1][1], 11.0), (k(real_time(T_K1)), -9.0), (CUTS[2][1] - 1, 4.0),
+    (CUTS[2][1], -10.0), (k(real_time(T_RELEASE)), -10.0), (CUTS[3][1] - 1, -12.0),
+    (CUTS[3][1], -14.0), (CUTS[4][1] - 1, -6.0),
+    (CUTS[4][1], 14.0), (CUTS[5][1] - 1, 5.0),
+    (CUTS[5][1], -12.0), (FRAMES - 1, 4.0)], FRAMES)
 
 
 def camera_roll(t):
     base = sample_track_at(ROLL_TRACK, t)
     kicks = (
-        _roll_kick(t, real_time(T_JUMP), 6.0, 0.14)
-        + _roll_kick(t, real_time(T_K1), -10.5, 0.14)
-        + _roll_kick(t, real_time(T_K2), 9.5, 0.14)
-        + _roll_kick(t, real_time(T_RELEASE), -13.0, 0.16)
+        _roll_kick(t, real_time(T_JUMP), 6.5, 0.14)
+        + _roll_kick(t, real_time(T_K1), -11.5, 0.14)
+        + _roll_kick(t, real_time(T_K2), 11.0, 0.14)
+        + _roll_kick(t, real_time(T_RELEASE), -11.5, 0.16)
         + _roll_kick(t, real_time(T_SURGE1), 7.5, 0.12)
         + _roll_kick(t, real_time(T_SURGE2), -8.0, 0.12)
         + _roll_kick(t, real_time(T_LUNGE), 9.0, 0.14)
     )
     for when, _, _ in GROUND_HITS:
-        kicks += _roll_kick(t, real_time(when), -9.0, 0.13)
+        kicks += _roll_kick(t, real_time(when), -8.0, 0.13)
     return base + kicks
 
 
@@ -1810,15 +1835,11 @@ def clips(suffix):
 def build_motion_pacs():
     rig = DATA / "model" / "pac" / "cmr" / "cmr10010000.pac" / "00.nsbmd"
     rig_nodes = kit.node_list(str(rig.relative_to(DATA)))
-    ranges, at = [], 0
-    for nn, start, end in CUTS:
-        ranges.append((f"{nn}_cm", at, at + end - start))
-        at += end - start + 1
     cmr_dir = DATA / "model" / "pac" / "cmr" / f"cmr{ACT * 100:08d}.pac"
     kit.write_pac(cmr_dir, [("00.nsbmd", rig.read_bytes()),
                             ("01.nsbca", kit.camera_nsbca(rig_nodes, CUTS, lambda f: camera_at(f / KF),
                                                           lambda f: camera_roll(f / KF))),
-                            ("02.ctb", kit.clip_table(ranges, SPEED))])
+                            ("02.ctb", kit.camera_clip_table(CUTS, SPEED))])
     kit.add_pack_entries(DATA / "model" / "pac" / "cmr" / "pack.json", [{"code": ACT * 100, "file": cmr_dir.name}])
 
     ball_nodes = kit.node_list("model/obj/ball_nsbmd/ball00000001.nsbmd")
@@ -2093,7 +2114,10 @@ def act_script():
     release_rt = real_time(T_RELEASE)
     for i, (nn, start, end) in enumerate(CUTS):
         events = []
-        body = [f'            play_player_clip L1, 0, "{nn}_at_s0" &', f'            play_ball_clip 0, "{nn}_bl" &']
+        body = []
+        if i <= 2:
+            body.append(f'            play_player_clip L1, 0, "{nn}_at_s0" &')
+        body.append(f'            play_ball_clip 0, "{nn}_bl" &')
         body += [f'            play_effect_clip {n}, "{nn}_ef", 2 &' for n in EFFECTS]
         if i == 0:
             body.append("            op_3071 0.0, 0.0, 0.0, 0.0 &")
@@ -2123,7 +2147,9 @@ def act_script():
         blocks = "".join(f"        at_frame {expr} {{\n" + "\n".join(body_lines) + "\n        }\n"
                          for _, expr, body_lines in events)
         lines.append("    timeline 0 {\n" + blocks + "    }")
-    frees = "    free_player L1, 0\n    free_ball 0\n    free_effect 0\n" + "".join(f"    free_effect {n}\n" for n in EFFECTS)
+        if i == 2:
+            lines.append("    free_player L1, 0")
+    frees = "    free_ball 0\n    free_effect 0\n" + "".join(f"    free_effect {n}\n" for n in EFFECTS)
     lines.append(frees + "    free_sprite 0\n    nameplate_destroy\n    op_304c\n}\n")
     return "\n".join(lines)
 
@@ -2166,8 +2192,7 @@ def build_name_images():
 
 def add_hissatsu():
     game = GameData()
-    doc = game.load()
-    commands = doc["commands"]
+    commands = game.load_commands()
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
@@ -2176,13 +2201,13 @@ def add_hissatsu():
                   "power": 113, "conditionIdx": 0, "partnerCount": 0, "partner1Param": 0, "partner1Value": 0,
                   "partner2Param": 0, "partner2Value": 0, "flags": 1, "growthType": 2, "actCode": ACT, "actCodeAlt": 0})
     commands[SLOT] = entry
-    return game.save(doc)
+    return game.save_commands(commands)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true", help="only build the animation files")
-    parser.add_argument("--player", default=str(DEFAULT_PLAYER), help="unitNo or name of the player who learns it")
+    parser.add_argument("--player", default=None, help="unitNo or name of the player who learns it")
     parser.add_argument("--slot", type=int, default=0, help="learn slot 0..3 on that player")
     args = parser.parse_args()
     print(f"  shot: {D_END:.0f} u in {T_END - T_RELEASE:.2f} s; ground hits at "
@@ -2196,9 +2221,12 @@ def main():
     save_scripts()
     build_name_images()
     written = add_hissatsu()
-    res = teach.teach_move(args.player, SLOT, slot_idx=args.slot, level=1, min_tp=120)
-    print(f"{NAME}: hissatsu {SLOT}, act {ACT}; taught to {res['nickname']} ({res['unitNo']}) slot {res['slot']}; "
-          f"data written: {', '.join(written)}")
+    if args.player is not None:
+        res = teach.teach_move(args.player, SLOT, slot_idx=args.slot, level=1, min_tp=120)
+        print(f"{NAME}: hissatsu {SLOT}, act {ACT}; taught to {res['nickname']} ({res['unitNo']}) slot {res['slot']}; "
+              f"data written: {', '.join(written)}")
+    else:
+        print(f"{NAME}: hissatsu {SLOT}, act {ACT}; data written: {', '.join(written)}")
 
 
 if __name__ == "__main__":

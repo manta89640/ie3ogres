@@ -52,47 +52,51 @@ def clamp_u(v):
     return max(0.0, min(1.0, v))
 
 
-# Master spatial anchors & timeline milestones (seconds)
+def snap(seconds):
+    return round(seconds * KF) / KF
+
+
+# Master spatial anchors & timeline milestones (seconds — snapped to exact frames!)
 BALL_START = [0.0, 2.2, 4.4]
 BALL_SUSPEND = [0.0, 56.0, 18.0]
 BALL_RELEASE_POS = [0.0, 56.6, 19.8]
-BALL_GOAL_END = [0.0, 15.0, 405.0]
-ROAR_MOUTH_POS = [11.5, 55.8, 17.2]  # Dead-level with BALL_SUSPEND; lion on LEFT (+X), ball on RIGHT (0) from -Z camera!
+BALL_GOAL_END = [0.0, 15.0, 480.0]
+ROAR_MOUTH_POS = [11.5, 55.8, 17.2]
 
-T_STEP1 = 0.24
-T_PLANT = 0.44
-T_KICK = 0.60
-T_LION_JUMP = 0.88        # Lion launches EXPLOSIVELY off turf right after kick-up and rockets high into the sky!
-T_KICK_RECOVER = 1.04
-T_LION_APEX = 1.50        # Lion crests high & whips into airborne position beside BALL_SUSPEND BEFORE Cut 01!
+T_STEP1 = snap(0.22)
+T_PLANT = snap(0.38)
+T_KICK = snap(0.52)
+T_LION_JUMP = snap(0.70)        # Lion launches explosively off turf right after kick-up!
+T_KICK_RECOVER = snap(0.86)
+T_LION_APEX = snap(1.22)        # Lion crests high & whips into airborne position beside BALL_SUSPEND!
 
-T_APEX = 1.48             # Ball reaches high BALL_SUSPEND (y=56) right as lion arrives beside it!
-T_ROAR_INHALE = 1.62      # Cut 01 opens: lion rears head back gathering lightning in its jaws (0.16s anticipation!)
-T_ROAR_START = 1.78       # VIOLENT HEAD THRUST + MASSIVE WIDE-OPEN (76 deg) LION ROAR exploding rightward into ball!
-T_ROAR_PEAK = 2.40        # Peak roar intensity: concentric energy rings holding & charging the ball
-T_CHARGE_FULL = 3.06      # Ball reaches full roaring electric charge by end of Cut 01
-T_ROAR_END = 4.28         # Lion stays roaring dynamically ALL THE WAY through Cut 02 smash impact into electrification!
+T_APEX = snap(1.20)             # Ball reaches BALL_SUSPEND right as lion arrives!
+T_ROAR_INHALE = snap(1.24)      # Cut 01 opens: quick roar anticipation
+T_ROAR_START = snap(1.38)       # Violent head thrust + wide-open lion roar!
+T_ROAR_PEAK = snap(1.80)        # Peak roar intensity charging the ball
+T_CHARGE_FULL = snap(2.26)      # Ball reaches full electric charge
+T_ROAR_END = snap(3.38)         # Lion stays roaring through Cut 02 smash impact!
 
-T_COIL = 3.24             # Player coils deep into explosive vertical jump crouch
-T_JUMP = 3.34             # Explosive sky-high leap straight up to y=56 behind the suspended ball!
-T_WINDUP = 3.82           # Mid-air ferocious wind-up: torso twisted, kicking leg cocked way back
-T_SMASH = 4.04            # Brutal full-power instep smash connects with the ball while lion is STILL ROARING!
+T_COIL = snap(2.48)             # Player coils deep into explosive vertical jump crouch
+T_JUMP = snap(2.58)             # Explosive sky-high leap behind suspended ball
+T_WINDUP = snap(3.04)           # Mid-air ferocious wind-up
+T_SMASH = snap(3.24)            # Brutal full-power instep smash connects!
 
-T_ELECTRIFY = 4.24        # Airborne roaring lion lunges & erupts into pure cyan-white electricity!
-T_LION_VANISH = 4.82      # Lion's solid form dissolves 100% into lightning streams
-T_STREAM_END = 5.88       # Final surge of lion's pure electricity slams into the held ball!
-T_CONTRACT = 5.90         # Violent split-second implosion/contraction + breathless silence right before release!
+T_ELECTRIFY = snap(3.38)        # Cut 03 opens: roaring lion erupts into pure electricity!
+T_LION_VANISH = snap(3.72)      # Lion dissolves 100% into lightning streams
+T_STREAM_END = snap(4.04)       # Final surge of electricity slams into the held ball
+T_CONTRACT = snap(4.06)         # Split-second implosion right before release!
 
-T_RELEASE = 6.12          # White-hot flash + deafening lightning crack + immediate brutal gigavolt acceleration!
-T_PLAYER_LAND = 6.56      # Crisp athletic landing close to camera watching gigavolt discharge tear across stadium!
-T_END = 8.04
+T_RELEASE = snap(4.16)          # Cut 04 opens: white-hot flash + brutal gigavolt acceleration!
+T_PLAYER_LAND = snap(4.66)      # Crisp athletic landing close to camera!
+T_END = snap(5.54)              # Crisp 5.54 s runtime (within 5.0-6.2 s vanilla benchmark!)
 
 CUT_TIMES = [
-    ("00", 0.04, 1.62),   # Crisp loft-kick + BOMBASTIC full-height lion sky-leap & mid-air whip-around to y=56!
-    ("01", 1.62, 3.16),   # Dynamic hero focus: LION ON LEFT roaring straight RIGHT into suspended ball on RIGHT!
-    ("02", 3.16, 4.22),   # Hero two-shot: roaring lion on LEFT, player sky-leaping & smashing ball on RIGHT!
-    ("03", 4.22, 6.10),   # Sustained impact hold while roaring lion lunges & transforms 100% into pure electricity entering ball
-    ("04", 6.10, 8.04),   # Explosive release + close-up slightly-overhead hero watch as shot hurtles to goal
+    ("00", 0.00, T_ROAR_INHALE),
+    ("01", T_ROAR_INHALE, snap(2.34)),
+    ("02", snap(2.34), T_ELECTRIFY),
+    ("03", T_ELECTRIFY, T_RELEASE),
+    ("04", T_RELEASE, T_END),
 ]
 CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
 CUT_MAP = {nn: (a, b) for nn, a, b in CUT_TIMES}
@@ -450,13 +454,13 @@ def ball_path(t):
         vy = vib_amp * 0.75 * math.cos(t * 92.0)
         p = lerp3(BALL_SUSPEND, BALL_RELEASE_POS, ease_in(hu, 1.35))
         return [p[0] + vx, p[1] + vy, p[2]]
-    # Immediate, brutal gigavolt acceleration tearing steeply down into center-screen corridor straight at the goal!
+    # Immediate, brutal monotonic gigavolt acceleration (34 -> 62 u/4sf — NEVER decelerates!)
+    dt = t - T_RELEASE
     fu = span(t, T_RELEASE, T_END)
-    dist_u = 0.44 * ease_out(fu, 1.55) + 0.56 * fu
-    drop_u = ease_out(fu, 2.35)
+    drop_u = ease_out(fu, 2.0)
     x = 0.0
     y = lerp(BALL_RELEASE_POS[1], BALL_GOAL_END[1], drop_u)
-    z = lerp(BALL_RELEASE_POS[2], BALL_GOAL_END[2], dist_u)
+    z = BALL_RELEASE_POS[2] + 460.0 * dt + 170.0 * dt * dt
     return [x, y, z]
 
 
@@ -470,26 +474,26 @@ def ball_track():
             charge = smooth(span(t, T_ROAR_START, T_CHARGE_FULL))
             angle -= (760.0 + 960.0 * charge) / KF
         elif T_SMASH <= t < T_RELEASE:
-            angle += 1450.0 / KF
+            angle += 1750.0 / KF
         elif t >= T_RELEASE:
-            angle += 2400.0 / KF
+            angle += 2900.0 / KF
         spin.append(author.euler([angle % 360.0, 0.0, 0.0]))
 
         if T_SMASH <= t < T_RELEASE:
-            # Viscerally compressed/squashed flat along Z against the player's smashing boot!
+            # Progressive heavy pancake squash along Z against the player's driving boot!
             hu = span(t, T_SMASH, T_RELEASE)
-            elec_swell = 0.14 * smooth(span(t, T_ELECTRIFY + 0.30, T_RELEASE))
-            pulse_sq = 0.06 * math.sin(t * 68.0)
-            sq_z = 0.34 + 0.08 * math.sin(hu * math.pi) + pulse_sq
-            sc_xy = 1.0 + 0.24 + elec_swell + 0.05 * math.sin(t * 68.0)
-            scale.append([sc_xy, sc_xy, max(0.54, 1.0 - sq_z + elec_swell * 0.4)])
+            elec_swell = 0.14 * smooth(span(t, T_ELECTRIFY + 0.12, T_RELEASE))
+            pulse_sq = 0.05 * math.sin(t * 68.0)
+            sq_z = lerp(0.32, 0.48, smooth(hu)) + pulse_sq
+            sc_xy = 1.0 + 0.28 + elec_swell + 0.05 * math.sin(t * 68.0)
+            scale.append([sc_xy, sc_xy, max(0.46, 1.0 - sq_z)])
         elif t >= T_RELEASE:
-            # High-speed aerodynamic stretch along Z as it rockets toward goal!
-            fu = span(t, T_RELEASE, T_RELEASE + 0.24)
-            st = lerp(0.45, 0.18, smooth(fu))
-            scale.append([1.0 - 0.12 * st, 1.0 - 0.12 * st, 1.0 + st])
+            # Crisp 90-degree flip into sustained high-speed gigavolt missile stretch!
+            fu = span(t, T_RELEASE, T_RELEASE + 0.22)
+            st = lerp(0.88, 0.72, smooth(fu))
+            scale.append([0.78, 0.78, 1.0 + st])
         else:
-            sq_k = 0.24 * pulse(t, T_KICK, 0.02, 0.08)
+            sq_k = 0.26 * pulse(t, T_KICK, 0.02, 0.08)
             roar_p = 0.10 * smooth(span(t, T_ROAR_START, T_CHARGE_FULL)) * (0.5 + 0.5 * math.sin(t * 32.0))
             scale.append([1.0 + 0.50 * sq_k + roar_p, 1.0 - sq_k + roar_p, 1.0 + 0.50 * sq_k + roar_p])
     return [ball_path(f / KF) for f in range(FRAMES)], spin, scale
@@ -516,34 +520,37 @@ def apply_pose_keys(joints, pose_keys):
             joints[nm]["r"][f] = author.euler(eul)
 
 ATTACKER_KEYS = [
-    # 1. Exact Raion athletic approach -> plant -> crisp loft-kick!
+    # 1. Crisp athletic approach -> plant -> loft-kick -> active energy-gathering stance!
     (0.00,           {"waist": [16, 8, 0],    "chest": [8, -6, 0],   **arms((52, 24, 62), (54, -18, 58))}),
     (T_STEP1,        {"waist": [14, -10, 0],  "chest": [6, 8, 0],    **arms((50, -14, 60), (48, 26, 56))}),
     (T_PLANT,        {"waist": [14, -24, 6],  "chest": [6, 16, 3],   **arms((30, 46, 38), (44, -36, 56))}),
     (T_KICK,         {"waist": [-6, 10, 4],   "chest": [-4, -8, 2],  **arms((36, -18, 42), (34, 34, 38))}),
-    (T_KICK + 0.20,  {"waist": [-16, 22, 3],  "chest": [-8, -12, 0], **arms((40, -30, 42), (34, 38, 34))}),
+    (T_KICK + 0.16,  {"waist": [-16, 22, 3],  "chest": [-8, -12, 0], **arms((40, -30, 42), (34, 38, 34))}),
     (T_KICK_RECOVER, {"waist": [6, 4, 0],     "chest": [-2, -2, 0],  **arms((56, 12, 38), (56, 10, 36))}),
 
-    # 2. Watching the lion roar & charge the suspended ball -> deep explosive launch coil!
-    (T_ROAR_PEAK,    {"waist": [10, 14, 0],   "chest": [-8, 6, 0],   **arms((52, 16, 44), (50, 10, 46))}),
-    (T_COIL,         {"waist": [42, -10, 0],  "chest": [18, 6, 0],   **arms((40, -38, 76), (40, -38, 76))}),
-    (T_JUMP + 0.12,  {"waist": [6, -16, 4],   "chest": [-10, 10, 2], **arms((16, 58, 32), (18, 50, 38))}),
+    # 2. Active thunder-gathering stance during lion roar -> deep explosive launch coil!
+    (T_ROAR_START,   {"waist": [14, -10, 3],  "chest": [-6, 12, -3], **arms((44, -22, 54), (44, 24, 52))}),
+    (T_ROAR_PEAK,    {"waist": [8, 18, -4],   "chest": [-14, -14, 4],**arms((22, 34, 38), (20, -32, 40))}),
+    (T_CHARGE_FULL,  {"waist": [26, -14, 3],  "chest": [6, 12, -2],  **arms((36, -26, 62), (36, 26, 62))}),
+    (T_COIL,         {"waist": [44, -10, 0],  "chest": [20, 6, 0],   **arms((40, -40, 78), (40, -40, 78))}),
+    (T_JUMP + 0.12,  {"waist": [6, -18, 4],   "chest": [-10, 12, 2], **arms((16, 58, 32), (18, 50, 38))}),
 
     # 3. Mid-air FEROCIOUS WIND-UP (body arched & twisted wide open, arms coiled for torque!)
-    (T_WINDUP,       {"waist": [-14, -34, 14],"chest": [-12, 22, 8], **arms((18, 56, 44), (24, -40, 62))}),
+    (T_WINDUP,       {"waist": [-14, -38, 16],"chest": [-14, 26, 10],**arms((16, 60, 44), (24, -44, 62))}),
 
-    # 4. EXTREME POWER INSTEP SMASH & SUSTAINED IMPACT HOLD (straining into the ball with absolute ferocity!)
-    (T_SMASH,        {"waist": [-20, 24, -18],"chest": [-10, -14, -8],**arms((26, -34, 52), (24, 52, 42))}),
-    (T_SMASH + 0.18, {"waist": [-22, 26, -20],"chest": [-12, -16, -8],**arms((24, -36, 56), (22, 56, 46))}),
-    (T_LION_VANISH,  {"waist": [-24, 28, -22],"chest": [-14, -18, -8],**arms((22, -38, 60), (20, 60, 50))}),
-    (T_RELEASE - 0.04,{"waist": [-26, 30, -24],"chest": [-16, -20, -10],**arms((20, -40, 64), (18, 64, 54))}),
+    # 4. EXTREME POWER INSTEP SMASH & LIVE-TENSION OVERLOAD HOLD (whole body driving continuously!)
+    (T_SMASH,        {"waist": [-20, 22, -16],"chest": [-8, -14, -8], **arms((26, -34, 52), (24, 52, 42))}),
+    (T_ELECTRIFY,    {"waist": [-24, 30, -20],"chest": [-14, -22, -10],**arms((20, -46, 58), (18, 62, 48))}),
+    (T_LION_VANISH,  {"waist": [-18, 40, -26],"chest": [-20, -30, -14],**arms((14, -58, 66), (12, 74, 56))}),
+    (T_CONTRACT,     {"waist": [-28, 48, -30],"chest": [-12, -38, -16],**arms((22, -68, 72), (16, 84, 62))}),
 
-    # 5. EXPLOSIVE RELEASE FOLLOW-THROUGH -> Heroic athletic landing watching shot hurtle to goal!
-    (T_RELEASE + 0.16,{"waist": [-28, 38, -12],"chest": [-14, -22, -6],**arms((34, -40, 38), (22, 62, 30))}),
+    # 5. EXPLOSIVE RELEASE FOLLOW-THROUGH -> Active landing cushion & dynamic hero victory settle!
+    (T_RELEASE + 0.16,{"waist": [-24, 42, -12],"chest": [-14, -22, -6],**arms((34, -40, 38), (22, 62, 30))}),
     (T_PLAYER_LAND - 0.08,{"waist": [18, 12, 0],"chest": [6, -6, 0],  **arms((44, 22, 50), (42, -16, 50))}),
-    (T_PLAYER_LAND,   {"waist": [32, 8, 2],   "chest": [14, -4, 0],  **arms((40, 30, 58), (38, -24, 56))}),
-    (T_PLAYER_LAND + 0.24,{"waist": [16, -6, 0],"chest": [4, 6, 0],  **arms((52, 16, 44), (50, -12, 42))}),
-    (T_END,           {"waist": [12, -8, 0],  "chest": [2, 8, 0],    **arms((54, 14, 38), (52, -10, 36))}),
+    (T_PLAYER_LAND,   {"waist": [36, 8, 3],   "chest": [18, -6, 0],  **arms((38, 34, 62), (36, -28, 60))}),
+    (T_PLAYER_LAND + 0.24,{"waist": [18, -12, -3],"chest": [2, 12, 2],**arms((52, 12, 44), (48, -16, 44))}),
+    (T_PLAYER_LAND + 0.54,{"waist": [6, 8, 2],"chest": [-6, -8, -2], **arms((40, -22, 34), (44, 18, 36))}),
+    (T_END,           {"waist": [14, -10, 0], "chest": [4, 10, 0],   **arms((54, 16, 42), (52, -14, 40))}),
 ]
 
 
@@ -801,28 +808,31 @@ def attacker_track(body_nodes):
                 rpole = [-0.22, 0.76, 0.61]
                 r_fdeg = 38.0
             else:
-                # Explosive follow-through snapping high & forward as the ball rockets off the boot!
+                # Explosive follow-through snapping high & forward WITHOUT crossing thigh IK gimbal singularity!
                 u = ease_out(span(t, T_RELEASE, T_RELEASE + 0.16), 1.8)
-                r_follow = [-(hip_x + 0.4 * s), rig["hip_y"] + 4.4 * s, 7.2 * s]
+                r_follow = [-(hip_x + 0.6 * s), rig["hip_y"] + 1.4 * s, 7.0 * s]
                 r_loc = lerp3(r_contact, r_follow, u)
-                rpole = [-0.18, 0.88, 0.44]
-                r_fdeg = 42.0
+                rpole = [-0.20, lerp(0.72, 0.56, u), lerp(0.66, 0.80, u)]
+                r_fdeg = 38.0
             solve_leg_ik(joints, "R", f, r_loc, rpole, air_foot_euler=[r_fdeg, 0.0, 0.0], air_weight=1.0)
 
         # ---- Phase D: Athletic descent & heroic grounded wide stance watching ball hurtle to goal! ----
         elif t < T_PLAYER_LAND + 0.04:
             u = smooth(span(t, T_RELEASE + 0.16, T_PLAYER_LAND))
             l_start = [hip_x + 3.2 * s, rig["hip_y"] - 5.2 * s, -2.8 * s]
-            r_start = [-(hip_x + 0.4 * s), rig["hip_y"] + 4.4 * s, 7.2 * s]
+            r_start = [-(hip_x + 0.6 * s), rig["hip_y"] + 1.4 * s, 7.0 * s]
             l_end = [hip_x + 1.8 * s, ankle_h, 2.2 * s]
             r_end = [-(hip_x + 1.8 * s), ankle_h, -2.4 * s]
+            rpole_d = [-0.20, lerp(0.56, 0.34, u), lerp(0.80, 0.91, u)]
             solve_leg_ik(joints, "L", f, lerp3(l_start, l_end, u), [0.22, 0.34, 0.91],
                          air_foot_euler=[lerp(24.0, 4.0, u), 0.0, 0.0], air_weight=1.0 - u)
-            solve_leg_ik(joints, "R", f, lerp3(r_start, r_end, u), [-0.22, 0.34, 0.91],
-                         air_foot_euler=[lerp(36.0, 4.0, u), 0.0, 0.0], air_weight=1.0 - u)
+            solve_leg_ik(joints, "R", f, lerp3(r_start, r_end, u), rpole_d,
+                         air_foot_euler=[lerp(34.0, 4.0, u), 0.0, 0.0], air_weight=1.0 - u)
         else:
-            for side, sign, z_off in (("L", 1.0, 2.2), ("R", -1.0, -2.4)):
-                wf = [rp[0] + sign * (hip_x + 1.8 * s), ankle_h, rp[2] + z_off * s]
+            # Active stance shift & knee rebound watching the gigavolt bolt tear downfield!
+            settle = smooth(span(t, T_PLAYER_LAND, T_END))
+            for side, sign, z_off in (("L", 1.0, 2.2 + 0.7 * settle), ("R", -1.0, -2.4 - 0.6 * settle)):
+                wf = [rp[0] + sign * (hip_x + (1.8 + 0.4 * settle) * s), ankle_h, rp[2] + z_off * s]
                 solve_leg_ik(joints, side, f, to_local(wf), [sign * 0.20, 0.34, 0.91])
 
     # Head tracking: ball -> roaring lion & charging ball -> locked fiercely on ball -> watching ball hurtle to goal!
@@ -855,147 +865,102 @@ def camera_at(cut_nn, t):
     lk = lion_at(t)
     a, c_end = CUT_MAP[cut_nn]
     u = span(t, a, c_end)
+    f = round(t * KF)
 
-    # Cut 00: Low 3/4 kick-up -> BOMBASTIC sweeping sky-track following the lion's explosive full-height rocket jump!
+    # Cut 00: Continuous moving chase cam from kf 0 -> kick-up -> sweeping sky-track following lion's rocket jump!
     if cut_nn == "00":
-        j = add3(kit.shake(t * KF, T_KICK * KF, 1.3, decay=2.8, length=8),
-                 kit.shake(t * KF, T_LION_JUMP * KF, 3.2, decay=2.8, length=11))
-        rise = smooth(span(t, T_LION_JUMP - 0.06, T_LION_APEX + 0.06))
-        eye = [
-            lerp(-40.0, -28.0, rise) + j[0],
-            lerp(10.5, 48.0, ease_out(rise, 1.45)) + j[1],
-            lerp(22.0, -20.0, rise) + j[2],
-        ]
-        look = [
-            lerp(4.8, 12.0, rise),
-            lerp(12.5, 57.5, ease_out(rise, 1.40)) - 2.0 * smooth(span(rise, 0.72, 1.0)),
-            lerp(1.5, 16.5, rise),
-        ]
+        je1, jl1 = kit.shake_dual(f, k(T_KICK), 1.8, 1.4, decay=2.4, length=8)
+        je2, jl2 = kit.shake_dual(f, k(T_LION_JUMP), 3.4, 2.6, decay=2.6, length=10)
+        je, jl = add3(je1, je2), add3(jl1, jl2)
+        run_u = span(t, a, T_LION_JUMP)
+        rise = smooth(span(t, T_LION_JUMP - 0.04, T_LION_APEX + 0.04))
+        eye = add3([
+            lerp(-44.0, -34.0, run_u) + lerp(0.0, 8.0, rise),
+            lerp(8.5, 11.5, run_u) + lerp(0.0, 38.0, ease_out(rise, 1.45)),
+            lerp(28.0, 18.0, run_u) + lerp(0.0, -38.0, rise),
+        ], je)
+        look = add3([
+            lerp(3.0, 5.2, run_u) + lerp(0.0, 7.0, rise),
+            lerp(10.0, 13.5, run_u) + lerp(0.0, 44.0, ease_out(rise, 1.40)),
+            lerp(0.0, 2.5, run_u) + lerp(0.0, 14.5, rise),
+        ], jl)
         return eye, look
 
-    # Cut 01: BOMBASTIC HERO ROAR — LION ON LEFT (+X), BALL ON RIGHT (0), camera on -Z side facing toward goal!
-    # Sweeps & punches IN hard on the violent roar thrust (T_ROAR_START), then orbits dynamically around the roaring beast!
+    # Cut 01: Hero roar — lion on left (+X), ball on right (0), dynamic dual-shake punch-in & orbit!
     if cut_nn == "01":
-        roar_vib = 0.95 * lk["kin"]["roar"] * math.sin(t * 82.0)
-        j = kit.shake(t * KF, T_ROAR_START * KF, 3.6, decay=3.0, length=13)
-        if t < T_ROAR_START:
-            # Quick tense pull-in during lion's head rear-back anticipation!
-            au = smooth(span(t, a, T_ROAR_START))
-            eye = [lerp(-14.5, -12.0, au) + j[0], lerp(48.0, 51.0, au) + j[1], lerp(-24.0, -21.0, au) + j[2]]
-            look = [lerp(11.5, 10.5, au), lerp(55.5, 56.0, au), lerp(16.5, 17.0, au)]
-            return eye, look
-        ru = span(t, T_ROAR_START, c_end)
-        punch = ease_out(span(ru, 0.0, 0.22), 2.2)
-        orbit = smooth(span(ru, 0.16, 1.0))
-        eye = [
-            lerp(-12.0, -5.5, punch) + lerp(0.0, -7.5, orbit) + j[0] + roar_vib * 0.55,
-            lerp(51.0, 53.5, punch) + lerp(0.0, 4.5, orbit) + j[1] + roar_vib * 0.65,
-            lerp(-21.0, -14.5, punch) + lerp(0.0, -4.5, orbit) + j[2],
-        ]
-        look = [
-            lerp(10.5, 9.5, punch) + lerp(0.0, -1.2, orbit),
-            lerp(56.0, 55.8, punch),
-            lerp(17.0, 17.6, punch),
-        ]
+        roar_vib = 0.85 * lk["kin"]["roar"] * math.sin(t * 82.0)
+        je, jl = kit.shake_dual(f, k(T_ROAR_START), 3.6, 3.0, decay=2.8, length=12)
+        ru = span(t, a, c_end)
+        punch = ease_out(span(t, T_ROAR_START, T_ROAR_START + 0.24), 2.0)
+        eye = add3([
+            lerp(-18.0, -6.0, punch) - 8.0 * smooth(ru) + roar_vib * 0.5,
+            lerp(46.0, 54.5, smooth(ru)) + roar_vib * 0.6,
+            lerp(-24.0, -14.0, punch) - 5.0 * smooth(ru),
+        ], je)
+        look = add3([
+            lerp(12.0, 8.5, smooth(ru)),
+            lerp(55.5, 56.2, smooth(ru)),
+            lerp(16.5, 17.8, smooth(ru)),
+        ], jl)
         return eye, look
 
-    # Cut 02: FRONT-3/4 HERO STRIKE CAMERA (+Z side!) showing Kidou's face, goggles & ferocious aerial strike
-    # properly while framing the still-roaring lion beside the ball at the same height!
+    # Cut 02: Front-3/4 hero strike camera (+Z side) framing leap & ferocious instep smash!
     if cut_nn == "02":
-        j = add3(kit.shake(t * KF, T_JUMP * KF, 1.5, decay=2.4, length=7),
-                 kit.shake(t * KF, T_SMASH * KF, 4.2, decay=2.8, length=10))
-        if t < T_SMASH:
-            lu = ease_out(span(t, a, T_SMASH), 1.45)
-            eye = [
-                lerp(-28.0, -16.5, lu) + j[0],
-                lerp(22.0, 53.0, lu) + j[1],
-                lerp(52.0, 59.0, lu) + j[2],
-            ]
-            look = [
-                lerp(5.5, 7.5, lu),
-                lerp(28.0, 54.8, lu),
-                lerp(13.0, 16.5, lu),
-            ]
-            return eye, look
-        eye = [-16.5 + j[0], 53.5 + j[1], 59.5 + j[2]]
-        look = [7.5, 55.0, 16.5]
+        je1, jl1 = kit.shake_dual(f, k(T_JUMP), 1.8, 1.4, decay=2.2, length=7)
+        je2, jl2 = kit.shake_dual(f, k(T_SMASH), 4.2, 3.2, decay=2.6, length=10)
+        je, jl = add3(je1, je2), add3(jl1, jl2)
+        lu = ease_out(span(t, a, c_end), 1.40)
+        eye = add3([lerp(-30.0, -15.5, lu), lerp(20.0, 54.0, lu), lerp(50.0, 58.0, lu)], je)
+        look = add3([lerp(5.0, 7.5, lu), lerp(26.0, 55.2, lu), lerp(12.5, 16.8, lu)], jl)
         return eye, look
 
-    # Cut 03: Seamless FRONT-3/4 continuation (+Z side!) showing Kidou's face & straining kick-hold properly
-    # while the roaring lion beside the ball lunges & erupts 100% into pure electricity pouring into the ball!
+    # Cut 03: BOLD REAL CUT (>70° jump!) low-right side close-up framing boot-on-ball & electrifying lion!
     if cut_nn == "03":
-        elec_shk = 0.65 * smooth(span(t, T_ELECTRIFY + 0.12, T_RELEASE)) * math.sin(t * 98.0)
-        j = add3(kit.shake(t * KF, T_ELECTRIFY * KF, 2.4, decay=2.8, length=10),
-                 kit.shake(t * KF, T_LION_VANISH * KF, 3.0, decay=3.0, length=12))
-        if t < T_LION_VANISH + 0.35:
-            su = smooth(span(t, a, T_LION_VANISH + 0.35))
-            eye = [
-                lerp(-16.5, -19.0, su) + j[0] + elec_shk * 0.55,
-                lerp(53.5, 54.5, su) + j[1] + elec_shk * 0.55,
-                lerp(59.5, 61.0, su) + j[2],
-            ]
-            look = [
-                lerp(7.5, 6.2, su),
-                lerp(55.0, 55.5, su),
-                lerp(16.5, 17.0, su),
-            ]
-            return eye, look
-        pu = ease_out(span(t, T_LION_VANISH + 0.35, c_end), 1.45)
-        eye = [
-            lerp(-19.0, -25.0, pu) + j[0] + elec_shk * 0.65,
-            lerp(54.5, 55.5, pu) + j[1] + elec_shk * 0.65,
-            lerp(61.0, 44.0, pu) + j[2],
-        ]
-        look = [
-            lerp(6.2, 0.8, pu),
-            lerp(55.5, 56.0, pu),
-            lerp(17.0, 18.0, pu),
-        ]
+        elec_shk = 0.70 * smooth(span(t, T_ELECTRIFY + 0.08, T_RELEASE)) * math.sin(t * 98.0)
+        je1, jl1 = kit.shake_dual(f, k(T_ELECTRIFY), 2.8, 2.2, decay=2.4, length=9)
+        je2, jl2 = kit.shake_dual(f, k(T_LION_VANISH), 3.6, 2.8, decay=2.6, length=10)
+        je, jl = add3(je1, je2), add3(jl1, jl2)
+        su = smooth(span(t, a, c_end))
+        eye = add3([
+            lerp(36.0, 26.0, su) + elec_shk * 0.55,
+            lerp(46.0, 54.0, su) + elec_shk * 0.55,
+            lerp(32.0, 12.0, su),
+        ], je)
+        look = add3([
+            lerp(4.0, 0.5, su),
+            lerp(55.0, 56.2, su),
+            lerp(17.5, 18.5, su),
+        ], jl)
         return eye, look
 
-    # Cut 04: Clean release framing (ball NEVER clips off top or behind TP bar!) -> heroic over-the-shoulder close-up
-    # watching the colossal gigavolt lightning discharge & continuous channel tear across the stadium toward goal!
-    j = add3(kit.shake(t * KF, T_RELEASE * KF, 5.2, decay=2.8, length=14),
-             add3(kit.shake(t * KF, (T_RELEASE + 0.40) * KF, 2.4, decay=2.4, length=9),
-                  kit.shake(t * KF, T_PLAYER_LAND * KF, 1.0, decay=2.2, length=6)))
+    # Cut 04: Hero over-the-shoulder release framing watching the accelerating gigavolt cannon tear downfield!
+    je1, jl1 = kit.shake_dual(f, k(T_RELEASE), 4.6, 3.6, decay=2.6, length=12)
+    je2, jl2 = kit.shake_dual(f, k(T_PLAYER_LAND), 2.2, 1.6, decay=2.2, length=7)
+    je, jl = add3(je1, je2), add3(jl1, jl2)
     if t < T_PLAYER_LAND + 0.02:
         lu = smooth(span(t, a, T_PLAYER_LAND + 0.02))
-        eye = [
-            lerp(-26.0, -14.2, lu) + j[0],
-            lerp(48.0, 20.0, lu) + j[1],
-            lerp(-14.0, -5.5, lu) + j[2],
-        ]
-        look = [
-            lerp(0.8, 4.2, lu),
-            lerp(54.0, 22.0, lu),
-            lerp(48.0, 148.0, lu),
-        ]
+        eye = add3([lerp(-28.0, -14.5, lu), lerp(48.0, 20.0, lu), lerp(-14.0, -5.5, lu)], je)
+        look = add3([lerp(0.8, 4.0, lu), lerp(54.0, 22.0, lu), lerp(48.0, 165.0, lu)], jl)
         return eye, look
     wu = smooth(span(t, T_PLAYER_LAND + 0.02, c_end))
-    eye = [
-        lerp(-13.8, -12.0, wu) + j[0],
-        lerp(20.0, 20.4, wu) + j[1],
-        lerp(-5.5, -1.5, wu) + j[2],
-    ]
-    look = [
-        lerp(4.2, 5.5, wu),
-        lerp(23.0, 20.5, wu),
-        lerp(145.0, 210.0, wu),
-    ]
+    eye = add3([lerp(-14.5, -11.5, wu), lerp(20.0, 22.0, wu), lerp(-5.5, 4.5, wu)], je)
+    look = add3([lerp(4.0, 5.0, wu), lerp(22.0, 19.0, wu), lerp(165.0, 290.0, wu)], jl)
     return eye, look
 
 
 def camera_roll(cut_nn, t):
+    a, c_end = CUT_MAP[cut_nn]
+    u = smooth(span(t, a, c_end))
     if cut_nn == "00":
-        return 10.5 * pulse(t, T_LION_JUMP + 0.14, 0.14, 0.36) - 6.0 * smooth(span(t, T_LION_APEX - 0.12, CUT_MAP["00"][1]))
+        return lerp(-6.0, 14.0, u) - 8.0 * smooth(span(t, T_LION_APEX - 0.14, c_end))
     if cut_nn == "01":
-        return -9.5 * pulse(t, T_ROAR_START + 0.08, 0.08, 0.55) - 4.0 * lk_roar_val(t)
+        return -16.0 * pulse(t, T_ROAR_START + 0.08, 0.08, 0.55) - 6.0 * u
     if cut_nn == "02":
-        return 9.5 * pulse(t, T_SMASH, 0.20, 0.14)
+        return lerp(-10.0, 20.0, u)
     if cut_nn == "03":
-        return -8.0 * pulse(t, T_LION_VANISH, 0.25, 0.65)
+        return lerp(-22.0, 14.0, u)
     if cut_nn == "04":
-        return 6.0 * pulse(t, T_RELEASE + 0.04, 0.06, 0.35)
+        return lerp(18.0, 6.0, u)
     return 0.0
 
 
@@ -1836,69 +1801,39 @@ def _ms(dt_seconds):
     return max(0, round(dt_seconds * 1000))
 
 
-# Trigger timestamps for each of the 5 unbroken cut cues (zero Bank-2 chokes; every sub-hit derived from T_*!)
-T_SFX_00 = T_PLANT - 0.02       # 0.42 s: plant -> loft-kick -> BOMBASTIC lion sky-jump explosion!
-T_SFX_01 = T_ROAR_INHALE        # 1.62 s: Cut 01 opens with sharp inhale snap -> HUGE roar explosion right on T_ROAR_START (1.78s)!
-T_SFX_02 = T_JUMP - 0.02        # 3.32 s: player sky-leap + distant roar -> heavy smash impact (peak dead-on T_SMASH)!
-T_SFX_03 = T_ELECTRIFY + 0.14   # 4.38 s: lets smash crunch ring 340ms cleanly -> lion electrifies -> unbroken crescendo to T_RELEASE!
-T_SFX_04 = T_RELEASE - 0.02     # 6.10 s: cataclysmic thunder-cannon shot release + howling flight stream + landing thud!
-
-# Layer tuple: (src_bank, smpl_id, offset_ms, gain[, pitch[, max_ms[, ramp]]])
+# Rich multi-beat thunder-fang SE bank (SWD kept well below 138 KB DS limit!)
 SOUND_MIXES = [
-    # 1 (Cut 00): foot plant -> loft-kick + static snap -> BOMBASTIC lion sky-jump boom + thunder crack + electric leap!
-    ("kick_leap", [
-        ("3D_4270", 11, _ms(T_PLANT - T_SFX_00),             0.90),
-        ("3D_065", 288, _ms(T_KICK - T_SFX_00 - 0.01),       1.25),
-        ("3D_1360", 16, _ms(T_KICK - T_SFX_00 + 0.01),       0.78, 1.08, 250),
-        ("3D_0780",  1, _ms(T_LION_JUMP - T_SFX_00 - 0.04),  1.15, 0.86, 360),  # Huge explosive big-cat launch boom!
-        ("3D_4050",  1, _ms(T_LION_JUMP - T_SFX_00),         1.00, 1.04, 265),  # Thunder crack on turf takeoff!
-        ("3D_1360", 15, _ms(T_LION_JUMP - T_SFX_00 + 0.01),  1.12, 1.02, 560),  # Roaring skyward leap whoosh!
-    ]),
-    # 2 (Cut 01): Quick electric inhale snap -> MASSIVE THUNDEROUS LION ROAR + THUNDER CRACK right on T_ROAR_START!
-    ("roar_charge", [
-        ("3D_1360", 14,   0, 0.85, 1.18, 180),                                  # Tense electric inhale snap on head rear-back
-        ("3D_4000",  6, _ms(T_ROAR_START - T_SFX_01 - 0.01), 1.38, 1.00, 1380), # Massive lion roar dead-on violent head thrust!
-        ("3D_4050",  1, _ms(T_ROAR_START - T_SFX_01),        0.96, 1.00,  265), # Crisp thunder crack on roar blast!
-        ("3D_4050",  6, _ms(T_ROAR_START - T_SFX_01 + 0.16), 0.92, 1.06, 1040, "up"),  # Electric surge building into ball
-        ("3D_1360", 13, _ms(T_ROAR_START - T_SFX_01 + 0.30), 0.86, 1.12, 1080, "up"),  # High-voltage charge crescendo!
-    ]),
-    # 3 (Cut 02): Player takeoff + sky-leap whoosh + distant still-roaring lion -> DEVASTATING SMASH PEAK dead-on T_SMASH!
-    ("jump_smash", [
-        ("3D_4270", 11, _ms(T_JUMP - T_SFX_02),              0.88, 1.05, 200),  # Player takeoff push-off thud
-        ("3D_1360", 15, _ms(T_JUMP - T_SFX_02 + 0.01),       0.98, 1.08, 560),  # Sky-high leap whoosh
-        ("3D_4000",  6, _ms(T_JUMP - T_SFX_02),              0.52, 1.02, 660),  # Lion still roaring in background!
-        # heavy_kick & kick_snap peak at +59ms -> fire 50ms before T_SMASH so peak crunch lands DEAD-ON visual contact!
-        ("3D_0780",  1, _ms(T_SMASH - T_SFX_02 - 0.05),      1.38, 0.92, 440),  # Heavy cannon smash thump!
-        ("3D_4300",  3, _ms(T_SMASH - T_SFX_02 - 0.05),      1.18, 0.96, 340),  # Razor boot-to-ball strike snap!
-        ("3D_4050",  1, _ms(T_SMASH - T_SFX_02 - 0.01),      1.00, 1.02, 265),  # Instant thunder crack right on contact!
-    ]),
-    # 4 (Cut 03): Lion erupts into pure electricity -> intense rising overload -> cuts HARD to 120ms SILENCE at T_CONTRACT!
-    ("lion_electrify", [
-        ("3D_4050",  7,   0, 1.08, 1.06,  840),                                 # Explosive lion-to-electricity burst!
-        ("3D_1360", 14, 180, 0.92, 1.10,  340),                                 # Sharp jagged lightning snap!
-        ("3D_4050",  6, _ms(T_LION_VANISH - T_SFX_03),       1.08, 1.12, _ms(T_CONTRACT + 0.08 - T_LION_VANISH), "up"),
-        ("3D_1360", 13, _ms(T_LION_VANISH - T_SFX_03 + 0.06),1.26, 1.22, _ms(T_CONTRACT + 0.08 - T_LION_VANISH - 0.06), "up"),
-    ]),
-    # 5 (Cut 04): Breaks 120ms silence -> DEAFENING LIGHTNING CRACK + SUSTAINED ELECTRICAL TEARING + ROLLING THUNDER + turf strikes!
-    ("shot_release", [
-        ("3D_4050",  1,   0, 1.48, 0.96,  265),                                 # DEAFENING lightning crack right on white-hot flash!
-        ("3D_4050",  7,   0, 1.38, 0.92, 1400),                                 # Colossal thunderclap detonation!
-        ("3D_0850", 12,   0, 1.15, 0.98, 1700),                                 # Deep seismic thunderboom!
-        ("3D_4050",  0,   0, 1.12, 1.04, 1640),                                 # Rolling thunderstorm roar across stadium!
-        ("3D_1360", 13,  40, 0.96, 1.10, 1880),                                 # Sustained high-voltage electrical tearing!
-        ("3D_4050",  1, 350, 0.98, 1.06,  265),                                 # Secondary turf-strike lightning crack #1!
-        ("3D_4050",  1, 660, 0.92, 0.94,  265),                                 # Secondary turf-strike lightning crack #2!
-        ("3D_4270", 11, _ms(T_PLAYER_LAND - T_SFX_04 - 0.02), 0.72, 1.00, 210), # Turf landing thud underneath!
-    ]),
+    ("foot_plant",   [("3D_4270", 11, 0, 0.92, 1.00, 180)]),
+    ("loft_kick",    [("3D_065", 288, 0, 1.25, 1.00, 240), ("3D_1360", 16, 10, 0.80, 1.08, 220)]),
+    ("lion_leap",    [("3D_0780",  1, 0, 1.15, 0.88, 320), ("3D_4050",  1, 20, 1.00, 1.04, 240), ("3D_1360", 15, 30, 1.08, 1.04, 460)]),
+    ("roar_inhale",  [("3D_1360", 14, 0, 0.88, 1.18, 170)]),
+    ("roar_charge",  [("3D_4000",  6, 0, 1.38, 1.00, 960), ("3D_4050",  1, 10, 0.96, 1.00, 240), ("3D_4050",  6, 120, 0.92, 1.08, 820, "up")]),
+    ("charge_pulse", [("3D_1360", 13, 0, 0.92, 1.15, 340, "up")]),
+    ("leap_whoosh",  [("3D_1360", 15, 0, 1.00, 1.08, 420)]),
+    ("smash_hit",    [("3D_0780",  1, 0, 1.38, 0.92, 340), ("3D_4300",  3,  0, 1.18, 0.96, 260), ("3D_4050",  1, 10, 1.00, 1.02, 240)]),
+    ("lion_elec",    [("3D_4050",  7, 0, 1.08, 1.06, 560), ("3D_1360", 14, 90, 0.92, 1.12, 260)]),
+    ("elec_overload",[("3D_4050",  6, 0, 1.12, 1.14, 420, "up"), ("3D_1360", 13, 40, 1.24, 1.22, 380, "up")]),
+    ("shot_release", [("3D_4050",  1, 0, 1.48, 0.96, 250), ("3D_4050",  7,  0, 1.36, 0.92, 980), ("3D_0850", 12, 0, 1.15, 0.98, 1180)]),
+    ("bolt_crack",   [("3D_4050",  1, 0, 1.02, 1.06, 220)]),
 ]
 SOUND_INDEX = {name: i + 1 for i, (name, _) in enumerate(SOUND_MIXES)}
 
 CUES = [
-    ("00", T_SFX_00, "kick_leap"),
-    ("01", T_SFX_01, "roar_charge"),
-    ("02", T_SFX_02, "jump_smash"),
-    ("03", T_SFX_03, "lion_electrify"),
-    ("04", T_SFX_04, "shot_release"),
+    ("00", T_PLANT - 0.02, "foot_plant"),
+    ("00", T_KICK - 0.02, "loft_kick"),
+    ("00", T_LION_JUMP - 0.02, "lion_leap"),
+    ("01", T_ROAR_INHALE, "roar_inhale"),
+    ("01", T_ROAR_START - 0.02, "roar_charge"),
+    ("01", T_ROAR_PEAK, "charge_pulse"),
+    ("02", T_COIL, "foot_plant"),
+    ("02", T_JUMP - 0.02, "leap_whoosh"),
+    ("02", T_SMASH - 0.03, "smash_hit"),
+    ("03", T_ELECTRIFY, "lion_elec"),
+    ("03", T_LION_VANISH, "elec_overload"),
+    ("04", T_RELEASE, "shot_release"),
+    ("04", T_RELEASE + 0.30, "bolt_crack"),
+    ("04", T_PLAYER_LAND - 0.02, "foot_plant"),
+    ("04", T_RELEASE + 0.72, "bolt_crack"),
 ]
 
 _IMA_INDEX = (-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8)
@@ -2350,7 +2285,7 @@ def add_hissatsu():
     kidou[f"learn{index}Grade"] = 0
     if kidou["tpLv1"] < 99:
         kidou["tpLv1"] = 99
-    return game.save(doc)
+    return game.save_commands(doc["commands"]) + game.save_players(doc["players"])
 
 
 def main():

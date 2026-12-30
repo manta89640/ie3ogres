@@ -19,13 +19,13 @@ POSE_CUTS = [("00", 0, 31), ("01", 32, 47), ("02", 48, 79), ("03", 80, 110),
         ("04", 111, 133), ("05", 134, 163), ("06", 164, 191),
         ("07", 192, 217), ("08", 218, 242)]
 FRAMES = POSE_CUTS[-1][2]+1
-SPEED = (.625, .875, .625, .625, .625, .5, .5, .625, .5)
+SPEED = (.75, .875, .75, .75, .75, .625, .625, .625, .625)
 
 # Extra subdivisions at the plant, backswing, contact and recoil. Keep every original contact key.
-SUBDIVISIONS = [(7,16,2),(13,16,3),(21,22,2),
-                (49,59,2),(65,68,2),(76,79,2),
-                (82,92,2),(97,100,2),(108,110,2),
-                (112,119,2),(150,160,2),(170,173,2),(175,183,2),(188,191,2)]
+SUBDIVISIONS = [(7,16,2),(21,22,2),
+                (49,59,2),(65,68,2),
+                (82,92,2),(97,100,2),
+                (112,119,2),(170,173,2)]
 KEYS = []
 for frame in range(FRAMES):
     steps = max((n for a,b,n in SUBDIVISIONS if a <= frame < b),default=1)
@@ -97,7 +97,7 @@ def ball(f):
         tremor = .13*sin(2.6*(f-HIT))*sin(pi*u)
         return add3(EYE,[tremor+2.7*sin(2*pi*u),.2*u-tremor-2*sin(pi*u),pressure])
     u = f-RELEASE
-    return [0, 44.2-.42*u-.0021*u*u, 36+6.6*u+.034*u*u]
+    return [0, max(6.0, 44.2-.56*u-.0018*u*u), 36+14.5*u+.07*u*u]
 
 
 def pose(joints, name, *keys):
@@ -454,8 +454,8 @@ def player(nodes, role, mesh):
 def framing(f):
     b = ball(f)
     if f < 32:
-        u = ramp(f, 0, 31)
-        return (add3([-39+3*u, 6+2*u, 16+2*u], kit.shake(f, LIFT, 1.1)),
+        u = 0.35 * span(f, 0, 31) + 0.65 * ramp(f, 0, 31)
+        return (add3([-39+5*u, 6+2*u, 16+3*u], kit.shake(f, LIFT, 1.1)),
                 [1-u, 8.2+16.5*span(f,LIFT,31)**1.17, -3+2.6*(1-u)+13*ramp(f,LIFT,31)])
     if f < 48:
         u = span(f, 32, 48)
@@ -473,9 +473,12 @@ def framing(f):
         eye = add3(look,[-17+33*u,5-10*u,56-5*pulse(f,97,8,10)])
         return add3(eye,kit.shake(f,STARBOARD,2.45)),look
     if f < 134:
+        u_pre = span(f, 111, TAKEOFF)
         u = span(f, TAKEOFF, 134)
         h = 21*u
-        return (add3([-15+21*u, 4+h-4*u, 33+17*u],kit.shake(f,TAKEOFF,2)), [0, 10+h, -4+5*u])
+        base_eye = add3([-24+9*u_pre+21*u, 9-5*u_pre+h-4*u, 45-12*u_pre+17*u],kit.shake(f,TAKEOFF,2))
+        base_look = [2*(1-u_pre), 12-2*u_pre+h, -6+2*u_pre+5*u]
+        return base_eye, base_look
     if f < 164:
         u = span(f,134,164)
         a = -.49+.74*u
@@ -484,29 +487,47 @@ def framing(f):
         return add3(look,[d*sin(a),19-22*u,d*cos(a)]),look
     if f < 192:
         push, back = ramp(f,163,HIT+2), ramp(f,RELEASE-2,192)
-        eye = [18-18*push-9*back,41+4*push-6*back,110-16*push+40*back]
-        shake = add3(kit.shake(f,HIT,2.6),kit.shake(f,RELEASE,4.4))
-        return add3(eye,shake), [0,44-1.5*push+back,23+8*ramp(f,169,185)+14*back]
+        creep = span(f, HIT, RELEASE)
+        eye = [-56+24*push+6*creep-18*back, 22+14*push-3*creep-5*back, 62-12*push-8*creep+34*back]
+        look = [0, 44-1.5*push+back, 24+8*ramp(f,169,185)+14*back]
+        return eye, look
     if f < 218:
         u = span(f, 192, 218)
-        return add3(b, [-53+24*u, 14-22*u, -16+57*u]), add3(b, [0, -3+9*u, -5-10*u])
+        b0 = ball(192)
+        chase_z = b0[2] + (b[2] - b0[2]) * 0.68
+        return [-56+22*u, b[1]+14-20*u, chase_z+26+20*u], add3(b, [0, -3+9*u, -5-10*u])
     u = span(f, 218, 242)
-    return add3(b, [29-27*u, 7-5*u, 72-66*u**1.7]), add3(b,[10*(1-u)**2,-6*(1-u)**2,0])
+    b0 = ball(218)
+    chase_z = b0[2] + (b[2] - b0[2]) * 0.56
+    return [34-26*u, b[1]+8-6*u, chase_z+96-18*u], add3(b,[10*(1-u)**2,-6*(1-u)**2,0])
 
 
 def camera(f):
     eye,look = framing(f)
-    for beat,strength in ((LIFT,.12),(PORT,.15),(STARBOARD,.32),(TAKEOFF,.09),(HIT,.21),(RELEASE,.1)):
-        if beat-3 <= f <= beat+7:
-            kick = strength*(pulse(f,beat+1,4,5)-.36*pulse(f,beat+5,3,2))
-            eye = lerp3(eye,look,kick)
-            eye = add3(eye,kit.shake(f,beat,8*strength,2.7))
+    for beat,strength,eye_amp,look_amp in (
+        (LIFT, .12, 1.4, 0.9),
+        (PORT, .15, 2.2, 1.5),
+        (STARBOARD, .32, 3.0, 2.1),
+        (TAKEOFF, .09, 1.6, 1.0),
+        (HIT, .21, 3.8, 2.8),
+        (RELEASE, .12, 4.6, 3.4),
+        (192, .0, 2.4, 1.8),
+        (218, .0, 2.2, 1.6),
+    ):
+        if beat-3 <= f <= beat+8:
+            if strength > 0:
+                kick = strength*(pulse(f,beat+1,4,5)-.36*pulse(f,beat+5,3,2))
+                eye = lerp3(eye,look,kick)
+            ed, ld = kit.shake_dual(f, beat, eye_amp, look_amp, decay=2.2, length=8)
+            eye = add3(eye, ed)
+            look = add3(look, ld)
     return eye,look
 
 
 def roll(f):
     return (-6*pulse(f, 30, 21, 18) - 14*pulse(f, PORT-6, 11, 14) + 16*pulse(f, STARBOARD-8, 9, 18)
-            - 21*pulse(f, 134, 13, 30) + 9*pulse(f, RELEASE+5, 12, 26))
+            - 22*pulse(f, 134, 18, 30) + 18*pulse(f, HIT+4, 8, 18) + 12*pulse(f, 204, 12, 14)
+            - 11*pulse(f, 226, 8, 16))
 
 
 def pack(folder, prefix, slot, files):
@@ -664,8 +685,20 @@ def script():
                   for f, name in CUES if first <= f <= last]
         if i == 1:
             events.append((1, "move_sprite 0, 128, 162, 13 &"))
+        if i == 3:
+            events.append((max(1, round((TICKS[STARBOARD]-TICKS[first])/SPEED[i])), 'set_effect_mode 0, 4 &'))
+            events.append((max(1, round((TICKS[STARBOARD]-TICKS[first])/SPEED[i])), 'play_effect_clip 0, "00", 1 &'))
+        if i in (4, 5):
+            events.append((0, "set_effect_mode 0, 0 &"))
         if i == 6:
-            events.append((round((TICKS[HIT]-TICKS[first])/SPEED[i]), "op_3077 3 &"))
+            hit_tick = max(1, round((TICKS[HIT]-TICKS[first])/SPEED[i]))
+            events.append((0, "set_effect_mode 0, 0 &"))
+            events.append((hit_tick, "set_effect_mode 0, 4 &"))
+            events.append((hit_tick, 'play_effect_clip 0, "00", 1 &'))
+            events.append((hit_tick, "op_3077 3 &"))
+        if i in (7, 8):
+            events.append((0, "set_effect_mode 0, 4 &"))
+            events.append((0, 'play_effect_clip 0, "00", 1 &'))
         if i == 8:
             events.append((1, "move_sprite 0, -104, 162, 16 &"))
         for tick, command in sorted(events):

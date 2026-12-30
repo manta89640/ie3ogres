@@ -26,47 +26,53 @@ DESCRIPTION = "[林/はやし]\u3000ＴＰ５０\u3000[１人/ひとり]\u3000�
 KABEYAMA = 3
 REPLACED = 117  # モグラフェイント (keeps ザ・ウォール Lv 1 on Kabeyama)
 
-KF = 22.5
-SPEED = 0.375  # exact 1536/4096 fx32: silky-smooth motion while keeping all 3 effect pacs well within DS RAM!
+KF = 30.0
+SPEED = 0.5  # Vanilla-grade 30 fps timebase; compact 5.60 s runtime keeps all 3 effect pacs well within DS RAM!
 
 
 def k(seconds):
     return round(seconds * KF)
 
 
-# Cue times in seconds.
-T_LIFT = 0.50           # Pelvis shifts over left foot -> sky-high right knee stomp apex (facing goal +Z)
-T_STOMP = 0.74          # Thunderous stomp slams turf -> post-impact compression + void shockwave blasts ball up
-T_CUT1 = 1.60           # Cut 01: Slow heavy recovery into wide stance; 5 spiralling void swirls fan open
-T_SWIRL0 = 1.68         # First swirl opens (5 swirls cascade distinctly at 0.135 s spacing with 5 synced sounds!)
-SWIRL_STEP = 0.135
-T_TURN = 2.84           # Crisp 180° turnaround (back now facing the goal +Z!)
-T_CUT2 = 3.22           # Cut 02: Deep compression crouch -> left-knee drive + right-leg turf push-off!
-T_COMPRESS = 3.36       # Deepest crouch compression (hips, knees & ankles loaded)
-T_LEAP = 3.44           # Left knee drives skyward while right foot pushes firmly against turf -> 5 orbs launch inward!
-T_TOEOFF = 3.56         # Right toes leave turf LAST (seamless IK -> FK blend, zero boot teleport!)
-T_CUT3 = 4.00           # Cut 03: Tight close-up — orbs slam into final merge as thigh accelerates & knee snaps!
-T_COCK = 4.10           # Coiled tight: right heel folded to glutes, left leg elevated
-T_ACCEL = 4.20          # Thigh drives upward FIRST while lower leg lags behind (true proximal-to-distal whip!)
-T_IMPACT = 4.32
-T_CONTACT = k(T_IMPACT) / KF  # Pose keys snap to whole frames, while the script runs at 60 Hz.
-T_ABSORB = T_CONTACT + 1 / KF
-T_ABSORBED = T_ABSORB + 2 / KF
-T_BURST = T_CONTACT + 2 / KF
-T_BURST_END = T_BURST + 3 / KF
-T_PRESSURE = 4.78
-T_FOLLOW = 4.92         # Violent follow-through blasting boot THROUGH the detonating singularity
-T_CUT4 = 5.02           # Cut 04: Cuts right as the beam ERUPTS directly off his boot while he's still airborne!
-T_HANG = 5.56           # Slow-motion midair recoil pushback right beside the erupting muzzle!
-T_LAND = 6.56           # Much slower dramatic descent (~1.54 s!) onto staggered forearm -> back -> hip -> legs!
-T_END = 7.64            # Epic finale fade-out (~7.64 s total)
+def snap(seconds):
+    return round(seconds * KF) / KF
+
+
+# Cue times in seconds (all cut boundaries snapped to exact integer frames so kf 0 never misfires!).
+T_LIFT = snap(0.36)       # Pelvis shifts over left foot -> sky-high right knee stomp apex (facing goal +Z)
+T_STOMP = snap(0.56)      # Thunderous stomp slams turf -> post-impact compression + void shockwave blasts ball up
+T_CUT1 = snap(1.16)       # Cut 01: Active wide-stance surge; 5 spiralling void swirls fan open rapidly
+T_SWIRL0 = snap(1.22)     # First swirl opens (5 swirls cascade at 0.085 s spacing!)
+SWIRL_STEP = 0.085
+T_TURN = snap(1.76)       # Crisp 180° turnaround (back now facing the goal +Z!)
+T_CUT2 = snap(2.10)       # Cut 02: Deep compression crouch -> left-knee drive + right-leg turf push-off!
+T_COMPRESS = snap(2.24)   # Deepest crouch compression (hips, knees & ankles loaded)
+T_LEAP = snap(2.34)       # Left knee drives skyward while right foot pushes firmly against turf -> 5 orbs launch inward!
+T_TOEOFF = snap(2.46)     # Right toes leave turf LAST (seamless IK -> FK blend, zero boot teleport!)
+T_CUT3 = snap(2.90)       # Cut 03: Tight hero close-up — orbs slam into final merge as thigh whips & knee snaps!
+T_COCK = snap(3.04)       # Coiled tight: right heel folded to glutes, left leg elevated
+T_ACCEL = snap(3.18)      # Waist + chest fire first, thigh whips upward while lower leg lags (proximal-to-distal whip!)
+T_IMPACT = snap(3.30)     # Explosive 3-4 kf snap into ball contact!
+T_CONTACT = T_IMPACT
+T_ABSORB = snap(3.56)     # End of 0.26 s live hit-stop -> explosive ball launch inside the void beam!
+T_ABSORBED = snap(3.64)
+T_BURST = snap(3.34)
+T_BURST_END = snap(3.48)
+T_PRESSURE = snap(3.56)   # Peak live-tension hit-stop release!
+T_FOLLOW = snap(3.74)     # Violent follow-through blasting boot THROUGH the detonating singularity
+T_CUT4 = snap(3.84)       # Cut 04: Beam + streaking dark-void ball erupt directly off his boot while airborne!
+T_HANG = snap(4.24)       # Violent midair recoil pushback right beside the erupting muzzle!
+T_CUT5 = snap(4.64)       # Cut 05: Dynamic chase framing of the surging dark beam & streaking ball + athletic landing!
+T_LAND = snap(5.10)       # Grounded staggered forearm -> back -> hip absorption + active recoil settle!
+T_END = snap(5.60)        # Crisp 5.60 s total runtime (dead-center of 5.0-6.2 s vanilla benchmark!)
 
 CUT_TIMES = [
     ("00", 0.00, T_CUT1),
     ("01", T_CUT1, T_CUT2),
     ("02", T_CUT2, T_CUT3),
     ("03", T_CUT3, T_CUT4),
-    ("04", T_CUT4, T_END),
+    ("04", T_CUT4, T_CUT5),
+    ("05", T_CUT5, T_END),
 ]
 CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
 FRAMES = CUTS[-1][2] + 1
@@ -83,23 +89,33 @@ BEAM_DIR = kit.unit(sub3(GOAL_DISTANT, IMPACT))
 def ball_path(t):
     if t < T_STOMP:
         return list(BALL_REST)
-    if t < T_CUT1 + 0.20:
-        # Launched STRAIGHT UP well in front & clear of player silhouette (ZERO body phasing or face overlap!)
-        u = span(t, T_STOMP, T_CUT1 + 0.20)
-        rise = ease_out(u, 2.3)
+    if t < T_CUT1 + 0.14:
+        # Launched STRAIGHT UP well in front & clear of player silhouette
+        u = span(t, T_STOMP, T_CUT1 + 0.14)
+        rise = ease_out(u, 2.2)
         y = lerp(BALL_REST[1], IMPACT[1] + 2.5, rise)
         return [BALL_REST[0], y, BALL_REST[2]]
     if t < T_CONTACT:
-        # Once high overhead (y ~ 34), void gravity pulls the hovering ball cleanly back into IMPACT!
+        # Void gravity pulls hovering ball cleanly into IMPACT right before the bicycle kick
         u_pull = smooth(span(t, T_CUT3, T_CONTACT))
-        u_ctr = smooth(span(t, T_CUT1 + 0.20, T_CUT2))
+        u_ctr = smooth(span(t, T_CUT1 + 0.14, T_CUT2))
         x = lerp(BALL_REST[0], IMPACT[0], u_ctr)
         z = lerp(BALL_REST[2], IMPACT[2], u_ctr)
-        hover = 1.6 * math.sin((t - T_CUT1) * 3.4) * (1.0 - u_pull)
-        tremble = 0.25 * math.sin(t * 78.0) * pulse(t, T_CONTACT - 0.10, 0.06, 0.10)
-        y = lerp(IMPACT[1] + 2.5, IMPACT[1], smooth(span(t, T_CUT2, T_CUT3 + 0.15))) + hover + tremble
+        hover = 1.4 * math.sin((t - T_CUT1) * 4.2) * (1.0 - u_pull)
+        tremble = 0.25 * math.sin(t * 78.0) * pulse(t, T_CONTACT - 0.08, 0.05, 0.08)
+        y = lerp(IMPACT[1] + 2.5, IMPACT[1], smooth(span(t, T_CUT2, T_CUT3 + 0.12))) + hover + tremble
         return [x + tremble * 0.6, y, z]
-    return list(IMPACT)
+    if t < T_PRESSURE:
+        # Live hit-stop: ball trembles intensely under crushing boot compression before blasting off!
+        u_h = span(t, T_CONTACT, T_PRESSURE)
+        amp = lerp(0.28, 0.58, u_h)
+        push = 2.4 * (u_h ** 1.4)
+        return add3(add3(IMPACT, scale3(BEAM_DIR, push)),
+                    [amp * math.sin(t * 118.0), amp * 0.8 * math.cos(t * 134.0), 0.0])
+    # Explosive monotonic acceleration straight downfield along BEAM_DIR inside the void beam (42 -> 76 u/4sf)!
+    dt = t - T_PRESSURE
+    dist = 2.4 + 275.0 * dt + 105.0 * dt * dt
+    return add3(IMPACT, scale3(BEAM_DIR, dist))
 
 
 def ball_track():
@@ -108,19 +124,36 @@ def ball_track():
     for f in range(FRAMES):
         t = f / KF
         pos.append(ball_path(t))
-        absorbed = smooth(span(t, T_ABSORB, T_ABSORBED))
         if t < T_STOMP:
             rate = 0.0
         elif t < T_CUT3:
-            rate = 540.0
+            rate = 580.0
         elif t < T_IMPACT:
-            rate = lerp(540.0, 960.0, span(t, T_CUT3, T_IMPACT))
+            rate = lerp(580.0, 1200.0, span(t, T_CUT3, T_IMPACT))
+        elif t < T_PRESSURE:
+            rate = lerp(1200.0, 1950.0, span(t, T_IMPACT, T_PRESSURE))
         else:
-            rate = lerp(180.0, 960.0, smooth(span(t, T_BURST, T_BURST_END)))
+            rate = lerp(2100.0, 3200.0, span(t, T_PRESSURE, T_END))
         angle += rate / KF
-        spin.append(author.euler([angle, angle * 0.45, 0.0]))
-        pop = pulse(t, T_STOMP + 0.04, 0.03, 0.12)
-        scale.append(scale3([1.0 - 0.15 * pop, 1.0 + 0.28 * pop, 1.0 - 0.15 * pop], 1.0 - absorbed))
+        spin.append(author.euler([angle % 360.0, (angle * 0.45) % 360.0, 0.0]))
+        if t < T_CUT3:
+            pop = pulse(t, T_STOMP + 0.03, 0.03, 0.12)
+            scale.append([1.0 - 0.18 * pop, 1.0 + 0.36 * pop, 1.0 - 0.18 * pop])
+        elif t < T_PRESSURE:
+            # Progressive heavy pancake squash during live hit-stop (up to ~2.7x aspect!)
+            u_sq = span(t, T_IMPACT - 0.02, T_PRESSURE)
+            env = smooth(span(u_sq, 0.0, 0.30)) * (0.85 + 0.15 * math.sin(u_sq * math.pi * 2.5))
+            along = lerp(1.0, 0.48, env)
+            perp = 1.0 / math.sqrt(max(0.25, along))
+            scale.append([perp, perp, along])
+        else:
+            # Crisp 90-degree squash-to-stretch flip into high-speed dark-void missile!
+            s_vec = kit.ball_impact_scale(t, T_IMPACT, squash=2.45, stretch=1.95,
+                                          hold=(T_PRESSURE - T_IMPACT), launch_dur=0.28, axis="z")
+            # Sustain strong aerodynamic missile elongation across Cuts 04-05!
+            sustain = smooth(span(t, T_PRESSURE + 0.12, T_CUT4 + 0.15))
+            flight_s = [0.78, 0.78, 1.72]
+            scale.append(lerp3(s_vec, flight_s, sustain))
     return pos, spin, scale
 
 
@@ -136,48 +169,48 @@ def arms(left, right):
 
 
 UPPER_KEYS = [
-    # Cut 00: Heavy weight-shifted stomp! Opposite (left) arm pulls forward & shoulders counter-rotate against hips ->
-    # thunderous downward drive -> post-impact shoulder/chest compression -> slow weighty recovery!
+    # Cut 00: Heavy weight-shifted stomp -> post-impact compression -> dynamic summoning coil!
     (0.00, {"waist": [6, -4, 0], "chest": [4, 4, 0], **arms((64, 14, 34), (64, 12, 34))}),
-    (T_LIFT, {"waist": [-14, -22, 10], "chest": [-8, 28, -6], **arms((12, 68, 52), (-16, -42, 44))}),
-    (T_LIFT + 0.12, {"waist": [-16, -24, 12], "chest": [-10, 32, -6], **arms((8, 74, 56), (-20, -48, 48))}),
-    (T_STOMP, {"waist": [18, 12, -4], "chest": [8, -14, -2], **arms((44, -36, 36), (40, 44, 42))}),
-    # Post-impact follow-through: shoulders & torso continue compressing downward briefly AFTER boot contact!
-    (T_STOMP + 0.12, {"waist": [26, 16, -6], "chest": [16, -16, -2], **arms((50, -46, 44), (48, 52, 48))}),
-    (T_STOMP + 0.42, {"waist": [16, 6, -2], "chest": [8, -6, 0], **arms((48, -26, 30), (48, 22, 30))}),
-    # Cut 01: Slow recovery into wide summoning stance -> sharp 180° turnaround (back to goal +Z!)
-    (T_CUT1, {"waist": [6, 0, 0], "chest": [-6, 0, 0], **arms((46, -18, 22), (46, -18, 22))}),
-    (T_TURN, {"waist": [8, 0, 0], "chest": [-8, 0, 0], **arms((42, -22, 20), (42, -22, 20))}),
-    (T_CUT2, {"waist": [24, 10, 0], "chest": [14, -8, 0], **arms((54, 28, 52), (54, 22, 48))}),
-    # Cut 02: Deep compression crouch -> both arms swing explosively UPWARD to drive backward rotation into horizontal flip!
-    (T_COMPRESS, {"waist": [42, 0, 0], "chest": [26, 0, 0], **arms((64, -38, 66), (64, -38, 66))}),
-    (T_LEAP, {"waist": [18, -6, -2], "chest": [6, 4, -2], **arms((-18, 66, 32), (-14, 58, 36))}),
-    (T_TOEOFF, {"waist": [-28, -10, -4], "chest": [-12, 8, -2], **arms((-32, 48, 26), (-26, 36, 32))}),
-    # Cut 03: Athletic near-horizontal silhouette (waist ~ -88..-92°, NOT over-bent -146°!) + asymmetric counterbalancing arms!
-    (T_CUT3, {"waist": [-86, -14, -6], "chest": [-8, 12, -4], **arms((26, -38, 34), (-14, 26, 40))}),
-    (T_COCK, {"waist": [-92, -18, -8], "chest": [-10, 16, -4], **arms((32, -46, 38), (-18, 34, 46))}),
-    (T_ACCEL, {"waist": [-88, -4, -4], "chest": [-6, 6, -2], **arms((42, -18, 32), (10, 12, 34))}),
-    (T_IMPACT, {"waist": [-98, 12, 4], "chest": [2, -14, 4], **arms((52, 38, 26), (34, -34, 28))}),
-    # Hit-stop pressure hold: torso locked at peak strain against the compressing void singularity!
-    (T_PRESSURE, {"waist": [-98, 14, 5], "chest": [4, -16, 5], **arms((53, 42, 25), (38, -36, 27))}),
-    (T_FOLLOW, {"waist": [-92, 22, 8], "chest": [8, -20, 6], **arms((54, 48, 24), (44, -42, 26))}),
-    (T_CUT4, {"waist": [-90, 22, 8], "chest": [8, -20, 6], **arms((54, 48, 24), (44, -42, 26))}),
-    # Cut 04 slow-motion aerial recoil: held suspended right beside the erupting beam, visibly pushed back by its force!
-    (T_HANG, {"waist": [-82, 20, 10], "chest": [10, -14, 8], **arms((44, 34, 30), (36, -30, 34))}),
-    # Much slower descent -> staggered forearm -> upper back -> hip absorption with slight sideways roll!
-    (T_LAND - 0.16, {"waist": [-84, 12, 18], "chest": [12, -8, 10], **arms((30, -16, 42), (18, 26, 62))}),
-    (T_LAND, {"waist": [-88, 6, 14], "chest": [10, -4, 6], **arms((24, -32, 50), (22, 12, 68))}),
-    (T_LAND + 0.22, {"waist": [-86, 2, 8], "chest": [18, -2, 4], **arms((28, -28, 54), (26, -8, 64))}),
-    (T_LAND + 0.56, {"waist": [-78, 0, 4], "chest": [28, 0, 2], **arms((34, -22, 58), (34, -14, 60))}),
-    (T_END, {"waist": [-74, 0, 2], "chest": [32, 0, 0], **arms((38, -20, 60), (36, -16, 60))}),
+    (T_LIFT, {"waist": [-16, -24, 12], "chest": [-10, 30, -8], **arms((10, 72, 54), (-18, -46, 46))}),
+    (T_LIFT + 0.08, {"waist": [-18, -26, 14], "chest": [-12, 34, -8], **arms((6, 78, 58), (-22, -52, 50))}),
+    (T_STOMP, {"waist": [20, 14, -5], "chest": [10, -16, -3], **arms((44, -38, 36), (40, 46, 42))}),
+    (T_STOMP + 0.10, {"waist": [28, 18, -7], "chest": [18, -18, -3], **arms((52, -48, 46), (50, 54, 50))}),
+    (T_STOMP + 0.34, {"waist": [16, 6, -2], "chest": [8, -6, 0], **arms((48, -24, 32), (48, 22, 32))}),
+    # Cut 01: Active dark-void summoning surge (continuous arm flare & chest heave synced to 5 swirls -> 180° turn!)
+    (T_CUT1, {"waist": [10, -6, 0], "chest": [-2, 8, -2], **arms((42, 16, 48), (42, 16, 48))}),
+    (T_SWIRL0 + 0.20, {"waist": [4, 8, 3], "chest": [-12, -10, 3], **arms((20, -28, 30), (20, -28, 30))}),
+    (T_SWIRL0 + 0.42, {"waist": [12, -8, -3], "chest": [-16, 12, -3], **arms((10, -48, 22), (10, -48, 22))}),
+    (T_TURN, {"waist": [16, 10, 0], "chest": [-6, -12, 0], **arms((34, -14, 34), (34, -14, 34))}),
+    (T_CUT2, {"waist": [28, 12, 0], "chest": [16, -10, 0], **arms((54, 28, 52), (54, 22, 48))}),
+    # Cut 02: Deep compression crouch -> explosive upward arm whip driving backward rotation!
+    (T_COMPRESS, {"waist": [44, 0, 0], "chest": [28, 0, 0], **arms((64, -40, 68), (64, -40, 68))}),
+    (T_LEAP, {"waist": [18, -8, -2], "chest": [6, 6, -2], **arms((-18, 66, 32), (-14, 58, 36))}),
+    (T_TOEOFF, {"waist": [-30, -12, -4], "chest": [-14, 10, -2], **arms((-32, 48, 26), (-26, 36, 32))}),
+    # Cut 03: Ferocious bicycle-kick coil -> proximal-to-distal waist/chest/leg whip -> live-tension hit-stop -> blast through!
+    (T_CUT3, {"waist": [-86, -16, -8], "chest": [-10, 14, -4], **arms((26, -38, 34), (-14, 26, 40))}),
+    (T_COCK, {"waist": [-94, -26, -12], "chest": [-14, 24, -8], **arms((34, -52, 44), (-22, 38, 48))}),
+    (T_ACCEL, {"waist": [-88, 2, -2], "chest": [-4, -8, 2], **arms((44, -12, 34), (16, 4, 36))}),
+    (T_IMPACT, {"waist": [-102, 22, 8], "chest": [6, -22, 8], **arms((54, 46, 26), (38, -42, 28))}),
+    # Live hit-stop strain: waist/chest/arms actively drive deeper against the squashing ball!
+    (T_IMPACT + 0.12, {"waist": [-105, 28, 11], "chest": [10, -26, 10], **arms((56, 54, 24), (44, -48, 26))}),
+    (T_PRESSURE, {"waist": [-100, 34, 13], "chest": [14, -30, 12], **arms((58, 60, 22), (48, -54, 24))}),
+    (T_FOLLOW, {"waist": [-88, 44, 14], "chest": [18, -34, 10], **arms((52, 66, 20), (52, -58, 22))}),
+    (T_CUT4, {"waist": [-84, 38, 12], "chest": [14, -28, 8], **arms((48, 56, 26), (44, -48, 28))}),
+    # Cut 04: Violent midair recoil pushback right beside the erupting muzzle!
+    (T_HANG, {"waist": [-74, 22, 16], "chest": [6, -12, 12], **arms((32, 26, 36), (26, -20, 42))}),
+    (T_CUT5, {"waist": [-82, 10, 22], "chest": [14, -4, 14], **arms((24, -18, 48), (16, 28, 64))}),
+    # Cut 05: Athletic staggered landing -> dynamic roll absorption -> active crouch recovery watching beam!
+    (T_LAND, {"waist": [-88, 4, 12], "chest": [10, -2, 6], **arms((20, -34, 54), (20, 14, 70))}),
+    (T_LAND + 0.22, {"waist": [-76, -6, 4], "chest": [26, 6, 2], **arms((34, -22, 60), (34, -12, 62))}),
+    (T_END, {"waist": [-64, -12, 0], "chest": [38, 10, 0], **arms((44, -8, 54), (42, -24, 52))}),
 ]
 
 
 # Massively exaggerated high-knee stomp FK for right leg in Cut 00 (thigh hiked past horizontal -> violent axe-slam!)
 STOMP_LEG_KEYS = [
     (0.00, {"leg1R": [0, 0, -4], "leg2R": [6, 0, 0], "leg3R": [0, 0, 0]}),
-    (T_LIFT, {"leg1R": [-112, 0, -14], "leg2R": [104, 0, 0], "leg3R": [28, 0, 0]}),
-    (T_LIFT + 0.12, {"leg1R": [-116, 0, -16], "leg2R": [108, 0, 0], "leg3R": [32, 0, 0]}),
+    (T_LIFT, {"leg1R": [-114, 0, -14], "leg2R": [106, 0, 0], "leg3R": [28, 0, 0]}),
+    (T_LIFT + 0.08, {"leg1R": [-118, 0, -16], "leg2R": [110, 0, 0], "leg3R": [32, 0, 0]}),
     (T_STOMP, {"leg1R": [-18, 0, -10], "leg2R": [32, 0, 0], "leg3R": [-10, 0, 0]}),
 ]
 
@@ -193,53 +226,59 @@ BIKE_LEG_KEYS = [
         "leg1L": [-86, 0, 12], "leg2L": [62, 0, 0], "leg3L": [42, 0, 0],
         "leg1R": [ 18, 0, -10], "leg2R": [16, 0, 0], "leg3R": [56, 0, 0],
     }),
-    # Coil (T_CUT3 -> T_COCK): keep left leg elevated while folding right heel tight toward the glutes!
+    # Coil (T_CUT3 -> T_COCK): keep left leg elevated while folding right heel tight toward glutes!
     (T_CUT3, {
         "leg1L": [-64, 0, 14], "leg2L": [44, 0, 0], "leg3L": [46, 0, 0],
-        "leg1R": [ 26, 0, -14], "leg2R": [118, 0, 0], "leg3R": [60, 0, 0],
+        "leg1R": [ 28, 0, -14], "leg2R": [122, 0, 0], "leg3R": [60, 0, 0],
     }),
     (T_COCK, {
-        "leg1L": [-48, 0, 14], "leg2L": [38, 0, 0], "leg3L": [44, 0, 0],
-        "leg1R": [ 30, 0, -14], "leg2R": [126, 0, 0], "leg3R": [64, 0, 0],
+        "leg1L": [-50, 0, 14], "leg2L": [38, 0, 0], "leg3L": [44, 0, 0],
+        "leg1R": [ 38, 0, -16], "leg2R": [134, 0, 0], "leg3R": [66, 0, 0],
     }),
     # Acceleration (T_ACCEL): drive RIGHT THIGH upward FIRST while lower leg LAGS tightly bent behind!
     (T_ACCEL, {
-        "leg1L": [ 12, 0, 14], "leg2L": [30, 0, 0], "leg3L": [38, 0, 0],
-        "leg1R": [-46, -12, -12], "leg2R": [112, 0, 0], "leg3R": [66, 0, 0],
+        "leg1L": [ 16, 0, 14], "leg2L": [28, 0, 0], "leg3L": [38, 0, 0],
+        "leg1R": [-42, -14, -12], "leg2R": [116, 0, 0], "leg3R": [68, 0, 0],
     }),
-    # Extend the shin toward goal with the toes trailing clear of the ball.
+    # Snap knee violently into full extension at T_IMPACT!
     (T_IMPACT, {
-        "leg1L": [ 32, 0, 12], "leg2L": [22, 0, 0], "leg3L": [34, 0, 0],
-        "leg1R": [-72, -20, -8], "leg2R": [12, 0, 0], "leg3R": [72, 0, 0],
+        "leg1L": [ 36, 0, 12], "leg2L": [20, 0, 0], "leg3L": [34, 0, 0],
+        "leg1R": [-80, -22, -6], "leg2R": [6, 0, 0], "leg3R": [72, 0, 0],
     }),
+    # Live hit-stop drive: right leg presses deeper into the squashing ball!
     (T_PRESSURE, {
-        "leg1L": [ 34, 0, 12], "leg2L": [24, 0, 0], "leg3L": [32, 0, 0],
-        "leg1R": [-77, -20, -8], "leg2R": [11, 0, 0], "leg3R": [72, 0, 0],
+        "leg1L": [ 44, 0, 14], "leg2L": [30, 0, 0], "leg3L": [32, 0, 0],
+        "leg1R": [-94, -20, -6], "leg2R": [4, 0, 0], "leg3R": [74, 0, 0],
     }),
+    # Explosive follow-through blasting right boot skyward!
     (T_FOLLOW, {
-        "leg1L": [ 34, 0, 12], "leg2L": [24, 0, 0], "leg3L": [30, 0, 0],
-        "leg1R": [-109, -12, -6], "leg2R": [14, 0, 0], "leg3R": [68, 0, 0],
+        "leg1L": [ 40, 0, 14], "leg2L": [34, 0, 0], "leg3L": [28, 0, 0],
+        "leg1R": [-126, -10, -4], "leg2R": [16, 0, 0], "leg3R": [68, 0, 0],
     }),
     (T_CUT4, {
-        "leg1L": [ 32, 0, 12], "leg2L": [26, 0, 0], "leg3L": [28, 0, 0],
-        "leg1R": [-114, 0, -6], "leg2R": [16, 0, 0], "leg3R": [66, 0, 0],
+        "leg1L": [ 32, 0, 12], "leg2L": [38, 0, 0], "leg3L": [28, 0, 0],
+        "leg1R": [-118, 0, -6], "leg2R": [24, 0, 0], "leg3R": [62, 0, 0],
     }),
     (T_HANG, {
-        "leg1L": [ 14, 0, 12], "leg2L": [40, 0, 0], "leg3L": [26, 0, 0],
-        "leg1R": [-100, 0, -10], "leg2R": [38, 0, 0], "leg3R": [52, 0, 0],
+        "leg1L": [ 4, 0, 14], "leg2L": [56, 0, 0], "leg3L": [24, 0, 0],
+        "leg1R": [-86, 0, -12], "leg2R": [48, 0, 0], "leg3R": [44, 0, 0],
     }),
-    # Staggered slow back-landing: legs stay airborne as forearm/back hit, then absorb last onto turf!
+    (T_CUT5, {
+        "leg1L": [-28, 0, 14], "leg2L": [64, 0, 0], "leg3L": [22, 0, 0],
+        "leg1R": [-66, 0, -14], "leg2R": [62, 0, 0], "leg3R": [28, 0, 0],
+    }),
+    # Staggered back-landing -> active tucked recovery!
     (T_LAND, {
-        "leg1L": [-42, 0, 14], "leg2L": [62, 0, 0], "leg3L": [22, 0, 0],
-        "leg1R": [-66, 0, -14], "leg2R": [64, 0, 0], "leg3R": [26, 0, 0],
+        "leg1L": [-56, 0, 16], "leg2L": [86, 0, 0], "leg3L": [16, 0, 0],
+        "leg1R": [-46, 0, -16], "leg2R": [80, 0, 0], "leg3R": [18, 0, 0],
     }),
-    (T_LAND + 0.28, {
-        "leg1L": [-56, 0, 16], "leg2L": [86, 0, 0], "leg3L": [14, 0, 0],
-        "leg1R": [-46, 0, -16], "leg2R": [78, 0, 0], "leg3R": [16, 0, 0],
+    (T_LAND + 0.24, {
+        "leg1L": [-68, 0, 18], "leg2L": [104, 0, 0], "leg3L": [12, 0, 0],
+        "leg1R": [-32, 0, -16], "leg2R": [64, 0, 0], "leg3R": [14, 0, 0],
     }),
     (T_END, {
-        "leg1L": [-50, 0, 16], "leg2L": [82, 0, 0], "leg3L": [12, 0, 0],
-        "leg1R": [-42, 0, -16], "leg2R": [72, 0, 0], "leg3R": [14, 0, 0],
+        "leg1L": [-48, 0, 16], "leg2L": [76, 0, 0], "leg3L": [10, 0, 0],
+        "leg1R": [-52, 0, -16], "leg2R": [88, 0, 0], "leg3R": [12, 0, 0],
     }),
 ]
 
@@ -498,6 +537,31 @@ def player_track(body_nodes):
         if kit.dot(chest_fwd, to_gaze) > 0.45:
             joints["head"]["r"][f] = kit.blend_rotation(joints["head"]["r"][f], look_at(joints, f, gaze), weight)
 
+    # Reactive wind & momentum secondary animation for hair and cape
+    bind = {n["name"]: list(n["r"]) for n in body_nodes}
+    for f in range(FRAMES):
+        t = f / KF
+        p0 = joints["root"]["t"][max(0, f - 1)]
+        p1 = joints["root"]["t"][min(FRAMES - 1, f + 1)]
+        vel = math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]) * (KF * 0.5)
+        stomp_gust = 36.0 * pulse(t, T_STOMP + 0.05, 0.05, 0.26)
+        swirl_gust = 20.0 * smooth(span(t, T_SWIRL0, T_TURN)) * (1.0 - smooth(span(t, T_TURN, T_CUT2)))
+        kick_gust = 52.0 * pulse(t, T_IMPACT + 0.10, 0.10, 0.45)
+        beam_gale = 44.0 * smooth(span(t, T_CUT4, T_CUT4 + 0.10)) * (1.0 - 0.35 * smooth(span(t, T_LAND, T_END)))
+        billow = min(68.0, 8.0 + vel * 0.42 + stomp_gust + swirl_gust + kick_gust + beam_gale)
+        fl1 = (6.0 + 0.16 * billow) * math.sin(t * 24.0)
+        fl2 = (9.0 + 0.22 * billow) * math.sin(t * 28.0 - 1.0)
+        hair_deg = max(0.0, min(46.0, 0.52 * billow + 0.55 * fl1))
+        if "mant1" in joints:
+            joints["mant1"]["r"][f] = author.mul3(author.euler([0.0, 6.0 * math.sin(t * 14.0), min(68.0, billow + fl1)]), bind["mant1"])
+        if "mant2" in joints:
+            joints["mant2"]["r"][f] = author.mul3(author.euler([0.0, 5.0 * math.cos(t * 16.0), min(48.0, 0.42 * billow + fl2)]), bind["mant2"])
+        if "hair_buck" in joints:
+            joints["hair_buck"]["r"][f] = author.mul3(author.euler([0.0, 0.0, hair_deg]), bind["hair_buck"])
+        for side, sign in (("hailL", 1.0), ("hairR", -1.0)):
+            if side in joints:
+                joints[side]["r"][f] = author.mul3(author.euler([0.0, 0.0, sign * 0.34 * hair_deg]), bind[side])
+
     return [joints[node["name"]] for node in body_nodes]
 
 
@@ -505,68 +569,80 @@ def player_nsbca(body_nodes):
     return author.build_nsbca("pcm", FRAMES, player_track(body_nodes))
 
 
-# ---------------------------------------------------------------- camera (faithful to all 5 storyboard panels)
+# ---------------------------------------------------------------- camera (faithful to all 5 storyboard panels + dynamic finale)
 
 def camera_at(t):
-    if t < T_CUT1:
+    f = round(t * KF)
+    if f < k(T_CUT1):
         # Cut 00 (Panel 1): Low dramatic angle showcasing the sky-high stomp windup, violent slam & massive shockwave!
         u = span(t, 0.0, T_CUT1)
-        slam_punch = pulse(t, T_STOMP + 0.04, 0.04, 0.22)
-        j = kit.shake(t * KF, T_STOMP * KF, 4.2, decay=3.2, length=14)
-        eye = [lerp(-24.0, -16.0, u) + j[0], lerp(9.0, 6.2, smooth(span(t, T_LIFT, T_STOMP))) + j[1],
-               lerp(44.0, 48.0, u) - 5.0 * slam_punch + j[2]]
+        slam_punch = pulse(t, T_STOMP + 0.03, 0.04, 0.20)
+        je, jl = kit.shake_dual(f, k(T_STOMP), 3.8, 2.8, decay=2.6, length=10)
+        eye = add3([lerp(-24.0, -15.0, u), lerp(9.5, 5.8, smooth(span(t, T_LIFT, T_STOMP))),
+                    lerp(42.0, 48.0, u) - 5.5 * slam_punch], je)
         look_y = lerp(10.5, 22.0, ease_out(span(t, T_STOMP, T_CUT1), 2.0))
-        return eye, [0.0, look_y + 0.4 * j[1], 3.0]
+        return eye, add3([0.0, look_y, 3.0], jl)
 
-    if t < T_CUT2:
-        # Cut 01 (Panel 2): Iconic symmetrical front framing — player centered beneath all 5 purple void swirls!
+    if f < k(T_CUT2):
+        # Cut 01 (Panel 2): Iconic symmetrical front framing beneath all 5 void swirls with energetic push-pull!
         u = span(t, T_CUT1, T_CUT2)
-        j = kit.shake(t * KF, T_SWIRL0 * KF, 0.7, decay=2.4, length=10)
-        eye = [lerp(-3.0, 3.0, smooth(u)) + j[0], lerp(13.5, 16.5, u) + j[1], lerp(58.0, 74.0, ease_out(u, 1.8)) + j[2]]
-        return eye, [0.0, lerp(18.5, 22.5, u), -4.0]
+        je, jl = kit.shake_dual(f, k(T_SWIRL0), 1.4, 1.0, decay=2.4, length=8)
+        eye = add3([lerp(-6.0, 6.0, smooth(u)), lerp(12.0, 17.5, u), lerp(54.0, 76.0, ease_out(u, 1.7))], je)
+        return eye, add3([0.0, lerp(18.0, 23.0, u), -4.0], jl)
 
-    if t < T_CUT3:
-        # Cut 02 (Panel 3): Slightly wider dynamic 3/4 shot framing full takeoff, back-to-goal flip & converging orbs!
+    if f < k(T_CUT3):
+        # Cut 02 (Panel 3): Bold 3/4 cut framing full crouch, takeoff leap, back-to-goal flip & converging orbs!
         u = span(t, T_CUT2, T_CUT3)
-        eye = [lerp(51.0, 44.0, smooth(u)), lerp(15.0, 24.0, smooth(u)), lerp(45.0, 28.0, u)]
-        return eye, [0.0, lerp(19.0, 26.5, ease_out(u, 1.5)), 0.0]
+        je, jl = kit.shake_dual(f, k(T_LEAP), 2.2, 1.6, decay=2.2, length=8)
+        eye = add3([lerp(52.0, 42.0, smooth(u)), lerp(12.0, 26.0, smooth(u)), lerp(42.0, 24.0, u)], je)
+        return eye, add3([0.0, lerp(17.5, 27.5, ease_out(u, 1.5)), 0.0], jl)
 
-    if t < T_CUT4:
-        # Side view keeps the shin and ball in silhouette.
+    if f < k(T_CUT4):
+        # Cut 03 (Panel 4): Hero low-side close-up keeping shin, squashing ball & exploding void in crisp silhouette!
         push = ease_in(span(t, T_CUT3, T_IMPACT), 1.8)
         hold_u = smooth(span(t, T_IMPACT, T_CUT4))
-        punch = pulse(t, T_BURST + 0.02, 0.02, 0.24)
-        j = kit.shake(t * KF, T_BURST * KF, 3.2, decay=2.4, length=16)
-        # Rising pressure-overload camera tremor during the hold right before the beam erupts!
-        p_amp = 1.45 * ease_in(span(t, T_IMPACT + 0.14, T_CUT4), 1.4)
-        pj = [p_amp * math.sin(t * 92.0), p_amp * 0.8 * math.cos(t * 118.0), p_amp * 0.6 * math.sin(t * 78.0)]
-        eye = [lerp(46.0, 40.0, push) - 2.4 * punch - 2.8 * hold_u + j[0] + pj[0],
-               lerp(23.0, 19.0, push) + 1.0 * hold_u + j[1] + pj[1],
-               lerp(-4.0, 3.0, push) - 1.4 * punch - 1.4 * hold_u + j[2] + pj[2]]
-        return eye, [0.0, lerp(25.5, 28.0, push) + 0.35 * (j[1] + pj[1]), 4.0]
+        punch = pulse(t, T_BURST + 0.02, 0.02, 0.20)
+        je1, jl1 = kit.shake_dual(f, k(T_IMPACT), 3.8, 3.0, decay=2.4, length=10)
+        je2, jl2 = kit.shake_dual(f, k(T_PRESSURE), 4.2, 3.2, decay=2.2, length=9)
+        je, jl = add3(je1, je2), add3(jl1, jl2)
+        eye = add3([lerp(42.0, 34.0, push) - 2.6 * punch - 3.2 * hold_u,
+                    lerp(22.0, 18.0, push) + 1.4 * hold_u,
+                    lerp(-18.0, -8.0, push) - 1.6 * punch - 1.6 * hold_u], je)
+        return eye, add3([0.0, lerp(26.0, 29.5, push), 4.5], jl)
 
-    # Cut 04 (Panel 5): Opens tightly framing Kabeyama STILL SUSPENDED AT THE MUZZLE as the dark 3D beam blasts
-    # directly off his kicking boot and blows him backward in slow-motion, then dollies forward with the roaring beam!
-    u = span(t, T_CUT4, T_END)
-    j = kit.shake(t * KF, T_CUT4 * KF, 3.6, decay=3.0, length=16)
-    surge = ease_in(span(u, 0.34, 1.0), 1.45)
-    eye_x = lerp(-38.0, -22.0, smooth(u)) + j[0]
-    eye_y = lerp(29.0, 35.0, smooth(u)) + j[1]
-    eye_z = lerp(-36.0, -48.0, smooth(span(u, 0.0, 0.34))) + 112.0 * surge + j[2]
-    target_z = lerp(42.0, 260.0, smooth(u))
-    target_y = lerp(26.0, 16.0, smooth(u))
-    return [eye_x, eye_y, eye_z], [0.0, target_y, target_z]
+    if f < k(T_CUT5):
+        # Cut 04 (Panel 5A): Tight violent muzzle eruption framing Kabeyama recoiling as ball & beam tear away!
+        u = span(t, T_CUT4, T_CUT5)
+        je, jl = kit.shake_dual(f, k(T_CUT4), 4.4, 3.4, decay=2.8, length=12)
+        bp = ball_path(t)
+        eye = add3([lerp(-36.0, -28.0, smooth(u)), lerp(26.0, 32.0, smooth(u)), lerp(-30.0, -44.0, smooth(u))], je)
+        target = add3([0.0, lerp(28.0, 22.0, u), lerp(36.0, min(190.0, bp[2] * 0.72), smooth(u))], jl)
+        return eye, target
+
+    # Cut 05 (Panel 5B): Bold cross-angle chase tracking the streaking dark-void ball & roaring beam downfield!
+    u = span(t, T_CUT5, T_END)
+    je1, jl1 = kit.shake_dual(f, k(T_CUT5), 2.8, 2.2, decay=2.4, length=9)
+    je2, jl2 = kit.shake_dual(f, k(T_LAND), 2.2, 1.8, decay=2.2, length=7)
+    je, jl = add3(je1, je2), add3(jl1, jl2)
+    bp = ball_path(t)
+    eye = add3([lerp(42.0, 24.0, smooth(u)), lerp(20.0, 30.0, u), lerp(16.0, 145.0, ease_in(u, 1.25))], je)
+    target = add3([0.0, lerp(22.0, 15.0, u), lerp(135.0, min(420.0, bp[2]), smooth(u))], jl)
+    return eye, target
 
 
 def camera_roll(t):
-    keys = [
-        (0.00, 0.0), (T_STOMP, -3.5), (T_CUT1 - 0.02, 0.0),
-        (T_CUT1, 0.0), (T_CUT2 - 0.02, 0.0),
-        (T_CUT2, 4.0), (T_CUT3 - 0.02, -5.0),
-        (T_CUT3, -7.5), (T_IMPACT, 6.0), (T_CUT4 - 0.02, 3.0),
-        (T_CUT4, -4.0), (T_CUT4 + 0.50, -1.5), (T_END, 0.0),
-    ]
-    return author.track([(k(a), v) for a, v in keys], FRAMES)[min(FRAMES - 1, k(t))]
+    f = round(t * KF)
+    if f < k(T_CUT1):
+        return -11.0 * pulse(t, T_STOMP + 0.03, 0.08, 0.34)
+    if f < k(T_CUT2):
+        return lerp(-6.0, 8.0, smooth(span(t, T_CUT1, T_CUT2)))
+    if f < k(T_CUT3):
+        return lerp(14.0, -16.0, smooth(span(t, T_CUT2, T_CUT3)))
+    if f < k(T_CUT4):
+        return lerp(-22.0, 18.0, smooth(span(t, T_CUT3, T_PRESSURE))) - 6.0 * smooth(span(t, T_PRESSURE, T_CUT4))
+    if f < k(T_CUT5):
+        return lerp(-18.0, -8.0, smooth(span(t, T_CUT4, T_CUT5)))
+    return lerp(16.0, 6.0, smooth(span(t, T_CUT5, T_END)))
 
 
 # ---------------------------------------------------------------- 3D geometry helpers for effects
@@ -1166,10 +1242,7 @@ def void_beam_effect(eyes):
 # ---------------------------------------------------------------- build effect, motion, ball & camera pacs
 
 def clip_table(ranges):
-    # Cut to the existing beam shot one key after the ball disappears.
-    duration = k(T_ABSORBED) + 1 - k(T_CUT3)
-    return kit.clip_table([(name, start, min(end, start + duration) if name.startswith("03_") else end)
-                           for name, start, end in ranges], SPEED)
+    return kit.clip_table(ranges, SPEED)
 
 
 def clips(suffix):
@@ -1241,7 +1314,7 @@ def build_effect_pacs():
     builders = {
         VOID_SWIRLS:  (("00", "01", "02", "03"), lambda: void_swirls_effect(eyes)),
         WARPED_SPACE: (("03",),                  lambda: warped_space_effect(eyes)),
-        VOID_BEAM:    (("04",),                  lambda: void_beam_effect(eyes)),
+        VOID_BEAM:    (("04", "05"),             lambda: void_beam_effect(eyes)),
     }
     efct = (DATA / "effect3d" / "eff" / "eff10098001.pac" / "00.efct").read_bytes()
     entries = []
@@ -1260,15 +1333,11 @@ def build_motion_pacs():
     # Camera rig
     cam_src = DATA / "model" / "pac" / "cmr" / "cmr10098000.pac"
     cam_nodes = kit.node_list("model/pac/cmr/cmr10098000.pac/00.nsbmd")
-    cam_ranges, offset = [], 0
-    for nn, start, end in CUTS:
-        cam_ranges.append((f"{nn}_cm", offset, offset + end - start))
-        offset += end - start + 1
     cmr_dir = DATA / "model" / "pac" / "cmr" / f"cmr{ACT * 100:08d}.pac"
     kit.write_pac(cmr_dir, [
         ("00.nsbmd", (cam_src / "00.nsbmd").read_bytes()),
         ("01.nsbca", kit.camera_nsbca(cam_nodes, CUTS, lambda f: camera_at(f / KF), lambda f: camera_roll(f / KF))),
-        ("02.ctb", clip_table(cam_ranges)),
+        ("02.ctb", kit.camera_clip_table(CUTS, SPEED)),
     ])
     kit.add_pack_entries(DATA / "model" / "pac" / "cmr" / "pack.json", [{"code": ACT * 100, "file": cmr_dir.name}])
 
@@ -1301,54 +1370,59 @@ def build_motion_pacs():
 # ---------------------------------------------------------------- composite dark-void sound bank
 
 SOUND_BANK = "3D_9940"
-# 5 cohesive dark-void cues mapped 1-to-1 to the 5 dramatic arcs of Dark Legacy — zero Bank-2 mid-sound cutoffs!
-# Layer tuple: (src_bank, smpl_id, offset_ms, gain[, pitch[, max_ms[, ramp]]])
-#   ramp: None, "up" (crescendo swell), or "fade_in" (smooth 80ms attack)
+# Rich dark-void cues + short accent stabs (kgrp polyphony=16; SWD kept well below 138 KB DS limit!)
 SOUND_MIXES = [
-    # 1: Crushing heavy seismic ground stomp + punchy shockwave ball launch (T_STOMP = 0.74 s)
-    ("stomp_hit", [
-        ("3D_2560", 5,  0, 1.15),
-        ("3D_4430", 4, 25, 0.85),
-    ]),
-    # 2: FIVE distinct ascending dark-void portal spawns synced 1-to-1 with all 5 orbs (0, 135, 270, 405, 540 ms)
-    ("swirls_5x", [
-        ("3D_4390", 6,   0, 0.85, 0.88, 280), ("3D_1470", 9,   0, 0.55, 0.90, 180),
-        ("3D_4390", 6, 135, 0.88, 0.95, 280), ("3D_1470", 9, 135, 0.58, 0.97, 180),
-        ("3D_4390", 6, 270, 0.92, 1.02, 280), ("3D_1470", 9, 270, 0.62, 1.04, 180),
-        ("3D_4390", 6, 405, 0.96, 1.10, 280), ("3D_1470", 9, 405, 0.66, 1.12, 180),
-        ("3D_4390", 6, 540, 1.05, 1.19, 580), ("3D_1470", 9, 540, 0.72, 1.20, 320),
-    ]),
-    # 3: Unbroken 0.92 s leap + 5-orb dark gravity vortex merge crescendoing straight into T_IMPACT (3.44 -> 4.32 s)!
+    # 1: Stomp lift whoosh
+    ("lift_whoosh", [("3D_3390", 2, 0, 0.78, 0.92, 220)]),
+    # 2: Crushing heavy seismic ground stomp + punchy shockwave ball launch
+    ("stomp_hit", [("3D_2560", 5, 0, 1.15, 1.00, 480), ("3D_4430", 4, 25, 0.85, 1.00, 440)]),
+    # 3: Individual dark-void swirl pop (triggered at ascending beats across Cut 01!)
+    ("swirl_pop", [("3D_4390", 6, 0, 0.94, 1.02, 220), ("3D_1470", 9, 0, 0.62, 1.05, 160)]),
+    # 4: Turnaround gravity surge
+    ("turn_surge", [("3D_3390", 3, 0, 0.86, 1.08, 300, "up")]),
+    # 5: Leap + 5-orb dark gravity vortex merge crescendoing into T_IMPACT
     ("orb_merge", [
-        ("3D_3390", 2,   0, 0.95, 1.00, 460),          # Black Hole crisp takeoff air/void whoosh
-        ("3D_4390", 3,   0, 1.20, 1.25, 940, "up"),    # Dark Matter rising gravity vortex crescendoing into merge!
-        ("3D_3390", 3, 280, 0.75, 1.05, 660, "up"),    # Black Hole gravitational suction tightening right before impact!
+        ("3D_3390", 2,   0, 0.95, 1.00, 380),
+        ("3D_4390", 3,   0, 1.18, 1.25, 760, "up"),
+        ("3D_3390", 3, 220, 0.78, 1.08, 540, "up"),
     ]),
-    # 4: Boot SLAM on T_IMPACT (4.32 s) -> immediate 0.70 s rising dark-void pressure overload right into T_CUT4 (5.02 s)!
+    # 6: Whip leg snap accent
+    ("whip_snap", [("3D_4300", 3, 0, 0.96, 1.12, 180)]),
+    # 7: Boot SLAM on T_IMPACT + rising dark-void pressure overload
     ("kick_pressure", [
-        ("3D_0780", 1,   0, 1.30, 0.92, 420),          # Universe Blast heavy deep cosmic kick thump right at 0 ms!
-        ("3D_4300", 3,   0, 1.05, 0.95, 300),          # Astro Gate crisp boot-on-ball strike snap right at 0 ms!
-        ("3D_3410", 8,  90, 0.95, 1.10, 660, "up"),    # Wormhole ominous dark spatial pressure rising during the hold!
-        ("3D_0850", 6, 140, 0.90, 1.05, 610, "up"),    # Supernova energy overload crescendoing into beam eruption!
+        ("3D_0780", 1,  0, 1.32, 0.92, 360),
+        ("3D_4300", 3,  0, 1.08, 0.95, 240),
+        ("3D_3410", 8, 60, 0.96, 1.12, 460, "up"),
     ]),
-    # 5: ONE unified dark-void beam eruption at 0 ms (T_CUT4 = 5.02 s) with unbroken 2.40 s sustain (+ turf thud at 1.54 s)!
+    # 8: Unified dark-void beam eruption + sustain
     ("beam_release", [
-        ("3D_1470",  7,    0, 0.95, 1.00, 1490),       # Killer Fields sinister dark-field beam core right on release!
-        ("3D_0850", 12,    0, 0.92, 0.96, 1750),       # Supernova devastating beam-release detonation blast!
-        ("3D_3390",  4,    0, 0.68, 0.95, 1780),       # Black Hole deep menacing void-gravity rumble underneath!
-        ("3D_0780",  3,    0, 0.78, 1.00, 2370),       # Universe Blast unbroken 2.37 s continuous beam sustain!
-        ("3D_4270", 11, 1540, 0.70, 1.00,  220),       # Subtle athletic turf back-landing mixed underneath (zero cutoff!)
+        ("3D_1470",  7, 0, 0.96, 1.00, 1050),
+        ("3D_0850", 12, 0, 0.94, 0.96, 1180),
+        ("3D_3390",  4, 0, 0.68, 0.95, 1180),
     ]),
+    # 9: Cut 05 beam surge whoosh
+    ("beam_surge", [("3D_0780", 3, 0, 0.92, 1.06, 920)]),
+    # 10: Athletic turf back-landing thud
+    ("land_thud", [("3D_4270", 11, 0, 0.84, 0.96, 220)]),
 ]
 SOUND_INDEX = {name: i + 1 for i, (name, _) in enumerate(SOUND_MIXES)}
 
-# Pre-lead by ~3 frames (0.04 s) to compensate for DS mixer latency so every sound hits dead-on its visual beat!
+# 14 crisp SE cues synchronized to every physical beat!
 CUES = [
-    ("00", T_STOMP - 0.04, "stomp_hit"),
-    ("01", T_SWIRL0 - 0.03, "swirls_5x"),
-    ("02", T_LEAP - 0.03, "orb_merge"),
-    ("03", T_IMPACT - 0.04, "kick_pressure"),
+    ("00", T_LIFT - 0.04, "lift_whoosh"),
+    ("00", T_STOMP - 0.03, "stomp_hit"),
+    ("01", T_SWIRL0, "swirl_pop"),
+    ("01", T_SWIRL0 + SWIRL_STEP * 1, "swirl_pop"),
+    ("01", T_SWIRL0 + SWIRL_STEP * 2, "swirl_pop"),
+    ("01", T_SWIRL0 + SWIRL_STEP * 3, "swirl_pop"),
+    ("01", T_SWIRL0 + SWIRL_STEP * 4, "swirl_pop"),
+    ("01", T_TURN, "turn_surge"),
+    ("02", T_LEAP - 0.02, "orb_merge"),
+    ("03", T_ACCEL, "whip_snap"),
+    ("03", T_IMPACT - 0.02, "kick_pressure"),
     ("04", T_CUT4, "beam_release"),
+    ("05", T_CUT5, "beam_surge"),
+    ("05", T_LAND, "land_thud"),
 ]
 
 _IMA_INDEX = (-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8)
@@ -1701,14 +1775,11 @@ def act_script():
 
     for i, (nn, start, _) in enumerate(CUTS):
         events = []  # (sort_key, frame_expr, lines)
-        body = [f'            play_player_clip L1, 0, "{nn}_at_s0" &']
-        if i < len(CUTS) - 1:
-            body.append(f'            play_ball_clip 0, "{nn}_bl" &')
-        else:
-            # Cut 04: ball is completely swallowed inside the void beam (like 天空落とし!)
-            body.append("            free_ball 0")
-            body.append("            op_3081 0, 0 &")
-            # Keep default stage origin (midfield!) so player & camera stay cleanly inside every field with distant goal ahead!
+        body = [
+            f'            play_player_clip L1, 0, "{nn}_at_s0" &',
+            f'            play_ball_clip 0, "{nn}_bl" &',
+        ]
+        if i == 4:
             body.append("            op_3071 0.0, 0.0, 0.0, 0.0 &")
             body.append("            op_3083 L1, 0, 1 &")
         body += [f'            play_effect_clip {n}, "{nn}_ef", 2 &' for n in EFFECTS]
@@ -1725,10 +1796,11 @@ def act_script():
                 "            set_effect_mode 0, 4 &",
                 '            play_effect_clip 0, "00", 1 &',
             ]))
-        elif i == len(CUTS) - 1:
+        elif i == 4:
             events.append((0, "0", ["            op_3077 3 &"]))
             events.append((8, "8", ["            move_sprite 0, -104, 162, 20"]))
-            events.append((14, "14", ["            set_effect_mode 0, 0 &"]))
+        elif i == len(CUTS) - 1:
+            events.append((16, "16", ["            set_effect_mode 0, 0 &"]))
             events.append((9999, "L3", ["            fade_out 1"]))
 
         for cut_nn, seconds, sound in CUES:
@@ -1743,7 +1815,7 @@ def act_script():
                          for _, expr, ev_lines in events)
         lines.append("    timeline 0 {\n" + blocks + "    }")
 
-    frees = "    free_player L1, 0\n    free_effect 0\n"
+    frees = "    free_player L1, 0\n    free_ball 0\n    free_effect 0\n"
     frees += "".join(f"    free_effect {n}\n" for n in EFFECTS)
     frees += "    free_sprite 0\n    nameplate_destroy\n    op_304c\n}\n"
     lines.append(frees)
@@ -1842,7 +1914,7 @@ def add_hissatsu():
     kabeyama["tpLv1"] = 99
     if kabeyama["tpLv99"] < 140:
         kabeyama["tpLv99"] = 140
-    return game.save(doc)
+    return game.save_commands(doc["commands"]) + game.save_players(doc["players"])
 
 
 def main():

@@ -1,5 +1,6 @@
 """Build クラウンヘッド and its shoot-block variant for the custom-moves ROM."""
 
+import math
 import sys
 from math import cos, pi
 
@@ -9,7 +10,7 @@ import wall_sfx
 from actscript.store import Store
 from gamedata import GameData
 from hissatsu_kit import (DATA, add3, ease_out, lerp, lerp3, pulse,
-                          scale3, shake, smooth, span, sub3, transpose)
+                          scale3, shake, shake_dual, smooth, span, sub3, transpose)
 from nitro import author
 from nitro.author import euler, mul3
 
@@ -24,7 +25,7 @@ CUTS = [("00", 0, 27), ("01", 28, HIT+1), ("02", HIT+2, 92),
         ("06", INTERCEPT, INTERCEPT+29)]
 FRAMES = CUTS[-1][2]+1
 EFFECTS = {1: (1, 2, 3), 2: (2, 3, 4, 5, 6), 3: (0, 1, 3)}
-SPEED = {"00": .40625, "02": .875, "03": .40625*FLIGHT_SPEED,
+SPEED = {"00": .40625, "02": .5, "03": .40625*FLIGHT_SPEED,
          "04": .5*FLIGHT_SPEED, "05": .5*FLIGHT_SPEED, "06": .40625}
 HEAD = ["head", "chest", "waist", "root"]
 BROW = [0, 3.65, 4.98]
@@ -140,6 +141,12 @@ def player(size):
         waist["t"][f] = [1.05*pulse(f, 13, 11, 12), height-drop+1.6*ramp(f, 43, LEAP)*(1-ramp(f, LEAP, 50)), 0]
         chest = mul3(joints["chest"]["r"][f], waist["r"][f])
         joints["head"]["r"][f] = mul3(euler([pitch(f), 0, 0]), transpose(chest))
+        lag = max(0, f - 2)
+        drag = (pitch(f) - pitch(lag)) * 1.45 + 32*pulse(f, LEAP+3, 4, 8) + 46*pulse(f, HIT+2, 3, 9) - 28*pulse(f, LAND+2, 3, 7)
+        for nm, k_hair, side_z in (("hair_buck", 0.9, 0.0), ("hailL", 0.65, -0.4), ("hairR", 0.65, 0.4),
+                                   ("mant1", 1.15, 0.0), ("mant2", 0.85, 0.0)):
+            if nm in joints:
+                joints[nm]["r"][f] = mul3(euler([drag * k_hair, 0, drag * side_z]), joints[nm]["r"][f])
         if f <= LEAP+1:
             push = ramp(f, 43, LEAP)
             ankle = [hip+.65, 1.78+1.6*push-jump(f), .65+.95*push-body(f)[2]]
@@ -177,10 +184,10 @@ def ball(f):
     if f <= END:
         if f < CHASE:
             dt = f-RELEASE
-            return add3(contact(RELEASE), [0, -.59*dt, 2.5*dt+.12*dt*dt])
+            return add3(contact(RELEASE), [0, -.59*dt, 3.3*dt+.22*dt*dt])
         if f < RUSH:
-            return [0, 46-.73*(f-CHASE), -128+10.5*(f-CHASE)]
-        return [0, 38-.37*(f-RUSH), -107+11.6*(f-RUSH)]
+            return [0, 46-.73*(f-CHASE), -190+16.5*(f-CHASE)]
+        return [0, 38-.37*(f-RUSH), -180+20.0*(f-RUSH)]
     return lerp3([0, 32, 247], [0, 48, 140], span(f, INTERCEPT, FRAMES))
 
 
@@ -193,40 +200,60 @@ AIM = kit.pose_track([(28, [0, 12, 1]), (40, [0, 8, 1]), (45, [0, 10, 1]),
                       (69, [0, 19, -3]), (76, [0, 18, 1]), (HIT, [0, 18.5, 6])], FRAMES)
 
 
+def _impact_jolt(f, beat, eye_amp, look_amp, length=8):
+    if f < beat or f > beat + length:
+        return [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]
+    dt = f - beat
+    sgn = 1.0 if (dt % 2 == 0) else -1.0
+    env = math.exp(-dt / 2.6)
+    e = [eye_amp * env * sgn, eye_amp * 0.72 * env * (-sgn if dt % 3 == 0 else sgn), eye_amp * 0.35 * env * sgn]
+    l = [look_amp * env * (-sgn), look_amp * 0.80 * env * sgn, look_amp * 0.30 * env * (-sgn)]
+    return e, l
+
+
 def camera(f):
     if f < 28:
         u = ease_out(span(f, 0, 17))
         lift = ramp(f, 9, 27)
         eye = [14+10*u, 3+11*lift, 23-18*u]
-        return add3(eye, shake(f, FLICK, .58)), [-1, 4.7+15*lift, 3+lift*4]
+        e_sh, l_sh = shake_dual(f, FLICK, 1.2, 0.8, decay=1.8, length=7)
+        return add3(eye, e_sh), add3([-1, 4.7+15*lift, 3+lift*4], l_sh)
     if f < HIT+2:
-        jolt = add3(shake(f, LEAP, 1.65), shake(f, HIT, 2.9, 1.4))
-        return add3(add3(body(f), EYE[f]), jolt), add3(body(f), AIM[f])
+        e1, l1 = shake_dual(f, LEAP, 2.4, 1.7, decay=2.0, length=8)
+        e2, l2 = _impact_jolt(f, LEAP, 1.8, 1.2, length=6)
+        e3, l3 = _impact_jolt(f, HIT, 3.6, 2.6, length=8)
+        return add3(add3(body(f), EYE[f]), add3(add3(e1, e2), e3)), add3(add3(body(f), AIM[f]), add3(add3(l1, l2), l3))
     if f < 93:
-        jolt = add3(shake(f, HIT, 2.3, 2.1), shake(f, RELEASE, 2.4))
-        eye = [-29+6*ramp(f, HIT, 89), 51, 32]
-        return add3(eye, jolt), [0, 55.7-3.7*ramp(f, 86, RELEASE), 32+4*ramp(f, 86, RELEASE)]
+        e1, l1 = _impact_jolt(f, HIT, 4.2, 3.0, length=10)
+        e2, l2 = _impact_jolt(f, RELEASE, 4.4, 3.2, length=6)
+        eye = [-44+8*ramp(f, HIT, 89), 47, 46]
+        target = [0, 55.7-3.7*ramp(f, 86, RELEASE), 32+4*ramp(f, 86, RELEASE)]
+        return add3(eye, add3(e1, e2)), add3(target, add3(l1, l2))
     if f < CHASE:
         u = span(f, 93, CHASE)
-        eye = [-50-95*u, 43-11*u, 56+65*u]
-        target = [0, 47-26*u-4*pulse(f, LAND, 9, 8), 38+65*ease_out(u, 1.35)]
-        return add3(eye, shake(f, 93, 3)), target
+        eye = [-50-95*u, 43-11*u, 56+75*u]
+        target = [0, 47-26*u-4*pulse(f, LAND, 9, 8), 38+88*ease_out(u, 1.35)]
+        e1, l1 = _impact_jolt(f, 93, 4.5, 3.2, length=8)
+        e2, l2 = _impact_jolt(f, LAND, 2.2, 1.5, length=6)
+        return add3(eye, add3(e1, e2)), add3(target, add3(l1, l2))
     if f < RUSH:
         u = span(f, CHASE, RUSH)
-        return add3(ball(f), [-49+28*u, -6+9*u, 8+25*u]), add3(ball(f), [0, 0, -10+5*u])
+        e_sh, l_sh = shake_dual(f, CHASE, 1.4, 1.1, decay=1.8, length=6)
+        return add3(add3(ball(f), [-46+18*u, -6+9*u, 36-22*u]), e_sh), add3(add3(ball(f), [0, 0, -6+4*u]), l_sh)
     if f <= END:
         u = span(f, RUSH, END)
-        eye = lerp3([-34, 6, 21], [-14, 2, -9], u)
+        eye = lerp3([-34, 6, 36], [-16, 2, -22], u)
         aim = lerp3([0, -1.5, 7], [0, 1, -4.5], u)
-        return add3(ball(f), eye), add3(ball(f), aim)
+        e_sh, l_sh = shake_dual(f, RUSH, 1.6, 1.2, decay=1.8, length=6)
+        return add3(add3(ball(f), eye), e_sh), add3(add3(ball(f), aim), l_sh)
     u = span(f, INTERCEPT, FRAMES)
     return add3(ball(f), [-25-9*u, 3, -118+118*ease_out(u, 1.6)]), add3(ball(f), [0, 0, 10*u])
 
 
 def roll(f):
-    return (-7*pulse(f, 17, 17, 11) + 8*pulse(f, 50, 8, 10) - 5*pulse(f, 65, 7, 5)
-            - 10*pulse(f, SLAM, 9, 5) + 12*pulse(f, HIT+1, 3, 6)
-            + 15*pulse(f, 95, 5, 18) - 12*pulse(f, 120, 7, 20))
+    return (-8*pulse(f, 17, 17, 11) + 10*pulse(f, 50, 8, 10) - 7*pulse(f, 65, 7, 5)
+            - 14*pulse(f, SLAM, 9, 5) + 17*pulse(f, HIT+1, 3, 7)
+            + 20*pulse(f, 95, 5, 18) - 16*pulse(f, 120, 7, 20) + 14*pulse(f, 148, 8, 10))
 
 
 def pack(folder, prefix, slot, files):
@@ -275,6 +302,9 @@ def motion():
         if streak:
             waist["s"][f] = [1, 1, 1+1.02*streak]
             spin = euler([4, 0, 36*f])
+        elif CHASE <= f <= END:
+            waist["s"][f] = [0.84, 0.84, 1.62]
+            spin = euler([4, 0, 42*f])
         waist["r"][f] = spin
     animate("model/pac/bal_pac", "bal", 1, "_bl", joints)
 

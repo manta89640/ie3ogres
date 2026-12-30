@@ -15,6 +15,10 @@ function 1, 4097 {
     load_ball 0, 1
     load_ball_motion 0
     set_ball_pos 0, 0.0, 0.0, 0.0
+    load_effect 0, 0, 4
+    set_effect_mode 0, 0
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 8.0
     load_effect 1, 1
     set_effect_pos 1, 0.0, -400.0, 0.0
     load_effect 2, 2
@@ -31,7 +35,7 @@ function 1, 4097 {
     nameplate_create 0, L1, L4
     nameplate_show 1
     setup_end &
-    set &L3, sub(op_4005("05_cm"), 8)
+    set &L3, sub(op_4005("06_cm"), 8)
     fade_in 1 &
     timeline 0 {
         at_frame 0 {
@@ -47,7 +51,7 @@ function 1, 4097 {
         at_frame 4 {
             play_se 2, 5 &
         }
-        at_frame 37 {
+        at_frame 28 {
             play_se 2, 5 &
         }
     }
@@ -62,7 +66,7 @@ function 1, 4097 {
             op_3048 "01_cm" &
             play_se 2, 5 &
         }
-        at_frame 23 {
+        at_frame 24 {
             play_se 2, 5 &
         }
     }
@@ -82,7 +86,7 @@ function 1, 4097 {
             play_se 2, 2 &
             play_se 2, 5 &
         }
-        at_frame 33 {
+        at_frame 20 {
             play_se 2, 5 &
         }
     }
@@ -112,10 +116,10 @@ function 1, 4097 {
             op_3048 "04_cm" &
             play_se 2, 3 &
         }
-        at_frame 23 {
+        at_frame 16 {
             play_se 2, 5 &
         }
-        at_frame 33 {
+        at_frame 24 {
             play_se 2, 6 &
         }
     }
@@ -131,21 +135,34 @@ function 1, 4097 {
             play_effect_clip 3, "05_ef", 2 &
             op_3048 "05_cm" &
         }
-        at_frame 55 {
+        at_frame 40 {
             op_3077 3 &
+            set_effect_mode 0, 4 &
+            play_effect_clip 0, "00", 1 &
             play_se 2, 4 &
             play_se 2, 7 &
         }
-        at_frame 59 {
+        at_frame 52 {
             play_se 2, 8 &
         }
-        at_frame 75 {
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "06_at_s0" &
+            play_ball_clip 0, "06_bl" &
+            set_effect_mode 0, 4 &
+            set_effect_pos 1, 0.0, 0.0, 0.0 &
+            play_effect_clip 1, "06_ef", 2 &
+            set_effect_pos 2, 0.0, -400.0, 0.0 &
+            set_effect_pos 3, 0.0, 0.0, 0.0 &
+            play_effect_clip 3, "06_ef", 2 &
+            op_3048 "06_cm" &
             move_sprite 0, -104, 162, 16 &
         }
-        at_frame 79 {
+        at_frame 6 {
             set_player_pos L1, 0, 0.0, -400.0, 0.0 &
         }
-        at_frame 128 {
+        at_frame 26 {
             play_se 2, 9 &
         }
         at_frame L3 {
@@ -154,6 +171,7 @@ function 1, 4097 {
     }
     free_player L1, 0
     free_ball 0
+    free_effect 0
     free_effect 1
     free_effect 2
     free_effect 3

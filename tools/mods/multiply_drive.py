@@ -8,7 +8,7 @@ import twin_raion_art as audio
 import multiply_drive_art as art
 from hissatsu_kit import (
     DATA, add3, blend_rotation, cross, dot, ease_out,
-    lerp, lerp3, pulse, scale3, shake, smooth, span, sub3, transpose, unit,
+    lerp, lerp3, pulse, scale3, shake, shake_dual, smooth, span, sub3, transpose, unit,
 )
 from actscript.store import Store
 from gamedata import GameData
@@ -26,7 +26,7 @@ FRAMES = CUTS[-1][2] + 1
 TOUCHES = (13, 42, 78)
 GRAB, TWIST, BREAK = 103, 121, 131
 JUMP, HIT, RELEASE = 152, 168, 174
-SPEED = (0.5625, 0.625, 0.625, 0.34375, 0.75, 0.5, 0.8125, 0.875)
+SPEED = (0.625, 0.625, 0.625, 0.625, 0.75, 0.5, 0.8125, 0.875)
 
 
 def clip_table(clips):
@@ -52,7 +52,7 @@ def progress(f):
         return 0.168 * span(f, RELEASE, 182) ** 1.04
     if f <= 222:
         return lerp(0.168, 0.82, span(f, 182, 222))
-    return lerp(0.82, 1.0, span(f, 222, 239))
+    return lerp(0.82, 1.32, span(f, 222, 239) ** 1.08)
 
 
 def ball(f):
@@ -87,7 +87,10 @@ def ball_track():
         if f >= RELEASE:
             u = progress(f)
             r = author.mul3(author.axis(2, f * 59), kit.aim(sub3(curve(u + 0.001), curve(u))))
-            scale = [1, 1, 1 + 1.35 * pulse(f, RELEASE + 2, 2, 14)]
+            if f >= 222:
+                scale = [0.82, 0.82, 1.72]
+            else:
+                scale = [1, 1, 1 + 1.35 * pulse(f, RELEASE + 2, 2, 14)]
         elif f >= HIT:
             r = author.axis(2, 12 * min(f, HIT + 1))
             depth = 1 - compression(f)
@@ -159,19 +162,19 @@ def player(nodes):
         (0, 16, -14, -7), (9, 34, -32, -17), (16, -22, 22, 18), (23, -6, 9, 7),
         (37, 31, 38, 17), (45, -32, -29, -22), (54, -5, -14, -7), (73, 41, -38, -22),
         (81, -44, 31, 19), (89, -14, 10, 6), (95, 2, -18, -7),
-        (99, -11, -43, -14), (GRAB, 19, 6, 7), (GRAB + 2, 19, 6, 7), (110, 10, -14, 2),
-        (116, 23, -39, -13), (TWIST, -6, 53, 15), (TWIST + 2, -6, 53, 15), (128, 4, 41, 10),
+        (99, -11, -43, -14), (GRAB, 19, 6, 7), (GRAB + 2, 22, 11, 9), (110, 10, -14, 2),
+        (116, 23, -39, -13), (TWIST, -6, 53, 15), (TWIST + 2, -9, 58, 17), (128, 4, 41, 10),
         (BREAK, 17, -6, -6), (134, -20, -43, -17), (138, -10, -40, -13),
         (140, 6, -28, -14), (147, 38, -43, -14),
         (154, 6, -40, -9), (162, -33, -54, 6), (166, -24, -29, 12),
         (169, -17, 16, 17), (174, -10, 22, 20), (179, 38, 87, 31),
-        (190, 45, 119, 6), (201, 24, 160, 0))
+        (190, 45, 119, 6), (201, 24, 152, 0), (212, 10, 174, -5), (221, 18, 186, -2))
     gaze = keys((0, 27, 0, 0), (13, 33, 0, 0), (26, 10, 0, 0), (40, 31, 0, 0),
                 (58, -26, 0, 0), (76, 19, 0, 0), (89, -49, 0, 0), (99, 6, -14, -9),
-                (GRAB, 32, 0, 0), (GRAB + 2, 32, 0, 0), (111, 19, -9, 0), (116, 30, -23, 0),
-                (TWIST, -5, 18, 4), (124, -5, 18, 4), (128, 6, 10, 0), (BREAK, 14, -2, 0),
+                (GRAB, 32, 0, 0), (GRAB + 2, 34, 3, 0), (111, 19, -9, 0), (116, 30, -23, 0),
+                (TWIST, -5, 18, 4), (124, -7, 22, 5), (128, 6, 10, 0), (BREAK, 14, -2, 0),
                 (135, -29, -13, -4), (149, -43, 0, 0),
-                (162, -16, 0, 0), (170, 4, 0, 0), (182, 16, 35, 0))
+                (162, -16, 0, 0), (170, 4, 0, 0), (182, 16, 35, 0), (205, 8, 12, 0), (221, -4, -6, 0))
     arms = keys(
         (0, 46, 27, 54, 54, -28, 23), (9, 17, 46, 41, 38, -46, 32),
         (16, 35, -39, 35, 5, 18, 44), (25, 50, -25, 31, 30, 29, 33),
@@ -184,16 +187,18 @@ def player(nodes):
         (148, 39, -62, 22, 24, -54, 32),
         (155, -41, 20, 30, -17, -22, 31), (163, -24, 56, 41, 33, -54, 26),
         (169, 11, -28, 35, -12, 24, 46), (175, 21, -37, 31, -21, 31, 63),
-        (182, 39, -50, 24, 9, 68, 70), (201, 45, 10, 20, 56, 16, 48))
+        (182, 39, -50, 24, 9, 68, 70), (201, 45, 10, 20, 56, 16, 48),
+        (212, 22, -26, 36, 32, -14, 34), (221, 38, 8, 24, 46, 12, 28))
     drive = keys((0, 0, 0, 0), (7, 0.7, -0.23, 0), (16, 1.3, -0.05, 0.7),
                  (24, 0.6, -0.08, 1), (35, -1, -0.27, 1.2), (46, -1.4, -0.04, 2.1),
                  (57, 0, -0.08, 2.3), (70, 1, -0.36, 2.8), (81, 1.1, 0.02, 3.8),
                  (95, 0, -0.17, 4.2), (99, -1, -0.08, 4.1), (GRAB, 0.6, -0.34, 4.5),
-                 (GRAB + 2, 0.6, -0.34, 4.5), (110, -0.6, -0.22, 4.1), (116, -1.7, -0.39, 3.8),
-                 (TWIST, 1.8, -0.11, 4.4), (TWIST + 2, 1.8, -0.11, 4.4), (128, 1.3, -0.24, 4.1),
+                 (GRAB + 2, 0.7, -0.36, 4.55), (110, -0.6, -0.22, 4.1), (116, -1.7, -0.39, 3.8),
+                 (TWIST, 1.8, -0.11, 4.4), (TWIST + 2, 1.9, -0.13, 4.45), (128, 1.3, -0.24, 4.1),
                  (BREAK, 0, -0.33, 4.9), (134, -1.1, -0.08, 4.2), (141, 0.5, -0.18, 4.2),
                  (148, 1.3, -0.51, 4.8), (JUMP, 0.9, 0, 5.5),
-                 (162, 0, 0, 7.2), (175, 0, 0, 9.3), (190, 0, -0.3, 18))
+                 (162, 0, 0, 7.2), (175, 0, 0, 9.3), (190, 0, -0.34, 18),
+                 (205, 0.4, -0.16, 20.5), (221, 0.2, -0.08, 22.0))
     right = keys((0, 0, 0, 0), (9, 0, 1.2, -3.4), (13, 0, 1.6, 4.9), (17, 0, 4.7, 5.8),
                  (25, 0, 0, 1.5), (60, 0, 0, 1.5), (73, 0, 1.9, -2.8),
                  (78, 0, 6.9, 8), (82, 0, 10.2, 8.5), (95, 0, 0, 3), (147, 0, 0, 3), (154, 0, 4, 0))
@@ -202,7 +207,8 @@ def player(nodes):
     swing = keys((145, -25, 85, 10, -44, 68, 12), (156, 25, 96, 65, -98, 106, 29),
                  (162, 63, 94, 55, -120, 102, 24), (165, 36, 109, 58, -93, 123, 34),
                  (HIT, -97, 29, 72, -22, 104, 60), (RELEASE, -108, 24, 76, 0, 99, 65),
-                 (178, -145, 9, 53, 38, 86, 51), (189, -68, 78, 30, 12, 41, 20))
+                 (178, -145, 9, 53, 38, 86, 51), (189, -68, 78, 30, 12, 41, 20),
+                 (205, -22, 52, 14, -18, 46, 16), (221, -8, 22, 8, -4, 18, 6))
     for f, (lean, yaw, roll) in enumerate(torso):
         x, drop, z = drive[f]
         leap = span(f, JUMP, 184)
@@ -236,9 +242,9 @@ def player(nodes):
                     limb = j[f"leg{i}{side}"]["r"]
                     limb[f] = blend_rotation(limb[f], rot, air)
     for joint in j.values():
-        for f in (HIT + 2, HIT + 3):
-            for channel in ("t", "r"):
-                joint[channel][f] = joint[channel][HIT + 1]
+        for f, frac in ((HIT + 2, 0.18), (HIT + 3, 0.40)):
+            joint["t"][f] = lerp3(joint["t"][HIT + 1], joint["t"][RELEASE], frac)
+            joint["r"][f] = blend_rotation(joint["r"][HIT + 1], joint["r"][RELEASE], frac)
     for f in range(156, 192):
         key = min(RELEASE, max(HIT, f))
         boot = kit.world_point(j, ["leg3R", "leg2R", "leg1R", "waist"], key, [0, 0.45, 2])
@@ -269,11 +275,11 @@ def camera(f):
         eye[2] -= push
         aim = [0, 12.4 + t * 2.7 - 1.6 * pulse(f, 116, 6, 5), 5.5]
     elif f < 163:
-        t = smooth(span(f, 146, 162))
+        t = smooth(span(f, 139, 162))
         eye = lerp3([-42, 54, 22], [-73, 11, 7], t)
         aim = lerp3([0, 5, 21], [0, 35, 19], t)
     elif f < 182:
-        punch = ease_out(span(f, 165, HIT + 1))
+        punch = ease_out(span(f, 163, HIT + 1))
         recoil = ease_out(span(f, RELEASE, 181))
         eye = [-61 + 18 * punch - 30 * recoil, 23 - 4 * punch + 5 * recoil, 7 + 5 * punch]
         aim = [0, 26 - 2.4 * punch, 21 - 3 * punch]
@@ -288,22 +294,22 @@ def camera(f):
     else:
         t = span(f, 222, 239)
         p = ball(f)
-        eye = add3(p, lerp3([-28, 6, 22], [-4, 0, 6], t))
+        eye = add3(p, lerp3([-28, 6, 46], [-4, 0, -14], t))
         aim = add3(p, [0, 0, -5 * (1 - t)])
-    for beat, force in [(13, 1.3), (42, 1.8), (78, 2.8), (GRAB, 2.2), (TWIST, 2.6), (BREAK, 3.2),
-                        (JUMP, 2.5), (HIT, 5.8), (RELEASE, 6.4), (222, 2.4)]:
-        jitter = shake(f, beat, force, 1.6, 5)
-        eye = add3(eye, jitter)
-        if beat in (GRAB, TWIST, BREAK, HIT, RELEASE):
-            aim = add3(aim, scale3(jitter, 0.65))
+    for beat, force in [(13, 1.4), (42, 2.0), (78, 3.2), (GRAB, 2.5), (TWIST, 2.8), (BREAK, 3.6),
+                        (JUMP, 2.8), (HIT, 6.2), (RELEASE, 6.8), (222, 2.8)]:
+        e_sh, l_sh = shake_dual(f, beat, force, force * 0.68, decay=1.9, length=7)
+        eye = add3(eye, e_sh)
+        if beat in (42, 78, GRAB, TWIST, BREAK, HIT, RELEASE, 222):
+            aim = add3(aim, l_sh)
     return eye, aim
 
 
 def roll(f):
-    return (7 * pulse(f, 13, 15, 16) - 9 * pulse(f, 43, 12, 16) + 8 * pulse(f, 79, 17, 15)
-            - 10 * pulse(f, 116, 15, 6) + 8 * pulse(f, TWIST + 1, 5, 10) - 9 * pulse(f, BREAK + 3, 4, 8)
-            - 12 * pulse(f, 156, 16, 16)
-            + 9 * pulse(f, 175, 7, 7) - 17 * pulse(f, 235, 14, 9))
+    return (8 * pulse(f, 13, 15, 16) - 11 * pulse(f, 43, 12, 16) + 12 * pulse(f, 79, 17, 15)
+            - 13 * pulse(f, 116, 15, 6) + 12 * pulse(f, TWIST + 1, 5, 10) - 13 * pulse(f, BREAK + 3, 4, 8)
+            - 18 * pulse(f, 156, 16, 16)
+            + 20 * pulse(f, 175, 7, 7) - 14 * pulse(f, 202, 18, 18) - 21 * pulse(f, 235, 14, 9))
 
 
 def pack(folder, prefix, index, slots):
@@ -452,7 +458,10 @@ def script():
               (182, "set_effect_mode 0, 0 &"), (222, "set_effect_mode 0, 4 &")]
     events += [(f, f"play_se 2, {index} &") for index, (f, *_) in enumerate(CUES, 1)]
     for n, start, end in CUTS:
-        commands = [f'play_player_clip L1, 0, "{n}_at_s0" &', f'play_ball_clip 0, "{n}_bl" &']
+        commands = []
+        if n != "07":
+            commands.append(f'play_player_clip L1, 0, "{n}_at_s0" &')
+        commands.append(f'play_ball_clip 0, "{n}_bl" &')
         for slot, active in EFFECTS.items():
             if int(n) in active:
                 commands += [f"set_effect_pos {slot}, 0.0, 0.0, 0.0 &", f'play_effect_clip {slot}, "{n}_ef", 2 &']
@@ -471,7 +480,9 @@ def script():
         if n == "07":
             out.extend(["        at_frame L2 {", "            fade_out 1", "        }"])
         out.append("    }")
-    out += ["    free_player L1, 0", "    free_ball 0"]
+        if n == "06":
+            out.append("    free_player L1, 0")
+    out += ["    free_ball 0"]
     out.extend(f"    free_effect {s}" for s in [0, *EFFECTS])
     out += ["    free_sprite 0", "    nameplate_destroy", "    op_304c", "}"]
     return "\n".join(out) + "\n"
@@ -524,8 +535,8 @@ EFFECTS = art.ACTIVE
 
 def main():
     game = GameData()
-    doc = game.load()
-    current = doc["commands"][SLOT]
+    commands = game.load_commands()
+    current = commands[SLOT]
     if current["actCode"] != ACT and (current["name"] or current["actCode"] or current["category"]):
         raise ValueError(f"Command {SLOT} occupied")
     store = Store()
@@ -536,9 +547,9 @@ def main():
     lettering()
     sound_bank()
     (store.save if ACT in store.codes() else store.create)(ACT, script())
-    doc["commands"][SLOT] = dict(doc["commands"][276], id=SLOT, name=NAME, actCode=ACT,
-                                 element=2, description="[林/はやし]　ＴＰ５２　[１人/ひとり]\nシュート[技/わざ]")
-    game.save(doc)
+    commands[SLOT] = dict(commands[276], id=SLOT, name=NAME, actCode=ACT,
+                          element=2, description="[林/はやし]　ＴＰ５２　[１人/ひとり]\nシュート[技/わざ]")
+    game.save_commands(commands)
 
 
 if __name__ == "__main__":

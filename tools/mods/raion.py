@@ -59,41 +59,40 @@ BALL_GRAB_PT = [0.0, 65.8, 14.0]  # Exact hanging apex point where the lion's ja
 MOUTH_LOCAL = [0.0, -2.65, 7.85]  # Exact center between GPT lion's upper palate, lower lip & gleaming fangs!
 JAW_CLAMP = 21.0                  # Lower jaw angle clamping cleanly onto underside of radius-2.0 ball!
 
-T_STEP1 = 0.24
-T_PLANT = 0.44
-T_KICK = 0.60
-T_KICK_RECOVER = 1.06
+T_STEP1 = 0.18
+T_PLANT = 0.34
+T_KICK = 0.48
+T_KICK_RECOVER = 0.80
 
-T_LION_SPAWN = 1.26
-T_GRAB = 1.66          # Crisp jaw-snap bite clamping cleanly around the ball at apex!
-T_BITE_HOLD = 2.00     # Full 0.34s dramatic hero close-up hold showcasing jaws clamped on the ball!
-T_LION_LAND = 2.60     # Heavy front-then-hind crouched landing on turf
+T_LION_SPAWN = 0.92
+T_GRAB = 1.20          # Crisp jaw-snap bite clamping cleanly around the ball at apex!
+T_BITE_HOLD = 1.40     # Tight dramatic hero close-up hold showcasing jaws clamped on the ball!
+T_LION_LAND = 1.72     # Heavy front-then-hind crouched landing on turf
 
-T_RUN_START = 2.78     # Kidou pushes off diagonally toward lion's right (-X) flank
-T_CROUCH_LOAD = 3.16   # Deep explosive vertical-jump takeoff crouch beside lion's right flank!
-T_VAULT = 3.24         # Explosive high leap launch off right boot with dust & lightning burst!
-T_MOUNT_APEX = 3.52    # High soaring aerial apex well above the lion's mane & back!
-T_MOUNT = 3.80         # Drops decisively astride saddle -> heavy lion crouch dip!
-T_GALLOP = 4.04        # Ignition roar & explosive launch into heavy gallop!
+T_RUN_START = 1.00     # Kidou immediately launches into his flank sprint right after the chip kick!
+T_CROUCH_LOAD = 2.02   # Deep explosive vertical-jump takeoff crouch beside lion's right flank!
+T_VAULT = 2.10         # Explosive high leap launch off right boot with dust & lightning burst!
+T_MOUNT_APEX = 2.34    # High soaring aerial apex well above the lion's mane & back!
+T_MOUNT = 2.54         # Drops decisively astride saddle -> heavy lion crouch dip!
+T_GALLOP = 2.70        # Ignition roar & explosive launch into heavy gallop!
 
-T_COLLIDE = 5.94       # Collision hit-stop & electrocution blast on opposition player!
-T_LEAP_GO = 6.04       # End of hit-stop -> explosive upward bounding leap launch!
-T_DISSIPATE = 7.04     # Lion bursts into radiating lightning while Kidou stays in riding crouch!
-T_DISS_END = 7.36
+T_COLLIDE = 3.88       # Collision hit-stop & electrocution blast on opposition player!
+T_LEAP_GO = 3.96       # End of hit-stop -> explosive upward bounding leap launch!
+T_DISSIPATE = 4.54     # Lion bursts into radiating lightning while Kidou stays in riding crouch!
+T_DISS_END = 4.78
 
-T_BALL_BOUNCE = 7.68
-T_PLAYER_LAND = 7.72   # Staggered athletic touchdown right beside the ball!
-T_BALL_SETTLE = 8.02
-T_END = 8.50
+T_BALL_BOUNCE = 4.98
+T_PLAYER_LAND = 5.00   # Staggered athletic touchdown right beside the ball!
+T_BALL_SETTLE = 5.18
+T_END = 5.36
 
-# 6 cuts matching Page 2's timing bar (~15% kickup, ~20% lion grab close-up, ~65% mount/gallop/clash/leap/land)
 CUT_TIMES = [
-    ("00", 0.04, 1.22),  # Crisp athletic extended soccer loft-kick (~3x height, zero clipping!)
-    ("01", 1.22, 2.90),  # Sky lightning -> TIGHT hero close-up on jaws clamping ball -> directional dive to crouch
-    ("02", 2.90, 4.18),  # INTIMATE player-focused mount: deep launch crouch -> HIGH powerful jump -> saddle slam
-    ("03", 4.18, 5.68),  # Exaggerated weighty electric rotary gallop + directional swept lightning
-    ("04", 5.68, 6.96),  # Brutal collision electrocuting opposition aside while lion takes curved bounding leap
-    ("05", 6.96, 8.50),  # Electric dissipation (player in riding pose) -> weighty staggered landing & ball focus
+    ("00", 0.02, 0.88),  # Crisp athletic extended soccer loft-kick
+    ("01", 0.88, 1.78),  # Sky lightning -> tight hero close-up on jaws clamping ball -> dive to crouch
+    ("02", 1.78, 2.74),  # Player-focused mount: deep launch crouch -> high jump -> saddle slam
+    ("03", 2.74, 3.60),  # Exaggerated weighty electric rotary gallop + directional swept lightning
+    ("04", 3.60, 4.46),  # Brutal collision electrocuting opposition aside while lion takes curved leap
+    ("05", 4.46, 5.36),  # Electric dissipation -> weighty landing & forward push-dribble carry-out
 ]
 CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
 CUT_MAP = {nn: (a, b) for nn, a, b in CUT_TIMES}
@@ -102,13 +101,13 @@ FRAMES = max(end for _, _, end in CUTS) + 2
 LION_CROUCH_Z = 30.0
 DEFENDER_Z = 218.0
 DEFENDER_X0 = 0.0
-T_DF_LAND = T_LEAP_GO + 0.54
+T_DF_LAND = T_LEAP_GO + 0.42
 LAND_PLAYER_X = -2.6
 LAND_PLAYER_Z = 298.0
 LAND_BALL_X = 4.6
 LAND_BALL_Z = 301.0
 
-STRIDES = 4
+STRIDES = 3
 GALLOP_FREQ = STRIDES / (T_COLLIDE - T_GALLOP)
 
 
@@ -260,17 +259,19 @@ def _lion_root_kinematics(t):
         }
 
     dt = t - T_LEAP_GO
+    leap_span = max(0.20, T_DISSIPATE - T_LEAP_GO)
+    s_dt = dt / leap_span
     z_start = DEFENDER_Z - 12.5
-    z = z_start + 72.0 * dt - 5.0 * dt * dt
-    y_leap = 14.8 + 88.0 * dt - 65.5 * dt * dt
-    x_leap = lerp(1.4, 0.0, smooth(span(dt, 0.0, 0.42)))
-    body_pitch = lerp(-34.0, 18.0, smooth(span(dt, 0.0, 1.15)))
-    body_yaw = lerp(-4.0, 0.0, smooth(span(dt, 0.0, 0.35)))
-    roll = lerp(-9.0, 0.0, smooth(span(dt, 0.0, 0.40)))
-    spine_flex = lerp(12.0, 22.0, smooth(span(dt, 0.0, 0.35)))
-    spine_flex = lerp(spine_flex, -10.0, smooth(span(dt, 0.68, 1.15)))
+    z = z_start + 72.0 * s_dt - 5.0 * s_dt * s_dt
+    y_leap = 14.8 + 88.0 * s_dt - 65.5 * s_dt * s_dt
+    x_leap = lerp(1.4, 0.0, smooth(span(s_dt, 0.0, 0.42)))
+    body_pitch = lerp(-34.0, 18.0, smooth(span(s_dt, 0.0, 1.15)))
+    body_yaw = lerp(-4.0, 0.0, smooth(span(s_dt, 0.0, 0.35)))
+    roll = lerp(-9.0, 0.0, smooth(span(s_dt, 0.0, 0.40)))
+    spine_flex = lerp(12.0, 22.0, smooth(span(s_dt, 0.0, 0.35)))
+    spine_flex = lerp(spine_flex, -10.0, smooth(span(s_dt, 0.68, 1.15)))
     jaw_open = JAW_CLAMP if t < T_DISSIPATE else lerp(JAW_CLAMP, 48.0, span(t, T_DISSIPATE, T_DISS_END))
-    leap_u = clamp_u(0.05 + dt / 1.05)
+    leap_u = clamp_u(0.05 + s_dt * 0.95)
 
     if t < T_DISSIPATE:
         alpha, scale = 31.0, 1.0
@@ -533,8 +534,7 @@ def ball_path(t):
         z = lerp(LAND_BALL_Z, LAND_BALL_Z + 4.4, ease_out(u, 1.35))
         return [x, 2.2 + hop, z]
     u = span(t, T_BALL_SETTLE, T_END)
-    mini = 1.9 * 4.0 * clamp_u(u / 0.42) * (1.0 - clamp_u(u / 0.42)) if u < 0.42 else 0.0
-    return [LAND_BALL_X - 0.6 - 0.4 * ease_out(u, 1.8), 2.2 + mini, LAND_BALL_Z + 4.4 + 2.0 * ease_out(u, 2.2)]
+    return [LAND_BALL_X - 0.6 - 0.8 * u, 2.2 + 1.2 * math.sin(u * math.pi), LAND_BALL_Z + 4.4 + 14.0 * ease_in(u, 1.25)]
 
 
 def ball_track():
@@ -544,16 +544,15 @@ def ball_track():
         if T_KICK <= t < T_GRAB:
             angle -= 1040.0 / KF
         elif T_GRAB <= t < T_DISSIPATE:
-            angle += 0.0
+            angle += 240.0 / KF
         elif T_DISSIPATE <= t < T_BALL_SETTLE:
             angle += 780.0 / KF
         elif t >= T_BALL_SETTLE:
-            angle += 260.0 * (1.0 - span(t, T_BALL_SETTLE, T_END)) / KF
+            angle += 640.0 / KF
         spin.append(author.euler([angle % 360.0, 0.0, 0.0]))
         sq_k = 0.24 * pulse(t, T_KICK, 0.02, 0.08)
-        # Visceral vertical jaw-bite compression right as the lion's fangs clamp down on the ball!
         sq_g = 0.28 * pulse(t, T_GRAB + 0.02, 0.02, 0.14)
-        sq_b = 0.28 * pulse(t, T_BALL_BOUNCE, 0.02, 0.07) + 0.12 * pulse(t, T_BALL_SETTLE, 0.02, 0.06)
+        sq_b = 0.28 * pulse(t, T_BALL_BOUNCE, 0.02, 0.07) + 0.16 * pulse(t, T_BALL_SETTLE, 0.02, 0.06)
         sq = max(sq_k, sq_g, sq_b)
         scale.append([1.0 + 0.52 * sq, 1.0 - sq, 1.0 + 0.52 * sq])
     return [ball_path(f / KF) for f in range(FRAMES)], spin, scale
@@ -711,42 +710,35 @@ def animate_cape_and_hair(joints, body_nodes, is_attacker=True):
 # ---------------------------------------------------------------- attacker player (L1: Kidou — crisp kick & HUGE mount jump!)
 
 ATTACKER_KEYS = [
-    # 1. Athletic approach -> deep soccer plant -> crisp extended lofted chip-kick (ZERO ball clipping!)
+    # 1. Athletic approach -> deep soccer plant -> crisp extended lofted chip-kick
     (0.00,           {"waist": [16, 8, 0],    "chest": [8, -6, 0],   **arms((52, 24, 62), (54, -18, 58))}),
     (T_STEP1,        {"waist": [14, -10, 0],  "chest": [6, 8, 0],    **arms((50, -14, 60), (48, 26, 56))}),
-    # Plant beside & behind the ball: left arm out wide for soccer balance, right arm coiled back!
     (T_PLANT,        {"waist": [14, -24, 6],  "chest": [6, 16, 3],   **arms((30, 46, 38), (44, -36, 56))}),
-    # Crisp boot-meets-ball impact -> clean backward lean follow-through (arms well clear of rising ball!)
     (T_KICK,         {"waist": [-6, 10, 4],   "chest": [-4, -8, 2],  **arms((36, -18, 42), (34, 34, 38))}),
-    (T_KICK + 0.20,  {"waist": [-16, 22, 3],  "chest": [-8, -12, 0], **arms((40, -30, 42), (34, 38, 34))}),
-    (T_KICK_RECOVER, {"waist": [6, 4, 0],     "chest": [-2, -2, 0],  **arms((56, 12, 38), (56, 10, 36))}),
+    (T_KICK + 0.18,  {"waist": [-14, 20, 3],  "chest": [-8, -12, 0], **arms((40, -28, 42), (34, 38, 34))}),
+    (T_KICK_RECOVER, {"waist": [10, 4, 0],    "chest": [4, -4, 0],   **arms((52, 16, 44), (52, 10, 42))}),
 
-    # 2. Diagonal flank sprint -> DEEP explosive launch crouch -> SOARING HIGH JUMP -> heavy saddle slam!
-    (T_LION_LAND + 0.02, {"waist": [14, 4, 0],    "chest": [6, -2, 0],   **arms((54, 16, 46), (54, 14, 46))}),
-    (T_RUN_START,        {"waist": [22, -8, -2],  "chest": [10, 8, 0],   **arms((48, -22, 74), (48, 30, 72))}),
-    (T_RUN_START + 0.20, {"waist": [24, 10, 2],   "chest": [10, -8, 0],  **arms((48, 32, 76), (50, -24, 74))}),
-    # DEEP EXPLOSIVE JUMP COIL! Torso folds low, BOTH arms cocked dramatically back ready to hurl upward!
+    # 2. Immediate diagonal flank sprint -> deep launch crouch -> soaring jump -> saddle slam
+    (T_RUN_START,        {"waist": [20, -10, -2], "chest": [10, 10, 0],  **arms((46, -24, 74), (46, 32, 72))}),
+    (T_RUN_START + 0.34, {"waist": [24, 12, 2],   "chest": [12, -10, 0], **arms((46, 34, 76), (48, -26, 74))}),
+    (T_RUN_START + 0.68, {"waist": [26, -12, -2], "chest": [12, 10, 0],  **arms((46, -24, 76), (46, 34, 74))}),
     (T_CROUCH_LOAD,  {"waist": [40, 18, 4],   "chest": [18, -8, 2],  **arms((44, -38, 76), (44, -38, 76))}),
-    # EXPLOSIVE LAUNCH DRIVE! Chest opens upright & BOTH arms hurl forcefully skyward!
     (T_VAULT + 0.08, {"waist": [8, 12, -2],   "chest": [-8, -6, 0],  **arms((16, 60, 32), (16, 56, 36))}),
-    # SOARING AERIAL APEX high above the lion's back — poised forward reaching for the fiery mane!
     (T_MOUNT_APEX,   {"waist": [24, 6, -4],   "chest": [10, -4, -2], **arms((22, 62, 44), (24, 58, 42))}),
-    # Heavy decisive drop onto the lion's back -> deep athletic jockey impact absorption!
     (T_MOUNT,        {"waist": [38, 0, 0],    "chest": [16, 0, 0],   **arms((30, 62, 62), (30, 62, 62))}),
-    (T_MOUNT + 0.12, {"waist": [44, 0, 0],    "chest": [18, 0, 0],   **arms((32, 62, 68), (32, 62, 68))}),
+    (T_MOUNT + 0.10, {"waist": [44, 0, 0],    "chest": [18, 0, 0],   **arms((32, 62, 68), (32, 62, 68))}),
 
-    # 3. Thunderous electric gallop -> brutal collision -> soaring leap -> electric dissipation -> landing!
-    (T_GALLOP + 0.08,    {"waist": [40, 0, 0],    "chest": [16, 0, 0],   **arms((32, 60, 58), (32, 60, 58))}),
-    (T_GALLOP + 0.91,    {"waist": [38, 0, 0],    "chest": [14, 0, 0],   **arms((30, 58, 54), (30, 58, 54))}),
-    (T_COLLIDE,          {"waist": [44, -6, -3],  "chest": [18, 6, 0],   **arms((28, 62, 66), (28, 62, 66))}),
-    (T_LEAP_GO + 0.41,   {"waist": [28, 0, 0],    "chest": [10, 0, 0],   **arms((32, 54, 46), (32, 54, 46))}),
-    (T_DISSIPATE,    {"waist": [32, 0, 0],    "chest": [12, 0, 0],   **arms((34, 48, 44), (34, 48, 44))}),
-    (T_DISS_END,     {"waist": [28, 0, 0],    "chest": [10, 0, 0],   **arms((34, 34, 42), (34, 34, 42))}),
-    (T_PLAYER_LAND - 0.06, {"waist": [18, -4, 0], "chest": [8, 4, 0],  **arms((42, 22, 48), (40, -14, 52))}),
+    # 3. Thunderous electric gallop -> brutal collision -> soaring leap -> dissipation -> push-dribble exit
+    (T_GALLOP + 0.08,    {"waist": [40, 8, 3],    "chest": [16, -8, -2], **arms((32, 60, 58), (32, 54, 54))}),
+    (T_GALLOP + 0.56,    {"waist": [34, -10, -4], "chest": [12, 10, 3],  **arms((28, 52, 50), (30, 62, 60))}),
+    (T_COLLIDE,          {"waist": [46, -8, -4],  "chest": [20, 8, 0],   **arms((28, 62, 66), (28, 62, 66))}),
+    (T_LEAP_GO + 0.28,   {"waist": [20, 10, 4],   "chest": [6, -10, -2], **arms((22, 44, 38), (24, 56, 46))}),
+    (T_DISSIPATE,    {"waist": [34, -6, -3],  "chest": [14, 6, 0],   **arms((34, 48, 44), (34, 38, 48))}),
+    (T_DISS_END,     {"waist": [24, 6, 0],    "chest": [8, -6, 0],   **arms((34, 30, 42), (34, 38, 42))}),
+    (T_PLAYER_LAND - 0.05, {"waist": [18, -4, 0], "chest": [8, 4, 0],  **arms((42, 22, 48), (40, -14, 52))}),
     (T_PLAYER_LAND,        {"waist": [26, -8, 2], "chest": [12, 6, 0], **arms((40, 30, 56), (38, -20, 58))}),
-    (T_PLAYER_LAND + 0.16, {"waist": [36, -12, 4],"chest": [18, 8, 2], **arms((44, -22, 62), (34, 44, 44))}),
-    (T_PLAYER_LAND + 0.48, {"waist": [18, 10, 0], "chest": [6, -6, 0], **arms((50, 18, 46), (48, -12, 44))}),
-    (T_END,                {"waist": [14, 12, 0], "chest": [4, -8, 0], **arms((54, 16, 40), (52, -10, 38))}),
+    (T_PLAYER_LAND + 0.14, {"waist": [36, -12, 4],"chest": [18, 8, 2], **arms((44, -22, 62), (34, 44, 44))}),
+    (T_END,                {"waist": [22, 14, -2],"chest": [10, -10, 0],**arms((48, 32, 68), (48, -22, 66))}),
 ]
 
 
@@ -808,14 +800,16 @@ def attacker_root_pos(t, rig):
         z = lerp(rel_p[2], LAND_PLAYER_Z, ease_out(u, 1.25))
         return [x, max(0.0, y), z]
 
-    # 6. Weighty forward-momentum turf skid decelerating cleanly beside the settled ball!
-    skid = 4.8 * ease_out(span(t, T_PLAYER_LAND, T_PLAYER_LAND + 0.34), 2.3)
-    return [LAND_PLAYER_X, 0.0, LAND_PLAYER_Z + skid]
+    # 6. Weighty landing cushion transitioning into forward push-dribble carry-out!
+    u_out = span(t, T_PLAYER_LAND, T_END)
+    skid = 4.6 * ease_out(span(t, T_PLAYER_LAND, T_PLAYER_LAND + 0.16), 2.0) + 12.5 * ease_in(span(u_out, 0.35, 1.0), 1.35)
+    hop = 0.8 * math.sin(math.pi * span(u_out, 0.40, 1.0)) if u_out > 0.40 else 0.0
+    return [LAND_PLAYER_X + 1.2 * u_out, hop, LAND_PLAYER_Z + skid]
 
 
 def attacker_root_yaw(t):
     if t < T_RUN_START:
-        return lerp(0.0, -14.0, smooth(span(t, T_KICK_RECOVER + 0.2, T_RUN_START)))
+        return lerp(0.0, -14.0, smooth(span(t, T_KICK_RECOVER, T_RUN_START)))
     if t < T_VAULT:
         return lerp(-14.0, 28.0, smooth(span(t, T_RUN_START, T_CROUCH_LOAD)))
     if t < T_MOUNT:
@@ -850,11 +844,13 @@ def attacker_track(body_nodes):
         if T_GALLOP <= t <= T_COLLIDE:
             kin = lion_at(t)["kin"]
             ang = kin["gphase"] * 2.0 * math.pi
-            pump_x = 13.5 * math.sin(ang - 0.45) * kin["gw"]
-            roll_z = 5.5 * math.sin(ang + 0.3) * kin["gw"]
-            joints["waist"]["r"][f] = author.mul3(author.euler([pump_x, 0.0, roll_z]), joints["waist"]["r"][f])
+            pump_x = 15.0 * math.sin(ang - 0.45) * kin["gw"]
+            roll_z = 7.5 * math.sin(ang + 0.3) * kin["gw"]
+            twist_y = 9.5 * math.cos(ang) * kin["gw"]
+            joints["waist"]["r"][f] = author.mul3(author.euler([pump_x, twist_y * 0.5, roll_z]), joints["waist"]["r"][f])
+            joints["chest"]["r"][f] = author.mul3(author.euler([-0.4 * pump_x, -twist_y, -0.5 * roll_z]), joints["chest"]["r"][f])
             for side, sgn in (("L", -1.0), ("R", 1.0)):
-                flex_el = sgn * (13.0 * math.sin(ang - 0.45)) * kin["gw"]
+                flex_el = sgn * (16.0 * math.sin(ang - 0.45)) * kin["gw"]
                 joints[f"arm2{side}"]["r"][f] = author.mul3(author.euler([0.0, flex_el, 0.0]), joints[f"arm2{side}"]["r"][f])
 
     # Solve 100% UNCROSSED pole-vector leg IK on EVERY frame!
@@ -947,11 +943,11 @@ def attacker_track(body_nodes):
         elif t < T_VAULT:
             if t < T_CROUCH_LOAD:
                 u = span(t, T_RUN_START, T_CROUCH_LOAD)
-                env = math.sin(math.pi * u) ** 0.80
+                env = math.sin(math.pi * u) ** 0.72
                 for side, sign, ph_off, z_init in (("L", 1.0, 0.0, -0.5), ("R", -1.0, 0.5, 0.5)):
-                    ph = u * 1.5 + ph_off
-                    stride_z = 3.4 * s * math.sin(ph * 2.0 * math.pi) * env + z_init * (1.0 - smooth(span(u, 0.0, 0.26)))
-                    lift = max(0.0, 2.6 * s * math.sin(ph * 2.0 * math.pi)) * env
+                    ph = u * 3.0 + ph_off
+                    stride_z = 3.6 * s * math.sin(ph * 2.0 * math.pi) * env + z_init * (1.0 - smooth(span(u, 0.0, 0.20)))
+                    lift = max(0.0, 2.8 * s * math.sin(ph * 2.0 * math.pi)) * env
                     loc = [sign * (hip_x + 0.6 * s), ankle_h + lift, stride_z]
                     solve_leg_ik(joints, side, f, loc, [sign * 0.14, 0.25, 0.96],
                                  air_foot_euler=[18.0, 0.0, 0.0], air_weight=clamp_u(lift / (2.2 * s)))
@@ -1033,9 +1029,13 @@ def attacker_track(body_nodes):
                 solve_leg_ik(joints, side, f, target_loc, pole,
                              air_foot_euler=[lerp(20.0, 4.0, u), 0.0, 0.0], air_weight=1.0 - u)
         else:
+            u_push = span(t, T_PLAYER_LAND + 0.14, T_END)
             for side, sign, z_off in (("L", 1.0, -2.2), ("R", -1.0, 2.6)):
-                world_foot = [rp[0] + sign * (hip_x + 1.5 * s), ankle_h, rp[2] + z_off * s]
-                solve_leg_ik(joints, side, f, to_local(world_foot), [sign * 0.18, 0.34, 0.92])
+                step_z = 3.4 * s * math.sin((u_push * 1.2 + (0.0 if side == "L" else 0.5)) * math.tau) * smooth(u_push)
+                step_y = max(0.0, 2.4 * s * math.sin((u_push * 1.2 + (0.0 if side == "L" else 0.5)) * math.tau)) * smooth(u_push)
+                world_foot = [rp[0] + sign * (hip_x + 1.5 * s), ankle_h + step_y, rp[2] + z_off * s * (1.0 - 0.5 * u_push) + step_z]
+                solve_leg_ik(joints, side, f, to_local(world_foot), [sign * 0.18, 0.34, 0.92],
+                             air_foot_euler=[16.0, 0.0, 0.0], air_weight=clamp_u(step_y / (2.0 * s)))
 
     for f in range(FRAMES):
         t = f / KF
@@ -1194,12 +1194,13 @@ def camera_at(cut_nn, t):
     a, c_end = CUT_MAP[cut_nn]
     u = span(t, a, c_end)
 
-    # Cut 00: Crisp low side-3/4 shot framing full soccer backswing, clean boot-to-ball strike & straight follow-through!
+    # Cut 00: Crisp low side-3/4 shot tracking Kidou from frame 0 through loft-kick & follow-through!
     if cut_nn == "00":
-        j = kit.shake(t * KF, T_KICK * KF, 1.3, decay=2.8, length=8)
-        tilt = smooth(span(t, T_KICK + 0.14, c_end))
-        eye = [lerp(-33.5, -34.0, tilt) + j[0], lerp(8.8, 12.2, tilt) + j[1], lerp(13.0, 26.0, tilt) + j[2]]
-        look = [0.0, lerp(10.8, min(60.0, b[1] * 0.88), tilt), lerp(2.2, b[2], tilt)]
+        j = kit.shake(t * KF, T_KICK * KF, 1.5, decay=2.8, length=8)
+        dolly = smooth(u)
+        tilt = smooth(span(t, T_KICK + 0.08, c_end))
+        eye = [lerp(-27.0, -35.5, dolly) + j[0], lerp(7.8, 12.6, dolly) + j[1], lerp(7.0, 26.5, dolly) + j[2]]
+        look = [0.0, lerp(9.5, min(58.0, b[1] * 0.88), tilt), lerp(-2.0, b[2], dolly)]
         return eye, look
 
     # Cut 01: SHOWPIECE HERO CLOSE-UP ON THE LION'S JAWS CLAMPING THE BALL -> pulls out into heavy electric dive!
@@ -1335,16 +1336,18 @@ def camera_at(cut_nn, t):
 
 
 def camera_roll(cut_nn, t):
+    if cut_nn == "00":
+        return lerp(-5.0, -10.5, smooth(span(t, CUT_MAP["00"][0], CUT_MAP["00"][1])))
     if cut_nn == "01":
-        return -9.5 * pulse(t, T_GRAB + 0.06, 0.16, 0.44)
+        return -13.5 * pulse(t, T_GRAB + 0.06, 0.14, 0.36)
     if cut_nn == "02":
-        return 6.5 * pulse(t, T_MOUNT_APEX, 0.24, 0.28)
+        return 10.5 * pulse(t, T_MOUNT_APEX, 0.22, 0.24)
     if cut_nn == "03":
-        return lerp(4.0, 9.5, smooth(span(t, CUT_MAP["03"][0], CUT_MAP["03"][1])))
+        return lerp(6.0, 14.0, smooth(span(t, CUT_MAP["03"][0], CUT_MAP["03"][1])))
     if cut_nn == "04":
-        return -13.5 * pulse(t, T_COLLIDE + 0.10, 0.12, 0.65)
+        return -18.2 * pulse(t, T_COLLIDE + 0.08, 0.12, 0.50)
     if cut_nn == "05":
-        return 5.5 * pulse(t, T_DISSIPATE + 0.08, 0.08, 0.40)
+        return 9.5 * pulse(t, T_DISSIPATE + 0.06, 0.08, 0.34)
     return 0.0
 
 
@@ -2390,12 +2393,12 @@ CUES = [
     ("02", T_MOUNT + 0.02,     "zap_snap"),
     ("02", T_GALLOP,           "elec_surge"),
     ("03", CUT_TIMES[3][1] + 0.04, "dash_whoosh"),
-    ("03", CUT_TIMES[3][1] + 0.18, "foot_snap"),
-    ("03", CUT_TIMES[3][1] + 0.44, "zap_snap"),
+    ("03", CUT_TIMES[3][1] + 0.14, "foot_snap"),
+    ("03", CUT_TIMES[3][1] + 0.28, "zap_snap"),
+    ("03", CUT_TIMES[3][1] + 0.40, "foot_snap"),
+    ("03", CUT_TIMES[3][1] + 0.52, "dash_whoosh"),
     ("03", CUT_TIMES[3][1] + 0.66, "foot_snap"),
-    ("03", CUT_TIMES[3][1] + 0.86, "dash_whoosh"),
-    ("03", CUT_TIMES[3][1] + 1.14, "foot_snap"),
-    ("03", CUT_TIMES[3][1] + 1.28, "zap_burst"),
+    ("03", CUT_TIMES[3][1] + 0.76, "zap_burst"),
     ("04", T_COLLIDE - 0.02,   "elec_shock"),
     ("04", T_COLLIDE,          "thunder_crack"),
     ("04", T_LEAP_GO,          "lion_roar"),
@@ -2720,8 +2723,7 @@ def build_name_images():
 
 def add_hissatsu():
     game = GameData()
-    doc = game.load()
-    commands = doc["commands"]
+    commands = game.load_commands()
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
@@ -2734,14 +2736,7 @@ def add_hissatsu():
         "actCode": ACT, "actCodeAlt": 0,
     })
     commands[SLOT] = entry
-    kidou = next(p for p in doc["players"] if p.get("unitNo") == KIDOU)
-    index = next((i for i in range(4) if kidou[f"learn{i}Command"] in (REPLACED, SLOT)), None)
-    if index is None:
-        raise ValueError("Kidou no longer has slot for らいおん")
-    kidou[f"learn{index}Command"] = SLOT
-    kidou[f"learn{index}Level"] = 1
-    kidou[f"learn{index}Grade"] = 0
-    return game.save(doc)
+    return game.save_commands(commands)
 
 
 def main():

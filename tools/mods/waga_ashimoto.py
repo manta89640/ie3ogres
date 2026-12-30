@@ -79,18 +79,18 @@ def k(seconds):
 
 T_CUT0 = 0.00
 T_TAP1 = 0.34           # Opponent first normal dribble touch
-T_TAP2 = 0.86           # Opponent second normal dribble touch
-T_CUT1 = 1.16           # Cut 01: wider side-3/4 angle -> one planted stride BEFORE snag -> trip & faceplant!
-T_TRIP = 1.44           # Mid-stride catch on nothing -> hips overtake planted foot
-T_FACEPLANT = 1.80      # SPLAT flat on face onto the turf (Kagenui f133)!
-T_BOUNCE_END = 2.04     # Settles flat on grass
-T_CUT2 = 2.46           # Cut 02: super close-up camera on rolling ball
-T_FOOT_LIFT = 2.76      # User lifts right foot effortlessly above approaching ball
-T_FOOT_DROP = 3.00      # User lowers cleat squarely down onto ball
-T_STOP = 3.18           # DEAD STOP! Sole pins ball (compact rubber knock alone for 150ms -> high bell note + banner!)
-T_CUT3 = 3.64           # Cut 03: smooth zoom-out from foot -> lead butterfly rises from boot into swarm + chin lift!
-T_ZOOM_DONE = 4.72      # Full-body heroic framing reached; subtle chin lift settles
-T_END = 6.84            # Longer serene hold on the defender after stopping the ball!
+T_TAP2 = 0.68           # Opponent second normal dribble touch
+T_CUT1 = 26 / KF        # Cut 01: exact frame boundary -> wider side-3/4 angle -> trip & faceplant
+T_TRIP = 34 / KF        # Mid-stride catch on nothing -> hips overtake planted foot
+T_FACEPLANT = 45 / KF   # SPLAT flat on face onto the turf (Kagenui f133)
+T_BOUNCE_END = 52 / KF  # Settles flat on grass
+T_CUT2 = 62 / KF        # Cut 02: super close-up camera on rolling ball
+T_FOOT_LIFT = 68 / KF   # User lifts right foot effortlessly above approaching ball
+T_FOOT_DROP = 75 / KF   # User lowers cleat squarely down onto ball
+T_STOP = 80 / KF        # DEAD STOP! Sole pins ball (compact rubber knock -> high bell note + banner)
+T_CUT3 = 97 / KF        # Cut 03: bold low-angle hero reveal & Morpho butterfly swarm
+T_ZOOM_DONE = 123 / KF  # Full-body heroic framing reached; subtle chin lift settles
+T_END = 145 / KF        # Tight, kinetic hero hold with sweeping camera & wind-blown hair
 
 CUT_TIMES = [
     ("00", T_CUT0, T_CUT1),
@@ -233,12 +233,8 @@ def ball_track():
         prev_z = z
         spin.append(author.euler([angle % 360.0, 0.0, 0.0]))
 
-        # Crisp rubber squash right when the user's foot stops the ball dead!
-        if T_STOP <= t <= T_STOP + 0.16:
-            sq = pulse(t, T_STOP + 0.03, 0.03, 0.13)
-            scale.append([1.0 + 0.10 * sq, 1.0 - 0.16 * sq, 1.0 + 0.10 * sq])
-        else:
-            scale.append([1.0, 1.0, 1.0])
+        # Crisp volume-preserving rubber pancake squash right when the user's cleat pins the ball
+        scale.append(kit.ball_impact_scale(t, T_STOP + 0.02, squash=1.62, stretch=1.12, hold=0.14, launch_dur=0.12, axis="y"))
     return positions, spin, scale
 
 
@@ -304,7 +300,7 @@ def opponent_track(body_nodes, body_type=0):
 
     for f in range(FRAMES):
         t = f / KF
-        oz = -28.0 if t >= T_CUT3 else _opp_world_z(t, body_type)
+        oz = _opp_world_z(t, body_type)
         joints["root"]["t"][f] = [0.0, 0.0, oz]
         joints["root"]["r"][f] = IDENTITY
 
@@ -328,6 +324,11 @@ def opponent_track(body_nodes, body_type=0):
             kf_src = 155.0
             wb = 1.0
 
+        groan = smooth(span(t, T_CUT2, T_CUT2 + 0.14)) if t >= T_CUT2 else 0.0
+        g_phase = max(0.0, t - T_CUT2)
+        g_lift = math.sin(g_phase * 6.2)
+        g_push = math.cos(g_phase * 6.2)
+
         for ji, node in enumerate(body_nodes):
             name = node["name"]
             if ji == 0:
@@ -341,6 +342,20 @@ def opponent_track(body_nodes, body_type=0):
                 # Kagenui runs along -Z with identity root; apply yaw(180) to Kagenui's waist so it faces +Z!
                 rk = author.mul3(rk, flip_yaw)
             rot = rj if wb <= 0.0 else (rk if wb >= 1.0 else blend_rotation(rj, rk, wb))
+            if groan > 0.0:
+                if name == "waist":
+                    rot = author.mul3(author.euler([11.0 * groan * g_lift, 9.0 * groan * g_push, 7.0 * groan * g_lift]), rot)
+                elif name == "chest":
+                    rot = author.mul3(author.euler([-16.0 * groan * (0.5 + 0.5 * g_lift), 12.0 * groan * g_push, 6.0 * groan * g_lift]), rot)
+                elif name == "head":
+                    rot = author.mul3(author.euler([-16.0 * groan * g_lift, 18.0 * groan * g_push, 7.0 * groan * g_lift]), rot)
+                elif name in ("arm1L", "arm1R"):
+                    s_arm = 1.0 if name.endswith("L") else -1.0
+                    rot = author.mul3(author.euler([18.0 * groan * g_push, s_arm * 14.0 * groan * g_lift, s_arm * 16.0 * groan * g_push]), rot)
+                elif name in ("arm2L", "arm2R", "leg2L", "leg2R"):
+                    rot = author.mul3(author.euler([16.0 * groan * g_lift, 0.0, 0.0]), rot)
+                elif name in ("hailL", "hairR", "hair_buck", "mant1", "mant2"):
+                    rot = author.mul3(author.euler([14.0 * groan * math.sin(g_phase * 10.5), 0.0, 0.0]), rot)
             joints[name]["r"][f] = rot
 
             if name == "waist":
@@ -348,7 +363,7 @@ def opponent_track(body_nodes, body_type=0):
                 tk = _sample_channel(kj.get("t"), kf_src, node["t"])
                 # Preserve Jibashiri's exact natural waist sway & stride Z (subtract only body-type mean X!)
                 wj = [tj[0] - wx_mean, tj[1], tj[2]]
-                wk = [0.0, tk[1], 0.0]
+                wk = [0.0, tk[1] + 0.45 * groan * (0.5 + 0.5 * g_lift), 0.0]
                 joints[name]["t"][f] = wj if wb <= 0.0 else (wk if wb >= 1.0 else lerp3(wj, wk, wb))
             else:
                 tj = _sample_channel(jj.get("t"), jf, node["t"])
@@ -410,17 +425,19 @@ def user_track(body_nodes):
 
     # User faces -Z (towards the incoming ball & camera): root_yaw = 180 deg!
     user_keys = [
-        # Calm, effortless ready stance waiting for fate to bring the ball
-        (0.00,         {"waist": [3, 4, 0],    "chest": [2, -4, 0],   "head": [10, 0, 0],   **arms((76, 4, 18),  (76, 4, 18))}),
-        (T_FOOT_LIFT,  {"waist": [4, 4, 0],    "chest": [2, -4, 0],   "head": [12, 0, 0],   **arms((76, 4, 18),  (74, 8, 20))}),
-        # Effortless slight forward lean as right foot lifts & places cleanly onto the rolling ball
-        (T_FOOT_DROP,  {"waist": [6, -4, 2],   "chest": [2, 3, -1],   "head": [16, -2, 0],  **arms((72, 10, 26), (70, 12, 24))}),
-        (T_STOP,       {"waist": [5, -6, 3],   "chest": [2, 5, -2],   "head": [14, -2, 0],  **arms((70, 12, 30), (68, 10, 24))}),
-        # Cut 03 Zoom-out reveal: relaxed, understated confidence + ONE subtle cool chin lift as the shot settles!
-        (T_CUT3 + 0.15,      {"waist": [6, -8, 3],   "chest": [-2, 7, -2],  "head": [4, -2, -1],  **arms((70, 14, 34), (66, 8, 22))}),
-        (T_ZOOM_DONE - 0.15, {"waist": [5, -10, 3],  "chest": [-3, 9, -2],  "head": [0, -3, -2],  **arms((68, 16, 38), (64, 6, 20))}),
-        (T_ZOOM_DONE + 0.35, {"waist": [4, -10, 3],  "chest": [-5, 9, -2],  "head": [-9, -3, -3], **arms((68, 16, 38), (64, 6, 20))}),
-        (T_END,              {"waist": [5, -9, 3],   "chest": [-4, 8, -2],  "head": [-8, -3, -3], **arms((69, 15, 36), (65, 7, 21))}),
+        # Poised athletic ready stance watching the attacker approach
+        (0.00,               {"waist": [4, 10, -2],  "chest": [3, -10, 2],  "head": [8, -4, 0],   **arms((74, 6, 22),  (74, 6, 22))}),
+        (T_CUT1,             {"waist": [7, 4, 2],    "chest": [5, -6, -1],  "head": [11, 2, 0],   **arms((70, 12, 28), (68, 10, 26))}),
+        (T_FACEPLANT,        {"waist": [2, -6, 3],   "chest": [0, 6, -2],   "head": [14, 0, -2],  **arms((72, 6, 20),  (66, 16, 32))}),
+        (T_FOOT_LIFT,        {"waist": [8, 8, -3],   "chest": [5, -8, 2],   "head": [16, -2, 0],  **arms((64, 18, 36), (62, 16, 30))}),
+        # Expressive weight-shift & balance lean as right cleat lifts and stamps cleanly onto the ball
+        (T_FOOT_DROP,        {"waist": [14, -10, 5], "chest": [7, 9, -4],   "head": [18, -4, 2],  **arms((54, 26, 44), (56, 22, 34))}),
+        (T_STOP,             {"waist": [10, -14, 6], "chest": [4, 12, -5],  "head": [15, -3, 2],  **arms((60, 22, 40), (52, 20, 32))}),
+        # Cut 03 Bold Hero Reveal: confident shoulder turn, relaxed poise flourish, cool chin lift!
+        (T_CUT3 + 0.14,      {"waist": [10, -18, 5], "chest": [-5, 16, -4], "head": [6, -6, -2],   **arms((62, 26, 48), (52, 16, 30))}),
+        (T_CUT3 + 0.52,      {"waist": [2, 6, -3],   "chest": [-10, -4, 3], "head": [-4, -8, -4],  **arms((44, 38, 66), (66, -4, 18))}),
+        (T_ZOOM_DONE + 0.16, {"waist": [8, -16, 5],  "chest": [-12, 16, -4],"head": [-14, -4, -4], **arms((58, 20, 44), (46, 26, 48))}),
+        (T_END,              {"waist": [1, 4, -2],   "chest": [-4, -6, 2],  "head": [-8, 2, 0],    **arms((70, 10, 28), (62, 6, 20))}),
     ]
     tracked_names = ["waist", "chest", "head", "arm1L", "arm2L", "arm1R", "arm2R"]
     euler = {
@@ -428,27 +445,45 @@ def user_track(body_nodes):
         for name in tracked_names
     }
 
-    # Subtle calm breathing & relaxed poise through the hold
+    # Active athletic poise & breathing micro-motion so L2 never reads as a frozen statue
     for f in range(FRAMES):
         t = f / KF
-        breath = math.sin(t * 2.8)
-        euler["chest"][f][0] += 0.8 * breath
-        euler["arm1L"][f][2] -= 1.2 * breath
-        euler["arm1R"][f][2] += 1.2 * breath
+        breath = math.sin(t * 6.0)
+        sway_c = math.cos(t * 6.0)
+        euler["waist"][f][1] += 4.5 * sway_c
+        euler["chest"][f][0] += 5.0 * breath
+        euler["arm1L"][f][2] -= 6.5 * breath
+        euler["arm1R"][f][2] += 6.5 * sway_c
 
     for name in tracked_names:
         joints[name]["r"] = [author.mul3(author.euler(v), node_r[name]) for v in euler[name]]
 
-    # Root position & subtle weight-shift on waist height
+    # Wind-reactive secondary hair & cape motion across all cuts (calm breeze -> cleat-stop snap -> Morpho draft)
+    for jname, phase_off in (("hailL", 0.0), ("hairR", 1.1), ("hair_buck", 2.0), ("mant1", 0.5), ("mant2", 1.5)):
+        if jname not in joints:
+            continue
+        base_r = node_r[jname]
+        for f in range(FRAMES):
+            t = f / KF
+            stop_gust = 24.0 * pulse(t, T_STOP + 0.05, 0.06, 0.28)
+            rev_wind = 18.0 * smooth(span(t, T_CUT3, T_CUT3 + 0.25))
+            breeze = 9.0 + rev_wind + stop_gust
+            ang_x = -0.35 * breeze + breeze * math.sin(t * 9.5 + phase_off)
+            ang_z = 0.25 * breeze * math.cos(t * 7.2 + phase_off)
+            joints[jname]["r"][f] = author.mul3(author.euler([ang_x, 0.0, ang_z]), base_r)
+
+    # Root position & expressive weight-shift on waist height
     user_rot = kit.yaw(180.0)
     for f in range(FRAMES):
         t = f / KF
         joints["root"]["t"][f] = [ux, 0.0, uz]
         joints["root"]["r"][f] = user_rot
         shift = smooth(span(t, T_FOOT_LIFT, T_STOP + 0.12))
-        dip = (0.35 + 0.30 * (1.0 - rig["scale"])) * shift
-        breath_y = 0.10 * math.sin(t * 2.8)
-        joints["waist"]["t"][f] = [0.28 * rig["scale"] * shift, base_waist_y - dip + breath_y, 0.0]
+        stomp_dip = 0.85 * pulse(t, T_STOP + 0.03, 0.05, 0.18)
+        dip = (0.45 + 0.30 * (1.0 - rig["scale"])) * shift + stomp_dip
+        breath_y = 0.22 * math.sin(t * 5.2)
+        sway_x = 0.25 * math.sin(t * 4.4)
+        joints["waist"]["t"][f] = [0.32 * rig["scale"] * shift + sway_x, base_waist_y - dip + breath_y, 0.0]
 
     # Exact leg IK for BOTH feet (in root-local coordinates where +Z points toward BALL_STOP_Z!):
     ball_local_z = uz - BALL_STOP_Z
@@ -516,86 +551,91 @@ def player_nsbca(body_nodes, body_type=0):
 
 # ---------------------------------------------------------------- camera choreography
 
+def _impact_jolt(f_idx, beat_f, eye_amp, look_amp, decay=2.4, length=8):
+    ed, ld = kit.shake_dual(f_idx, beat_f, eye_amp, look_amp, decay=decay, length=length)
+    dt = f_idx - beat_f
+    if 0.0 <= dt <= length:
+        env = math.exp(-dt / decay)
+        alt = 1.0 if int(round(f_idx)) % 2 == 0 else -1.0
+        ed = add3(ed, [alt * eye_amp * 0.48 * env, -alt * eye_amp * 0.36 * env, 0.0])
+        ld = add3(ld, [-alt * look_amp * 0.42 * env, alt * look_amp * 0.35 * env, 0.0])
+    return ed, ld
+
+
 def camera_at(t):
     b = ball_path(t)
+    eps = 1e-4
 
-    # Cut 00 (0.00 -> 1.24 s): Normal IE3 front-3/4 dribble tracking shot with clean headroom!
-    if t < T_CUT1:
+    # Cut 00: Dynamic front-3/4 dribble tracking shot with clean headroom
+    if t < T_CUT1 - eps:
         u = span(t, T_CUT0, T_CUT1)
         oz = opp_root_z(t)
-        eye = [lerp(17.0, 14.5, u), lerp(12.8, 11.8, u), oz + lerp(36.5, 33.5, u)]
-        target = [0.0, lerp(11.6, 11.0, u), oz + 2.5]
+        eye = [lerp(18.0, 14.0, u), lerp(12.8, 11.4, u), oz + lerp(36.0, 31.0, u)]
+        target = [0.0, lerp(11.6, 10.8, u), oz + 2.5]
         return eye, target
 
-    # Cut 01 (1.16 -> 2.46 s): Wider side-3/4 camera keeping tall attacker's head & flailing hands INSIDE frame,
-    # showing one planted stride before the snag, then tracking earlier to show clean grass gap to rolling ball!
-    if t < T_CUT2:
+    # Cut 01: Wider side-3/4 camera keeping tall attacker inside frame -> snag -> faceplant with dual shake
+    if t < T_CUT2 - eps:
         u = span(t, T_CUT1, T_CUT2)
         oz = opp_root_z(t)
-        j = shake(t * KF, T_FACEPLANT * KF, 1.15, decay=2.4, length=9)
+        ed, ld = _impact_jolt(t * KF, T_FACEPLANT * KF, 2.6, 1.7, decay=2.5, length=9)
         pan = smooth(span(t, T_FACEPLANT - 0.04, T_CUT2))
         eye = [
-            lerp(-40.5, -31.5, u) + j[0],
-            lerp(13.8, 9.2, u) + j[1],
-            lerp(oz + 12.0, b[2] + 4.5, pan) + j[2],
+            lerp(-40.5, -30.0, u) + ed[0],
+            lerp(13.8, 8.8, u) + ed[1],
+            lerp(oz + 12.0, b[2] + 4.5, pan) + ed[2],
         ]
         target = [
-            0.0 + 0.25 * j[0],
-            lerp(11.4, 4.4, smooth(span(t, T_TRIP, T_FACEPLANT + 0.08))) + 0.25 * j[1],
-            lerp(oz + 4.5, lerp(oz + 5.0, b[2], 0.72), pan),
+            0.0 + ld[0],
+            lerp(11.4, 4.4, smooth(span(t, T_TRIP, T_FACEPLANT + 0.08))) + ld[1],
+            lerp(oz + 4.5, lerp(oz + 5.0, b[2], 0.72), pan) + ld[2],
         ]
         return eye, target
 
-    # Cut 02 (2.40 -> 3.60 s): SUPER CLOSE ground-level tracking shot on the rolling ball -> foot stops it!
-    if t < T_CUT3:
+    # Cut 02: Super close ground-level tracking shot on rolling ball -> cleat pins it dead with dual impact shake
+    if t < T_CUT3 - eps:
         u_roll = span(t, T_CUT2, T_STOP)
         u_hold = smooth(span(t, T_STOP, T_CUT3))
-        j = shake(t * KF, T_STOP * KF, 0.70, decay=2.0, length=8)
-        # Ultra-tight low telephoto tracking cleanly alongside the rolling ball, keeping user's back foot out!
+        ed, ld = _impact_jolt(t * KF, T_STOP * KF, 2.1, 1.4, decay=2.2, length=8)
         eye = [
-            lerp(10.8, 9.2, u_roll) + lerp(0.0, 1.2, u_hold) + j[0],
-            lerp(3.0, 3.6, u_roll) + lerp(0.0, 0.5, u_hold) + j[1],
-            b[2] - lerp(7.2, 8.8, u_roll) - lerp(0.0, 1.6, u_hold) + j[2],
+            lerp(11.2, 9.2, u_roll) + lerp(0.0, 2.4, u_hold) + ed[0],
+            lerp(3.0, 3.6, u_roll) + lerp(0.0, 0.9, u_hold) + ed[1],
+            b[2] - lerp(7.2, 9.2, u_roll) - lerp(0.0, 3.0, u_hold) + ed[2],
         ]
         target = [
-            0.0,
-            lerp(2.2, 3.5, smooth(span(t, T_FOOT_DROP - 0.08, T_STOP + 0.08))) + 0.20 * j[1],
-            b[2] + lerp(0.2, 0.6, u_hold),
+            0.0 + ld[0],
+            lerp(2.2, 3.8, smooth(span(t, T_FOOT_DROP - 0.08, T_STOP + 0.08))) + ld[1],
+            b[2] + lerp(0.2, 0.8, u_hold) + ld[2],
         ]
         return eye, target
 
-    # Cut 03 (3.60 -> 6.00 s): Seamless zoom-out from the foot on the ball -> full-body + Morpho butterflies!
-    u_zoom = ease_out(span(t, T_CUT3, T_ZOOM_DONE), 2.15)
+    # Cut 03: BOLD REAL CUT (opposite low-angle hero sweep) pulling out smoothly through the Morpho swarm!
+    u_zoom = ease_out(span(t, T_CUT3, T_ZOOM_DONE), 1.85)
     u_drift = span(t, T_ZOOM_DONE, T_END)
 
-    start_eye = [9.8, 4.1, BALL_STOP_Z - 10.4]
-    end_eye = [11.5, 13.4, BALL_STOP_Z - 43.0]
+    start_eye = [-19.5, 4.6, BALL_STOP_Z - 14.5]
+    end_eye = [-13.5, 13.6, BALL_STOP_Z - 42.0]
     eye = lerp3(start_eye, end_eye, u_zoom)
-    eye[0] = eye[0] + lerp(0.0, -5.0, smooth(u_drift))
-    eye[1] = eye[1] + lerp(0.0, 0.8, smooth(u_drift))
-    eye[2] = eye[2] + lerp(0.0, -2.2, smooth(u_drift))
+    eye[0] += lerp(0.0, 12.5, u_drift)
+    eye[1] += lerp(0.0, 2.0, u_drift)
+    eye[2] += lerp(0.0, -6.5, u_drift)
 
-    start_tgt = [0.0, 3.8, BALL_STOP_Z + 0.8]
-    end_tgt = [-1.0, 11.4, BALL_STOP_Z + 3.6]
+    start_tgt = [0.0, 4.6, BALL_STOP_Z + 1.2]
+    end_tgt = [-0.8, 11.6, BALL_STOP_Z + 3.6]
     target = lerp3(start_tgt, end_tgt, u_zoom)
-    target[1] += lerp(0.0, 0.4, smooth(u_drift))
+    target[1] += lerp(0.0, 0.8, u_drift)
     return eye, target
 
 
 def camera_roll(t):
-    keys = [
-        (0.00, 0.0),
-        (T_CUT1 - 0.02, 0.0),
-        (T_CUT1, 1.5),
-        (T_FACEPLANT, -3.5),
-        (T_CUT2 - 0.02, -1.0),
-        (T_CUT2, 2.5),
-        (T_STOP, -1.8),
-        (T_CUT3 - 0.02, -0.5),
-        (T_CUT3, 0.0),
-        (T_END, 0.0),
-    ]
-    return author.track([(k(a), v) for a, v in keys], FRAMES)[min(FRAMES - 1, k(t))]
+    eps = 1e-4
+    if t < T_CUT1 - eps:
+        return lerp(-6.5, -9.5, span(t, T_CUT0, T_CUT1))
+    if t < T_CUT2 - eps:
+        return lerp(8.5, -14.5, smooth(span(t, T_CUT1, T_FACEPLANT + 0.06))) + 3.0 * pulse(t, T_FACEPLANT, 0.04, 0.20)
+    if t < T_CUT3 - eps:
+        return lerp(11.0, -15.5, smooth(span(t, T_CUT2, T_STOP + 0.04))) + 2.5 * pulse(t, T_STOP, 0.04, 0.16)
+    return lerp(15.0, 5.5, smooth(span(t, T_CUT3, T_END)))
 
 
 # ---------------------------------------------------------------- effects (Morpho butterflies + fate-flip atmosphere!)
@@ -650,27 +690,24 @@ class Part:
 USER_CENTER_Z = BALL_STOP_Z + 3.8
 
 INNER_BUTTERFLIES = [
-    # bf0: Lead butterfly subtly glowing into view near the stopped boot & rising past right side into the swarm
     ("lead", 0.02,  -4.8,  5.6, BALL_STOP_Z - 0.6,  -10.4, 16.2, USER_CENTER_Z - 1.2, 6.2, 0.0, 1.12, 24.0),
-    # Spaciously spread inner butterflies
-    ("orb",  0.22,  +8.2,  6.8, USER_CENTER_Z - 1.4,  1.6, 1.4, 2.2, 1.15, 0.7, 6.4, 1.06, 22.0),  # Low left near grass
-    ("orb",  0.34, -12.8, 11.4, USER_CENTER_Z - 0.8,  2.0, 1.6, 2.4, 1.05, 1.8, 5.9, 1.14, 22.0),  # Mid-low right
-    ("orb",  0.44, +11.0, 14.0, USER_CENTER_Z - 0.6,  2.0, 1.6, 2.4, 1.00, 2.8, 6.1, 1.12, 20.0),  # Mid left
-    ("orb",  0.56,  -8.8, 19.6, USER_CENTER_Z + 1.4,  1.8, 1.1, 2.2, 1.10, 3.8, 6.5, 1.06, 20.0),  # Upper right
+    ("orb",  0.12,  +8.2,  6.8, USER_CENTER_Z - 1.4,  1.6, 1.4, 2.2, 1.15, 0.7, 6.4, 1.06, 22.0),
+    ("orb",  0.20, -12.8, 11.4, USER_CENTER_Z - 0.8,  2.0, 1.6, 2.4, 1.05, 1.8, 5.9, 1.14, 22.0),
+    ("orb",  0.28, +11.0, 14.0, USER_CENTER_Z - 0.6,  2.0, 1.6, 2.4, 1.00, 2.8, 6.1, 1.12, 20.0),
+    ("orb",  0.36,  -8.8, 19.6, USER_CENTER_Z + 1.4,  1.8, 1.1, 2.2, 1.10, 3.8, 6.5, 1.06, 20.0),
 ]
 
 OUTER_BUTTERFLIES = [
-    # Wide balanced perimeter & deep background (5 curated outer butterflies -> 10 total!)
-    ("orb",  0.28,  +8.4, 19.4, USER_CENTER_Z + 1.2,  1.8, 1.1, 2.2, 1.08, 0.5, 6.4, 1.06, 20.0),  # Upper left
-    ("orb",  0.40, -16.4, 17.6, USER_CENTER_Z - 2.6,  2.2, 1.5, 2.8, 0.96, 1.6, 5.6, 1.18, 22.0),  # Far upper-right
-    ("orb",  0.52, +15.2, 10.6, USER_CENTER_Z - 2.0,  2.0, 1.7, 2.6, 1.04, 2.9, 5.8, 1.14, 22.0),  # Outer lower-left
-    ("orb",  0.64, -15.4,  8.2, USER_CENTER_Z - 2.2,  2.0, 1.7, 2.6, 1.06, 4.2, 6.0, 1.14, 24.0),  # Outer lower-right
-    ("orb",  0.76,  -1.0, 17.8, USER_CENTER_Z + 9.2,  4.8, 1.4, 1.8, 0.92, 5.1, 5.9, 1.04, 16.0),  # Deep behind user
+    ("orb",  0.16,  +8.4, 19.4, USER_CENTER_Z + 1.2,  1.8, 1.1, 2.2, 1.08, 0.5, 6.4, 1.06, 20.0),
+    ("orb",  0.24, -16.4, 17.6, USER_CENTER_Z - 2.6,  2.2, 1.5, 2.8, 0.96, 1.6, 5.6, 1.18, 22.0),
+    ("orb",  0.32, +15.2, 10.6, USER_CENTER_Z - 2.0,  2.0, 1.7, 2.6, 1.04, 2.9, 5.8, 1.14, 22.0),
+    ("orb",  0.40, -15.4,  8.2, USER_CENTER_Z - 2.2,  2.0, 1.7, 2.6, 1.06, 4.2, 6.0, 1.14, 24.0),
+    ("orb",  0.48,  -1.0, 17.8, USER_CENTER_Z + 9.2,  4.8, 1.4, 1.8, 0.92, 5.1, 5.9, 1.04, 16.0),
 ]
 
 ALL_BUTTERFLIES = INNER_BUTTERFLIES + OUTER_BUTTERFLIES
 BF_REVEAL_START = T_CUT3 + 0.02
-BF_FADE_DUR = 0.72  # Slow, hypnotic fade/glow-in so they feel revealed as ALREADY there!
+BF_FADE_DUR = 0.42
 
 
 def _butterfly_pos(spec, t):
@@ -1020,19 +1057,18 @@ SOUND_INDEX = {name: i + 1 for i, name in enumerate(SOUND_ORDER)}
 #   k=0 (0.00 s R), k=5 (0.333 s L), k=10 (0.667 s R), k=15 (1.000 s L), k=20 (1.333 s R)
 # and contacts the ball with the right foot at k=8 (0.533 s) and k=18 (1.200 s).
 CUES = [
-    ("00", 0.02,                 "step_b"),          # R plant #1 (k=0 @ 0.00 s, +1 frame)
-    ("00", 0.35,                 "step_a"),          # L plant #1 (k=5 @ 0.333 s, +1 frame)
-    ("00", 0.55,                 "touch"),           # R-foot ball touch #1 (k=8 @ 0.533 s, +1 frame; matches Jibashiri!)
-    ("00", 0.68,                 "step_b"),          # R plant #2 (k=10 @ 0.667 s, +1 frame)
-    ("00", 1.02,                 "step_a"),          # L plant #2 (k=15 @ 1.000 s, +1 frame)
-    ("01", 1.35,                 "step_b"),          # R plant #3 (k=20 @ 1.333 s, +1 frame — planted stride before snag!)
-    ("01", T_TRIP,               "trip_scuff"),      # Snag scuff + air right at T_TRIP (tick 0!)
-    ("01", T_FACEPLANT,          "turf_impact"),     # Dry turf thump + grass skid right ON T_FACEPLANT!
-    ("01", T_FACEPLANT + 0.30,   "ball_roll"),       # 1.08 s exact duration -> cuts off DEAD at T_STOP (3.18 s)!
-    ("02", T_STOP,               "ball_stop"),       # Compact rubber knock RIGHT ON sole contact (tick 0!)
-    ("02", T_STOP + 0.15,        "fate_note1"),      # Single crystalline high D6 bell note (9 ticks / 150 ms later!)
+    ("00", 0.02,                 "step_b"),          # R plant #1
+    ("00", 0.35,                 "step_a"),          # L plant #1
+    ("00", 0.55,                 "touch"),           # R-foot ball touch #1
+    ("00", 0.68,                 "step_b"),          # R plant #2
+    ("01", 1.02,                 "step_a"),          # L plant #2 (planted stride before snag)
+    ("01", T_TRIP,               "trip_scuff"),      # Snag scuff + air right at T_TRIP
+    ("01", T_FACEPLANT,          "turf_impact"),     # Dry turf thump + grass skid right ON T_FACEPLANT
+    ("01", T_FACEPLANT + 0.24,   "ball_roll"),       # Rolls cleanly up to T_STOP
+    ("02", T_STOP,               "ball_stop"),       # Compact rubber knock RIGHT ON sole contact
+    ("02", T_STOP + 0.15,        "fate_note1"),      # Single crystalline high D6 bell note
     ("03", T_CUT3 + 0.02,        "morpho_lift"),     # Soft ethereal lift as lead butterfly glows into view
-    ("03", T_CUT3 + 0.28,        "morpho_wings"),    # Soft uneven fading wingbeats + two answering bell notes
+    ("03", T_CUT3 + 0.24,        "morpho_wings"),    # Soft uneven fading wingbeats + two answering bell notes
 ]
 
 
@@ -1062,7 +1098,7 @@ def _extract_raw_wave(archive, entries, bank_name, sample_id):
     """Return (sample_rate, float_samples [-1..1]) decoded from a vanilla SEW bank."""
     wentry, pcm = _extract_raw_entry(archive, entries, bank_name, sample_id)
     sr = struct.unpack_from("<I", wentry, 0x20)[0]
-    return sr, [x / 32768.0 for x in db._decode_ima_adpcm(pcm)]
+    return sr, [x / 32768.0 for x in kit.dse_decode_adpcm(pcm)]
 
 
 def _render_cues(archive, entries):
@@ -1144,7 +1180,7 @@ def _render_cues(archive, entries):
     out["turf_impact"] = b
 
     # 6. ball_roll: very low textured grass roll swelling near the low camera, cutting off DEAD right at T_STOP!
-    roll_dur = max(0.20, T_STOP - (T_FACEPLANT + 0.30))
+    roll_dur = max(0.20, T_STOP - (T_FACEPLANT + 0.24))
     b = make_buf(roll_dur)
     for j in range(9):
         t_p = 0.04 + 0.095 * j + 0.004 * j * j
@@ -1237,7 +1273,7 @@ def install_baked_cue_bank(bank, template_bank="3D_4420"):
             else:
                 floats = cues_pcm[name]
                 pcm16 = [int(round(31200.0 * math.tanh(x * 1.12))) for x in floats]
-                adpcm = db._encode_ima_adpcm(pcm16)
+                adpcm = kit.dse_encode_adpcm(pcm16)
                 if len(adpcm) % 4:
                     adpcm += bytes(-len(adpcm) % 4)
                 nwords = len(adpcm) // 4
@@ -1408,13 +1444,16 @@ def block_act_script():
                 tick = max(0, round((sec * KF - start) / SPEED))
                 ev.append((tick, f"play_se 2, {SOUND_INDEX[sound]} &"))
 
-        # Name banner punchline: slides in right as the user's foot steps on & stops the ball!
+        # Name banner & speedlines punchline right as the user's cleat pins the ball!
         if nn == "02":
             stop_tick = max(0, round((T_STOP * KF - start) / SPEED))
+            ev.append((stop_tick, "set_effect_mode 0, 4 &"))
+            ev.append((stop_tick, 'play_effect_clip 0, "00", 1 &'))
             ev.append((stop_tick, "move_sprite 0, 128, 162, 16"))
         if nn == "03":
-            ev.append((12, "op_3077 1 &"))
-            ev.append((148, "move_sprite 0, -104, 162, 18"))
+            body.append("            set_effect_mode 0, 0 &")
+            ev.append((10, "op_3077 1 &"))
+            ev.append((66, "move_sprite 0, -104, 162, 16"))
 
         extras = _format_at_frames(ev)
         if nn == "03":
@@ -1537,17 +1576,18 @@ def add_hissatsu(player_spec=DEFAULT_PLAYER, slot_idx=DEFAULT_SLOT):
         "actCodeAlt": 0,
     })
     commands[SLOT] = entry
-    written = game.save(doc)
-    res = teach.teach_move(player_spec, SLOT, slot_idx=slot_idx, level=1, min_tp=66)
-    print(f"  taught {NAME} to {res['unitNo']} {res['nickname']} (slot {res['slot']})")
+    written = game.save_commands(commands)
+    if player_spec is not None:
+        res = teach.teach_move(player_spec, SLOT, slot_idx=slot_idx, level=1, min_tp=66)
+        print(f"  taught {NAME} to {res['unitNo']} {res['nickname']} (slot {res['slot']})")
     return written
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true", help="only build the animation pacs")
-    parser.add_argument("--player", default=str(DEFAULT_PLAYER),
-                        help="player unitNo or Japanese name to teach わがあしもとへ (default: 5 くりまつ)")
+    parser.add_argument("--player", default=None,
+                        help="player unitNo or Japanese name to teach わがあしもとへ")
     parser.add_argument("--slot", type=int, default=DEFAULT_SLOT,
                         help="explicit learn slot 0..3 on the player (default: 1)")
     args = parser.parse_args()

@@ -23,6 +23,7 @@ from hissatsu_kit import (
     pulse,
     scale3,
     shake,
+    shake_dual,
     smooth,
     span,
     sub3,
@@ -52,24 +53,24 @@ def k(seconds):
     return round(seconds * KF)
 
 
-T_PIVOT_SET  = 0.38
-T_SPIN_PEAK  = 2.26
-T_PLANT_L    = 2.48
-T_CUT1       = 2.76
+T_PIVOT_SET  = 9 / KF
+T_SPIN_PEAK  = 48 / KF
+T_PLANT_L    = 54 / KF
+T_CUT1       = 60 / KF
 
-T_LIFTOFF    = 3.04
-T_WHIP_START = 4.02
-T_CUT2       = 4.28
+T_LIFTOFF    = 68 / KF
+T_WHIP_START = 90 / KF
+T_CUT2       = 98 / KF
 
-T_IMPACT     = 4.36
-T_HITSTOP    = 4.58
-T_BURST_END  = 4.76
-T_CUT3       = T_BURST_END + 4 / KF
+T_IMPACT     = 100 / KF
+T_HITSTOP    = 108 / KF
+T_BURST_END  = 115 / KF
+T_CUT3       = 120 / KF
 
 ARC_SPEED    = 0.70
-T_END        = T_CUT3 + k(0.90 / ARC_SPEED) / KF
-ARC_START    = 0.186
-ARC_ENTRY_RATE = 0.85
+T_END        = 156 / KF
+ARC_START    = 0.27
+ARC_ENTRY_RATE = 0.92
 
 NORMAL_CUTS = [
     ("00", 0,         k(T_CUT1)),
@@ -98,11 +99,11 @@ def ball_frame_info(f):
     return True, (f - SC_BASE) / KF
 
 
-SHOT_P1 = [60.0, 76.0, 118.0]
-SHOT_P2 = [34.0, 134.0, 300.0]
-GOAL_TARGET = [-18.0, 17.0, 522.0]
+SHOT_P1 = [68.0, 78.0, 185.0]
+SHOT_P2 = [38.0, 148.0, 500.0]
+GOAL_TARGET = [-22.0, 18.0, 890.0]
 # End the cut short of the keeper with the final tangent aimed through the goal.
-SHOT_P3 = lerp3(SHOT_P2, GOAL_TARGET, span(452.0, SHOT_P2[2], GOAL_TARGET[2]))
+SHOT_P3 = lerp3(SHOT_P2, GOAL_TARGET, span(805.0, SHOT_P2[2], GOAL_TARGET[2]))
 
 
 def make_shot_curve(impact_pos):
@@ -134,22 +135,20 @@ def make_shot_curve(impact_pos):
 
 
 def shot_progress(t):
-    """Match the release speed to the start of the wide arc."""
+    """Match the release speed to the start of the wide arc without post-release deceleration."""
     if t <= T_HITSTOP:
         return 0.0
     if t < T_CUT3:
         u = span(t, T_HITSTOP, T_CUT3)
-        exit_rate = ARC_ENTRY_RATE * (1.0 - ARC_START) / (T_END - T_CUT3)
-        correction = ARC_START - exit_rate * (T_CUT3 - T_HITSTOP)
-        return ARC_START * u + correction * u * (1.0 - u)
+        return ARC_START * (0.86 * u + 0.14 * u * u)
     s = span(t, T_CUT3, T_END)
-    return lerp(ARC_START, 1.0, lerp(s ** 1.35, s, ARC_ENTRY_RATE))
+    return lerp(ARC_START, 1.0, s ** 1.15)
 
 
 def arc_camera_eye(progress):
     u = span(progress, ARC_START, 1.0)
-    eye = lerp3([-108.0, 88.0, 28.0], [-153.0, 72.0, 193.0], u)
-    eye[1] -= 64.0 * u * (1.0 - u)
+    eye = lerp3([-115.0, 90.0, 60.0], [-195.0, 78.0, 330.0], u)
+    eye[1] -= 58.0 * u * (1.0 - u)
     return eye
 
 
@@ -395,7 +394,7 @@ def build_attacker_joints(body_nodes, body_type=0):
                     "rots": {n["name"]: joints[n["name"]]["r"][pf] for n in body_nodes},
                 }
             sf = screw_frame_at(t)
-            u_bl = ease_out(span(t, T_LIFTOFF, T_LIFTOFF + 0.26), 1.6)
+            u_bl = ease_out(span(t, T_LIFTOFF - 1 / KF, T_LIFTOFF + 0.26), 1.6)
             joints["root"]["t"][f] = [0.0, ly, 4.0 * ease_out(span(t, T_LIFTOFF, T_IMPACT), 2.2)]
             joints["root"]["r"][f] = IDENTITY
             for n in body_nodes:
@@ -417,7 +416,7 @@ def build_attacker_joints(body_nodes, body_type=0):
                 joints[nm]["r"][f] = blend_rotation(liftoff_snap["rots"][nm], vr, u_bl) if u_bl < 1.0 else vr
             continue
 
-        # ---- Cut 03: Clean continuous landing recovery on turf (zero teleport!) ----
+        # ---- Cut 03: Grounded landing cushion + active follow-through watch (zero frozen tail!) ----
         if t >= T_CUT3:
             if cut3_snap is None:
                 pf = max(0, f - 1)
@@ -426,16 +425,44 @@ def build_attacker_joints(body_nodes, body_type=0):
                     "waist_t": list(joints["waist"]["t"][pf]),
                     "rots": {n["name"]: joints[n["name"]]["r"][pf] for n in body_nodes},
                 }
-            u = smooth(span(t, T_CUT3, T_CUT3 + 0.75))
-            joints["root"]["t"][f] = lerp3(cut3_snap["root_t"], [0.0, 0.0, 0.0], u)
-            joints["root"]["r"][f] = IDENTITY
-            joints["waist"]["t"][f] = lerp3(cut3_snap["waist_t"], [0.0, wy_drop(0.12), 0.0], u)
-            for n in body_nodes:
-                nm = n["name"]
-                if nm == "root":
-                    continue
-                tgt = author.euler(POSE_LAND_RECOVER[nm]) if nm in POSE_LAND_RECOVER else n["r"]
-                joints[nm]["r"][f] = blend_rotation(cut3_snap["rots"][nm], tgt, u)
+            t_land = T_CUT3 + 0.42
+            t_comp = T_CUT3 + 0.68
+            if t < t_land:
+                u = ease_in(span(t, T_CUT3 - 1 / KF, t_land), 1.6)
+                joints["root"]["t"][f] = lerp3(cut3_snap["root_t"], [0.0, 0.0, 2.0], u)
+                joints["root"]["r"][f] = IDENTITY
+                joints["waist"]["t"][f] = lerp3(cut3_snap["waist_t"], [0.0, wy_drop(0.18), 0.0], u)
+                for n in body_nodes:
+                    nm = n["name"]
+                    if nm == "root":
+                        continue
+                    tgt = author.euler(POSE_LAND_RECOVER[nm]) if nm in POSE_LAND_RECOVER else n["r"]
+                    joints[nm]["r"][f] = blend_rotation(cut3_snap["rots"][nm], tgt, u)
+            else:
+                u_c = smooth(span(t, t_land, t_comp))
+                u_r = smooth(span(t, t_comp, T_END))
+                drop_l = lerp(0.18, 0.42, u_c) if t < t_comp else lerp(0.42, 0.14, u_r)
+                pose_l = {nm: list(v) for nm, v in POSE_LAND_RECOVER.items()}
+                pose_l["waist"][0] = lerp(16.0, 34.0, u_c) if t < t_comp else lerp(34.0, 12.0, u_r)
+                pose_l["waist"][1] = lerp(-8.0, -24.0, u_c) if t < t_comp else lerp(-24.0, 14.0, u_r)
+                pose_l["chest"][0] = lerp(8.0, 18.0, u_c) if t < t_comp else lerp(18.0, 4.0, u_r)
+                pose_l["chest"][1] = lerp(8.0, 20.0, u_c) if t < t_comp else lerp(20.0, -10.0, u_r)
+                pose_l["arm1L"][2] = lerp(-52.0, -22.0, u_c) if t < t_comp else lerp(-22.0, -48.0, u_r)
+                pose_l["arm1R"][2] = lerp(52.0, 22.0, u_c) if t < t_comp else lerp(22.0, 48.0, u_r)
+                flut_l = math.sin(t * 24.0) * 18.0
+                pose_l["hailL"] = [16.0 + flut_l, 0.0, -12.0]
+                pose_l["hairR"] = [16.0 - flut_l, 0.0, 12.0]
+                pose_l["hair_buck"] = [24.0 + flut_l, 0.0, 0.0]
+                pose_l["mant1"] = [26.0 + flut_l * 0.7, 0.0, 0.0]
+                pose_l["mant2"] = [20.0 - flut_l * 0.7, 0.0, 0.0]
+                joints["root"]["t"][f] = [0.0, 0.0, lerp(2.0, 4.5, smooth(span(t, t_land, T_END)))]
+                joints["root"]["r"][f] = IDENTITY
+                joints["waist"]["t"][f] = [0.0, wy_drop(drop_l), 0.0]
+                for nm, ang in pose_l.items():
+                    if nm in joints:
+                        joints[nm]["r"][f] = author.euler(ang)
+                kit.place_foot(joints, "L", f, [hip_x * 1.25, ankle_y, 0.12 * leg], 1.0, kit.yaw(8.0))
+                kit.place_foot(joints, "R", f, [-hip_x * 1.25, ankle_y, -0.08 * leg], 1.0, kit.yaw(-8.0))
             continue
 
         # ---- Cut 00 & Cut 01 Push-Off: Deliberate Shift -> Blistering Ball-of-Foot Spin -> Left Plant -> Push-Off! ----
@@ -464,12 +491,16 @@ def build_attacker_joints(body_nodes, body_type=0):
                 blend_l_fk = (span(u, 0.45, 1.0), POSE_SPIN_START)
 
         elif t < T_SPIN_PEAK:
-            # Natural figure-skating one-foot spin: open entry (0.38->0.88s) -> smooth limb pull-in
-            # across chest + passe leg (0.88->1.52s) -> razor-centered high-RPM spin (1.52->2.26s)!
-            u_pull = smooth(span(t, T_PIVOT_SET + 0.46, T_PIVOT_SET + 1.18))
+            # Continuous accelerating tuck across entire spin so torso/arms/legs stay dynamically alive!
+            u_pull = smooth(span(t, T_PIVOT_SET, T_SPIN_PEAK))
             pose = _interp_pose(POSE_SPIN_START, POSE_SPIN_FAST, u_pull)
+            sw = math.sin(u_pull * math.pi * 2.0)
+            pose["waist"] = [pose["waist"][0] + 5.0 * math.sin(u_pull * math.pi), pose["waist"][1] + 8.0 * sw, 3.0 * sw]
+            pose["chest"] = [pose["chest"][0] + 4.0 * math.sin(u_pull * math.pi), pose["chest"][1] - 12.0 * sw, -3.0 * sw]
+            pose["arm1L"] = [pose["arm1L"][0], pose["arm1L"][1] - 8.0 * sw, pose["arm1L"][2] - 6.0 * sw]
+            pose["arm1R"] = [pose["arm1R"][0], pose["arm1R"][1] + 8.0 * sw, pose["arm1R"][2] + 6.0 * sw]
             wx = lerp(0.90 * hip_x, 0.94 * hip_x, u_pull)
-            drop = lerp(-0.02, -0.035, u_pull)
+            drop = lerp(-0.02, -0.04, u_pull)
             ik_r = fr_pivot
             foot_r = author.euler([24.0, 0.0, 0.0])
 
@@ -693,7 +724,7 @@ def build_ball_tracks(ref_joints, impact_pos, launch_dir, shot_curve, shot_tange
             u_s = shot_progress(t)
             pos = shot_curve(u_s)
             tang = shot_tangent(u_s)
-            rot = kit.aim(tang)
+            rot = author.mul3(author.axis(2, ((t - T_HITSTOP) * 2400.0) % 360.0), kit.aim(tang))
             u_str = ease_out(span(t, T_HITSTOP, T_HITSTOP + 0.05), 2.4)
             # Instant bullet-streak stretch + anime distance boost so the speeding ball hits like a cannonball!
             d_boost = lerp(1.0, 1.58, smooth(span(u_s, 0.16, 1.0)))
@@ -713,12 +744,15 @@ def build_ball_tracks(ref_joints, impact_pos, launch_dir, shot_curve, shot_tange
 # ---------------------------------------------------------------- Cinematic Sakuga Camera & Roll
 
 def make_camera(impact_pos, shot_curve):
+    f_cut1, f_cut2, f_cut3 = k(T_CUT1), k(T_CUT2), k(T_CUT3)
+    f_pivot, f_liftoff, f_impact, f_hitstop = k(T_PIVOT_SET), k(T_LIFTOFF), k(T_IMPACT), k(T_HITSTOP)
+
     def camera_at(f):
         t = f / KF
 
-        # Cut 00 (2.60s): Dynamic low-to-medium hero orbit around the accelerating ball-of-foot spin,
+        # Cut 00: Dynamic low-to-medium hero orbit around the accelerating ball-of-foot spin,
         # pushing in sharply on the grounded unwrapped left-foot plant & spring crouch!
-        if t < T_CUT1:
+        if f < f_cut1:
             if t < T_SPIN_PEAK:
                 u = smooth(span(t, 0.0, T_SPIN_PEAK))
                 ang = lerp(math.radians(-38.0), math.radians(36.0), u)
@@ -729,12 +763,11 @@ def make_camera(impact_pos, shot_curve):
                 u = ease_in(span(t, T_SPIN_PEAK, T_CUT1), 1.6)
                 eye = lerp3([21.7, 11.2, 29.9], [26.0, 8.8, 28.0], u)
                 look = lerp3([0.0, 12.2, 0.0], [0.0, 10.5, 1.0], u)
-            eye = add3(eye, shake(t, T_PIVOT_SET, 0.9, decay=0.16, length=0.26))
-            return eye, look
+            e_sh, l_sh = shake_dual(f, f_pivot, 1.4, 0.9, decay=2.0, length=7)
+            return add3(eye, e_sh), add3(look, l_sh)
 
-        # Cut 01 (0.68s): Explosive upward whip-track on the left-leg push-off -> athletic rising Bakunetsu
-        # Screw coil (keeping BOTH kicker & ball 100% inside the frame from frame 0, ZERO hovering!)
-        if t < T_CUT2:
+        # Cut 01: Explosive upward whip-track on the left-leg push-off -> athletic rising Bakunetsu Screw coil
+        if f < f_cut2:
             if t < T_WHIP_START:
                 u = ease_out(span(t, T_CUT1, T_WHIP_START), 2.0)
                 eye = lerp3([-36.0, 14.0, 36.0], [-32.0, 40.0, 44.0], u)
@@ -743,44 +776,42 @@ def make_camera(impact_pos, shot_curve):
                 u = ease_in(span(t, T_WHIP_START, T_CUT2), 1.6)
                 eye = lerp3([-32.0, 40.0, 44.0], [-28.0, 45.0, 38.0], u)
                 look = lerp3([-2.0, 44.0, 6.0], [impact_pos[0] + 2.0, impact_pos[1] - 1.5, impact_pos[2] - 2.0], u)
-            eye = add3(eye, shake(t, T_LIFTOFF, 1.3, decay=0.10, length=0.18))
-            return eye, look
+            e_sh, l_sh = shake_dual(f, f_liftoff, 2.4, 1.6, decay=2.0, length=8)
+            return add3(eye, e_sh), add3(look, l_sh)
 
-        if t < T_CUT3:
+        if f < f_cut3:
             if t < T_HITSTOP:
                 u = ease_out(span(t, T_CUT2, T_HITSTOP), 1.6)
-                eye = lerp3([impact_pos[0] - 28.0, impact_pos[1] - 1.0, impact_pos[2] + 5.0],
-                            [impact_pos[0] - 32.0, impact_pos[1] + 0.5, impact_pos[2] + 3.0], u)
+                eye = lerp3([impact_pos[0] + 26.0, impact_pos[1] - 3.0, impact_pos[2] + 18.0],
+                            [impact_pos[0] + 22.0, impact_pos[1] - 1.0, impact_pos[2] + 14.0], u)
             else:
                 u = ease_out(span(t, T_HITSTOP, T_CUT3), 1.4)
-                eye = lerp3([impact_pos[0] - 32.0, impact_pos[1] + 0.5, impact_pos[2] + 3.0],
-                            [impact_pos[0] - 35.0, impact_pos[1] + 1.5, impact_pos[2] - 1.0], u)
-            # The two preceding camera clips each append one padding frame.
-            release_t = min(t + 2 / KF, T_CUT3)
-            travel = sub3(shot_curve(shot_progress(release_t)), impact_pos)
-            follow = lerp(0.60, 0.35, span(release_t, T_HITSTOP, T_CUT3))
-            look = add3(add3(impact_pos, [3.5, -3.0, 3.5]), scale3(travel, follow))
-            eye = add3(eye, shake(t, T_IMPACT, 4.2, decay=0.14, length=0.28))
-            eye = add3(eye, shake(t, T_HITSTOP, 4.6, decay=0.08, length=0.18))
-            return eye, look
+                eye = lerp3([impact_pos[0] + 22.0, impact_pos[1] - 1.0, impact_pos[2] + 14.0],
+                            [impact_pos[0] + 16.0, impact_pos[1] + 2.0, impact_pos[2] + 6.0], u)
+            travel = sub3(shot_curve(shot_progress(t)), impact_pos)
+            follow = lerp(0.55, 0.38, span(t, T_HITSTOP, T_CUT3))
+            look = add3(add3(impact_pos, [2.0, -2.0, 3.0]), scale3(travel, follow))
+            e1, l1 = shake_dual(f, f_impact, 4.8, 3.6, decay=2.4, length=10)
+            e2, l2 = shake_dual(f, f_hitstop, 5.2, 3.8, decay=2.2, length=10)
+            return add3(eye, add3(e1, e2)), add3(look, add3(l1, l2))
 
-        eye = arc_camera_eye(shot_progress(t))
-        u = span(t, T_CUT3, T_END)
-        look = add3(eye, lerp3([130.0, -6.0, 126.0], [101.0, -2.0, 150.0], u))
-        eye = add3(eye, shake(t, T_CUT3, 1.6, decay=0.09, length=0.18))
-        return eye, look
+        prog = shot_progress(t)
+        eye = arc_camera_eye(prog)
+        look = shot_curve(min(1.0, prog + 0.06))
+        e_sh, l_sh = shake_dual(f, f_cut3, 3.0, 2.2, decay=2.0, length=8)
+        return add3(eye, e_sh), add3(look, l_sh)
 
     def camera_roll(f):
         t = f / KF
-        if t < T_CUT1:
-            return lerp(-4.0, 5.0, smooth(span(t, 0.0, T_CUT1)))
-        if t < T_CUT2:
-            return lerp(7.0, -8.0, smooth(span(t, T_CUT1, T_CUT2)))
-        if t < T_CUT3:
+        if f < f_cut1:
+            return lerp(-6.0, 9.0, smooth(span(t, 0.0, T_CUT1)))
+        if f < f_cut2:
+            return lerp(12.0, -15.0, smooth(span(t, T_CUT1, T_CUT2)))
+        if f < f_cut3:
             if t < T_HITSTOP:
-                return lerp(-12.0, -9.0, span(t, T_CUT2, T_HITSTOP))
-            return lerp(-9.0, -4.0, ease_out(span(t, T_HITSTOP, T_CUT3), 2.0))
-        return lerp(-2.0, 0.0, smooth(span(t, T_CUT3, T_END)))
+                return lerp(-20.0, -15.0, span(t, T_CUT2, T_HITSTOP))
+            return lerp(-15.0, -7.0, ease_out(span(t, T_HITSTOP, T_CUT3), 2.0))
+        return lerp(-12.0, 4.0, smooth(span(t, T_CUT3, T_END)))
 
     return camera_at, camera_roll
 
@@ -796,11 +827,10 @@ def build_motion_pacs():
     cmr_nodes = kit.node_list("model/pac/cmr/cmr10002000.pac/00.nsbmd")
     camera_at, camera_roll = make_camera(impact_pos, shot_curve)
     cmr_nsbca = kit.camera_nsbca(cmr_nodes, NORMAL_CUTS, camera_at, camera_roll)
-    cmr_clips = [(f"{nn}_cm", s, e) for nn, s, e in NORMAL_CUTS]
     cmr_name = f"cmr{ACT * 100}.pac"
     kit.write_pac(
         DATA / "model" / "pac" / "cmr" / cmr_name,
-        [("00.nsbmd", cmr_nsbmd), ("01.nsbca", cmr_nsbca), ("02.ctb", kit.clip_table(cmr_clips, SPEED))],
+        [("00.nsbmd", cmr_nsbmd), ("01.nsbca", cmr_nsbca), ("02.ctb", kit.camera_clip_table(NORMAL_CUTS, SPEED))],
     )
     kit.add_pack_entries(DATA / "model" / "pac" / "cmr" / "pack.json", [{"code": ACT * 100, "file": cmr_name}])
 
@@ -1178,30 +1208,30 @@ SOUND_INDEX = {name: idx for idx, (name, _, _, _) in enumerate(art.REAL_IE3_CUES
 NORMAL_CUES = [
     ("00", 0.00,               "stance_snap"),   # Deliberate shift onto ball of right foot
     ("00", T_PIVOT_SET - 0.04, "spin_ignite"),   # Flames ignite & wrap up right leg!
-    ("00", T_PIVOT_SET + 0.18, "vortex_spin"),   # Accelerating whirlwind spin roar (part 1)
-    ("00", 1.48,               "vortex_spin"),   # Peak-RPM whirlwind roar (part 2, zero audio gap!)
+    ("00", T_PIVOT_SET + 0.16, "vortex_spin"),   # Accelerating whirlwind spin roar (part 1)
+    ("00", lerp(T_PIVOT_SET, T_SPIN_PEAK, 0.55), "vortex_spin"),   # Peak-RPM whirlwind roar (part 2)
     ("00", T_PLANT_L,          "stance_snap"),   # Heavy grounded plant of unwrapped left foot!
     ("01", T_LIFTOFF - 0.04,   "leap_whoosh"),   # Explosive left-leg push-off skyward!
     ("01", T_WHIP_START - 0.04,"leg_arc"),       # Lightning Bakunetsu Screw side-leg whip sweep!
     ("02", T_IMPACT,           "kick_smash"),    # EXACT frame side of flaming right leg collides with ball!
     ("02", T_IMPACT,           "impact_boom"),   # Layered heavy Grand Fire impact boom!
     ("02", T_HITSTOP,          "shot_roar"),     # EXACT frame ball detonates off boot with flame stroke!
-    ("03", T_CUT3 + 0.18,      "spin_ignite"),   # Blistering fiery brush-slash roar across Cut 03!
+    ("03", T_CUT3 + 0.16,      "spin_ignite"),   # Blistering fiery brush-slash roar across Cut 03!
 ]
 
 CHAIN_CUES = [
     ("00", 0.10,               "chain_in"),      # Shoot Chain incoming ball streaks across midfield!
     ("00", T_PIVOT_SET - 0.04, "spin_ignite"),
-    ("00", T_PIVOT_SET + 0.18, "vortex_spin"),
-    ("00", 1.48,               "vortex_spin"),
-    ("00", 1.68,               "chain_in"),      # Chained ball whips into the spinning vortex!
+    ("00", T_PIVOT_SET + 0.16, "vortex_spin"),
+    ("00", lerp(T_PIVOT_SET, T_SPIN_PEAK, 0.55), "vortex_spin"),
+    ("00", T_SPIN_PEAK - 0.12, "chain_in"),      # Chained ball whips into the spinning vortex!
     ("00", T_PLANT_L,          "stance_snap"),
     ("01", T_LIFTOFF - 0.04,   "leap_whoosh"),
     ("01", T_WHIP_START - 0.04,"leg_arc"),
     ("02", T_IMPACT,           "kick_smash"),
     ("02", T_IMPACT,           "impact_boom"),
     ("02", T_HITSTOP,          "shot_roar"),
-    ("03", T_CUT3 + 0.18,      "spin_ignite"),
+    ("03", T_CUT3 + 0.16,      "spin_ignite"),
 ]
 
 
@@ -1395,8 +1425,7 @@ def build_name_images():
 
 def add_hissatsu(player_arg=None):
     game = GameData()
-    doc = game.load()
-    commands = doc["commands"]
+    commands = game.load_commands()
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
@@ -1422,10 +1451,10 @@ def add_hissatsu(player_arg=None):
         "actCodeAlt": CHAIN_ACT,
     })
     commands[SLOT] = entry
-    written = game.save(doc)
+    written = game.save_commands(commands)
 
-    target_player = player_arg if player_arg is not None else str(DEFAULT_PLAYER)
-    teach.teach_move(target_player, SLOT, slot_idx=DEFAULT_SLOT, level=1, min_tp=80)
+    if player_arg is not None:
+        teach.teach_move(player_arg, SLOT, slot_idx=DEFAULT_SLOT, level=1, min_tp=80)
     return written
 
 

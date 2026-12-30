@@ -17,7 +17,7 @@ from nitro.author import euler, mul3
 
 SLOT, ACT, BANK = 499, 109680, "3D_9680"
 CUTS = [("00", 0, 24), ("01", 25, 50), ("02", 51, 68), ("03", 69, 85),
-        ("04", 86, 118), ("05", 119, 134), ("06", 135, 173)]
+        ("04", 86, 118), ("05", 119, 134), ("06", 135, 158)]
 FRAMES = CUTS[-1][2]+1
 WHISTLE_FRAMES = 18
 WHISTLE_CUT = ("07", FRAMES, FRAMES+WHISTLE_FRAMES-1)
@@ -26,7 +26,7 @@ STOMP, FLICK, LAUNCH, FLOP, CATCH = 17, 30, 35, 54, 61
 SKID, SLIP, PASS = 94, 108, 125
 GLIDE_SPEED = 5.15
 START_Z = -350
-SPEED = {"00": .4375, "01": .5, "02": .5, "03": .390625, "04": .4375, "05": .625, "06": .578125, "07": .3}
+SPEED = {"00": .5625, "01": .5625, "02": .5625, "03": .5625, "04": .5625, "05": .625, "06": .625, "07": .5}
 ICE_HEIGHT = 1.5*.96435546875
 
 
@@ -93,7 +93,7 @@ def attacker(joints, height, size):
         (LAUNCH, [14, -6, 1]), (43, [-12, 4, 0]), (50, [-19, 0, 0]),
         (FLOP, [-9, -3, 0]), (58, [-23, 2, 0]), (CATCH+2, [-16, 0, 0]),
         (72, [-23, 0, -3]), (83, [-16, 0, 5]), (99, [-20, 0, 2]), (115, [-16, 0, 0]),
-        (PASS, [-25, 0, 7]), (134, [-15, 0, -3]), (150, [-22, 0, 0]), (166, [-17, 0, 0])
+        (PASS, [-25, 0, 7]), (134, [-15, 0, -3]), (147, [-22, 0, 0]), (158, [-17, 0, 0])
     ], FRAMES)
     gaze = kit.pose_track([
         (11, [8, 0, 0]), (STOMP, [21, 6, -4]), (22, [5, 1, 0]), (28, [34, -9, 6]),
@@ -101,7 +101,7 @@ def attacker(joints, height, size):
         (60, [-10, -6, -2]), (68, [-3, 13, 6]), (79, [-15, -19, -6]), (102, [-4, 5, 0]),
         (115, [-6, 0, 0]), (PASS-2, [-11, -38, -7]), (134, [2, 5, 3]), (146, [-9, 0, 0])
     ], FRAMES)
-    left, right = (65, 86, 110, 132, 159), (76, 96, 121, 146, 169)
+    left, right = (65, 86, 110, 132, 152), (76, 96, 121, 142, 158)
     arms = track((12, -49), (19, -24), (30, -44), (LAUNCH, -72), (43, 53),
                  (48, 47), (FLOP, 16), (CATCH, -24))
     for f in range(FRAMES):
@@ -116,6 +116,12 @@ def attacker(joints, height, size):
         joints["waist"]["r"][f] = hips
         joints["chest"]["r"][f] = torso
         joints["head"]["r"][f] = mul3(euler(gaze[f]), kit.transpose(mul3(torso, hips)))
+        wind = (24.0 + 18.0 * glide) + (14.0 + 8.0 * glide) * sin(f * 0.85) + 9.0 * bank
+        if "hair_buck" in joints:
+            joints["hair_buck"]["r"][f] = euler([0, 0, max(6.0, wind)])
+        for hname, hsign in (("hailL", 1), ("hairR", -1)):
+            if hname in joints:
+                joints[hname]["r"][f] = euler([0, 0, hsign * (10.0 + 0.48 * wind)])
         for side, sign in (("L", 1), ("R", -1)):
             beats = left if side == "L" else right
             sweep = stroke(f, beats)
@@ -319,32 +325,54 @@ def players(size):
     animate("model/char/pcm", "pcm", size, ranges, list(tracks.values()))
 
 
+def _impact_jolt(f, beat, eye_amp, look_amp, decay=2.0, length=8):
+    e_d, l_d = kit.shake_dual(f, beat, eye_amp, look_amp, decay=decay, length=length)
+    dt = f - beat
+    if 0 <= dt <= 5:
+        sgn = 1.0 if int(round(f)) % 2 == 0 else -1.0
+        k_j = eye_amp * 0.72 * (2.718281828 ** (-dt / 2.2))
+        e_d = add3(e_d, [sgn * k_j, -sgn * k_j * 0.65, 0.0])
+        l_d = add3(l_d, [-sgn * k_j * 0.55, sgn * k_j * 0.45, 0.0])
+    return e_d, l_d
+
+
 def camera(f):
     p = runner(f)
     if f < 25:
         u = smooth(span(f, 3, 19))
         eye = add3(p, [13+9*u, 16-12*u, 38-15*u])
         target = add3(p, [0, 14-10*u, 4])
-        return eye, add3(target, shake(f, STOMP, 1.8))
-    if f < 69:
+        e_d, l_d = _impact_jolt(f, STOMP, 2.4, 1.8)
+        return add3(eye, e_d), add3(target, l_d)
+    if f < 51:
         launch = smooth(span(f, FLICK, 41))
-        pan = smooth(span(f, FLOP, 68))
-        fall = smooth(span(f, 46, CATCH))
-        eye = add3(p, [-44-18*launch+39*pan, 6+8*launch-6*fall+8*pulse(f, 45, 9, 11), 19-9*launch+17*pan])
-        focus = add3(p, [0, 10+7*launch-12*fall, 4+7*launch-8*fall])
-        return eye, add3(focus, shake(f, FLOP, 1.8))
+        fall = smooth(span(f, 44, 50))
+        eye = add3(p, [-44-18*launch, 6+8*launch-3*fall+8*pulse(f, 45, 9, 11), 19-9*launch])
+        focus = add3(p, [0, 10+7*launch-5*fall, 4+7*launch-3*fall])
+        return eye, focus
+    if f < 69:
+        u = smooth(span(f, 51, 68))
+        eye = add3(p, [38-20*u, 10-3*u, 28+14*u])
+        focus = add3(p, [0, 5-2*u, 4-4*u])
+        e_d, l_d = _impact_jolt(f, FLOP, 3.2, 2.2)
+        return add3(eye, e_d), add3(focus, l_d)
     if f < 86:
         u = smooth(span(f, 69, 85))
-        return add3(p, [11-19*u, 17+42*u, 56-25*u]), add3(p, [0, 2, -4])
+        return add3(p, [-18-16*u, 17+34*u, 52-24*u]), add3(p, [0, 2, -4])
     if f < 119:
         p = opponent(f)
         fall = smooth(span(f, 99, SLIP+2))
         eye = add3(p, [-27+7*fall, 6+5*fall, -41+4*fall])
-        return eye, add3(add3(p, [0, 12-4*fall, -2]), shake(f, SLIP, 1.45))
+        target = add3(p, [0, 12-4*fall, -2])
+        e_d, l_d = _impact_jolt(f, SLIP, 3.4, 2.4)
+        return add3(eye, e_d), add3(target, l_d)
     if f < 135:
         u = span(f, 119, 134)
         pivot = lerp3(runner(PASS), p, .52)
-        return add3(pivot, [54, 16+6*u, 24-39*u]), add3(pivot, [-11, 5, -6+10*u])
+        eye = add3(pivot, [54, 16+6*u, 24-39*u])
+        target = add3(pivot, [-11, 5, -6+10*u])
+        e_d, l_d = _impact_jolt(f, PASS, 2.8, 1.9)
+        return add3(eye, e_d), add3(target, l_d)
     u = span(f, 135, FRAMES-1)
     eye = add3(runner(135), [9*(1-u), 23-12*u, -78+18*ease_out(u, 2)])
     return eye, add3(p, [0, 3, -9])
@@ -380,7 +408,19 @@ def motion():
 
     def roll(f):
         if f < FRAMES:
-            return 4*pulse(f, 102, 8, 9)-3*pulse(f, 41, 6, 10)
+            if f < 25:
+                return lerp(-5.0, -9.5, span(f, 0, 24))
+            if f < 51:
+                return lerp(7.5, -12.5, smooth(span(f, 25, 50)))
+            if f < 69:
+                return 4.5 + 11.5 * pulse(f, FLOP + 2, 5, 10)
+            if f < 86:
+                return lerp(-12.5, -6.5, span(f, 69, 85))
+            if f < 119:
+                return 4.5 * smooth(span(f, 86, 106)) + 12.0 * pulse(f, SLIP, 7, 10)
+            if f < 135:
+                return lerp(-14.5, -7.5, span(f, 119, 134))
+            return lerp(9.0, 3.5, span(f, 135, FRAMES - 1))
         x, y, _ = stock[2]["t"][f-FRAMES+1]
         return degrees(atan2(x, y))
 
@@ -396,11 +436,19 @@ def motion():
 def ball_motion(act):
     nodes = kit.node_list("model/obj/ball_nsbmd/ball00000001.nsbmd")
     joints = {n["name"]: dict(t=[n["t"]]*FRAMES, r=[n["r"]]*FRAMES) for n in nodes}
+    joints["waist"]["s"] = [[1.0, 1.0, 1.0]] * FRAMES
     spin = 0
     for f in range(FRAMES):
-        spin += 0 if f >= CATCH else -19 if FLICK <= f < CATCH else 33
+        spin += 24 if f >= CATCH else -22 if FLICK <= f < CATCH else 33
         joints["waist"]["t"][f] = ball(f, act != ACT)
         joints["waist"]["r"][f] = euler([spin, 0, 0])
+        t = f / 30.0
+        sc = kit.ball_impact_scale(t, FLICK / 30.0, squash=1.46, stretch=1.34, hold=0.12, launch_dur=0.20, axis="y")
+        if sc == [1.0, 1.0, 1.0]:
+            sc = kit.ball_impact_scale(t, CATCH / 30.0, squash=1.36, stretch=1.22, hold=0.10, launch_dur=0.16, axis="y")
+        if sc == [1.0, 1.0, 1.0]:
+            sc = kit.ball_impact_scale(t, PASS / 30.0, squash=1.32, stretch=1.24, hold=0.10, launch_dur=0.16, axis="z")
+        joints["waist"]["s"][f] = sc
     animate("model/pac/bal_pac", "bal", 1, [(n+"_bl", a, b) for n, a, b in CUTS], list(joints.values()), act)
 
 
@@ -481,6 +529,8 @@ def script(ball_act=ACT):
     add("load_ball 0, 1", "load_ball_motion 0", "set_ball_pos 0, 0.0, 0.0, 0.0")
     if ball_act != ACT:
         add(f"op_304a {ACT}")
+    add("load_effect 0, 0, 4", "set_effect_mode 0, 0",
+        "set_effect_pos 0, 128.0, 96.0, -150.0", "set_effect_scale 0, 8.0")
     for i in EFFECTS:
         add(f"load_effect {i}, {i}", f"set_effect_pos {i}, 0.0, 0.0, 0.0")
     add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 162", "show_sprite 0, 1",
@@ -497,13 +547,17 @@ def script(ball_act=ACT):
             add("timeline 0 {", "    at_frame 0 {",
                 '        play_player_clip L1, 0, "07_at_s0" &', '        op_3048 "07_cm" &',
                 f"        play_se 2, {len(CUES)+1} &", "    }",
-                "    at_frame 26 {", f"        play_se 2, {len(CUES)+2} &", "    }", "}")
+                "    at_frame 16 {", f"        play_se 2, {len(CUES)+2} &", "    }", "}")
         add("timeline 0 {", "    at_frame 0 {",
             f'        play_player_clip L1, 0, "{n}_at_s0" &', f'        play_player_clip L2, 0, "{n}_df_s0" &',
             f'        play_ball_clip 0, "{n}_bl" &')
         for slot, active in EFFECTS.items():
             if int(n) in active:
                 add(f'        play_effect_clip {slot}, "{n}_ef", 2 &')
+        if n == "02":
+            add("        set_effect_mode 0, 4 &", '        play_effect_clip 0, "00", 1 &')
+        elif n == "06":
+            add("        set_effect_mode 0, 0 &")
         add(f'        op_3048 "{n}_cm" &', "    }")
         for frame, commands in sorted(events.items()):
             if first <= frame <= last:
@@ -512,7 +566,7 @@ def script(ball_act=ACT):
             add("    at_frame L3 {", "        fade_out 1, 10", "    }")
         add("}")
     add("if eq(op_4013(), 1) {", "    play_se 0, 31 &", "}", "else 1 {", "    play_se 0, 32 &", "}",
-        "free_player L1, 0", "free_player L2, 0", "free_ball 0", *(f"free_effect {i}" for i in EFFECTS),
+        "free_player L1, 0", "free_player L2, 0", "free_ball 0", "free_effect 0", *(f"free_effect {i}" for i in EFFECTS),
         "free_sprite 0", "nameplate_destroy", "switch op_401a() {", "    case 2, 1, 2, 8", "    op_304d L1, L2",
         "    break 2", "}", "op_304c")
     return "\n".join(lines)+"\n}\n"

@@ -7,7 +7,7 @@ import hissatsu_kit as kit
 import twin_raion_art as audio
 from hissatsu_kit import (
     DATA, add3, apply3, blend_rotation, ease_out, lerp3, pulse, scale3,
-    shake, smooth, span, sub3, transpose, unit,
+    shake, shake_dual, smooth, span, sub3, transpose, unit,
 )
 from actscript.store import Store
 from gamedata import GameData
@@ -25,7 +25,7 @@ CUTS = [
     ("04", 127, 154), ("05", 155, 180), ("06", 181, 201),
     ("07", 202, 228), ("08", 229, 262),
 ]
-SPEED = (.375, .328125, .5625, .8125, .640625, .5, .4375, .625, .5625)
+SPEED = (.5, .5, .75, 1.0, .75, .75, .5, .75, .75)
 FRAMES = CUTS[-1][2] + 1
 SKY = CUTS[-1][1]
 DIVE = unit([0, -0.57, 1])
@@ -82,10 +82,10 @@ def impact(f):
     return add3(strike(f), scale3(DIVE, 1.95 * (1 - compression(f))))
 
 
-DESCENT = keys((RELEASE - 1, *sub3(impact(RELEASE), scale3(DIVE, 10))),
-               (RELEASE, *impact(RELEASE)), (202, -2, 251, 2), (218, -2, 221, 104),
-               (232, -2, 190, 177), (244, -2, 146, 218), (256, -2, 88, 258),
-               (266, -2, 33, 294))
+DESCENT = keys((RELEASE - 1, *sub3(impact(RELEASE), scale3(DIVE, 14))),
+               (RELEASE, *impact(RELEASE)), (202, -2, 240, 28), (218, -2, 185, 185),
+               (232, -2, 128, 325), (244, -2, 72, 462), (256, -2, 14, 608),
+               (266, -2, -32, 718))
 
 
 def ball(f):
@@ -114,8 +114,13 @@ def ball_track():
         if OPEN < f < HIT:
             rot = author.euler([-(f - OPEN) * 6, TWIST[OPEN][1] + (f - OPEN) * 3, 0])
         if f >= HIT:
-            rot = author.mul3(author.axis(2, max(f - RELEASE, 0) * 39), kit.aim(direction(f)))
-            depth = 1 - compression(f) if f <= RELEASE else 1 + 0.83 * pulse(f, 194, 3, 10)
+            rot = author.mul3(author.axis(2, max(f - RELEASE, 0) * 44), kit.aim(direction(f)))
+            if f <= RELEASE:
+                depth = 1 - compression(f)
+            elif f < 202:
+                depth = 1 + 0.83 * pulse(f, 194, 3, 10)
+            else:
+                depth = 1.68
             scale = [depth ** -0.42, depth ** -0.42, depth]
             if f < SKY:
                 scale = scale3(scale, approach_scale(f))
@@ -125,7 +130,7 @@ def ball_track():
 
 
 def approach_scale(f):
-    return 1 - .54 * smooth(span(f, 207, SKY - 1))
+    return 1 - .16 * smooth(span(f, 207, SKY - 1))
 
 
 EARTH_RADIUS = 30
@@ -157,24 +162,28 @@ def player(nodes):
     torso = keys(
         (FIRST, 29, -5, 0), (17, 44, -5, 0), (HOP, 1, -5, 0), (26, 6, 0, 0),
         (30, 15, -4, 0), (34, 46, -13, 0), (39, 56, -22, 0), (43, -5, 8, 0),
-        (47, -5, 10, 0), (56, -2, 1, 0), (76, -2, 1, 0), (87, 3, -3, 0), (123, 5, -4, 0),
-        (139, 16, -22, 4), (154, -8, -41, -5),
-        (171, -35, -60, -17), (180, -34, -47, -7), (183, -19, -43, 9),
-        (186, 4, 18, 35), (191, 17, 35, 43), (197, 63, 126, 38), (207, 31, 210, 10))
+        (47, -5, 10, 0), (56, -2, 1, 0), (76, -2, 1, 0), (87, 5, -5, 2),
+        (104, -12, -16, -6), (116, 4, -24, 4), (123, 12, -14, 2),
+        (139, 16, -26, 4), (154, -8, -41, -5),
+        (171, -30, -56, -15), (180, -44, -68, -20), (183, -19, -43, 9),
+        (186, 4, 18, 35), (191, 17, 35, 43), (197, 63, 126, 38),
+        (207, 31, 210, 10), (218, 12, 265, -8), (228, -4, 310, -4))
     gaze = keys((FIRST, 28, 0, 0), (17, 23, 0, 0), (HOP, 3, 0, 0), (28, 30, 0, 0),
                 (38, 14, 0, 0), (48, -20, 0, 0), (75, -13, 0, 0), (91, 4, 5, 0),
                 (117, 11, 7, 0), (135, 30, -7, 0), (154, 20, -10, 0), (168, 9, -12, 0),
-                (179, 0, -14, 4), (191, 23, -6, 12), (203, 18, 123, 13))
+                (179, 0, -14, 4), (191, 23, -6, 12), (203, 18, 123, 13), (228, 6, 165, 4))
     arms = keys(
         (FIRST, 51, -24, 21, 51, -24, 21),
         (17, 55, -42, 22, 55, -42, 22), (HOP, 29, 40, 32, 29, 40, 32),
         (25, 8, 32, 28, 8, 32, 28), (30, 26, 11, 20, 26, 11, 20),
         (37, 41, -42, 19, 41, -42, 19), (43, 31, 43, 42, 31, 43, 42),
-        (88, 29, -11, 19, 29, -11, 19), (123, 35, -12, 22, 35, -12, 22),
+        (88, 29, -11, 19, 29, -11, 19), (105, 8, 24, 44, 14, -32, 36),
+        (117, 26, -24, 28, 38, 12, 26), (123, 35, -12, 22, 35, -12, 22),
         (138, 11, 13, 33, 21, -37, 26), (154, -16, 39, 39, 28, -52, 36),
-        (175, -30, 56, 21, 35, -49, 33), (182, -26, 41, 21, 18, -52, 34),
+        (172, -26, 52, 24, 32, -46, 32), (180, -36, 62, 18, 40, -58, 38),
         (186, 14, -22, 31, -33, 24, 46), (192, 29, -53, 17, -38, 42, 33),
-        (200, -1, -38, 21, 14, 59, 46), (211, 32, 12, 31, 50, -2, 31))
+        (200, -1, -38, 21, 14, 59, 46), (211, 32, 12, 31, 50, -2, 31),
+        (220, 12, -28, 42, 24, 34, 44), (228, 28, 16, 22, 42, -18, 26))
     drive = keys((36, .18, -.34, -.92, .1, -.69, -.64),
                  (40, .19, -.91, -.28, 0, -.86, .39),
                  (43, .17, -.64, .74, -.34, .38, .86),
@@ -185,16 +194,18 @@ def player(nodes):
     stance = keys((FIRST, 0, -.24, -1), (17, 0, -.4, -1.2),
                   (HOP, 0, -.06, -.45), (CLAMP, 0, -.06, 0), (33, 0, -.44, -.9),
                   (39, 0, -.57, -1.3), (41, 0, -.40, -.9), (LEAP, 0, -.03, 0),
-                  (57, 0, -.03, 1), (83, 0, -.08, 0), (105, 0, -.09, 0), (OPEN, 0, -.13, -.4))
+                  (57, 0, -.03, 1), (83, 0, -.08, 0), (105, 0, -.24, -.4),
+                  (116, 0, -.08, .2), (OPEN, 0, -.16, -.4))
     flight = keys((OPEN, 0, 307, 4), (140, 0, 311, 3), (156, 1, 314.8, 6),
                   (164, 1, 315.2, 8), (175, 0, 314, 12), (185, 0, 311, 17),
-                  (193, 0, 308, 21), (209, 0, 288, 38))
+                  (193, 0, 308, 21), (209, 0, 288, 38), (228, 0, 266, 56))
     flight = [orbit_position(*p) for p in flight]
     swing = keys((OPEN, -20, 37, 32, -20, 37, 32), (140, 7, 53, 43, -39, 94, 41),
                  (155, 35, 83, 58, -65, 114, 49),
-                 (173, 55, 84, 60, -86, 121, 41), (179, 57, 82, 63, -88, 119, 43), (182, 34, 107, 67, -72, 119, 41),
+                 (171, 52, 82, 58, -82, 116, 40), (180, 66, 92, 66, -96, 126, 46), (182, 34, 107, 67, -72, 119, 41),
                  (185, -68, 25, 65, 16, 94, 56), (191, -80, 21, 68, 29, 76, 61),
-                 (196, -157, 12, 57, 11, 68, 52), (207, -48, 69, 35, -18, 25, 31))
+                 (196, -157, 12, 57, 11, 68, 52), (207, -48, 69, 35, -18, 25, 31),
+                 (218, -14, 44, 20, -42, 62, 24), (228, -32, 28, 12, -12, 34, 14))
     for f, (lean, yaw, tilt) in enumerate(torso):
         root = author.euler(TWIST[f])
         x, drop, z = stance[f]
@@ -241,9 +252,9 @@ def player(nodes):
                     limb = j[f"leg{i}{side}"]["r"]
                     limb[f] = blend_rotation(limb[f], rot, air)
     for joint in j.values():
-        for f in (HIT + 2, HIT + 3):
-            for channel in ("t", "r"):
-                joint[channel][f] = joint[channel][HIT + 1]
+        for f, frac in ((HIT + 2, 0.18), (HIT + 3, 0.40)):
+            joint["t"][f] = lerp3(joint["t"][HIT + 1], joint["t"][RELEASE], frac)
+            joint["r"][f] = blend_rotation(joint["r"][HIT + 1], joint["r"][RELEASE], frac)
     for f in range(172, 204):
         key = min(RELEASE, max(HIT, f))
         boot = kit.world_point(j, ["leg3R", "leg2R", "leg1R", "waist"], key, [0, .45, 2])
@@ -271,25 +282,36 @@ def camera(f):
         t = smooth(span(f, FIRST, 23))
         eye = lerp3([-12, 9, 51], [-6, 5, 49], t)
         aim = [0, 10 + 2 * t, 0]
-    elif f < LEAP:
+    elif f < 47:
         t = smooth(span(f, 24, 41))
-        rise = smooth(span(f, 33, 43))
+        rise = smooth(span(f, 33, 46))
         eye = add3(p, [-6 + 11 * t - 18 * rise, 3 - 3 * t, 30 - 13 * t + 31 * rise])
         aim = add3(p, [0, 1.15 - t + 8.35 * rise, 0])
+    elif f < CREST:
+        angle, height, distance, shift, target = RISE_CAMERA[f]
+        orbit = author.axis(1, angle + 62)
+        eye = add3(p, apply3([0, height - 6, distance * 0.78], orbit))
+        aim = add3(p, apply3([shift, target, -3 * smooth(span(f, BREACH, 90))], orbit))
     elif f < 127:
         angle, height, distance, shift, target = RISE_CAMERA[f]
-        orbit = author.axis(1, angle)
-        eye = add3(p, apply3([0, height, distance], orbit))
+        orbit = author.axis(1, angle - 8)
+        eye = add3(p, apply3([0, height + 6, distance * 1.12], orbit))
         aim = add3(p, apply3([shift, target, -3 * smooth(span(f, BREACH, 90))], orbit))
+    elif f < 155:
+        t = smooth(span(f, 127, 154))
+        angle = math.radians(26 + 42 * t)
+        distance = 56 - 4 * math.sin(t * math.pi)
+        aim = orbit_position(*lerp3([0, 306, 6], [0, 311, 12], t))
+        eye = add3(aim, [-distance * math.sin(angle), 8 - 8 * math.sin(t * math.pi), distance * math.cos(angle)])
     elif f < 181:
-        t = smooth(span(f, 127, 180))
-        angle = math.radians(31 + 53 * t)
-        distance = 49 - 4 * math.sin(t * math.pi) + 12 * t
-        aim = orbit_position(*lerp3([0, 306, 6], [0, 313, 15], t))
-        eye = add3(aim, [-distance * math.sin(angle), 5 + 2 * t - 11 * math.sin(t * math.pi), distance * math.cos(angle)])
+        t = smooth(span(f, 155, 180))
+        angle = math.radians(-38 - 32 * t)
+        distance = 36 + 6 * t
+        aim = orbit_position(*lerp3([0, 310, 10], [0, 313, 15], t))
+        eye = add3(aim, [-distance * math.sin(angle), -4 + 6 * t, distance * math.cos(angle)])
     elif f < RELEASE:
         punch = ease_out(span(f, 181, HIT + 1))
-        eye = orbit_position(-61 + 7 * punch, 320 - 7 * punch, 22 + 6 * punch)
+        eye = orbit_position(-52 + 8 * punch, 326 - 8 * punch, 34 + 6 * punch)
         aim = orbit_position(0, 313 - 1.6 * punch - 3.2 * span(f, 188, 191), 15 + 4 * punch)
     elif 202 <= f < SKY:
         t = span(f, 202, 228)
@@ -298,18 +320,19 @@ def camera(f):
     else:
         eye = add3(p, CHASE[f][:3])
         aim = add3(p, CHASE[f][3:])
-    for beat, force in [(CLAMP, 1.5), (LEAP, 3.4), (52, 1.7),
-                        (HIT, 2.5), (RELEASE, 3.9)]:
-        jitter = shake(f, beat, force, 1.65, 5)
-        eye = add3(eye, jitter)
-        aim = add3(aim, scale3(jitter, .38))
+    for beat, force in [(CLAMP, 1.8), (LEAP, 3.8), (52, 2.0),
+                        (HIT, 4.2), (RELEASE, 5.4), (202, 2.8), (SKY, 3.4)]:
+        e_sh, l_sh = shake_dual(f, beat, force, force * 0.68, decay=1.9, length=7)
+        eye = add3(eye, e_sh)
+        aim = add3(aim, l_sh)
     return eye, aim
 
 
 def roll(f):
-    return (-13 * pulse(f, 46, 9, 14) + 12 * pulse(f, 66, 13, 19)
-            + 8 * pulse(f, 147, 20, 13) - 14 * pulse(f, 178, 21, 9)
-            + 11 * pulse(f, 198, 10, 15) - 11 * pulse(f, 226, 20, 23) + 5 * pulse(f, 258, 14, 18))
+    return (-16 * pulse(f, 46, 9, 14) + 15 * pulse(f, 66, 13, 19)
+            + 12 * pulse(f, 104, 16, 18) + 14 * pulse(f, 147, 20, 13)
+            - 21 * pulse(f, 178, 21, 9) + 18 * pulse(f, 198, 10, 15)
+            - 16 * pulse(f, 226, 20, 23) + 13 * pulse(f, 252, 14, 18))
 
 
 def pack(folder, prefix, index, slots):
@@ -440,7 +463,10 @@ def script():
               (194, "set_effect_mode 0, 4 &"), (243, "move_sprite 0, -120, 166, 12 &")]
 
     for n, start, end in CUTS:
-        commands = [f'play_player_clip L1, 0, "{n}_at_s0" &', f'play_ball_clip 0, "{n}_bl" &']
+        commands = []
+        if n != "08":
+            commands.append(f'play_player_clip L1, 0, "{n}_at_s0" &')
+        commands.append(f'play_ball_clip 0, "{n}_bl" &')
         for slot, active in EFFECTS.items():
             if int(n) in active:
                 commands += [f"set_effect_pos {slot}, 0.0, 0.0, 0.0 &", f'play_effect_clip {slot}, "{n}_ef", 2 &']
@@ -465,7 +491,9 @@ def script():
         if n == CUTS[-1][0]:
             out.extend(["        at_frame L2 {", "            fade_out 1", "        }"])
         out.append("    }")
-    out += ["    free_player L1, 0", "    free_ball 0"]
+        if n == "07":
+            out.append("    free_player L1, 0")
+    out += ["    free_ball 0"]
     out.extend(f"    free_effect {s}" for s in [0, *EFFECTS])
     out += ["    free_sprite 0", "    nameplate_destroy", "    op_304c", "}"]
     return "\n".join(out) + "\n"
@@ -502,8 +530,8 @@ def main():
     import gindan_meteor_art as art
 
     game = GameData()
-    doc = game.load()
-    current = doc["commands"][SLOT]
+    commands = game.load_commands()
+    current = commands[SLOT]
     if current["actCode"] != ACT and (current["name"] or current["actCode"] or current["category"]):
         raise ValueError(f"Command {SLOT} occupied")
     store = Store()
@@ -514,9 +542,9 @@ def main():
     lettering()
     sound_bank()
     (store.save if ACT in store.codes() else store.create)(ACT, script())
-    doc["commands"][SLOT] = dict(doc["commands"][302], id=SLOT, name=NAME, actCode=ACT, element=4,
-                                 description="[山/やま]　ＴＰ４４　[１人/ひとり]　ロング\nシュート[技/わざ]")
-    game.save(doc)
+    commands[SLOT] = dict(commands[302], id=SLOT, name=NAME, actCode=ACT, element=4,
+                          description="[山/やま]　ＴＰ４４　[１人/ひとり]　ロング\nシュート[技/わざ]")
+    game.save_commands(commands)
 
 
 if __name__ == "__main__":

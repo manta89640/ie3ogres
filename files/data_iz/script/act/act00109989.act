@@ -41,7 +41,7 @@ function 1, 4097 {
     nameplate_create 0, L1, L4
     nameplate_show 1
     setup_end &
-    set &L3, sub(op_4005("03_cm"), 22)
+    set &L3, sub(op_4005("03_cm"), 14)
     fade_in 1 &
     timeline 0 {
         at_frame 0 {
@@ -56,7 +56,7 @@ function 1, 4097 {
         at_frame 0 {
             move_sprite 0, 128, 135, 20
         }
-        at_frame 50 {
+        at_frame 10 {
             move_sprite 1, 48, 157, 10
         }
     }
@@ -70,35 +70,32 @@ function 1, 4097 {
             play_effect_clip 3, "01_ef", 2 &
             op_3048 "01_cm" &
         }
-        at_frame 26 {
+        at_frame 28 {
             set_effect_mode 0, 4 &
             play_effect_clip 0, "00", 1 &
         }
         at_frame 8 {
             play_se 2, 7 &
         }
-        at_frame 17 {
+        at_frame 19 {
             play_se 2, 1 &
         }
-        at_frame 26 {
+        at_frame 28 {
             play_se 2, 2 &
         }
-        at_frame 39 {
+        at_frame 32 {
             play_se 2, 3 &
         }
-        at_frame 53 {
+        at_frame 37 {
             play_se 2, 3 &
         }
-        at_frame 68 {
-            play_se 2, 3 &
-        }
-        at_frame 80 {
+        at_frame 42 {
             play_se 2, 4 &
         }
-        at_frame 83 {
+        at_frame 46 {
             play_se 2, 5 &
         }
-        at_frame 88 {
+        at_frame 50 {
             play_se 2, 6 &
         }
     }
@@ -112,11 +109,16 @@ function 1, 4097 {
             play_effect_clip 3, "02_ef", 2 &
             op_3048 "02_cm" &
         }
+        at_frame 2 {
+            play_se 2, 5 &
+        }
     }
     timeline 0 {
         at_frame 0 {
-            play_player_clip L1, 0, "03_at_s0" &
-            play_player_clip L2, 0, "03_at_s1" &
+            op_3083 L1, 0, 0 &
+            op_3083 L2, 0, 0 &
+            set_player_pos L1, 0, 0.0, -500.0, 0.0 &
+            set_player_pos L2, 0, 0.0, -500.0, 0.0 &
             play_ball_clip 0, "03_bl" &
             play_effect_clip 1, "03_ef", 2 &
             play_effect_clip 2, "03_ef", 2 &

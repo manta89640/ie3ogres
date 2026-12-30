@@ -69,36 +69,38 @@ def k(sec):
     return round(sec * KF)
 
 
-T_POINT = 24 / KF
-T_PASS = 14 / VFX_KF
+T_POINT = 18 / KF
+T_PASS = 11 / VFX_KF
 T_LION_DASH = T_PASS
-T_CUT1 = 29 / VFX_KF
-T_CUT2 = 47 / VFX_KF
-T_LAUNCH = 55 / VFX_KF
-LEAP_FRAME = k(T_LAUNCH) + 21
+T_CUT1 = 20 / VFX_KF
+T_CUT2 = 30 / VFX_KF
+T_LAUNCH = 36 / VFX_KF
+LEAP_FRAME = k(T_LAUNCH) + 20
 T_LEAP = LEAP_FRAME / KF
-T_LION_LEAP = (LEAP_FRAME + 11) / KF
-T_SKY_CHASE = (LEAP_FRAME + 25) / KF
-T_APEX = (LEAP_FRAME + 49) / KF
-T_ROAR = (LEAP_FRAME + 59) / KF
-T_LUNGE = (LEAP_FRAME + 67) / KF
-T_WHIP = (LEAP_FRAME + 75) / KF
+T_LION_LEAP = (LEAP_FRAME + 8) / KF
+T_SKY_CHASE = (LEAP_FRAME + 16) / KF
+T_APEX = (LEAP_FRAME + 30) / KF
+T_ROAR = (LEAP_FRAME + 36) / KF
+T_LUNGE = (LEAP_FRAME + 42) / KF
+T_WHIP = (LEAP_FRAME + 50) / KF
 T_COIL = T_WHIP - 6 / KF
 T_AIR_KICK = T_WHIP - 1 / VFX_KF
 T_DRIVE = T_WHIP + 3 / KF
-T_IMPACT = (LEAP_FRAME + 81) / KF
-T_HITSTOP = (LEAP_FRAME + 87) / KF
-T_BURST = (LEAP_FRAME + 89) / KF
-T_CUT5 = (LEAP_FRAME + 101) / KF
-T_CUT6 = (LEAP_FRAME + 143) / KF
-T_END = (LEAP_FRAME + 175) / KF
+T_IMPACT = (LEAP_FRAME + 56) / KF
+T_HITSTOP = (LEAP_FRAME + 62) / KF
+T_BURST = (LEAP_FRAME + 64) / KF
+T_CUT5 = (LEAP_FRAME + 72) / KF
+T_CUT6 = (LEAP_FRAME + 92) / KF
+T_END = (LEAP_FRAME + 112) / KF
 
 CUT_TIMES = [
-    ("00", 0.00,   T_CUT1),
-    ("01", T_CUT1, T_CUT2),
-    ("02", T_CUT2, T_CUT5),
-    ("05", T_CUT5, T_CUT6),
-    ("06", T_CUT6, T_END),
+    ("00", 0.00,        T_CUT1),
+    ("01", T_CUT1,      T_CUT2),
+    ("02", T_CUT2,      T_SKY_CHASE),
+    ("03", T_SKY_CHASE, T_ROAR),
+    ("04", T_ROAR,      T_CUT5),
+    ("05", T_CUT5,      T_CUT6),
+    ("06", T_CUT6,      T_END),
 ]
 CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
 FRAMES = CUTS[-1][2] + 1
@@ -115,7 +117,7 @@ IMPACT_PT = [-2.5, APEX_Y + 12, APEX_Z + 11]
 PASS_FROM = [-PARTNER_X - 3.0, 2.2, PARTNER_Z + 5.1]
 RECEIVE = [-3.9, 5.2, CASTER_Z0 + 4.7]
 
-GOAL = [0, 18, 458]
+GOAL = [0, 18, 1280]
 SHOT_AXIS = unit(sub3(GOAL, IMPACT_PT))
 
 
@@ -123,12 +125,17 @@ SHOT_AXIS = unit(sub3(GOAL, IMPACT_PT))
 def pass_path():
     strike = k(T_PASS)
     receive = k(T_LAUNCH)
+    dur = receive - strike
     keys = [
         (strike - 8, [0, 0, -5]), (strike, [0, 0, 0]),
-        (strike + 2, [3.8, .2, 20]), (strike + 6, [12, 1.5, 42]),
-        (strike + 12, [17, 2.9, 67]), (strike + 22, [20, 3.3, 108]),
-        (strike + 44, [17, 2.7, 199]), (receive - 10, [4, 1.5, 329]),
-        (receive - 4, [4.8, 2.6, 368]), (receive, sub3(RECEIVE, PASS_FROM)),
+        (strike + max(2, round(dur * 0.04)), [3.8, .2, 24]),
+        (strike + max(4, round(dur * 0.12)), [12, 1.5, 58]),
+        (strike + max(8, round(dur * 0.24)), [17, 2.9, 110]),
+        (strike + max(14, round(dur * 0.42)), [20, 3.3, 182]),
+        (strike + max(24, round(dur * 0.68)), [14, 2.7, 282]),
+        (receive - 6, [5.5, 1.8, 344]),
+        (receive - 2, [4.8, 2.6, 372]),
+        (receive, sub3(RECEIVE, PASS_FROM)),
     ]
     # Keep the incoming tangent for the release, but hold the ball still until contact.
     path = kit.pose_track(keys, receive + 1)
@@ -154,7 +161,7 @@ def ball_path(t):
         i = min(int(frame), len(carry) - 2)
         return lerp3(carry[i], carry[i + 1], frame - i)
     u = span(t, T_HITSTOP, T_END)
-    flight = u + .34 * u * (1 - u) * (1 - 2 * u)
+    flight = 0.78 * u + 0.22 * (u ** 1.75)
     launch = volley_carry()[-1]
     return lerp3(launch, GOAL, flight)
 
@@ -202,20 +209,20 @@ def build_ball_track(samples):
             diameter = lerp(1, 1.26, smooth(span(t, T_ROAR, T_WHIP)))
             sc.append([diameter] * 3)
         elif t < T_HITSTOP:
-            squash = .26 * pulse(t, T_IMPACT + .033, .10, .16)
+            squash = .34 * pulse(t, T_IMPACT + .05, .10, .16) + .16 * span(t, T_IMPACT, T_HITSTOP)
             rot.append(kit.aim(SHOT_AXIS))
-            sc.append(scale3([1 + squash, 1 + squash, 1 - 1.42 * squash], 1.26))
+            sc.append(scale3([1 + .95 * squash, 1 + .95 * squash, max(0.46, 1 - 1.32 * squash)], 1.26))
         else:
-            spin = author.axis(2, t * 1440 % 360)
+            spin = author.axis(2, t * 1800 % 360)
             rot.append(author.mul3(spin, kit.aim(SHOT_AXIS)))
-            sc.append(scale3([1, 1, 1.35], lerp(1.05, 1.85, shot_charge(t))))
+            sc.append(scale3([0.84, 0.84, 1.88], lerp(1.05, 1.55, shot_charge(t))))
     return pos, rot, sc
 
 
 # ---------------------------------------------------------------- Twin Golden Electric Lions
 
-STRIDES = 7
-RUN_DURATION = 106 / KF
+STRIDES = 5
+RUN_DURATION = 74 / KF
 STRIDE_HZ = STRIDES / RUN_DURATION
 STRIDE_OFFSET = -.10
 OUTSIDE_LANE = 45
@@ -532,7 +539,7 @@ CASTER_KEYS = [
     (T_HITSTOP + .10, {"waist": [-3, 68, -53], "chest": [34, -2, -18], **_arms((39, -62, 32), (5, 17, 76))}),
     (T_HITSTOP + .23, {"waist": [32, 94, -71], "chest": [36, 14, -12], **_arms((4, -44, 28), (33, 48, 101))}),
     (T_CUT5, {"waist": [45, 128, -80], "chest": [27, -4, 6], **_arms((-24, -16, 38), (26, 3, 76))}),
-    (T_CUT5 + .55, {"waist": [27, 144, -46], "chest": [9, -21, 12], **_arms((-35, 28, 33), (3, -31, 32))}),
+    (T_CUT5 + .35, {"waist": [27, 144, -46], "chest": [9, -21, 12], **_arms((-35, 28, 33), (3, -31, 32))}),
     (T_CUT6, {"waist": [11, 108, -22], "chest": [14, -31, 6], **_arms((8, -33, 18), (12, 30, 40))}),
     (T_END, {"waist": [8, 0, 0], "chest": [6, 0, 0], **_arms((30, -16, 25), (30, 14, 25))}),
 ]
@@ -566,7 +573,7 @@ LEG_KEYS = [
     (T_HITSTOP + .10, leg_pose((40, 106, 36, 24), (-103, 18, 43, -17))),
     (T_HITSTOP + .23, leg_pose((14, 113, 26, 28), (-101, 48, 28, -24))),
     (T_CUT5, leg_pose((-31, 106, 14, 16), (-108, 107, 24, -17))),
-    (T_CUT5 + .55, leg_pose((-70, 96, 21, 15), (6, 76, 39, -10))),
+    (T_CUT5 + .35, leg_pose((-70, 96, 21, 15), (6, 76, 39, -10))),
     (T_CUT6, leg_pose((-26, 59, 30, 7), (25, 52, 25, -6))),
     (T_END, leg_pose((-12, 39, 30, 5), (-15, 35, 25, -6))),
 ]
@@ -585,7 +592,7 @@ def caster_pose(body_nodes):
         (contact_frame - 4, [2.3, -5.4, -1.25]), (contact_frame - 2, [1.35, -4.6, -1.5]),
         (contact_frame, [.45, -1.8, -.95]), (contact_frame + 3, [1.1, -1, -.4]),
         (contact_frame + 6, [1.4, -1.45, .7]), (contact_frame + 9, [1.55, -2, .3]),
-        (contact_frame + 13, [.85, -3.9, -.4]), (LEAP_FRAME - 6, [.63, -4.1, -.5]),
+        (contact_frame + 13, [.85, -3.9, -.4]), (LEAP_FRAME - 5, [.63, -4.1, -.5]),
         (LEAP_FRAME - 3, [.4, -5.2, -.7]), (LEAP_FRAME - 2, [.2, -4.8, -.8]),
         (LEAP_FRAME, [0, -.8, 0]),
     ], FRAMES)
@@ -696,9 +703,9 @@ def land_passer(joints, body_nodes, contact):
     rig = raion_mod.body_rig(body_nodes)
     scale, hip = rig["scale"], rig["hip"]
     landing = _init_joints(body_nodes)
-    touch = contact + 19
+    touch = contact + 13
     _apply_keys(landing, [
-        (T_PASS + .3, {"waist": [14, 39, 8], "chest": [19, -47, -8], **_arms((17, 31, 68), (22, -36, 42))}),
+        (T_PASS + .22, {"waist": [14, 39, 8], "chest": [19, -47, -8], **_arms((17, 31, 68), (22, -36, 42))}),
         (touch / KF, {"waist": [17, 18, -6], "chest": [9, -26, 6], **_arms((46, 22, 59), (36, -34, 27))}),
         ((touch + 3) / KF, {"waist": [25, 14, -4], "chest": [12, -20, 5], **_arms((56, 9, 52), (48, -39, 23))}),
         (T_CUT1, {"waist": [8, 11, 0], "chest": [3, -9, 0], **_arms((70, 4, 25), (67, -12, 29))}),
@@ -706,12 +713,12 @@ def land_passer(joints, body_nodes, contact):
     end_x, _, end_z = joints["waist"]["t"][k(T_CUT1)]
     center = [end_x, rig["waist_y"], end_z + 11]
     weight = kit.pose_track([
-        (contact + 9, [0, 8, -12]), (touch - 3, [-.5, 3.5, -4]),
+        (contact + 7, [0, 8, -12]), (touch - 3, [-.5, 3.5, -4]),
         (touch, [-.9, -1.5, -1.7]), (touch + 3, [-.6, -3.1, -.4]),
         (k(T_CUT1), [0, -1.3, 0]),
     ], FRAMES)
-    for f in range(contact + 9, k(T_CUT1) + 1):
-        blend = smooth(span(f, contact + 8, touch))
+    for f in range(contact + 7, k(T_CUT1) + 1):
+        blend = smooth(span(f, contact + 6, touch))
         x, y, z = weight[f]
         landing["waist"]["t"][f] = add3(center, [x * scale, y * scale, z * scale])
         for side, sign, down in (("R", -1, touch), ("L", 1, touch + 3)):
@@ -783,33 +790,33 @@ def build_signal_track(body_nodes):
     contact = k(T_PASS)
     poses = [
         (0, [10, -8, 2], [4, -6, 1], (57, 6, 38)),
-        (11, [11, -9, 3], [4, -7, 1], (54, 8, 40)),
-        (15, [16, -17, 5], [6, -14, 3], (41, 24, 56)),
+        (7, [12, -11, 3], [5, -9, 2], (52, 10, 42)),
+        (11, [16, -17, 5], [6, -14, 3], (41, 24, 56)),
         (point - 5, [7, -16, 1], [-5, -15, -3], (33, 19, 45)),
         (point - 3, [9, -9, 0], [-5, -14, -4], (33, 16, 45)),
         (point - 1, [16, 9, -3], [2, 4, -5], (51, -19, 46)),
         (point, [19, 14, -3], [6, 13, -4], (62, -32, 47)),
         (point + 2, [20, 14, -3], [6, 14, -3], (67, -36, 44)),
-        (contact + 9, [19, 13, -3], [6, 13, -3], (66, -34, 45)),
-        (contact + 16, [10, 1, 0], [3, 0, 0], (57, -7, 32)),
+        (contact + 7, [19, 13, -3], [6, 13, -3], (66, -34, 45)),
+        (contact + 13, [10, 1, 0], [3, 0, 0], (57, -7, 32)),
         (k(T_CUT1), [7, -2, 0], [1, -2, 0], (63, 1, 24)),
     ]
     _apply_keys(joints, [(f / KF, {"waist": hips, "chest": chest, **_arm("L", *left)})
                          for f, hips, chest, left in poses])
     gesture = kit.pose_track([
-        (0, [-1.7, -4.6, 3.5]), (11, [-1.9, -4.2, 3.6]), (15, [-4.7, -1.2, 2.7]),
+        (0, [-1.7, -4.6, 3.5]), (6, [-2.2, -3.9, 3.5]), (9, [-4.7, -1.2, 2.7]),
         (point - 7, [-5.3, 2.6, .9]), (point - 5, [-4.1, 5.1, -.95]),
         (point - 4, [-3.6, 5.65, -1.15]), (point - 3, [-3.25, 6.1, .25]),
         (point - 2, [-2.45, 5.95, 3.35]), (point - 1, [-1.1, 3.6, 6.55]),
         (point, [-.15, .85, 7.8]), (point + 2, [-.15, .24, 7.8]),
-        (contact + 9, [-.15, .16, 7.8]), (contact + 13, [-1.4, -2.5, 5.8]),
-        (contact + 18, [-2, -5.7, 3.1]), (k(T_CUT1), [-1.9, -5.9, 2.8]),
+        (contact + 7, [-.15, .16, 7.8]), (contact + 11, [-1.4, -2.5, 5.8]),
+        (contact + 15, [-2, -5.7, 3.1]), (k(T_CUT1), [-1.9, -5.9, 2.8]),
     ], FRAMES)
     weight = kit.pose_track([
-        (0, [.1, -1.25, 0]), (11, [.2, -1.33, 0]), (15, [.85, -2.35, -.55]),
-        (19, [1, -1.45, -.8]), (point - 3, [.6, -1.4, -.5]), (point, [-1.1, -2.4, 1.55]),
-        (point + 2, [-1.28, -2.6, 1.84]), (contact + 9, [-1.17, -2.42, 1.7]),
-        (contact + 17, [-.32, -1.38, .3]), (k(T_CUT1), [-.2, -1.2, .25]),
+        (0, [.1, -1.25, 0]), (6, [.2, -1.33, 0]), (10, [.85, -2.35, -.55]),
+        (13, [1, -1.45, -.8]), (point - 3, [.6, -1.4, -.5]), (point, [-1.1, -2.4, 1.55]),
+        (point + 2, [-1.28, -2.6, 1.84]), (contact + 7, [-1.17, -2.42, 1.7]),
+        (contact + 13, [-.32, -1.38, .3]), (k(T_CUT1), [-.2, -1.2, .25]),
     ], FRAMES)
     left = [rig["hip"] + scale, rig["ankle_h"], -scale]
     right = [-rig["hip"] - scale, rig["ankle_h"], 1.4 * scale]
@@ -845,8 +852,8 @@ def player_tracks(body_nodes, reference, body_type):
 def player_nsbca(tracks, suffix):
     frames, clips = [], []
     for nn, start, end in CUTS:
-        visible = nn in ("02", "05") if suffix == "b0" else nn == "00"
-        stride = 1 if nn in ("00", "02") else 2
+        visible = nn in ("02", "03", "04") if suffix == "b0" else nn == "00"
+        stride = 1
         first = len(frames)
         if visible:
             frames.extend(range(start, end, stride))
@@ -859,82 +866,129 @@ def player_nsbca(tracks, suffix):
     return author.build_ctb(clips), author.build_nsbca("pcm", len(frames), joints)
 
 
+def _alt_jolt(f, beat, amp, decay=2.2, length=6):
+    if f < beat or f > beat + length:
+        return [0.0, 0.0, 0.0]
+    s = ((-1) ** int(round(f))) * amp * math.exp(-(f - beat) / decay)
+    return [s, -0.75 * s, 0.35 * s]
+
+
 def camera_at(cut_nn, t):
+    f = t * KF
     if cut_nn == "00":
-        pull = smooth(span(t, T_PASS + .035, T_PASS + .42))
-        advance = span(t, T_PASS + .32, T_CUT1)
+        pull = smooth(span(t, T_PASS + .035, T_PASS + .36))
+        advance = span(t, T_PASS + .24, T_CUT1)
         signal = smooth(span(t, 0, T_POINT))
         eye = [lerp(-29 - 10 * signal, 6, pull) + 1.6 * advance, 12 - 2 * signal + 5 * pull - 8 * advance,
                PARTNER_Z + lerp(60 - 9 * signal, 153, pull) + 37 * advance]
         height = lerp(12.5, 6.7, pull) - 3.8 * pulse(t, T_PASS + .08, .22, .2)
         target = [lerp(-2 - signal, 7, pull), height, PARTNER_Z + 2 + 73 * advance]
-        return add3(eye, shake(t * KF, T_PASS * KF, .85, decay=5, length=7)), target
+        ed, ld = kit.shake_dual(f, T_PASS * KF, 3.4, 2.2, decay=2.4, length=8)
+        ed = add3(ed, _alt_jolt(f, T_PASS * KF, 2.2))
+        return add3(eye, ed), add3(target, ld)
     if cut_nn == "01":
         u = span(t, T_CUT1, T_CUT2)
         _, z = run_position(run_elapsed(t), 1)
-        dive = smooth(span(u, .18, .9))
+        dive = smooth(span(u, .12, .9))
         focus = lerp(z, ball_path(t)[2], lerp(.54, .53, u))
-        eye = [lerp(-15, -120, smooth(u)), lerp(91, 9, dive), focus + lerp(108, 89, u)]
+        eye = [lerp(-18, -118, smooth(u)), lerp(88, 10, dive), focus + lerp(104, 84, u)]
         return eye, [2, 8, focus - 5 * (1 - dive)]
-
-    if cut_nn in ("02", "05") and t >= T_HITSTOP:
-        elapsed = t - T_HITSTOP
-        pull = 1 - (1 + 8 * elapsed) * math.exp(-8 * elapsed)
-        chase = smooth(span(t, T_HITSTOP, T_CUT6))
-        yaw = math.radians(-33 + 68 * pull + 21 * chase)
-        pitch = lerp(math.atan2(18, 55), math.radians(46), pull)
-        distance = lerp(math.hypot(18, 55), 300, smooth(span(elapsed, 0, .76)))
-        distance -= 98 * smooth(span(elapsed, .76, T_CUT6 - T_HITSTOP))
-        lead = 1.25 + 36 * smooth(span(elapsed, 0, .61)) - 23 * smooth(span(elapsed, .61, 1.7))
-        look = sub3(ball_path(t), scale3(SHOT_AXIS, lead))
-        depth = distance * math.cos(pitch)
-        return add3(look, [-depth * math.cos(yaw), distance * math.sin(pitch), -depth * math.sin(yaw)]), look
 
     if cut_nn == "02":
         cp = caster_root_pos(t)
         if t < T_LEAP:
-            u = smooth(span(t, T_CUT2, T_LEAP))
-            eye = lerp3([-55, 8, CASTER_Z0 + 27], [-46, 9, CASTER_Z0 + 30], u)
-            return eye, [0, 10, CASTER_Z0 + 1]
+            u = 0.35 * span(t, T_CUT2, T_LEAP) + 0.65 * smooth(span(t, T_CUT2, T_LEAP))
+            eye = lerp3([54, 8, CASTER_Z0 + 28], [44, 10, CASTER_Z0 + 34], u)
+            target = [0, 10 + 2 * u, CASTER_Z0 + 1]
+            ed, ld = kit.shake_dual(f, T_LAUNCH * KF, 3.4, 2.4, decay=2.3, length=8)
+            ed = add3(ed, _alt_jolt(f, T_LAUNCH * KF, 2.2))
+            return add3(eye, ed), add3(target, ld)
+        pull = smooth(span(t, T_LEAP, T_SKY_CHASE))
+        chase = smooth(span(t, T_LION_LEAP, T_SKY_CHASE))
+        gap = max(0, cp[1] - _lion_kin(t, 1)["pos"][1])
+        depth = lerp(34, 84, pull) + 0.55 * max(0, gap - 10)
+        center = cp[1] * 0.72 + 10 + 4 * pull + 3 * pulse(t, T_LEAP + .12, .12, .24)
+        eye = [lerp(44, 38, pull), center - 2 - 22 * pull - 6 * chase, cp[2] + depth + 14 * chase]
+        target = [0, cp[1] + 10 + 6 * chase, cp[2] + 1 + 4 * chase]
+        ed, ld = kit.shake_dual(f, T_LEAP * KF, 3.0, 2.0, decay=2.3, length=7)
+        return add3(eye, ed), add3(target, ld)
+
+    if cut_nn == "03":
+        cp = caster_root_pos(t)
+        u = span(t, T_SKY_CHASE, T_ROAR)
         climb = smooth(span(t, T_SKY_CHASE, T_APEX))
-        rise = smooth(span(t, T_APEX, T_COIL))
-        swing = smooth(span(t, T_COIL, T_IMPACT))
+        rise = smooth(span(t, T_APEX, T_ROAR))
         focus = add3(cp, lerp3([0, 6, 2], [-2.5, 14, 10], climb))
-        focus = lerp3(focus, add3(IMPACT_PT, [0, 13, -7]), rise)
-        contact = sub3(ball_path(t), scale3(SHOT_AXIS, 1.25))
-        target = lerp3(focus, contact, swing)
-        offset = lerp3([0, -46, 135], [0, -29, 103], climb)
-        offset = lerp3(offset, [0, -9, 87], rise)
-        offset = lerp3(offset, [0, 18, 55], swing)
-        eye = add3(target, kit.apply3(offset, kit.yaw(kick_camera_yaw(t))))
+        target = lerp3(focus, add3(IMPACT_PT, [0, 12, -5]), rise)
+        angle = lerp(52.0, 18.0, 0.35 * u + 0.65 * smooth(u))
+        offset = lerp3([0, -48, 128], [0, -18, 92], 0.35 * u + 0.65 * smooth(u))
+        eye = add3(target, kit.apply3(offset, kit.yaw(angle)))
+        ed, ld = kit.shake_dual(f, T_APEX * KF, 2.8, 2.0, decay=2.2, length=7)
+        return add3(eye, ed), add3(target, ld)
 
-        if t < T_SKY_CHASE:
-            pull = smooth(span(t, T_LEAP, T_LION_LEAP - .04))
-            chase = smooth(span(t, T_LION_LEAP, T_SKY_CHASE))
-            gap = max(0, cp[1] - _lion_kin(t, 1)["pos"][1])
-            depth = lerp(30, 107, pull) + 1.68 * max(0, gap - 10)
-            center = cp[1] + 10 + 5 * pull - .5 * gap + 3 * pulse(t, T_LEAP + .13, .13, .31)
-            launch_eye = [lerp(-46, -44, pull), center - 1 - 27 * pull, cp[2] + depth]
-            return lerp3(launch_eye, eye, chase), lerp3([0, center, cp[2] + 1], target, chase)
+    if cut_nn == "04":
+        if t < T_HITSTOP:
+            rise = smooth(span(t, T_ROAR, T_COIL))
+            swing = smooth(span(t, T_COIL, T_IMPACT))
+            focus = add3(IMPACT_PT, [0, 11 - 6 * rise, -6])
+            contact = sub3(ball_path(t), scale3(SHOT_AXIS, 1.25))
+            target = lerp3(focus, contact, swing)
+            offset = lerp3([0, -8, 86], [0, 18, 52], swing)
+            eye = add3(target, kit.apply3(offset, kit.yaw(kick_camera_yaw(t))))
+            ed, ld = kit.shake_dual(f, T_IMPACT * KF, 4.8, 3.4, decay=2.4, length=8)
+            ed = add3(ed, _alt_jolt(f, T_IMPACT * KF, 3.4))
+            return add3(eye, ed), add3(target, ld)
+        elapsed = t - T_HITSTOP
+        pull = 1 - (1 + 6.5 * elapsed) * math.exp(-6.5 * elapsed)
+        yaw = math.radians(-33 + 46 * pull)
+        pitch = lerp(math.atan2(18, 52), math.radians(34), pull)
+        distance = lerp(math.hypot(18, 52), 124, smooth(span(elapsed, 0, T_CUT5 - T_HITSTOP)))
+        lead = 1.25 + 18 * smooth(span(elapsed, 0, T_CUT5 - T_HITSTOP))
+        look = sub3(ball_path(t), scale3(SHOT_AXIS, lead))
+        depth = distance * math.cos(pitch)
+        eye = add3(look, [-depth * math.cos(yaw), distance * math.sin(pitch), -depth * math.sin(yaw)])
+        ed, ld = kit.shake_dual(f, T_HITSTOP * KF, 4.8, 3.6, decay=2.5, length=8)
+        ed = add3(ed, _alt_jolt(f, T_HITSTOP * KF, 3.2))
+        return add3(eye, ed), add3(look, ld)
 
-        return eye, target
+    if cut_nn == "05":
+        u = span(t, T_CUT5, T_CUT6)
+        bp = ball_path(t)
+        b0 = ball_path(T_CUT5)
+        chase = lerp3(b0, bp, 0.42)
+        eye = add3(chase, [lerp(110.0, 52.0, u), lerp(48.0, 18.0, u), lerp(110.0, 42.0, u)])
+        look = add3(bp, [0, lerp(-8.0, 4.0, u), lerp(14.0, -8.0, u)])
+        ed, ld = kit.shake_dual(f, T_CUT5 * KF + 1, 4.0, 2.8, decay=2.2, length=7)
+        ed = add3(ed, _alt_jolt(f, T_CUT5 * KF + 1, 2.6))
+        return add3(eye, ed), add3(look, ld)
 
     u = span(t, T_CUT6, T_END)
     bp = ball_path(t)
-    eye = lerp3([-135, 28, 432], [-29, 8, 483], u)
-    look = add3(bp, [0, lerp(-28, 3, u), lerp(27, -8, u)])
-    sh = shake(t * KF, (T_END - .23) * KF, 2.2, decay=8, length=10)
-    return add3(eye, sh), add3(look, scale3(sh, .35))
+    b0 = ball_path(T_CUT6)
+    chase = lerp3(b0, bp, 0.40)
+    eye = add3(chase, [lerp(-116.0, -34.0, u), lerp(22.0, 6.0, u), lerp(96.0, 16.0, u)])
+    look = add3(bp, [0, lerp(-18.0, 3.0, u), lerp(24.0, -6.0, u)])
+    e1, l1 = kit.shake_dual(f, T_CUT6 * KF + 1, 3.6, 2.6, decay=2.2, length=7)
+    e2, l2 = kit.shake_dual(f, (T_END - .22) * KF, 3.6, 2.4, decay=2.4, length=7)
+    return add3(add3(eye, e1), e2), add3(add3(look, l1), l2)
 
 
 def camera_roll(cut_nn, t):
+    if cut_nn == "00":
+        return lerp(-4.0, 8.0, smooth(span(t, 0.0, T_CUT1)))
     if cut_nn == "01":
-        return -7.5
+        return lerp(-14.0, -8.0, smooth(span(t, T_CUT1, T_CUT2)))
+    if cut_nn == "02":
+        return lerp(6.0, -16.0, smooth(span(t, T_CUT2, T_SKY_CHASE)))
+    if cut_nn == "03":
+        return lerp(16.0, -14.0, smooth(span(t, T_SKY_CHASE, T_ROAR)))
+    if cut_nn == "04":
+        if t < T_HITSTOP:
+            return lerp(-18.0, -22.0, smooth(span(t, T_ROAR, T_IMPACT)))
+        return lerp(-22.0, 14.0, ease_out(span(t, T_HITSTOP, T_CUT5), 1.8))
     if cut_nn == "05":
-        return 6 * smooth(span(t, T_CUT5, T_CUT6))
-    if cut_nn == "06":
-        return -8.5
-    return 0.0
+        return lerp(16.0, -12.0, smooth(span(t, T_CUT5, T_CUT6)))
+    return lerp(-16.0, 6.0, smooth(span(t, T_CUT6, T_END)))
 
 
 # ---------------------------------------------------------------- VFX Track Container & PAC Writer
@@ -1092,7 +1146,7 @@ LION_START_F = (LION_START_TICK - 1 / SPEED) * VFX_SPEED
 LION_FIRST_F = int(LION_START_F)
 LION_END_F = round(T_IMPACT * VFX_KF) + 2 - LION_FIRST_F
 LION_CUTS = [
-    (nn, max(s, LION_START_F) - LION_FIRST_F, e - LION_FIRST_F) if nn in ("00", "01", "02") else (nn, 0, 1)
+    (nn, max(s, LION_START_F) - LION_FIRST_F, min(LION_END_F - 1, e - LION_FIRST_F)) if nn in ("00", "01", "02", "03", "04") else (nn, 0, 1)
     for nn, s, e in VFX_CUTS
 ]
 
@@ -1287,9 +1341,9 @@ def build_vfx_pac(ref_joints):
             length = math.dist(bp, RECEIVE) * (1 - .32 * fade)
             tracks["pass_wake"].show(f, bp, rot, [.91 - .47 * fade, 0, length / 100], 31 * (1 - fade))
 
-        if nn == "02" and t >= T_SKY_CHASE - 3 / VFX_KF:
-            opacity = smooth(span(t, T_SKY_CHASE - 3 / VFX_KF, T_SKY_CHASE)) * (1 - smooth(span(t, T_HITSTOP - 1 / VFX_KF, T_BURST)))
-            pan = span(t, T_SKY_CHASE - 3 / VFX_KF, T_CUT5)
+        if nn in ("03", "04"):
+            opacity = smooth(span(t, T_SKY_CHASE, T_SKY_CHASE + 2 / VFX_KF)) * (1 - smooth(span(t, T_HITSTOP - 1 / VFX_KF, T_BURST)))
+            pan = span(t, T_SKY_CHASE, T_CUT5)
             depth = math.dist(eye, aim) + 95
             center = add3(eye, scale3(unit(sub3(aim, eye)), depth))
             frame = kit.billboard(center, eye)
@@ -1480,10 +1534,10 @@ def build_effect_pacs(ref_joints):
 
 CUES = [
     # Pass and signal
-    ("00", T_PASS - .40,     "elec_surge"),
+    ("00", T_PASS - .36,     "elec_surge"),
     ("00", T_POINT,          "cmd_snap"),
     ("00", T_PASS,           "kick_smash"),
-    ("00", T_LION_DASH + .20, "lion_roar"),
+    ("00", T_LION_DASH + .18, "lion_roar"),
     ("01", T_CUT1,           "elec_surge"),
     # Cut 02: かえんいっぴつ leg spiral + skyward leap!
     ("02", T_CUT2 + 0.04,    "fire_ignite"),
@@ -1492,21 +1546,23 @@ CUES = [
     ("02", T_LEAP,           "leap_whoosh"),
     ("02", T_LEAP + 0.04,    "fire_ignite"),
     ("02", T_LION_LEAP,      "elec_surge"),
-    ("02", T_SKY_CHASE,           "leap_whoosh"),
-    ("02", T_SKY_CHASE + .29,     "thunder_crack"),
-    ("02", T_SKY_CHASE + .56,     "fire_ignite"),
-    ("02", T_ROAR - .18,     "lion_roar"),
-    ("02", T_ROAR + .06,     "elec_surge"),
-    ("02", T_WHIP,           "leap_whoosh"),
-    ("02", T_IMPACT,         "kick_smash"),
-    ("02", T_HITSTOP,        "shot_roar"),
-    ("02", T_BURST,          "elec_shock"),
-    ("05", T_CUT5 + .20,     "thunder_crack"),
-    ("05", T_CUT5 + .60,     "elec_surge"),
-    ("05", T_CUT5 + .86,     "thunder_crack"),
+    # Cut 03: Sky ascent + lion roar
+    ("03", T_SKY_CHASE,      "leap_whoosh"),
+    ("03", T_SKY_CHASE + .20, "thunder_crack"),
+    ("03", T_APEX,           "fire_ignite"),
+    ("03", T_APEX + .06,     "lion_roar"),
+    # Cut 04: Scissor volley climax
+    ("04", T_ROAR + .04,     "elec_surge"),
+    ("04", T_WHIP,           "leap_whoosh"),
+    ("04", T_IMPACT,         "kick_smash"),
+    ("04", T_HITSTOP,        "shot_roar"),
+    ("04", T_BURST,          "elec_shock"),
+    ("05", T_CUT5 + .10,     "thunder_crack"),
+    ("05", T_CUT5 + .35,     "elec_surge"),
+    ("05", T_CUT5 + .52,     "thunder_crack"),
     ("06", T_CUT6,           "shot_roar"),
-    ("06", T_CUT6 + .49,     "thunder_crack"),
-    ("06", T_END - .26,      "kick_smash"),
+    ("06", T_CUT6 + .28,     "thunder_crack"),
+    ("06", T_END - .18,      "kick_smash"),
 ]
 
 
@@ -1582,19 +1638,26 @@ def act_script():
     fade_in 1 &"""]
 
     for i, (nn, s_frame, _) in enumerate(CUTS):
-        body = [
-            f'            play_player_clip L1, 0, "{nn}_at_s0" &',
-            f'            play_player_clip L2, 0, "{nn}_at_b0" &',
-            f'            play_player_clip L3, 0, "{nn}_at_b1" &',
-            f'            play_ball_clip 0, "{nn}_bl" &',
-        ]
+        body = []
+        if nn == "00":
+            body.extend([
+                f'            play_player_clip L1, 0, "{nn}_at_s0" &',
+                f'            play_player_clip L3, 0, "{nn}_at_b1" &',
+            ])
+        elif nn in ("02", "03", "04"):
+            body.append(f'            play_player_clip L2, 0, "{nn}_at_b0" &')
+        body.append(f'            play_ball_clip 0, "{nn}_bl" &')
         # Playing both invisible lions during the wind-up causes uneven frame pacing.
-        if nn != "00":
+        if nn in ("01", "02", "03", "04"):
             body.extend(f'            play_effect_clip {n}, "{nn}_ef", 2 &' for n in (1, 2))
         body.append(f'            play_effect_clip 3, "{nn}_ef", 2 &')
-        if nn == "02":
+        if nn == "01":
             body.extend(f"            set_player_pos L{n}, 0, 0.0, -700.0, 0.0 &" for n in (1, 3))
+            body.extend(f"            op_3083 L{n}, 0, 0 &" for n in (1, 3))
+        elif nn == "02":
+            body.append("            set_player_pos L2, 0, 0.0, 0.0, 0.0 &")
         elif nn == "05":
+            body.append("            set_player_pos L2, 0, 0.0, -700.0, 0.0 &")
             body.append("            op_3083 L2, 0, 0 &")
             body.append("            op_3081 0, 1 &")
         body.append(f'            op_3048 "{nn}_cm" &')
@@ -1614,21 +1677,27 @@ def act_script():
             )
         elif nn == "02":
             t_leap_tick = round((T_LEAP * KF - s_frame) / SPEED)
-            sky_tick = round((T_SKY_CHASE * KF - s_frame) / SPEED)
-            apex_tick = round((T_APEX * KF - s_frame) / SPEED)
-            release_tick = round((T_HITSTOP * KF - s_frame) / SPEED)
             extra = (
                 "        at_frame 0 {\n            set_effect_mode 0, 0 &\n        }\n"
                 f"        at_frame {t_leap_tick} {{\n"
                 "            set_effect_mode 0, 4 &\n"
                 '            play_effect_clip 0, "00", 1 &\n'
                 "        }\n"
-                f"        at_frame {sky_tick} {{\n"
+            )
+        elif nn == "03":
+            extra = (
+                "        at_frame 0 {\n"
                 "            op_3071 0.0, 2000.0, 0.0, 0.0 &\n"
-                "        }\n"
-                f"        at_frame {apex_tick} {{\n"
                 "            op_3083 L2, 0, 0 &\n"
                 "            op_3081 0, 0 &\n"
+                "            set_effect_mode 0, 4 &\n"
+                '            play_effect_clip 0, "00", 1 &\n'
+                "        }\n"
+            )
+        elif nn == "04":
+            release_tick = round((T_HITSTOP * KF - s_frame) / SPEED)
+            extra = (
+                "        at_frame 0 {\n"
                 "            set_effect_mode 0, 0 &\n"
                 "        }\n"
                 f"        at_frame {release_tick} {{\n"
@@ -1638,13 +1707,20 @@ def act_script():
                 "            op_3077 3 &\n"
                 "        }\n"
             )
+        elif nn == "05":
+            extra = (
+                "        at_frame 0 {\n"
+                "            set_effect_mode 0, 4 &\n"
+                '            play_effect_clip 0, "00", 1 &\n'
+                "        }\n"
+            )
         elif nn == "06":
             extra = (
                 "        at_frame 0 {\n"
                 "            set_effect_mode 0, 4 &\n"
                 '            play_effect_clip 0, "00", 1 &\n'
                 "        }\n"
-                "        at_frame 24 {\n            move_sprite 0, -104, 162, 16\n        }\n"
+                "        at_frame 12 {\n            move_sprite 0, -104, 162, 16\n        }\n"
                 "        at_frame L4 {\n"
                 "            fade_out 1\n"
                 "        }\n"
@@ -1722,8 +1798,7 @@ def build_name_images():
 
 def add_hissatsu():
     game = GameData()
-    doc = game.load()
-    commands = doc["commands"]
+    commands = game.load_commands()
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
@@ -1749,10 +1824,7 @@ def add_hissatsu():
         "actCodeAlt": 0,
     })
     commands[SLOT] = entry
-    written = game.save(doc)
-    teach.teach_move(str(DEFAULT_CASTER), SLOT, slot_idx=1, level=1, min_tp=120)
-    teach.teach_move(str(DEFAULT_PARTNER2), RAION_SLOT, slot_idx=0, level=1, min_tp=90)
-    return written
+    return game.save_commands(commands)
 
 
 def main():

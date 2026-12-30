@@ -54,16 +54,16 @@ def k(seconds):
     return round(seconds * KF)
 
 
-F_CUT1, F_CUT2, F_CUT3, F_CUT4, F_CUT5, F_CUT6, F_END = 30, 50, 88, 122, 150, 188, 222
+F_CUT1, F_CUT2, F_CUT3, F_CUT4, F_CUT5, F_CUT6, F_END = 24, 44, 78, 110, 136, 162, 188
 T_CUT1, T_CUT2, T_CUT3, T_CUT4, T_CUT5, T_CUT6, T_END = (
     f / KF for f in (F_CUT1, F_CUT2, F_CUT3, F_CUT4, F_CUT5, F_CUT6, F_END)
 )
-T_KICK1 = 60 / KF
-T_WHIP_START = 113 / KF
-T_IMPACT = 124 / KF
-T_HITSTOP = 132 / KF
-T_SONIC = 168 / KF
-T_SECOND_RING = 176 / KF
+T_KICK1 = 54 / KF
+T_WHIP_START = 101 / KF
+T_IMPACT = 112 / KF
+T_HITSTOP = 120 / KF
+T_SONIC = 148 / KF
+T_SECOND_RING = 154 / KF
 KICK_POS = [-3.5, 2.1, 7.6]
 
 CUTS = [
@@ -141,15 +141,17 @@ def screw_frame_at(t):
     if t < T_WHIP_START:
         return lerp(43.0, 61.5, span(t, T_CUT3, T_WHIP_START))
     if t < T_IMPACT:
-        return lerp(61.5, 65.8, ease_in(span(t, T_WHIP_START, T_IMPACT), 3.0))
+        return lerp(61.5, 65.8, ease_in(span(t, T_WHIP_START, T_IMPACT), 2.8))
+    if t < T_IMPACT + 4 / KF:
+        return lerp(65.8, 67.6, span(t, T_IMPACT, T_IMPACT + 4 / KF))
     if t < T_HITSTOP:
-        return lerp(65.8, 74.0, ease_in(span(t, T_IMPACT + 4 / KF, T_HITSTOP)))
-    return lerp(74.0, 82.0, ease_out(span(t, T_HITSTOP, T_CUT5), 1.5))
+        return lerp(67.6, 74.2, ease_in(span(t, T_IMPACT + 4 / KF, T_HITSTOP), 1.6))
+    return lerp(74.2, 82.0, ease_out(span(t, T_HITSTOP, T_CUT5), 1.5))
 
 
-SHOT_P1 = [ 18.0, 162.0, 128.0]
-SHOT_P2 = [ -4.0,  42.0, 272.0]
-SHOT_P3 = [  0.0,  18.0, 462.0]
+SHOT_P1 = [ 18.0, 142.0,  470.0]
+SHOT_P2 = [ -6.0,  52.0,  950.0]
+SHOT_P3 = [  0.0,  18.0, 1520.0]
 
 
 def make_shot_curve(impact_pos):
@@ -184,8 +186,7 @@ def shot_progress(t):
     if t <= T_HITSTOP:
         return 0.0
     u_raw = span(t, T_HITSTOP, T_END)
-    kick_burst = 0.08 * ease_out(clamp01(u_raw / 0.16), 2.4)
-    return (0.76 * u_raw + 0.24 * (u_raw ** 1.85) + kick_burst) / 1.08
+    return 0.85 * u_raw + 0.15 * (u_raw ** 1.8)
 
 
 def arc_width(u):
@@ -365,16 +366,19 @@ def build_ball_tracks(l2_joints, impact_pos, launch_dir, shot_curve, shot_tangen
             stretch = smooth(span(t, T_KICK1, T_KICK1 + 2 / KF)) * smooth(span(T_IMPACT - t, 0.0, 0.24))
             wsc = [1.0, 1.0, 1.0 + 0.45 * stretch]
         elif t < T_HITSTOP:
-            crush = 1.0 - 0.55 * smooth(span(t, T_IMPACT + 2 / KF, T_HITSTOP))
+            u_hs = span(t, T_IMPACT, T_HITSTOP)
+            crush = 0.72 + 0.36 * ease_out(u_hs, 1.8) - 0.16 * (u_hs ** 3)
             boot = right_instep_world(l2_joints, f)
-            pos = add3(boot, scale3(launch_dir, BALL_RADIUS * (1.0 - 0.28 * crush)))
-            rot = kit.aim(launch_dir)
-            wsc = [1.0 + 0.32 * crush, 1.0 + 0.32 * crush, 1.0 - 0.42 * crush]
+            pos = add3(boot, scale3(launch_dir, BALL_RADIUS * (1.0 - 0.30 * crush)))
+            spin_ang = (spin_ang + 18.0) % 360.0
+            rot = author.mul3(author.euler([0.0, 0.0, spin_ang]), kit.aim(launch_dir))
+            wsc = [1.0 + 0.34 * crush, 1.0 + 0.34 * crush, max(0.52, 1.0 - 0.44 * crush)]
         else:
             u_s = shot_progress(t)
             pos = shot_curve(u_s)
             tang = shot_tangent(u_s)
-            rot = kit.aim(tang)
+            spin_ang = (spin_ang + 95.0) % 360.0
+            rot = author.mul3(author.euler([0.0, 0.0, spin_ang]), kit.aim(tang))
             u_str = ease_out(span(t, T_HITSTOP, T_HITSTOP + 0.14), 2.2)
             u_mach = smooth(span(t, T_SONIC, T_SONIC + 0.30))
             d_boost = lerp(1.06, 1.52, smooth(span(u_s, 0.12, 0.95)))
@@ -572,8 +576,12 @@ def make_camera(impact_pos, shot_curve):
             vf = kp2_vanilla_frame(t)
             eye = _sample_channel(kp2_cmr[1].get("t"), vf, [0.0, 10.0, 35.0], is_rot=False)
             look = _sample_channel(kp2_cmr[3].get("t"), vf, [0.0, 12.0, 10.0], is_rot=False)
-            if t >= T_CUT1:
-                eye = add3(eye, shake(t, T_CUT1 + 0.05, 1.2, decay=0.14, length=0.22))
+            if t < T_CUT1:
+                u0 = span(t, 0.0, T_CUT1)
+                eye = add3(eye, [-1.6 * u0, 0.6 * u0, -1.2 * u0])
+            else:
+                ed, ld = kit.shake_dual(f, k(T_CUT1) + 1, 2.0, 1.4, decay=2.2, length=8)
+                eye, look = add3(eye, ed), add3(look, ld)
             return eye, look
 
         if t < T_CUT3:
@@ -584,7 +592,8 @@ def make_camera(impact_pos, shot_curve):
             offset = lerp3(offset, [-19.0, -32.0, -108.0], chase)
             eye = add3(ball, offset)
             look = add3(ball, [0.0, lerp(9.0 - 6.5 * windup, -7.0, chase), -6.0 * (1.0 - windup)])
-            return eye, look
+            ed, ld = kit.shake_dual(f, k(T_KICK1), 2.8, 2.0, decay=2.2, length=8)
+            return add3(eye, ed), add3(look, ld)
 
         if t < T_CUT4:
             if t < T_WHIP_START:
@@ -609,50 +618,56 @@ def make_camera(impact_pos, shot_curve):
             eye = lerp3(eye, add3(impact_pos, [-62.0, 6.0, -13.0]), release)
             look = add3(impact_pos, [1.0, -1.4, 1.6])
             look = lerp3(look, shot_curve(shot_progress(t)), release * 0.72)
-            for beat, amplitude in ((T_IMPACT, 1.45), (T_HITSTOP, 0.85)):
-                age = f - k(beat)
-                if age >= 0:
-                    kick = amplitude * math.exp(-age / 2.7) * math.cos(age * 2.5)
-                    look = add3(look, [0.0, kick, -0.65 * kick])
+            for beat, e_amp, l_amp in ((k(T_IMPACT), 4.0, 2.8), (k(T_HITSTOP), 3.4, 2.4)):
+                ed, ld = kit.shake_dual(f, beat, e_amp, l_amp, decay=2.4, length=8)
+                eye, look = add3(eye, ed), add3(look, ld)
             return eye, look
 
         if t < T_CUT6:
             bp = shot_curve(shot_progress(t))
-            u = smooth(span(t, T_CUT5, T_CUT6))
-            offset = lerp3([-44.0, 36.0, -118.0], [-24.0, 30.0, -98.0], u)
-            eye = add3(bp, offset)
-            look = lerp3(bp, SHOT_P3, lerp(0.05, 0.13, u))
-            eye = add3(eye, shake(t, T_SONIC, 3.2, decay=0.18, length=0.45))
-            return eye, look
+            p0 = shot_curve(shot_progress(T_CUT5))
+            u = span(t, T_CUT5, T_CUT6)
+            chase_p = lerp3(p0, bp, 0.72)
+            offset = lerp3([58.0, 28.0, -86.0], [26.0, 22.0, -28.0], smooth(u))
+            eye = add3(chase_p, offset)
+            look = lerp3(bp, SHOT_P3, lerp(0.05, 0.14, u))
+            ed, ld = kit.shake_dual(f, k(T_SONIC), 4.2, 3.0, decay=2.2, length=8)
+            return add3(eye, ed), add3(look, ld)
 
         u = span(t, T_CUT6, T_END)
-        u_e = ease_out(u, 1.2)
+        u_e = ease_out(u, 1.15)
         bp = shot_curve(shot_progress(t))
-        eye = lerp3([-70.0, 44.0, 178.0], [-42.0, 20.0, 326.0], u_e)
-        look = lerp3(bp, [0.0, 18.0, 462.0], lerp(0.04, 0.35, u_e))
+        p0 = shot_curve(shot_progress(T_CUT6))
+        eye = lerp3([p0[0] - 68.0, p0[1] + 24.0, p0[2] - 28.0],
+                    [-42.0, 22.0, lerp(p0[2], SHOT_P3[2], 0.56)], u_e)
+        look = lerp3(bp, SHOT_P3, lerp(0.04, 0.30, u_e))
+        ed, ld = kit.shake_dual(f, k(T_CUT6), 2.8, 1.8, decay=2.2, length=8)
         rumble = [
             0.70 * math.sin(t * 78.0),
             0.50 * math.cos(t * 92.0),
             0.0,
         ]
-        eye = add3(eye, rumble)
+        eye = add3(add3(eye, ed), rumble)
+        look = add3(look, ld)
         return eye, look
 
     def camera_roll(f):
         t = f / KF
+        if t < T_CUT1:
+            return lerp(0.0, -4.0, smooth(span(t, 0.0, T_CUT1)))
         if t < T_CUT2:
-            return 0.0
+            return lerp(5.0, -5.0, smooth(span(t, T_CUT1, T_CUT2)))
         if t < T_CUT3:
-            return lerp(0.0, -8.0, smooth(span(t, T_KICK1, T_CUT3)))
+            return lerp(0.0, -14.0, smooth(span(t, T_KICK1, T_CUT3)))
         if t < T_CUT4:
-            return lerp(7.0, -10.0, smooth(span(t, T_CUT3, T_CUT4)))
+            return lerp(12.0, -17.0, smooth(span(t, T_CUT3, T_CUT4)))
         if t < T_CUT5:
             if t < T_HITSTOP:
-                return lerp(-13.0, -10.0, span(t, T_CUT4, T_HITSTOP))
-            return lerp(-10.0, -4.0, ease_out(span(t, T_HITSTOP, T_CUT5), 2.0))
+                return lerp(-22.0, -16.0, span(t, T_CUT4, T_HITSTOP))
+            return lerp(-16.0, -6.0, ease_out(span(t, T_HITSTOP, T_CUT5), 2.0))
         if t < T_CUT6:
-            return lerp(-7.0, 6.0, smooth(span(t, T_CUT5, T_CUT6)))
-        return lerp(-8.5, 2.0, smooth(span(t, T_CUT6, T_END)))
+            return lerp(-14.0, 10.0, smooth(span(t, T_CUT5, T_CUT6)))
+        return lerp(-14.0, 4.0, smooth(span(t, T_CUT6, T_END)))
 
     return camera_at, camera_roll
 
@@ -854,10 +869,10 @@ def build_effect_pacs(l2_joints, impact_pos, launch_dir, shot_curve, shot_tangen
     def goal_arc_eye_fn(u_mid):
         if u_mid < 0.14:
             return [impact_pos[0] - 44.0, impact_pos[1] + 4.0, impact_pos[2] - 4.0]
+        p = shot_curve(u_mid)
         if u_mid < 0.45:
-            p = shot_curve(u_mid)
-            return [p[0] - 25.0, p[1] + 24.0, p[2] - 70.0]
-        return lerp3([-68.0, 26.0, 122.0], [-44.0, 20.0, 304.0], clamp01((u_mid - 0.43) / 0.57))
+            return [p[0] - 32.0, p[1] + 24.0, p[2] - 80.0]
+        return [p[0] - 52.0, p[1] + 22.0, p[2] - 90.0]
 
     nsbmd1, nsbmd2, eff1_names, eff2_names, boot_slices, goal_slices = art.build_effect_nsbmds(
         boot_arc_fn, boot_arc_eye, N_BOOT_SLICES,
@@ -1296,8 +1311,7 @@ def build_name_images():
 
 def add_hissatsu(player_arg=None):
     game = GameData()
-    doc = game.load()
-    commands = doc["commands"]
+    commands = game.load_commands()
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
@@ -1323,10 +1337,10 @@ def add_hissatsu(player_arg=None):
         "actCodeAlt": 0,
     })
     commands[SLOT] = entry
-    written = game.save(doc)
+    written = game.save_commands(commands)
 
-    target_player = player_arg if player_arg is not None else str(DEFAULT_PLAYER)
-    teach.teach_move(target_player, SLOT, slot_idx=DEFAULT_SLOT, level=1, min_tp=90)
+    if player_arg is not None:
+        teach.teach_move(player_arg, SLOT, slot_idx=DEFAULT_SLOT, level=1, min_tp=90)
     return written
 
 

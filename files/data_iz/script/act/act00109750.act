@@ -45,7 +45,7 @@ function 1, 4097 {
             op_3048 "00_cm" &
             op_3081 0, 0 &
         }
-        at_frame 16 {
+        at_frame 12 {
             set_effect_mode 0, 4 &
             play_se 2, 1 &
         }
@@ -60,22 +60,20 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -700.0, 0.0 &
             op_3048 "01_cm" &
         }
-        at_frame 18 {
+        at_frame 12 {
             move_sprite 0, 128, 166, 15 &
         }
-        at_frame 20 {
+        at_frame 14 {
             play_se 2, 2 &
         }
-        at_frame 30 {
+        at_frame 20 {
             play_se 2, 3 &
         }
-        at_frame 58 {
+        at_frame 38 {
             op_3083 L1, 0, 0 &
         }
-        at_frame 60 {
+        at_frame 40 {
             play_se 2, 4 &
-        }
-        at_frame 61 {
             play_se 2, 5 &
         }
     }
@@ -90,10 +88,10 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -700.0, 0.0 &
             op_3048 "02_cm" &
         }
-        at_frame 37 {
+        at_frame 28 {
             play_se 2, 6 &
         }
-        at_frame 48 {
+        at_frame 36 {
             set_effect_mode 0, 0 &
         }
     }
@@ -121,7 +119,7 @@ function 1, 4097 {
             set_effect_pos 3, 0.0, -700.0, 0.0 &
             op_3048 "04_cm" &
         }
-        at_frame 14 {
+        at_frame 12 {
             play_se 2, 8 &
         }
     }
@@ -151,16 +149,16 @@ function 1, 4097 {
             op_3048 "06_cm" &
             play_se 2, 10 &
         }
-        at_frame 11 {
+        at_frame 10 {
             play_se 2, 11 &
         }
-        at_frame 23 {
+        at_frame 20 {
             op_3077 2 &
         }
-        at_frame 25 {
+        at_frame 22 {
             play_se 2, 12 &
         }
-        at_frame 30 {
+        at_frame 26 {
             set_effect_mode 0, 4 &
         }
     }
@@ -175,13 +173,13 @@ function 1, 4097 {
             play_effect_clip 3, "07_ef", 2 &
             op_3048 "07_cm" &
         }
-        at_frame 30 {
+        at_frame 25 {
             play_se 2, 13 &
         }
     }
+    free_player L1, 0
     timeline 0 {
         at_frame 0 {
-            play_player_clip L1, 0, "08_at_s0" &
             play_ball_clip 0, "08_bl" &
             set_effect_pos 1, 0.0, 0.0, 0.0 &
             play_effect_clip 1, "08_ef", 2 &
@@ -190,14 +188,13 @@ function 1, 4097 {
             play_effect_clip 3, "08_ef", 2 &
             op_3048 "08_cm" &
         }
-        at_frame 25 {
+        at_frame 19 {
             move_sprite 0, -120, 166, 12 &
         }
         at_frame L2 {
             fade_out 1
         }
     }
-    free_player L1, 0
     free_ball 0
     free_effect 0
     free_effect 1

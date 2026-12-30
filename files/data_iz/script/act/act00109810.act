@@ -27,6 +27,10 @@ function 1, 4097 {
     load_ball 0, 1
     load_ball_motion 0
     set_ball_pos 0, 0.0, 0.0, 0.0
+    load_effect 0, 0, 4
+    set_effect_mode 0, 0
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 8.0
     load_effect 1, 1
     set_effect_pos 1, 0.0, 0.0, 0.0
     load_effect 2, 2
@@ -43,7 +47,7 @@ function 1, 4097 {
     nameplate_create 0, L1, L6
     nameplate_show 1
     setup_end &
-    set &L5, sub(op_4005("02_cm"), 10)
+    set &L5, sub(op_4005("05_cm"), 10)
     fade_in 1 &
     timeline 0 {
         at_frame 0 {
@@ -95,6 +99,8 @@ function 1, 4097 {
             play_effect_clip 3, "01_ef", 2 &
             op_3048 "01_cm" &
             set_player_pos L4, 0, 0.0, 0.0, 0.0 &
+            set_effect_mode 0, 4 &
+            play_effect_clip 0, "00", 1 &
         }
         at_frame 6 {
             play_se 2, 11 &
@@ -102,15 +108,6 @@ function 1, 4097 {
         }
         at_frame 16 {
             play_se 2, 12 &
-        }
-        at_frame 26 {
-            play_se 2, 11 &
-        }
-        at_frame 35 {
-            play_se 2, 5 &
-        }
-        at_frame 66 {
-            play_se 2, 6 &
         }
     }
     timeline 0 {
@@ -125,41 +122,89 @@ function 1, 4097 {
             play_effect_clip 3, "02_ef", 2 &
             op_3048 "02_cm" &
         }
-        at_frame 8 {
+        at_frame 5 {
             play_se 2, 11 &
         }
-        at_frame 18 {
+        at_frame 14 {
+            play_se 2, 5 &
+        }
+        at_frame 45 {
+            play_se 2, 6 &
+        }
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "03_at_s0" &
+            play_player_clip L2, 1, "03_at_b0" &
+            play_player_clip L3, 2, "03_at_b1" &
+            play_player_clip L4, 0, "03_df_s0" &
+            play_ball_clip 0, "03_bl" &
+            play_effect_clip 1, "03_ef", 2 &
+            play_effect_clip 2, "03_ef", 2 &
+            play_effect_clip 3, "03_ef", 2 &
+            op_3048 "03_cm" &
+            set_effect_mode 0, 0 &
+        }
+        at_frame 6 {
+            play_se 2, 11 &
+        }
+        at_frame 14 {
             play_se 2, 12 &
         }
-        at_frame 30 {
+        at_frame 24 {
             play_se 2, 11 &
         }
-        at_frame 44 {
+        at_frame 36 {
             play_se 2, 9 &
         }
-        at_frame 62 {
+        at_frame 50 {
             play_se 2, 3 &
         }
-        at_frame 82 {
+        at_frame 66 {
             play_se 2, 9 &
         }
-        at_frame 106 {
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "04_at_s0" &
+            play_player_clip L2, 1, "04_at_b0" &
+            play_player_clip L3, 2, "04_at_b1" &
+            play_player_clip L4, 0, "04_df_s0" &
+            play_ball_clip 0, "04_bl" &
+            play_effect_clip 1, "04_ef", 2 &
+            play_effect_clip 2, "04_ef", 2 &
+            play_effect_clip 3, "04_ef", 2 &
+            op_3048 "04_cm" &
+        }
+        at_frame 10 {
             play_se 2, 8 &
         }
-        at_frame 134 {
+        at_frame 32 {
             play_se 2, 7 &
         }
-        at_frame 178 {
+    }
+    timeline 0 {
+        at_frame 0 {
+            play_player_clip L1, 0, "05_at_s0" &
+            play_player_clip L2, 1, "05_at_b0" &
+            play_player_clip L3, 2, "05_at_b1" &
+            play_player_clip L4, 0, "05_df_s0" &
+            play_ball_clip 0, "05_bl" &
+            play_effect_clip 1, "05_ef", 2 &
+            play_effect_clip 2, "05_ef", 2 &
+            play_effect_clip 3, "05_ef", 2 &
+            op_3048 "05_cm" &
+            set_effect_mode 0, 4 &
+            play_effect_clip 0, "00", 1 &
+        }
+        at_frame 0 {
             move_sprite 0, -120, 166, 10
         }
-        at_frame 202 {
+        at_frame 18 {
             play_se 2, 8 &
         }
-        at_frame 226 {
+        at_frame 36 {
             play_se 2, 9 &
-        }
-        at_frame 250 {
-            play_se 2, 8 &
         }
         at_frame L5 {
             fade_out 1
@@ -177,6 +222,7 @@ function 1, 4097 {
     free_player L3, 2
     free_player L4, 0
     free_ball 0
+    free_effect 0
     free_effect 1
     free_effect 2
     free_effect 3

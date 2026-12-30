@@ -143,10 +143,10 @@ function 1, 4097 {
         at_frame 1 {
             play_se 2, 4 &
         }
-        at_frame 7 {
+        at_frame 13 {
             play_se 2, 16 &
         }
-        at_frame 7 {
+        at_frame 13 {
             play_se 2, 17 &
         }
     }

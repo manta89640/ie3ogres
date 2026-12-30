@@ -68,7 +68,7 @@ function 1, 4097 {
             op_3048 "00_cm" &
             op_3081 0, 0 &
         }
-        at_frame 12 {
+        at_frame 5 {
             play_se 2, 1 &
         }
     }
@@ -98,11 +98,11 @@ function 1, 4097 {
             play_effect_clip 3, "02_ef", 2 &
             op_3048 "02_cm" &
         }
-        at_frame 1 {
+        at_frame 0 {
             play_se 2, 3 &
         }
-        at_frame 8 {
-            move_sprite 0, 128, 135, 20
+        at_frame 4 {
+            move_sprite 0, 128, 135, 16
         }
     }
     timeline 0 {
@@ -116,10 +116,16 @@ function 1, 4097 {
             play_effect_clip 3, "03_ef", 2 &
             op_3048 "03_cm" &
         }
-        at_frame 32 {
+        at_frame 28 {
             play_se 2, 4 &
         }
-        at_frame 34 {
+        at_frame 30 {
+            set_effect_mode 0, 4 &
+        }
+        at_frame 30 {
+            play_effect_clip 0, "00", 1 &
+        }
+        at_frame 30 {
             op_3077 1 &
         }
     }
@@ -140,7 +146,7 @@ function 1, 4097 {
         at_frame 4 {
             play_se 2, 5 &
         }
-        at_frame 68 {
+        at_frame 46 {
             play_se 2, 6 &
         }
     }
@@ -155,14 +161,15 @@ function 1, 4097 {
             play_effect_clip 3, "05_ef_1", 2 &
             op_3048 "05_cm_1" &
             op_3081 0, 1 &
+            set_effect_mode 0, 0 &
         }
         at_frame 0 {
             play_se 2, 10 &
         }
-        at_frame 36 {
+        at_frame 30 {
             move_sprite 1, 48, 157, 10
         }
-        at_frame 41 {
+        at_frame 38 {
             play_se 2, 11 &
         }
     }
@@ -177,11 +184,11 @@ function 1, 4097 {
             play_effect_clip 3, "06_ef_1", 2 &
             op_3048 "06_cm_1" &
         }
-        at_frame 38 {
-            move_sprite 0, -104, 135, 20
+        at_frame 20 {
+            move_sprite 0, -104, 135, 16
         }
-        at_frame 38 {
-            move_sprite 1, -160, 157, 20
+        at_frame 20 {
+            move_sprite 1, -160, 157, 16
         }
         at_frame L4 {
             fade_out 1

@@ -34,21 +34,27 @@ KF = 24.0
 SPEED = KF / 60
 STRIDE = 14 / KF
 T_CUT0 = 0.0
-T_CUT1 = STRIDE * 3
+T_CUT1 = 24 / KF
 T_CUT2 = T_CUT1 + 14 / KF
 T_SMASH = T_CUT2 + 4 / KF
-T_WHITE = T_SMASH + 11 / KF
-T_CUT3 = T_SMASH + 16 / KF
+T_WHITE = T_SMASH + 9 / KF
+T_CUT3 = T_SMASH + 13 / KF
 LANDING = 60
-HEAVEN_FRAMES = LANDING + 6
-T_CUT4 = T_CUT3 + HEAVEN_FRAMES / KF
-T_END = T_CUT4 + 38 / KF
+HEAVEN_ORIG_FRAMES = LANDING + 6
+HEAVEN_CUT3_KF = 24
+HEAVEN_CUT4_KF = 20
+HEAVEN_TOTAL_KF = HEAVEN_CUT3_KF + HEAVEN_CUT4_KF
+T_CUT4 = T_CUT3 + HEAVEN_CUT3_KF / KF
+T_CUT5 = T_CUT4 + HEAVEN_CUT4_KF / KF
+T_END = T_CUT5 + 24 / KF
 
-F_CUT0_S, F_CUT0_E = 0, round(T_CUT1 * KF)
-F_CUT1_S, F_CUT1_E = F_CUT0_E + 1, 1 + round(T_CUT2 * KF)
-F_CUT2_S, F_CUT2_E = F_CUT1_E + 1, 2 + round(T_CUT3 * KF)
-F_CUT3_S, F_CUT3_E = F_CUT2_E + 1, 3 + round(T_CUT4 * KF)
-F_CUT4_S, F_CUT4_E = F_CUT3_E + 1, 4 + round(T_END * KF)
+F_CUT0_S, F_CUT0_E = 0, 24
+F_CUT1_S, F_CUT1_E = F_CUT0_E + 1, F_CUT0_E + 1 + 14
+F_CUT2_S, F_CUT2_E = F_CUT1_E + 1, F_CUT1_E + 1 + 17
+F_CUT3_S, F_CUT3_E = F_CUT2_E + 1, F_CUT2_E + 1 + HEAVEN_CUT3_KF
+F_CUT4_S, F_CUT4_E = F_CUT3_E + 1, F_CUT3_E + 1 + HEAVEN_CUT4_KF
+F_CUT5_S, F_CUT5_E = F_CUT4_E + 1, F_CUT4_E + 1 + 24
+F_HEAVEN_LAND = F_CUT4_S + round((LANDING / HEAVEN_ORIG_FRAMES) * HEAVEN_TOTAL_KF) - HEAVEN_CUT3_KF
 
 CUTS = [
     ("00", F_CUT0_S, F_CUT0_E),
@@ -56,8 +62,9 @@ CUTS = [
     ("02", F_CUT2_S, F_CUT2_E),
     ("03", F_CUT3_S, F_CUT3_E),
     ("04", F_CUT4_S, F_CUT4_E),
+    ("05", F_CUT5_S, F_CUT5_E),
 ]
-TOTAL_FRAMES = F_CUT4_E + 1
+TOTAL_FRAMES = F_CUT5_E + 1
 
 
 def frame_time(f):
@@ -69,7 +76,9 @@ def frame_time(f):
         return lerp(T_CUT2, T_CUT3, span(f, F_CUT2_S, F_CUT2_E))
     if f <= F_CUT3_E:
         return lerp(T_CUT3, T_CUT4, span(f, F_CUT3_S, F_CUT3_E))
-    return lerp(T_CUT4, T_END, span(f, F_CUT4_S, F_CUT4_E))
+    if f <= F_CUT4_E:
+        return lerp(T_CUT4, T_CUT5, span(f, F_CUT4_S, F_CUT4_E))
+    return lerp(T_CUT5, T_END, span(f, F_CUT5_S, F_CUT5_E))
 
 
 OPP_Z = 48.0
@@ -215,15 +224,15 @@ def attacker_world_pos_m(t):
         rt = _sample_channel(sh00[0].get("t"), sf, [0.0, 0.0, 0.0])
         wt = _sample_channel(sh00[2].get("t"), sf, [0.0, 12.0, 0.0])
         return [rt[0] + wt[0], rt[1] + wt[1], STRIKE_ROOT_Z + rt[2] + wt[2]]
-    if t < T_CUT4:
+    if t < T_CUT5:
         return [0.0, -280.0, 0.0]
-    wt, _ = _sample_dribble_run(drib, nodes, t - T_CUT4, 0.0)
+    wt, _ = _sample_dribble_run(drib, nodes, t - T_CUT5, 0.0)
     offset, turn = escape_path(t)
     return add3(offset, kit.apply3(wt, turn))
 
 
 def escape_path(t):
-    u = span(t, T_CUT4, T_END)
+    u = span(t, T_CUT5, T_END)
     return [PASS_X - 5.5 * smooth(u), 0.0, OPP_Z - 3.0], kit.yaw(-5 * (1 - u))
 
 
@@ -287,12 +296,17 @@ def build_attacker_joints(body_nodes, body_type=0):
                 rotations[f] = author.mul3(rotations[f], author.euler(angles))
             continue
 
-        if f <= F_CUT3_E:
+        if f <= F_CUT4_E:
+            # Keep Aphrodi actively running offstage under the heaven terrace during the defender's illusion.
+            wt, rots = _sample_dribble_run(drib, body_nodes, max(0.0, t - T_CUT3), 0.0)
             joints["root"]["t"][f] = [0.0, -280.0, 0.0]
             joints["root"]["r"][f] = IDENTITY
+            joints["waist"]["t"][f] = wt
+            for nm, r in rots.items():
+                joints[nm]["r"][f] = r
             continue
 
-        wt, rots = _sample_dribble_run(drib, body_nodes, t - T_CUT4, 0.0)
+        wt, rots = _sample_dribble_run(drib, body_nodes, t - T_CUT5, 0.0)
         joints["root"]["t"][f], joints["root"]["r"][f] = escape_path(t)
         joints["waist"]["t"][f] = wt
         for nm, r in rots.items():
@@ -333,7 +347,7 @@ OPP_BLINDED = {
 
 
 def reaction_tracks(body_nodes, body_type):
-    frames = round((T_END - T_CUT3) * KF) + 1
+    frames = HEAVEN_ORIG_FRAMES + 39
     wind = _load_pcm(101530, body_type)["joints"]
     wall = _load_pcm(102000, body_type)["joints"]
 
@@ -378,7 +392,7 @@ def reaction_tracks(body_nodes, body_type):
             pose = sample(wall, source)
             lean = 13 * pulse(f, 64, 4, 9) - (0, 8, 5)[body_type] * smooth(span(f, 60, 64))
             pose["chest"] = author.mul3(author.axis(0, lean), pose["chest"])
-            follower = smooth(span(f, LANDING + 3, HEAVEN_FRAMES + 14))
+            follower = smooth(span(f, LANDING + 3, HEAVEN_ORIG_FRAMES + 14))
             chin = 18 + 18 * pulse(f, 64, 5, 9) + 13 * follower
             pose["head"] = author.mul3(author.euler([chin, -21 - 62 * follower, 0]), pose["head"])
             for name in pose:
@@ -410,7 +424,7 @@ def bend_limb(delta, pole, a, b):
 
 
 def brace_hand(joints):
-    landing = F_CUT3_S + LANDING
+    landing = F_HEAVEN_LAND
     a = -joints["arm2R"]["t"][landing][0]
     b = -joints["arm3R"]["t"][landing][0]
     chain = ["arm1R", "chest", "waist"]
@@ -501,7 +515,12 @@ def build_opponent_joints(body_nodes, body_type=0):
 
     for f in range(TOTAL_FRAMES):
         t = frame_time(f)
-        frame = round((t - T_CUT3) * KF)
+        if f <= F_CUT2_E:
+            frame = 0
+        elif f <= F_CUT4_E:
+            frame = round(span(t, T_CUT3, T_CUT5) * HEAVEN_ORIG_FRAMES)
+        else:
+            frame = HEAVEN_ORIG_FRAMES + round((t - T_CUT5) * KF)
         joints["root"]["t"][f] = [0.0, 0.0, OPP_Z]
         joints["root"]["r"][f] = kit.yaw(180.0)
         if f <= F_CUT2_E:
@@ -557,9 +576,10 @@ def dribble_ball(t, elapsed):
 
 
 def kick_camera(t):
-    swing = smooth(span(t, T_SMASH, T_SMASH + 0.42))
-    eye = lerp3([-41, 13.5, 42], [-23, 13, 58], swing)
-    target = lerp3([0, 9, 19], [0, 10, 24], swing)
+    u = span(t, T_CUT2, T_CUT3)
+    swing = 0.24 * u + 0.76 * smooth(span(t, T_SMASH - 0.06, T_CUT3))
+    eye = lerp3([-44.0, 14.2, 39.0], [-21.0, 12.6, 59.0], swing)
+    target = lerp3([0.0, 8.8, 18.0], [0.0, 10.4, 25.0], swing)
     return eye, target
 
 
@@ -571,30 +591,30 @@ def ball_world_pos(t):
         u = ease_out(span(t, T_CUT1, T_CUT1 + 0.47), 1.65)
         return lerp3(start, CONTACT, u)
     if t < T_CUT3:
-        travel = span(t, T_SMASH + 2 / KF, T_SMASH + 13 / KF)
+        travel = span(t, T_SMASH + 1 / KF, T_CUT3)
         eye, target = kick_camera(T_CUT3)
         # Keep the foreground glow clear of the DS near clip plane.
         near = add3(eye, scale3(kit.unit(sub3(target, eye)), 13.0))
         position = lerp3(CONTACT, near, travel)
         position[1] += 3.45 * math.sin(math.pi * travel) + 2.0 * travel
         return position
-    if t < T_CUT4:
+    if t < T_CUT5:
         return [0.0, -280.0, 0.0]
-    return dribble_ball(t, t - T_CUT4)
+    return dribble_ball(t, t - T_CUT5)
 
 
 def build_ball_nsbca():
-    j2_t, j2_r = [], []
+    j2_t, j2_r, j2_s = [], [], []
     spin_x = 0.0
     prev_z = ball_world_pos(0.0)[2]
     for f in range(TOTAL_FRAMES):
         t = frame_time(f)
-        if F_CUT3_S <= f <= F_CUT3_E:
+        if F_CUT3_S <= f <= F_CUT4_E:
             p = [0.0, -280.0, 0.0]
         else:
-            t_q = min(t, T_CUT3 - 1e-4) if f <= F_CUT2_E else max(t, T_CUT4 + 1e-4)
+            t_q = min(t, T_CUT3 - 1e-4) if f <= F_CUT2_E else max(t, T_CUT5 + 1e-4)
             p = ball_world_pos(t_q)
-        dz = p[2] - prev_z if (f <= F_CUT2_E or f > F_CUT4_S) else 0.0
+        dz = p[2] - prev_z if (f <= F_CUT2_E or f > F_CUT5_S) else 0.0
         prev_z = p[2]
         if f <= F_CUT2_E and t >= T_SMASH:
             spin_x += 36.0
@@ -602,14 +622,31 @@ def build_ball_nsbca():
             spin_x += (dz / 12.56) * 360.0
         j2_t.append([p[0], p[1], p[2]])
         j2_r.append(author.euler([spin_x, 0.0, 0.0]))
+        sc = kit.ball_impact_scale(t, T_SMASH, squash=1.48, stretch=1.36, hold=0.12, launch_dur=0.20, axis="z")
+        if sc == [1.0, 1.0, 1.0] and (f <= F_CUT0_E or f >= F_CUT5_S):
+            phase = ((t if f <= F_CUT0_E else t - T_CUT5) / STRIDE) * 2.0
+            tap = pulse(phase % 1.0, 0.84, 0.12, 0.14) * 0.16
+            sc = [1.0 + 0.5 * tap, 1.0 - tap, 1.0 + 0.5 * tap]
+        j2_s.append(sc)
 
     joints = [
         {"t": [[0.0, 0.0, 0.0]] * TOTAL_FRAMES, "r": [IDENTITY] * TOTAL_FRAMES, "s": [[1.0, 1.0, 1.0]] * TOTAL_FRAMES},
         {"t": [[0.0, 2.0, 0.0]] * TOTAL_FRAMES, "r": [IDENTITY] * TOTAL_FRAMES, "s": [[1.0, 1.0, 1.0]] * TOTAL_FRAMES},
-        {"t": j2_t,                             "r": j2_r,                     "s": [[1.0, 1.0, 1.0]] * TOTAL_FRAMES},
+        {"t": j2_t,                             "r": j2_r,                     "s": j2_s},
         {"t": [[0.0, 0.0, 0.0]] * TOTAL_FRAMES, "r": [IDENTITY] * TOTAL_FRAMES, "s": [[1.0, 1.0, 1.0]] * TOTAL_FRAMES},
     ]
     return author.build_nsbca("bal10985001", TOTAL_FRAMES, joints)
+
+
+def _impact_jolt(f, beat, eye_amp, look_amp, decay=2.2, length=8):
+    e_d, l_d = kit.shake_dual(f, beat, eye_amp, look_amp, decay=decay, length=length)
+    dt = f - beat
+    if 0 <= dt <= 5:
+        sgn = 1.0 if int(round(f)) % 2 == 0 else -1.0
+        k_j = eye_amp * 0.72 * math.exp(-dt / 2.2)
+        e_d = add3(e_d, [sgn * k_j, -sgn * k_j * 0.65, 0.0])
+        l_d = add3(l_d, [-sgn * k_j * 0.55, sgn * k_j * 0.45, 0.0])
+    return e_d, l_d
 
 
 def camera_at(f):
@@ -648,36 +685,49 @@ def camera_at(f):
     if f <= F_CUT2_E:
         eye, target = kick_camera(t)
         f_smash = round(lerp(F_CUT2_S, F_CUT2_E, span(T_SMASH, T_CUT2, T_CUT3)))
-        sh = shake(f, f_smash, 1.5, decay=2.8, length=10)
-        return add3(eye, sh), add3(target, scale3(sh, 0.35))
+        e_d, l_d = _impact_jolt(f, f_smash, 3.4, 2.4, decay=2.2, length=8)
+        return add3(eye, e_d), add3(target, l_d)
 
     if f <= F_CUT3_E:
-        frame = f - F_CUT3_S
-        u = span(frame, 0, 64)
-        reveal = smooth(span(frame, 34, 55))
-        fall = smooth(span(frame, 51, LANDING + 3))
-        angle = math.radians(lerp(-14, 14, smooth(u)) + 22 * smooth(span(frame, 43, 76)))
-        dist = 35 + 10 * u + 18 * reveal - 11 * smooth(span(frame, 58, 82))
-        look = pulse(u, .30, .19, .16) - pulse(u, .58, .18, .17)
-        focus = OPP_Z + 6 * fall
-        eye = [math.sin(angle) * dist, 14 - 4 * reveal + 5 * fall, focus - math.cos(angle) * dist]
-        target = [-2.5 * look, 16.5 - 3.5 * u + 2 * reveal - 7 * fall, focus]
+        u = span(f, F_CUT3_S, F_CUT3_E)
+        angle = math.radians(lerp(-18.0, 14.0, smooth(u)))
+        dist = lerp(35.0, 48.0, u)
+        look = pulse(u, 0.45, 0.25, 0.25)
+        eye = [math.sin(angle) * dist, lerp(14.5, 12.0, u), OPP_Z - math.cos(angle) * dist]
+        target = [-2.5 * look, lerp(16.5, 14.0, u), OPP_Z]
         return eye, target
 
-    u = span(t, T_CUT4, T_END)
+    if f <= F_CUT4_E:
+        u = span(f, F_CUT4_S, F_CUT4_E)
+        fall = smooth(span(f, F_HEAVEN_LAND - 5, F_HEAVEN_LAND + 2))
+        angle = math.radians(lerp(56.0, 24.0, smooth(u)))
+        dist = lerp(46.0, 32.0, smooth(u))
+        focus = OPP_Z + 6.0 * fall
+        eye = [math.sin(angle) * dist, lerp(19.0, 10.5, smooth(u)) + 3.0 * fall, focus - math.cos(angle) * dist]
+        target = [0.0, lerp(14.0, 7.0, fall), focus]
+        e_d, l_d = _impact_jolt(f, F_HEAVEN_LAND, 3.0, 2.0, decay=2.0, length=6)
+        return add3(eye, e_d), add3(target, l_d)
+
+    u = span(t, T_CUT5, T_END)
     p = attacker_world_pos_m(t)
-    follow = smooth(span(u, 0.08, 0.75))
+    follow = smooth(u)
     focus = lerp(OPP_Z + 3, p[2] + 6, follow)
-    return [lerp(-55, -37, follow), lerp(14, 8, follow), focus + 20], [7, lerp(8, 11.5, follow), focus]
+    return [lerp(-56, -34, follow), lerp(14.5, 8.2, follow), focus + lerp(24, 17, follow)], [lerp(6, 9, follow), lerp(8, 11.5, follow), focus]
 
 
 def roll_degrees(f):
     t = frame_time(f)
+    if f <= F_CUT0_E:
+        return lerp(-4.0, -8.5, smooth(span(t, T_CUT0, T_CUT1)))
     if F_CUT1_S <= f <= F_CUT1_E:
-        return lerp(0.0, -2.5, smooth(span(t, T_CUT1, T_CUT2)))
+        return lerp(6.5, 12.0, smooth(span(t, T_CUT1, T_CUT2)))
     if F_CUT2_S <= f <= F_CUT2_E:
-        return lerp(-2.5, 1.5, smooth(span(t, T_CUT2, T_CUT3)))
-    return 0.0
+        return -4.0 - 11.5 * pulse(t, T_SMASH + 0.08, 0.14, 0.34)
+    if F_CUT3_S <= f <= F_CUT3_E:
+        return lerp(8.5, -7.5, smooth(span(f, F_CUT3_S, F_CUT3_E)))
+    if F_CUT4_S <= f <= F_CUT4_E:
+        return lerp(-8.5, -15.5, smooth(span(f, F_CUT4_S, F_CUT4_E)))
+    return lerp(11.0, 4.5, smooth(span(t, T_CUT5, T_END)))
 
 
 def build_alpha_nsbma(name, part_names, alphas_by_part, n_frames=None):
@@ -843,13 +893,16 @@ def build_effect1_anims(part_names):
         ("02_ef", F_CUT2_S, F_CUT2_E),
         ("03_ef", F_CUT2_E + 1, F_CUT2_E + 1),
         ("04_ef", F_CUT2_E + 1, F_CUT2_E + 1),
+        ("05_ef", F_CUT2_E + 1, F_CUT2_E + 1),
     ], SPEED)
     return author.build_nsbca("mh_eff01", n_f, nsbca_joints), build_alpha_nsbma("mh_eff01", part_names, alphas, n_f), ctb1
 
 
 def build_effect2_anims(part_names):
     cut3_len = F_CUT3_E - F_CUT3_S + 1
-    n_f = 1 + cut3_len
+    cut4_len = F_CUT4_E - F_CUT4_S + 1
+    heaven_frames = cut3_len + cut4_len
+    n_f = 1 + heaven_frames
     joints = {nm: {"t": [[0.0, 0.0, 0.0]] * n_f, "r": [IDENTITY] * n_f, "s": [[0.0, 0.0, 0.0]] * n_f}
               for nm in part_names}
     alphas = {nm: [0] * n_f for nm in part_names}
@@ -857,17 +910,19 @@ def build_effect2_anims(part_names):
         (0, [-16, 29, -6]), (11, [-9, 21, -4]), (16, [-11, 19, -2]),
         (22, [-10, 16, -4]), (31, [-17, 10, -7]), (48, [-23, 4, -11]),
         (64, [-32, 28, -8]),
-    ], cut3_len)
+    ], HEAVEN_ORIG_FRAMES + 1)
     right = kit.pose_track([
         (0, [21, 38, 0]), (22, [16, 26, -4]), (30, [10, 18, -4]),
         (36, [12, 21, -1]), (43, [10, 16, -3]), (49, [1, 24, -5]),
         (55, [-7, 32, -7]), (64, [-10, 45, -6]),
-    ], cut3_len)
+    ], HEAVEN_ORIG_FRAMES + 1)
 
-    for idx in range(cut3_len):
-        f = idx + 1
+    for step_idx in range(heaven_frames):
+        f = step_idx + 1
+        src_f = F_CUT3_S + step_idx if step_idx < cut3_len else F_CUT4_S + (step_idx - cut3_len)
+        idx = min(HEAVEN_ORIG_FRAMES, round(step_idx * HEAVEN_ORIG_FRAMES / max(1, heaven_frames - 1)))
         dt = idx / KF
-        eye = camera_at(F_CUT3_S + idx)[0]
+        eye = camera_at(src_f)[0]
         for name in ("sky", "terrace", "columns", "capitals", "inlay", "shadow", "column_shadows"):
             joints[name]["t"][f] = [0, 0, OPP_Z]
             joints[name]["s"][f] = [1, 1, 1]
@@ -925,7 +980,8 @@ def build_effect2_anims(part_names):
         ("01_ef", 0, 0),
         ("02_ef", 0, 0),
         ("03_ef", 1, cut3_len),
-        ("04_ef", 0, 0),
+        ("04_ef", cut3_len + 1, heaven_frames),
+        ("05_ef", 0, 0),
     ], SPEED)
     return author.build_nsbca("mh_eff02", n_f, nsbca_joints), build_alpha_nsbma("mh_eff02", part_names, alphas, n_f), ctb2
 
@@ -1030,19 +1086,19 @@ def build_effect_pacs():
 SOUND_INDEX = {name: i + 1 for i, (name, _, _, _) in enumerate(art.REAL_IE3_CUES)}
 
 SOUND_TIMELINE = [
-    ("00", 0.17, "holy_swell"),
-    ("00", 0.94, "windup_glint"),
+    ("00", 0.14, "holy_swell"),
+    ("00", 0.62, "windup_glint"),
     ("01", T_CUT1 + 0.10, "plant_step"),
     ("01", T_CUT1 + 0.22, "windup_whoosh"),
     ("01", T_CUT2 - 0.14, "windup_glint"),
     ("02", T_SMASH, "smash_kick"),
     ("02", T_SMASH + 2 / KF, "whiteout_blast"),
     ("03", T_CUT3 + 0.04, "heaven_chime"),
-    ("03", T_CUT3 + 1.08, "heaven_bell"),
-    ("03", T_CUT3 + LANDING / KF, "plant_step"),
-    ("04", T_CUT4 + 0.04, "reality_snap"),
+    ("03", T_CUT3 + 0.62, "heaven_bell"),
+    ("04", T_CUT4 + (F_HEAVEN_LAND - F_CUT4_S) / KF, "plant_step"),
+    ("05", T_CUT5 + 0.04, "reality_snap"),
 ]
-for cut, start, taps in [("00", T_CUT0, 6), ("04", T_CUT4, 4)]:
+for cut, start, taps in [("00", T_CUT0, 3), ("05", T_CUT5, 3)]:
     for tap_index in range(taps):
         beat = start + (tap_index + 0.84) * STRIDE / 2
         SOUND_TIMELINE.append((cut, beat, f"drib_tap{1 + tap_index % 2}"))
@@ -1050,8 +1106,8 @@ for cut, start, taps in [("00", T_CUT0, 6), ("04", T_CUT4, 4)]:
 
 def sound_cues(cut_idx):
     nn, s_k, e_k = CUTS[cut_idx]
-    t0 = [T_CUT0, T_CUT1, T_CUT2, T_CUT3, T_CUT4][cut_idx]
-    t1 = [T_CUT1, T_CUT2, T_CUT3, T_CUT4, T_END][cut_idx]
+    t0 = [T_CUT0, T_CUT1, T_CUT2, T_CUT3, T_CUT4, T_CUT5][cut_idx]
+    t1 = [T_CUT1, T_CUT2, T_CUT3, T_CUT4, T_CUT5, T_END][cut_idx]
     lines = []
     for cnn, sec, cname in sorted(SOUND_TIMELINE):
         if cnn != nn:
@@ -1145,12 +1201,13 @@ def act_script():
                 "            op_3081 0, 0 &",
                 "            fade_in 33, 10 &",
             ]
+        elif nn == "04":
             extra = (
-                f"        at_frame {round(LANDING / SPEED)} {{\n"
-                "            fade_out 33, 13 &\n"
+                f"        at_frame {round((F_HEAVEN_LAND - F_CUT4_S) / SPEED)} {{\n"
+                "            fade_out 33, 10 &\n"
                 "        }\n"
             )
-        elif nn == "04":
+        elif nn == "05":
             body += [
                 "            op_3071 0.0, 0.0, 0.0, 0.0 &",
                 "            op_3083 L1, 0, 1 &",
@@ -1252,8 +1309,7 @@ def build_name_images():
 
 def add_hissatsu():
     game = GameData()
-    doc = game.load()
-    commands = doc["commands"]
+    commands = game.load_commands()
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
@@ -1279,7 +1335,7 @@ def add_hissatsu():
         "actCodeAlt": 0,
     })
     commands[SLOT] = entry
-    return game.save(doc)
+    return game.save_commands(commands)
 
 
 def main():
@@ -1301,8 +1357,11 @@ def main():
     written = add_hissatsu()
     print(f"wrote {NAME} (slot {SLOT}, act {ACT}, Wind TP 40 Pow 52, SEW {sew_bytes}B): {', '.join(written)}")
     if args.player:
-        res = teach.teach_move(args.player, SLOT, slot_idx=args.slot, level=1, min_tp=80)
-        print(f"taught {res['cmd_name']} ({res['cmd_id']}) to {res['nickname']} ({res['unitNo']}) slot {res['slot']}")
+        players = GameData().load_players()
+        unit = next((p for p in players if str(p.get("unitNo")) == str(args.player)), None)
+        if not unit or SLOT not in [unit.get(f"learn{i}Command") for i in range(4)]:
+            res = teach.teach_move(args.player, SLOT, slot_idx=args.slot, level=1, min_tp=80)
+            print(f"taught {res['cmd_name']} ({res['cmd_id']}) to {res['nickname']} ({res['unitNo']}) slot {res['slot']}")
 
 
 if __name__ == "__main__":

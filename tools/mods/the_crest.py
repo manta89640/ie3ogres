@@ -32,14 +32,19 @@ def k(seconds):
     return round(seconds * KF)
 
 
-T_START, T_FINAL_STRIDE, T_PLANT, T_COCKED, T_SWING, T_CONTACT = 0.34, 0.80, 0.96, 1.03, 1.10, 1.26
-PULSES = (T_CONTACT + 0.22, T_CONTACT + 0.46, T_CONTACT + 0.70)
-T_RELEASE = T_CONTACT + 0.9
+T_START, T_FINAL_STRIDE, T_PLANT, T_COCKED, T_SWING, T_CONTACT = 0.24, 0.78, 0.94, 1.02, 1.10, 1.26
+PULSES = (T_CONTACT + 0.08, T_CONTACT + 0.16)
+T_RELEASE = T_CONTACT + 0.24
 T_SKID = T_RELEASE + 0.18
 T_LAND = T_RELEASE + 0.36
-CUT_TIMES = [("00", T_START + 0.04, T_FINAL_STRIDE + 0.02), ("01", T_FINAL_STRIDE + 0.02, T_RELEASE + 0.38),
-             ("02", T_RELEASE + 0.38, T_RELEASE + 1.18), ("03", T_RELEASE + 1.18, T_RELEASE + 2.30)]
-CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
+CUTS = [
+    ("00", 8, 24),
+    ("01", 24, 60),
+    ("02", 60, 84),
+    ("03", 84, 110),
+]
+CUT_TIMES = [(nn, a / KF, b / KF) for nn, a, b in CUTS]
+CUT_MAP = {nn: (a, b) for nn, a, b in CUT_TIMES}
 FRAMES = CUTS[-1][2] + 1
 
 BALL_START = [0.0, 34.0, 0.0]
@@ -61,8 +66,8 @@ def ball_path(t):
     if t <= T_RELEASE:
         return add3(HIT, [0.0, 0.0, drive(t)])
     a = t - T_RELEASE
-    height = HIT[1] + 5.0 * ease_out(a / 2.30, 2.4)
-    return [0.0, height, drive(T_RELEASE) + 175.0 * a + 18.0 * a * a]
+    height = HIT[1] + 5.0 * ease_out(a / 2.20, 2.2)
+    return [0.0, height, drive(T_RELEASE) + 520.0 * a + 150.0 * a * a]
 
 
 
@@ -73,16 +78,22 @@ def ball_track():
         t = f / KF
         if t < T_CONTACT:
             angle += 540 / KF
-        elif t > T_RELEASE:
-            angle += 1800 / KF
+        elif t <= T_RELEASE:
+            angle += 360 / KF
+        else:
+            angle += 2400 / KF
         spin.append(author.euler([angle % 360.0, 0, 0]))
-        throb = sum(pulse(t, p, 0.04, 0.12) for p in PULSES)
+        throb = sum(pulse(t, p, 0.03, 0.06) for p in PULSES)
         if T_CONTACT <= t <= T_RELEASE:
-            squeeze = 0.24 * ease_out(span(t, T_CONTACT, T_CONTACT + 0.05), 2) + 0.06 * throb
-            scale.append([1.0 - squeeze, 1.0 + 0.4 * squeeze, 1.0 + 0.4 * squeeze])
-        elif T_RELEASE < t <= T_RELEASE + 0.14:
-            stretch = 0.36 * (1 - span(t, T_RELEASE, T_RELEASE + 0.14))
-            scale.append([1.0 - 0.3 * stretch, 1.0 - 0.3 * stretch, 1.0 + stretch])
+            u = span(t, T_CONTACT, T_RELEASE)
+            squeeze = 0.28 * ease_out(u * 2.5, 2) + 0.16 * u + 0.06 * throb
+            scale.append([1.0 + 0.42 * squeeze, 1.0 + 0.42 * squeeze, max(0.46, 1.0 - squeeze)])
+        elif t > T_RELEASE:
+            u_snap = ease_out(span(t, T_RELEASE, T_RELEASE + 0.12), 2.0)
+            u_settle = smooth(span(t, T_RELEASE + 0.12, T_RELEASE + 0.45))
+            stretch = lerp(0.95, 0.72, u_settle) * lerp(0.65, 1.0, u_snap)
+            perp = 1.0 / math.sqrt(1.0 + stretch)
+            scale.append([perp, perp, 1.0 + stretch])
         else:
             scale.append([1.0, 1.0, 1.0])
     return [ball_path(f / KF) for f in range(FRAMES)], spin, scale
@@ -109,36 +120,36 @@ KICK_KEYS = [
     (T_SWING, {"waist": [12, 48, 26], "chest": [9, -30, 9], **arms((16, -92, 32), (-18, 26, 22))}),
     (T_CONTACT - 0.03, {"waist": [0, 12, 34], "chest": [-2, -6, 10], **arms((40, -24, 25), (-26, 10, 15))}),
     (T_CONTACT, {"waist": [-6, -6, 42], "chest": [-6, 8, 12], **arms((56, 30, 20), (-42, 0, 10))}),
-    (T_CONTACT + 0.25, {"waist": [-10, -8, 46], "chest": [-8, 10, 13], **arms((58, 34, 18), (-48, -6, 10))}),
-    (T_RELEASE - 0.02, {"waist": [-12, -10, 48], "chest": [-8, 10, 13], **arms((58, 36, 18), (-52, -6, 10))}),
-    (T_RELEASE + 0.08, {"waist": [-14, -44, 46], "chest": [-12, 18, 14], **arms((34, 62, 22), (-36, -30, 14))}),
+    (T_CONTACT + 0.10, {"waist": [-14, -14, 48], "chest": [-12, 16, 16], **arms((64, 42, 18), (-50, -10, 10))}),
+    (T_RELEASE - 0.02, {"waist": [-20, -24, 54], "chest": [-16, 22, 18], **arms((70, 50, 16), (-56, -16, 12))}),
+    (T_RELEASE + 0.08, {"waist": [-16, -48, 46], "chest": [-14, 20, 14], **arms((34, 62, 22), (-36, -30, 14))}),
     (T_RELEASE + 0.22, {"waist": [10, -28, 22], "chest": [8, 10, 8], **arms((44, 42, 40), (22, -26, 36))}),
     (T_LAND, {"waist": [44, -14, 8], "chest": [28, 6, 4], **arms((38, 56, 56), (34, -30, 50))}),
-    (T_RELEASE + 0.65, {"waist": [48, -10, 4], "chest": [32, 4, 2], **arms((40, 62, 58), (44, 52, 60))}),
-    (T_RELEASE + 1.15, {"waist": [46, -8, 3], "chest": [38, 2, 0], **arms((42, 60, 56), (46, 50, 58))}),
-    (T_RELEASE + 1.65, {"waist": [50, -8, 3], "chest": [30, 2, 0], **arms((40, 62, 58), (44, 52, 60))}),
-    (T_RELEASE + 2.25, {"waist": [47, -8, 3], "chest": [36, 2, 0], **arms((42, 60, 56), (46, 50, 58))}),
+    (T_LAND + 0.24, {"waist": [28, -4, 2], "chest": [14, 14, 0], **arms((48, 30, 38), (40, -10, 38))}),
+    (T_LAND + 0.50, {"waist": [8, 12, -4], "chest": [-2, 26, -2], **arms((58, 0, 24), (54, 18, 24))}),
+    (T_LAND + 0.80, {"waist": [-6, 26, -8], "chest": [-12, 36, -4], **arms((64, -22, 18), (62, 34, 20))}),
+    (CUT_TIMES[-1][2], {"waist": [-10, 30, -8], "chest": [-14, 40, -4], **arms((66, -26, 16), (64, 38, 18))}),
 ]
 READY = {"waist": [8, 0, 0], "chest": [4, 0, 0], **arms((72, 8, 30), (72, 8, 30))}
 RUN_LEAN = {"waist": [18, 0, 0], "chest": [6, 0, 0], **arms((68, 0, 85), (68, 0, 85))}
 STEP = 0.2  # seconds per running step
 # Ground contacts before the plant: (foot, contact, toe-off). Both stand until T_START, then two quick steps.
-STANCES = [("plant", -0.6, T_START), ("kick", -0.6, 0.52), ("plant", 0.50, 0.60), ("kick", 0.70, T_FINAL_STRIDE)]
+STANCES = [("plant", -0.6, T_START), ("kick", -0.6, 0.44), ("plant", 0.42, 0.56), ("kick", 0.64, T_FINAL_STRIDE)]
 RUN_UP = 30.0
 APPROACH = math.radians(35)
 
 
 def waist_height(t):
-    """Pelvis offset: sprint bob, deep load on plant, drive through strike, heavy recoil into low exhausted crouch."""
+    """Pelvis offset: sprint bob, deep load on plant, drive through strike, heavy recoil into low crouch and rise."""
     run = 0.0
     if t < T_FINAL_STRIDE:
         for _, contact, off in STANCES:
             if off - contact < 0.2:
                 run += -1.5 * pulse(t, (contact + off) / 2, 0.07, 0.07)
     keys = [(0.0, -1.0), (T_START, -1.6), (T_FINAL_STRIDE, -0.6), (T_FINAL_STRIDE + 0.08, 0.2), (T_PLANT, -3.2),
-            (T_COCKED, -3.6), (T_SWING, -3.8), (T_CONTACT, -0.9), (T_CONTACT + 0.25, -0.2), (T_RELEASE, 0.1),
-            (T_RELEASE + 0.08, 0.8), (T_RELEASE + 0.22, -1.4), (T_LAND, -5.8), (T_RELEASE + 0.65, -5.5),
-            (T_RELEASE + 1.15, -5.2), (T_RELEASE + 1.65, -5.6), (T_RELEASE + 2.25, -5.3)]
+            (T_COCKED, -3.6), (T_SWING, -3.8), (T_CONTACT, -0.9), (T_CONTACT + 0.12, -0.3), (T_RELEASE, 0.2),
+            (T_RELEASE + 0.08, 0.8), (T_RELEASE + 0.22, -1.4), (T_LAND, -5.8), (T_LAND + 0.26, -4.4),
+            (T_LAND + 0.56, -2.2), (T_LAND + 0.90, -1.2), (CUT_TIMES[-1][2], -1.0)]
     base = author.track([(k(a), v) for a, v in keys], FRAMES)[min(FRAMES - 1, k(t))]
     tremble = 0.08 * math.sin(t * 92) if T_CONTACT < t < T_RELEASE else 0.0
     return base + run + tremble
@@ -309,18 +320,18 @@ def player_track(body_nodes, mirrored):
         elif t <= T_COCKED:
             u = span(t, T_FINAL_STRIDE, T_COCKED)
             cocked = swing_point(hip, side, 100, 0.5 * rig["leg"], -0.8)
-            target = lerp3(stance_spot(0.70, T_FINAL_STRIDE, "kick"), cocked, ease_out(u, 2))
-            point, facing = 45 * u, [0.0, 0.0, -1.0]
+            target = lerp3(stance_spot(0.64, T_FINAL_STRIDE, "kick"), cocked, ease_out(u, 2))
+            point, facing = 36 * u, [-side * 0.35, 0.0, 1.0]
         elif t <= T_SWING:
             u = smooth(span(t, T_COCKED, T_SWING))
             target = swing_point(hip, side, lerp(100, 108, u), 0.5 * rig["leg"], lerp(-0.8, -0.2, u))
-            point, facing = 45, [0.0, 0.0, -1.0]
+            point, facing = lerp(36, 46, u), [-side * 0.48, 0.0, 1.0]
         elif t <= T_CONTACT:
             u = span(t, T_SWING, T_CONTACT)
             angle = lerp(108, contact_angle, ease_in(u, 1.5))
             radius = lerp(0.5 * rig["leg"], reach, u ** 3.0)
             target = swing_point(hip, side, angle, radius, lerp(-0.2, HIT[1] + 0.3 - hip[1], u))
-            point, facing = lerp(45, 66, u), [-side * 0.6, 0.0, 1.0]
+            point, facing = lerp(46, 66, u), [-side * 0.6, 0.0, 1.0]
         elif t <= T_RELEASE:
             tremble = 0.1 * math.sin(t * 85)
             target = [side * (3.0 - 0.3 * span(t, T_RELEASE - 0.2, T_RELEASE)), HIT[1] + 0.3 + tremble, drive(t) - 1.6]
@@ -347,10 +358,24 @@ def player_track(body_nodes, mirrored):
             kit.place_foot(joints, kick, f, local(target),
                            foot_frame=kit.pointed_foot(down, kit.apply3(facing, kit.transpose(root_r)), point))
 
+    bind = {n["name"]: n["r"] for n in body_nodes}
     for f in range(FRAMES):
         t = f / KF
-        gaze = ball_path(min(t, T_RELEASE + 0.3)) if t < T_RELEASE + 0.5 else [0.0, 12.0, 80.0]
+        gaze = ball_path(min(t, T_RELEASE + 0.3)) if t < T_RELEASE + 0.5 else [0.0, 12.0, 180.0]
         joints["head"]["r"][f] = kit.blend_rotation(joints["head"]["r"][f], look_at(joints, f, gaze), 0.85)
+        gust = (14.0 * smooth(span(t, T_START, T_PLANT))
+                + 38.0 * pulse(t, T_CONTACT + 0.04, 0.08, 0.16)
+                + 46.0 * pulse(t, T_RELEASE + 0.04, 0.06, 0.34))
+        whip = gust + 8.0 * math.sin(t * 28.0) * (0.4 + 0.6 * smooth(span(t, T_CONTACT, T_LAND + 0.6)))
+        if "hair_buck" in joints:
+            joints["hair_buck"]["r"][f] = author.mul3(author.euler([0.0, 0.0, max(0.0, whip)]), bind["hair_buck"])
+        for hname, hsign in (("hailL", 1.0), ("hairR", -1.0)):
+            if hname in joints:
+                joints[hname]["r"][f] = author.mul3(author.euler([0.0, 0.0, hsign * 0.35 * max(0.0, whip)]), bind[hname])
+        if "mant1" in joints:
+            joints["mant1"]["r"][f] = author.mul3(author.euler([0.0, 4.0 * math.sin(t * 18.0), max(4.0, whip * 1.15)]), bind["mant1"])
+        if "mant2" in joints:
+            joints["mant2"]["r"][f] = author.mul3(author.euler([0.0, 3.0 * math.sin(t * 18.0 - 0.8), max(0.0, whip * 0.65)]), bind["mant2"])
     return [joints[node["name"]] for node in body_nodes]
 
 
@@ -365,42 +390,66 @@ def ease_in_out(u):
     return 0.5 - 0.5 * math.cos(math.pi * kit.clamp01(u))
 
 
-def camera_at(t):
+def camera_at(cut_nn, f):
+    t = f / KF
     debug = os.environ.get("CREST_CAMERA")
     if debug:
         return [float(v) for v in debug.split(",")], [0.0, 10.0, 0.0]
     b = ball_path(t)
-    a0, a1 = CUT_TIMES[0][1:], CUT_TIMES[1][1:]
-    if t < CUT_TIMES[0][2]:
-        u = span(t, *a0)
-        return [2 - 4 * u, 4.5 + u, 80 - 12 * ease_out(u, 2)], [0.0, lerp(19.0, 12.5, smooth(u)), -8 + 6 * u]
-    if t < CUT_TIMES[1][2]:
-        push = ease_in(span(t, a1[0], T_CONTACT), 1.6)
-        punch = pulse(t, T_CONTACT + 0.03, 0.03, 0.25)
+    a, c_end = CUT_MAP[cut_nn]
+    u = span(t, a, c_end)
+    if cut_nn == "00":
+        return [12.0 - 16.0 * u, 5.5 + 1.5 * u, 78.0 - 14.0 * ease_out(u, 2)], [0.0, lerp(20.0, 12.0, smooth(u)), -8.0 + 6.0 * u]
+    if cut_nn == "01":
+        push = ease_in(span(t, a, T_CONTACT), 1.6)
+        punch = pulse(t, T_CONTACT + 0.03, 0.03, 0.14)
         drift = smooth(span(t, T_CONTACT, T_RELEASE))
-        recoil = ease_out(span(t, T_RELEASE, a1[1]), 2.2)
-        j = add3(kit.shake(t * KF, T_CONTACT * KF, 1.6, decay=3.0, length=14),
-                 kit.shake(t * KF, T_RELEASE * KF, 2.2, decay=3.2, length=12))
-        angle = math.radians(-12 + 12 * push + 8 * drift + 4 * recoil)
-        radius = 72 - 16 * push - 6 * punch + 4 * drift + 22 * recoil
-        eye = [radius * math.sin(angle) + j[0], 4.5 + 1.0 * push - 1.0 * recoil + j[1], radius * math.cos(angle) + j[2]]
-        return eye, [0.0, 11.0 - 2.2 * recoil + 0.3 * j[1], drive(min(t, T_RELEASE)) * 0.8 + 12.0 * recoil]
-    if t < CUT_TIMES[2][2]:
-        u = span(t, *CUT_TIMES[2][1:])
-        z = b[2]
-        j = kit.shake(t * KF, CUT_TIMES[2][1] * KF, 0.8, decay=3.0, length=10)
-        eye = [lerp(22.0, 14.0, u) + j[0], b[1] - lerp(4.0, 2.2, u) + j[1], z + lerp(36.0, 28.0, u) + j[2]]
-        return eye, [0.0, b[1] - 0.5, z - 12.0]
-    u = span(t, *CUT_TIMES[3][1:])
-    lag = 44.0 + 6.0 * u
-    return [lerp(-15.5, -11.0, u), b[1] - lerp(1.5, -0.5, u), b[2] - lag], [0.0, b[1] + 0.5, b[2] + 90.0]
+        recoil = ease_out(span(t, T_RELEASE, c_end), 2.0)
+        e1, l1 = kit.shake_dual(f, k(T_CONTACT), 4.0, 2.8, decay=2.4, length=8)
+        e2, l2 = kit.shake_dual(f, k(T_RELEASE), 4.6, 3.2, decay=2.5, length=8)
+        je, jl = add3(e1, e2), add3(l1, l2)
+        angle = math.radians(-58.0 + 48.0 * push + 14.0 * drift + 16.0 * recoil)
+        radius = 74.0 - 20.0 * push - 6.0 * punch + 5.0 * drift + 24.0 * recoil
+        eye = [radius * math.sin(angle) + je[0], 4.2 + 2.2 * push - 1.2 * recoil + je[1], radius * math.cos(angle) + je[2]]
+        look = [jl[0], 11.0 - 2.0 * recoil + jl[1], drive(min(t, T_RELEASE)) * 0.8 + 14.0 * recoil + jl[2]]
+        return eye, look
+    if cut_nn == "02":
+        b0 = ball_path(a)
+        chase_z = b0[2] + (b[2] - b0[2]) * 0.44
+        je, jl = kit.shake_dual(f, CUTS[2][1], 3.2, 2.2, decay=2.2, length=7)
+        eye = [lerp(-78.0, -28.0, u) + je[0], b[1] + lerp(-5.0, 6.0, u) + je[1], chase_z + lerp(58.0, 18.0, u) + je[2]]
+        look = [jl[0], b[1] + 0.8 + jl[1], b[2] - 8.0 + jl[2]]
+        return eye, look
+    b0 = ball_path(a)
+    chase_z = b0[2] + (b[2] - b0[2]) * 0.42
+    je, jl = kit.shake_dual(f, CUTS[3][1], 3.0, 2.0, decay=2.2, length=7)
+    eye = [lerp(56.0, 20.0, u) + je[0], b[1] + lerp(16.0, 4.0, u) + je[1], chase_z - lerp(52.0, 22.0, u) + je[2]]
+    look = [jl[0], b[1] + 0.5 + jl[1], b[2] + 95.0 + jl[2]]
+    return eye, look
 
 
-def camera_roll(t):
-    keys = [(0.0, 0.0), (CUT_TIMES[1][1] - 0.02, -1.5), (CUT_TIMES[1][1], 5.0), (T_CONTACT, -4.0), (T_RELEASE, 2.0),
-            (CUT_TIMES[2][1] - 0.02, 5.0), (CUT_TIMES[2][1], -4.0), (CUT_TIMES[3][1] - 0.02, -1.5),
-            (CUT_TIMES[3][1], 3.5), (CUT_TIMES[3][2], 0.0)]
-    return author.track([(k(a), v) for a, v in keys], FRAMES)[min(FRAMES - 1, k(t))]
+def camera_roll(cut_nn, f):
+    t = f / KF
+    a, c_end = CUT_MAP[cut_nn]
+    u = smooth(span(t, a, c_end))
+    if cut_nn == "00":
+        return lerp(-4.0, 6.0, u)
+    if cut_nn == "01":
+        if t < T_CONTACT:
+            return lerp(14.0, -20.0, ease_in(span(t, a, T_CONTACT), 1.5))
+        if t < T_RELEASE:
+            return lerp(-20.0, -14.0, span(t, T_CONTACT, T_RELEASE))
+        return lerp(-14.0, 16.0, ease_out(span(t, T_RELEASE, c_end), 1.8))
+    if cut_nn == "02":
+        return lerp(-18.0, 8.0, u)
+    return lerp(16.0, -6.0, u)
+
+
+def primary_eye(f):
+    for nn, s, e in CUTS:
+        if s <= f < e:
+            return camera_at(nn, f)[0]
+    return camera_at(CUTS[-1][0], f)[0]
 
 
 # ---------------------------------------------------------------- effects
@@ -785,7 +834,7 @@ def effect_files(code, parts):
 
 
 def build_effect_pacs():
-    eyes = [camera_at(f / KF)[0] for f in range(FRAMES)]
+    eyes = [primary_eye(f) for f in range(FRAMES)]
     builders = {STRIKE: lambda: strike_effect(eyes), CREST: lambda: crest_effect(eyes), TRAIL: lambda: trail_effect(eyes)}
     efct = (DATA / "effect3d" / "eff" / "eff10098001.pac" / "00.efct").read_bytes()
     entries = []
@@ -822,8 +871,25 @@ def player_clips():
 
 
 def camera_motion(rig_nodes):
-    data = kit.camera_nsbca(rig_nodes, CUTS, lambda f: camera_at(f / KF), lambda f: camera_roll(f / KF))
-    frames = struct.unpack_from("<H", data, data.index(b"J\0AC") + 4)[0]
+    shots = []
+    for nn, start, end in CUTS:
+        cut = [(*camera_at(nn, f), math.radians(camera_roll(nn, f))) for f in range(start, end)]
+        (eye, target, roll), (eye0, target0, _) = cut[-1], cut[-2] if len(cut) > 1 else cut[-1]
+        cut.append((add3(eye, sub3(eye, eye0)), add3(target, sub3(target, target0)), roll))
+        shots.extend(cut)
+    frames = len(shots)
+    joints = []
+    for node in rig_nodes:
+        if node["name"] == "eye":
+            t = [eye for eye, _, _ in shots]
+        elif node["name"] == "lookat":
+            t = [target for _, target, _ in shots]
+        elif node["name"] == "roll":
+            t = [[math.sin(a), math.cos(a), 0.0] for _, _, a in shots]
+        else:
+            t = [node["t"]] * frames
+        joints.append({"t": t, "r": [node["r"]] * frames})
+    data = author.build_nsbca("cmr", frames, joints)
     if frames != sum(end - start + 1 for _, start, end in CUTS):
         raise ValueError(f"camera motion has {frames} frames, its clip table expects a different count")
     return data
@@ -869,7 +935,8 @@ SOUNDS = {"swish": (95, 96), "strike": (91, 120), "pulse": (88, 92), "release": 
           "rush": (86, 92), "land": (84, 100)}
 SOUND_FADES = {"swish": 0.10, "strike": 0.18, "pulse": 0.18, "release": 0.18, "crest": 0.16, "rush": 0.16, "land": 0.0}
 CUES = [(T_PLANT, "land"), (T_SWING + 0.02, "swish"), (T_CONTACT, "strike"), *[(p, "pulse") for p in PULSES],
-        (T_RELEASE, "release"), (T_RELEASE + 0.06, "crest"), (T_RELEASE + 0.14, "rush"), (CUT_TIMES[3][1] + 0.06, "rush")]
+        (T_RELEASE, "release"), (T_RELEASE + 0.06, "crest"), (T_RELEASE + 0.14, "rush"),
+        (CUT_TIMES[2][1] + 0.04, "crest"), (CUT_TIMES[3][1] + 0.06, "rush")]
 
 
 def sound_cues(cut):
@@ -888,7 +955,7 @@ def sound_cues(cut):
 def act_script(block=False):
     banner_y = 135 if block else 162
     tag_setup = ('    load_sprite 1, "mbv_c004"\n    set_sprite_pos 1, 256, 157\n    show_sprite 1, 1\n' if block else "")
-    tag_in = "        at_frame 50 {\n            move_sprite 1, 48, 157, 10\n        }\n" if block else ""
+    tag_in = "        at_frame 10 {\n            move_sprite 1, 48, 157, 10\n        }\n" if block else ""
     tag_out = "        at_frame 6 {\n            move_sprite 1, -160, 157, 20\n        }\n" if block else ""
     last = CUTS[-1][0]
     effect_setup = "".join(f"    load_effect {n}, {n}\n    set_effect_pos {n}, 0.0, 0.0, 0.0\n" for n in EFFECTS)
@@ -926,12 +993,19 @@ def act_script(block=False):
     nameplate_create 0, L1, L4
     nameplate_show 1
     setup_end &
-    set &L3, sub(op_4005("{last}_cm"), 22)
+    set &L3, sub(op_4005("{last}_cm"), 14)
     fade_in 1 &"""]
     for i, (nn, _, _) in enumerate(CUTS):
-        body = [f'            play_player_clip L1, 0, "{nn}_at_s0" &',
-                f'            play_player_clip L2, 0, "{nn}_at_s1" &',
-                f'            play_ball_clip 0, "{nn}_bl" &']
+        if i < len(CUTS) - 1:
+            body = [f'            play_player_clip L1, 0, "{nn}_at_s0" &',
+                    f'            play_player_clip L2, 0, "{nn}_at_s1" &',
+                    f'            play_ball_clip 0, "{nn}_bl" &']
+        else:
+            body = ["            op_3083 L1, 0, 0 &",
+                    "            op_3083 L2, 0, 0 &",
+                    "            set_player_pos L1, 0, 0.0, -500.0, 0.0 &",
+                    "            set_player_pos L2, 0, 0.0, -500.0, 0.0 &",
+                    f'            play_ball_clip 0, "{nn}_bl" &']
         body += [f'            play_effect_clip {n}, "{nn}_ef", 2 &' for n in EFFECTS]
         body.append(f'            op_3048 "{nn}_cm" &')
         extra = ""
@@ -995,8 +1069,7 @@ def build_name_images():
 
 def add_hissatsu():
     game = GameData()
-    doc = game.load()
-    commands = doc["commands"]
+    commands = game.load_commands()
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
@@ -1007,13 +1080,7 @@ def add_hissatsu():
                   "partner2Param": 0, "partner2Value": 0, "flags": 4, "growthType": 201,
                   "actCode": ACT, "actCodeAlt": BLOCK_ACT})
     commands[SLOT] = entry
-    gouenji = next(p for p in doc["players"] if p.get("unitNo") == GOUENJI)
-    index = next((i for i in range(4) if gouenji[f"learn{i}Command"] in (REPLACED, SLOT)), None)
-    if index is None:
-        raise ValueError("Gouenji no longer learns ばくねつストーム")
-    gouenji[f"learn{index}Command"] = SLOT
-    gouenji[f"learn{index}Level"] = 1
-    return game.save(doc)
+    return game.save_commands(commands)
 
 
 def main():

@@ -33,27 +33,36 @@ ACT = 109770
 SLOT = 488
 BANK = "3D_9770"
 NAME = "コンストラクションマン"
+C0_S, C0_E = 0, 21
+C1_S, C1_E = 22, 42
+C2_S, C2_E = 43, 75
+C3_S, C3_E = 76, 92
+C4_S, C4_E = 93, 115
+C5_S, C5_E = 116, 158
+C6_S, C6_E = 159, 204
+C7_S, C7_E = 205, 225
+
 CUTS = [
-    ("00", 0, 24),
-    ("01", 25, 54),
-    ("02", 55, 95),
-    ("03", 96, 119),
-    ("04", 120, 147),
-    ("05", 148, 214),
-    ("06", 215, 275),
-    ("07", 276, 299),
+    ("00", C0_S, C0_E),
+    ("01", C1_S, C1_E),
+    ("02", C2_S, C2_E),
+    ("03", C3_S, C3_E),
+    ("04", C4_S, C4_E),
+    ("05", C5_S, C5_E),
+    ("06", C6_S, C6_E),
+    ("07", C7_S, C7_E),
 ]
 FRAMES = CUTS[-1][2] + 1
-STOMP, CHECK = 165, 235
+STOMP, CHECK = 132, 176
 HIDDEN = [0, -150, 0]
 
 
 def approach(f):
-    return 181 + f * 0.5 if f < 25 else min(207, 207 + (f - 163) * 0.5)
+    return 181 + f * 0.5 if f <= C0_E else min(207, 207 + (f - (STOMP - 2)) * 0.5)
 
 
 def dribble(joint, f):
-    offset = -100 if f < 25 else -119.1 + 32
+    offset = -100 if f <= C0_E else -119.1 + 32
     return add3(wall._sample_channel(joint["t"], approach(f), HIDDEN), [3.3, 0, offset])
 
 
@@ -69,27 +78,29 @@ def ball_track():
     out = {"t": [], "r": [], "s": []}
     for f in range(FRAMES):
         pos, rot, size = HIDDEN, IDENTITY, [1, 1, 1]
-        if f < 25 or 148 <= f <= 163:
+        if f <= C0_E or C5_S <= f <= STOMP - 2:
             key = approach(f) - 180
-            pos = add3(wall._sample_channel(drib["t"], key, HIDDEN), [3.3, 0, -100 if f < 25 else -87.1])
+            pos = add3(wall._sample_channel(drib["t"], key, HIDDEN), [3.3, 0, -100 if f <= C0_E else -87.1])
             rot = wall._sample_channel(drib["r"], key, IDENTITY, True)
-        elif 164 <= f < 215:
-            t = f - 163
-            u = ease_out(t / 52, 1.5)
+        elif STOMP - 1 <= f <= C5_E:
+            t = f - (STOMP - 2)
+            dur_b = max(1, C5_E - (STOMP - 2))
+            u = ease_out(t / dur_b, 1.55)
             bounce = sum(
                 h * math.sin(math.pi * span(t, start, end))
-                for start, end, h in [(0, 20, 13), (20, 33, 5), (33, 41, 1.8), (41, 46, 0.55)]
+                for start, end, h in [(0, 12, 14.5), (12, 20, 6.0), (20, 26, 2.2), (26, 30, 0.8)]
             )
-            pos = [10.7 + 20 * ease_out(t / 52, 3), 2 + bounce, 24.1 - 8 * u]
-            rot = author.euler([t * 13, 60, 420 * u])
-        elif f >= 276:
-            pos = [0, 19 + 2 * math.sin((f - 276) * 0.13), 245 - 8 * (f - 276)]
+            pos = [10.7 + 24.0 * ease_out(t / dur_b, 2.4), 2.0 + bounce, 24.1 - 12.0 * u]
+            rot = author.euler([t * 18, 60, 480 * u])
+            size = kit.ball_impact_scale(f / 30.0, STOMP / 30.0, squash=1.68, stretch=1.45, hold=0.14, launch_dur=0.22, axis="y")
+        elif f >= C7_S:
+            pos = [0, 19 + 2 * math.sin((f - C7_S) * 0.13), 245 - 9 * (f - C7_S)]
             rot = author.euler([-f * 42, 0, 0])
-        elif f >= 215:
+        elif f >= C6_S:
             center, tilt = shot_sole(f)
             travel = max(0, CHECK - f)
-            squeeze = 1 - 0.32 * pulse(f, CHECK + 2, 2, 8) - 0.10 * span(f, CHECK, CHECK + 4)
-            size = [1.12, 1.12, squeeze]
+            size = kit.ball_impact_scale(f / 30.0, CHECK / 30.0, squash=1.70, stretch=1.22, hold=0.22, launch_dur=0.18, axis="z")
+            squeeze = size[2]
             rot = author.euler([0, 0, -f * 41])
             normal = scale3(tilt[3:6], -1)
             pos = add3(add3(center, scale3(normal, 2 * squeeze)), [0, -2 + travel * 0.25, travel * 6])
@@ -98,59 +109,96 @@ def ball_track():
     return out
 
 
+def _jolt(f, beat, eye_amp, look_amp, decay=3.0, length=10):
+    ed, ld = kit.shake_dual(f, beat, eye_amp, look_amp, decay=decay, length=length)
+    dt = f - beat
+    if 0 <= dt <= length:
+        env = math.exp(-dt / decay)
+        alt = 1.0 if int(f) % 2 == 0 else -1.0
+        ed = add3(ed, [alt * eye_amp * 0.42 * env, -alt * eye_amp * 0.34 * env, 0.0])
+        ld = add3(ld, [-alt * look_amp * 0.35 * env, alt * look_amp * 0.30 * env, 0.0])
+    return ed, ld
+
+
 def camera(f):
-    if f < 25:
+    if f <= C0_E:
         z = dribble(wall._load_pcm(102580, 0)["joints"][2], f)[2]
-        return [28 - f * 0.53, 9 + f * 0.18, z - 49], [11, 11, z - 6]
-    if f < 55:
-        u = ease_out(span(f, 25, 51))
-        return lerp3([-21, 10, 55], [7, 12, 32], u), [0, lerp(11, 13, u), 1]
-    if f < 96:
-        u = smooth(span(f, 56, 87))
-        return lerp3([22, 6, 49], [-47, 21, 155], u), [0, 11 + u * 26 + 10 * pulse(f, 76, 18, 17), 0]
-    if f < 120:
-        u = ease_out(span(f, 96, 125), 1.8)
-        return [19 - 30 * u, 60 + u * 5, 56 - 14 * u], [0, 61 + u * 1.6, 4]
-    if f < 148:
-        u = smooth(span(f, 120, 150))
-        return [32 - 114 * u, 10 + 5 * u, 132 - 34 * u], [2, 36 + 9 * u, 7 + 9 * u]
-    if f < 215:
-        u = ease_out(span(f, 148, STOMP), 2)
-        reveal = smooth(span(f, 181, 206))
+        return [28 - f * 0.62, 9 + f * 0.22, z - 49], [11, 11, z - 6]
+    if f <= C1_E:
+        u = ease_out(span(f, C1_S, C1_E + 1), 1.7)
+        return lerp3([-21, 10, 55], [14, 12.5, 32], u), [0, lerp(11, 13.5, u), 1]
+    if f <= C2_E:
+        u = ease_out(span(f, C2_S, C2_E + 1), 1.5)
+        eye = lerp3([-38, 6.5, 44], [-58, 23, 158], u)
+        look = [0, 11 + u * 29 + 9 * pulse(f, C2_S + 16, 12, 12), 0]
+        ed, ld = _jolt(f, C2_S + 13, 3.8, 2.2, decay=2.8, length=9)
+        return add3(eye, ed), add3(look, ld)
+    if f <= C3_E:
+        u = ease_out(span(f, C3_S, C3_E + 1), 1.5)
+        eye = [30 - 44 * u, 58 + u * 7, 52 - 14 * u]
+        look = [0, 60 + u * 2.5, 4]
+        ed, ld = _jolt(f, C3_S + 4, 2.0, 1.3, decay=2.2, length=7)
+        return add3(eye, ed), add3(look, ld)
+    if f <= C4_E:
+        u = span(f, C4_S, C4_E + 1)
+        return [42 - 118 * u, 10 + 7 * u, 132 - 36 * u], [2, 36 + 10 * u, 7 + 10 * u]
+    if f <= C5_E:
+        u = ease_out(span(f, C5_S, STOMP), 1.9)
+        reveal = ease_out(span(f, STOMP + 7, C5_E + 1), 1.4)
         drive = ease_in(span(f, STOMP - 5, STOMP), 1.8)
-        punch = pulse(f, STOMP + 1, 5, 12)
-        eye = lerp3([84, 14, 94], [65, 16, 70], u)
+        punch = pulse(f, STOMP + 1, 5, 10)
+        eye = lerp3([84, 14, 94], [64, 16, 68], u)
         eye = add3(eye, [-12 * punch, -7 * punch, -9 * punch])
-        eye = lerp3(eye, [33, 58, 63], reveal)
+        eye = lerp3(eye, [26, 60, 60], reveal)
         look = lerp3([10, 13, 71], [10, 10, 32], u)
-        look[1] += 4 * pulse(f, STOMP - 5, 10, 6) - 4 * drive
-        look = add3(look, shake(f, STOMP, 4.2, 5, 17))
-        return add3(eye, shake(f, STOMP, 8, 5, 18)), lerp3(look, [12, 4, 30], reveal)
-    if f < 276:
+        look[1] += 4 * pulse(f, STOMP - 5, 9, 5) - 4 * drive
+        ed, ld = _jolt(f, STOMP, 8.8, 4.8, decay=4.2, length=14)
+        return add3(eye, ed), add3(lerp3(look, [12, 4, 28], reveal), ld)
+    if f <= C6_E:
         z = shot_sole(f)[0][2]
-        u = span(f, 215, CHECK)
-        arc = smooth(span(f, CHECK, 275))
-        eye = [39 - 9 * arc, 17 + 11 * arc, z + lerp(48, 15, u) + 13 * arc]
+        u = span(f, C6_S, CHECK)
+        arc = span(f, CHECK, C6_E + 1)
+        eye = [42 - 16 * arc, 16 + 13 * arc, z + lerp(48, 15, u) + 18 * arc]
         look = [11, 19, z + 2 + max(0, CHECK - f) * 5.6]
-        return add3(eye, shake(f, CHECK, 3.8, 4, 16)), look
-    z = 245 - 8 * (f - 276)
-    return [22 - 0.47 * (f - 276), 19, z - 19], [0, 20, z + 1]
+        ed, ld = _jolt(f, CHECK, 4.8, 2.6, decay=3.6, length=12)
+        return add3(eye, ed), add3(look, ld)
+    z = 245 - 9 * (f - C7_S)
+    return [24 - 0.65 * (f - C7_S), 19, z - 19], [0, 20, z + 1]
 
 
 def roll(f):
-    return (
-        -8 + f * 0.32
-        if f < 25
-        else 8 * math.sin(f * 0.072)
-        if f < 148
-        else -9 * pulse(f, 162, 14, 6) + 4 * pulse(f, 168, 4, 11)
-        if f < 215
-        else 9 * math.sin((f - 215) * 0.077)
-    )
+    if f <= C0_E:
+        return lerp(-9.5, -13.0, span(f, C0_S, C0_E))
+    if f <= C1_E:
+        return lerp(10.0, 14.0, span(f, C1_S, C1_E))
+    if f <= C2_E:
+        return lerp(-15.5, -9.0, smooth(span(f, C2_S, C2_E))) + 2.5 * pulse(f, C2_S + 13, 3, 8)
+    if f <= C3_E:
+        return lerp(14.0, 8.5, span(f, C3_S, C3_E))
+    if f <= C4_E:
+        return lerp(-12.5, -16.0, span(f, C4_S, C4_E))
+    if f <= C5_E:
+        return lerp(12.0, 16.5, smooth(span(f, C5_S, STOMP))) - 22.0 * smooth(span(f, STOMP + 4, C5_E))
+    if f <= C6_E:
+        return lerp(15.5, 7.5, span(f, C6_S, C6_E))
+    return lerp(-12.5, -7.5, span(f, C7_S, C7_E))
 
 
 def arm_spread(side, rise, wind, load, sink):
     return 25 + 68 * rise + 28 * wind + load * (57 + 7 * side) - sink * 18
+
+
+def _mat_to_euler_xyz(m):
+    sy = max(-1.0, min(1.0, -m[2]))
+    ry = math.asin(sy)
+    cy = math.cos(ry)
+    if abs(cy) > 1e-4:
+        rx = math.atan2(m[5], m[8])
+        rz = math.atan2(m[1], m[0])
+    else:
+        rx = math.atan2(-m[7], m[4])
+        rz = 0.0
+    return [math.degrees(rx), math.degrees(ry), math.degrees(rz)]
 
 
 def defender(nodes):
@@ -158,33 +206,63 @@ def defender(nodes):
     j = wall.make_empty_joints(nodes, FRAMES)
     j["root"]["t"] = [HIDDEN] * FRAMES
     j["root"]["s"] = [[1] * 3] * FRAMES
-    for f in range(25, 276):
-        coil = smooth(span(f, 28, 49)) * (1 - smooth(span(f, 54, 62)))
-        rise = ease_out(span(f, 56, 84), 1.7)
-        spread = ease_out(span(f, 54, 65))
-        if f >= 74:
-            torso, _, load, _, sink, wind, up = stance(f)
-            j["root"]["t"][f] = add3(torso.child([0, -10, 0]).position, [0, up * 9, 0])
-            j["root"]["r"][f] = torso.rotation
-            j["root"]["s"][f] = [0.86] * 3
+    dock_start, dock_end = C2_S + 11, C2_S + 18
+    for f in range(C1_S, C6_E + 1):
+        coil = smooth(span(f, C1_S, C1_E - 1)) * (1 - smooth(span(f, C2_S, C2_S + 7)))
+        rise = ease_out(span(f, C2_S, C2_S + 23), 1.65)
+        spread = ease_out(span(f, C2_S, C2_S + 10))
+        dock = smooth(span(f, dock_start, dock_end))
+        torso, _, load, strike, sink, wind, up = stance(f)
+        if dock > 0:
+            mech_pos = add3(torso.child([0, -10, 0]).position, [0, up * 9, 0])
+            j["root"]["t"][f] = lerp3([0, 37 * rise, 0], mech_pos, dock)
+            j["root"]["r"][f] = kit.blend_rotation(IDENTITY, torso.rotation, dock)
+            sc = lerp(1.0, 0.86, dock)
+            j["root"]["s"][f] = [sc, sc, sc]
         else:
-            load = sink = wind = up = 0
+            load = strike = sink = wind = up = 0
             j["root"]["t"][f] = [0, 37 * rise, 0]
-        j["waist"]["t"][f] = [0, rig["leg"] * (0.92 - 0.33 * coil) + 1.4, 0]
+        j["waist"]["t"][f] = [0, rig["leg"] * (0.92 - 0.35 * coil - 0.14 * sink) + 1.4, 0]
+
+        # Active spine, chest, head & command arms across ALL cuts (zero dead Cut 3 statue!)
+        brace_c3 = pulse(f, C3_S + 7, 6, 7)
+        sway = math.sin(f * 0.28)
+        recover_c5 = smooth(span(f, STOMP + 6, C5_E)) if C5_S <= f <= C5_E else 0.0
         pose = {
-            "waist": [6 + 12 * coil - 8 * spread, 14 * (1 - spread), 0],
-            "chest": [6 + 8 * coil - 7 * spread, -22 * coil, 0],
-            "head": [-9 - 12 * coil + 11 * spread, -14 + 18 * coil, 0],
+            "waist": [
+                6 + 14 * coil - 8 * spread + 14 * brace_c3 - 10 * load + 20 * sink + 6 * sway - 10 * recover_c5,
+                16 * (1 - spread) - 18 * brace_c3 - 16 * load + 18 * strike + 8 * math.cos(f * 0.24),
+                8 * load - 6 * sink + 5 * brace_c3,
+            ],
+            "chest": [
+                6 + 10 * coil - 7 * spread + 16 * brace_c3 - 8 * load + 18 * sink + 5 * sway,
+                -24 * coil + 20 * brace_c3 - 14 * load + 16 * strike,
+                -6 * load + 6 * brace_c3,
+            ],
+            "head": [
+                -9 - 12 * coil + 11 * spread + 14 * brace_c3 - 10 * sink,
+                -14 + 18 * coil - 12 * brace_c3 + 10 * load,
+                4 * sway,
+            ],
         }
         for side, s in (("L", 1), ("R", -1)):
-            pose.update(
-                wall.arm(side, 62 + 6 * coil - 91 * spread, 9 + 48 * coil - 17 * spread, 20 + 68 * coil, 58 * coil)
+            arm_pre = wall.arm(side, 62 + 8 * coil - 91 * spread, 9 + 52 * coil - 17 * spread, 20 + 70 * coil, 58 * coil)
+            arm_pre["arm1" + side][2] += 10 * math.sin(f * 0.36) * spread
+            opening = arm_spread(s, up, wind, load, sink) + 26 * brace_c3 - 16 * recover_c5 + 8 * sway
+            arm_mech = wall.arm(
+                side,
+                90 - opening,
+                16 - 24 * s * load + 32 * brace_c3 + 18 * sink - 14 * recover_c5,
+                42 + 26 * up + 34 * brace_c3 + 18 * sink,
+                -18 * brace_c3,
             )
-            if f >= 74:
-                opening = arm_spread(s, up, wind, load, sink)
-                pose.update(wall.arm(side, 90 - opening, 14 - 22 * s * load, 39 + 25 * up))
+            if dock <= 0:
+                pose.update(arm_pre)
+            elif dock >= 1:
+                pose.update(arm_mech)
             else:
-                pose["arm1" + side][2] += 9 * math.sin(f * 0.36) * spread
+                for ak in arm_pre:
+                    pose[ak] = lerp3(arm_pre[ak], arm_mech[ak], dock)
         for key, angles in pose.items():
             j[key]["r"][f] = author.euler(angles)
         for side, s in (("L", 1), ("R", -1)):
@@ -194,11 +272,17 @@ def defender(nodes):
                 f,
                 [
                     s * (rig["hip"] + 1.8),
-                    1.45 + rise * (1 + s) + load * (1 + s) * 2.8,
-                    s * (1.1 + rise * 2 + load * 2),
+                    1.45 + rise * (1 + s) + load * (1 + s) * 2.8 + 1.2 * brace_c3,
+                    s * (1.1 + rise * 2 + load * 2 + 1.4 * sink),
                 ],
-                foot_frame=author.euler([rise * 42, s * 16, 0]),
+                foot_frame=author.euler([rise * 42 + 12 * sink, s * 16, 0]),
             )
+        # Aura & impact-reactive hair physics on L2 across every active cut
+        hair_amp = 16.0 + 20.0 * up + 24.0 * brace_c3 + 22.0 * load + 32.0 * sink
+        for hname, ph in (("hailL", 0.0), ("hairR", 1.1), ("hair_buck", 2.1), ("mant1", 0.6), ("mant2", 1.6)):
+            if hname in j:
+                ang = -0.35 * hair_amp + hair_amp * math.sin(f * 0.58 + ph)
+                j[hname]["r"][f] = author.euler([ang, 0.0, 0.25 * hair_amp * math.cos(f * 0.44 + ph)])
     return j
 
 
@@ -207,23 +291,53 @@ def attacker(nodes, body):
     drib = wall._load_pcm(102580, body)["joints"]
     j["root"]["t"] = [HIDDEN] * FRAMES
     j["root"]["s"] = [[1] * 3] * FRAMES
-    for f in [*range(25), *range(148, 215)]:
+    active_fs = [*range(C0_S, C0_E + 1), *range(C5_S, C5_E + 1)]
+    # Pre-unwrap waist Euler across Cut 5 flatten (STOMP-4..STOMP+1) using kit.unwrap_euler_track to prevent 360° flip!
+    c5_fs = list(range(C5_S, C5_E + 1))
+    waist_idx = next(idx for idx, n in enumerate(nodes) if n["name"] == "waist")
+    raw_waist_e = []
+    for f in c5_fs:
         key = approach(f)
-        fall = ease_in(span(f, 162, STOMP), 1.5)
-        flat = smooth(span(f, 162, STOMP))
-        spring = pulse(f, 193, 5, 7)
-        j["root"]["s"][f] = [1 + flat * 0.34, 1 + flat * 0.37, 1 - flat * 0.81 + spring * 0.18]
-        j["root"]["t"][f] = lerp3(dribble(drib[2], f), [11, 1.65 + spring, 32], fall)
-        j["root"]["r"][f] = author.euler([-90 * fall, 90 * fall, 0])
+        rot = wall._sample_channel(drib[waist_idx].get("r"), key, nodes[waist_idx]["r"], True)
+        raw_waist_e.append(_mat_to_euler_xyz(rot))
+    unwrapped_waist = kit.unwrap_euler_track(raw_waist_e)
+    flat_waist_target = [0.0, round(unwrapped_waist[STOMP - C5_S][1] / 360.0) * 360.0, 0.0]
+
+    for f in active_fs:
+        key = approach(f)
+        fall = ease_in(span(f, STOMP - 4, STOMP + 1), 1.45) if f >= C5_S else 0.0
+        flat = smooth(span(f, STOMP - 4, STOMP + 1)) if f >= C5_S else 0.0
+        spring = pulse(f, STOMP + 14, 4, 6) if f >= C5_S else 0.0
+        dazed_t = max(0, f - (STOMP + 2)) if f >= C5_S else 0
+        wig = smooth(span(f, STOMP + 2, STOMP + 7)) * math.sin(dazed_t * 0.52) if f >= C5_S else 0.0
+        j["root"]["s"][f] = [
+            1 + flat * 0.34 + 0.04 * wig,
+            1 + flat * 0.37 - 0.04 * wig,
+            1 - flat * 0.81 + spring * 0.18,
+        ]
+        j["root"]["t"][f] = lerp3(dribble(drib[2], f), [11 + 0.6 * wig, 1.65 + spring + 0.35 * abs(wig), 32], fall)
+        j["root"]["r"][f] = author.euler([-90 * fall + 12 * wig, 90 * fall + 10 * wig, 8 * wig])
         j["waist"]["t"][f] = [0, 0, 0]
         for node, src in zip(nodes[1:], drib[1:]):
             name = node["name"]
+            if name == "waist" and f >= C5_S:
+                we = lerp3(unwrapped_waist[f - C5_S], flat_waist_target, fall)
+                if dazed_t > 0:
+                    we = add3(we, [10 * wig, 12 * math.cos(dazed_t * 0.45), 8 * wig])
+                j[name]["r"][f] = author.euler(we)
+                continue
             rot = wall._sample_channel(src.get("r"), key, node["r"], True)
             target = IDENTITY
             if name.startswith("leg1"):
-                target = author.axis(2, 28 if name.endswith("L") else -28)
+                s_leg = 1 if name.endswith("L") else -1
+                target = author.euler([16 * wig, 0, s_leg * (28 + 14 * wig)])
             elif name.startswith("arm1"):
-                target = author.axis(2, 22 if name.endswith("L") else -22)
+                s_arm = 1 if name.endswith("L") else -1
+                target = author.euler([20 * wig, s_arm * 14 * wig, s_arm * (22 + 16 * wig)])
+            elif name in ("chest", "head"):
+                target = author.euler([16 * wig, 18 * math.cos(dazed_t * 0.45) if dazed_t > 0 else 0, 10 * wig])
+            elif name in ("hailL", "hairR", "hair_buck", "mant1", "mant2") and f >= C5_S:
+                target = author.euler([22 * math.sin(dazed_t * 0.65), 0, 10 * wig])
             j[name]["r"][f] = kit.blend_rotation(rot, target, fall) if fall else rot
     return j
 
@@ -281,7 +395,7 @@ def motion():
         ):
             for nn, s, e in CUTS:
                 start = len(tracks[0]["t"])
-                keys = range(s, e + 1) if nn in active else [95]
+                keys = range(s, e + 1) if nn in active else [C2_E]
                 for dest, node in zip(tracks, nodes):
                     src = poses[node["name"]]
                     for channel in dest:
@@ -414,22 +528,22 @@ def knees(hip, ankle, side):
 
 
 def stomp_stride(f):
-    return smooth(span(f, 125, 144)) * (1 - smooth(span(f, 182, 193)))
+    return smooth(span(f, C4_S + 4, C4_E - 2)) * (1 - smooth(span(f, STOMP + 12, STOMP + 20)))
 
 
 def stance(f):
-    shot = f >= 215
+    shot = f >= C6_S
     strike = ease_in(span(f, STOMP - 5, STOMP), 2.3) if not shot else 0
-    load = smooth(span(f, 121, 144)) * (1 - strike)
-    sink = pulse(f, CHECK + 3, 4, 15) if shot else 1.35 * pulse(f, STOMP + 2, 5, 18)
-    wind = pulse(f, 126, 7, 11)
-    rise = pulse(f, 83, 15, 13)
+    load = smooth(span(f, C4_S + 1, C4_E - 2)) * (1 - strike)
+    sink = pulse(f, CHECK + 3, 4, 13) if shot else 1.35 * pulse(f, STOMP + 2, 5, 14)
+    wind = pulse(f, C4_S + 5, 6, 9)
+    rise = pulse(f, C2_S + 22, 12, 10)
     pos = [-6 * load + 3 * sink, 44 + 4 * load - 7 * sink + 1.3 * math.sin(f * 0.16) - 5 * wind, 1 + 7 * sink]
     pos = add3(pos, scale3([3 * load, 0, 12], stomp_stride(f)))
     torso = Bone(
         pos, author.euler([3 * math.sin(f * 0.17) - 12 * load + 18 * sink, -23 * load + 17 * strike, 11 * load])
     )
-    nod = 18 * pulse(f, 97, 6, 9) - 11 * pulse(f, 106, 5, 9)
+    nod = 18 * pulse(f, C3_S + 2, 5, 7) - 11 * pulse(f, C3_S + 9, 4, 7)
     neck = torso.child([0, 20, 2], [8 + nod + 7 * load, 9 * math.sin(f * 0.12) + 16 * load, -6 * load])
     return torso, neck, load, strike, sink, wind, rise
 
@@ -459,10 +573,10 @@ def giant():
 
     def pose(f):
         torso, neck, load, strike, sink, wind, rise = stance(f)
-        grow = ease_out(span(f, 67, 90), 2.2)
+        grow = ease_out(span(f, C2_S + 9, C2_S + 28), 2.2)
 
         def place(part, bone, delay=0, length=1, alpha=21):
-            join = ease_out(span(f, 67 + delay, 83 + delay))
+            join = ease_out(span(f, C2_S + 9 + delay, C2_S + 22 + delay))
             if join:
                 p = add3(scale3(bone.position, 0.3 + 0.7 * grow), [0, rise * 9 + 14 * (1 - grow), 0])
                 p[0] += math.copysign(27 * (1 - join), bone.position[0])
@@ -483,12 +597,12 @@ def giant():
             place(fist, wrist, 6)
             sole = Bone([s * 11, 0, 3], kit.yaw(s * 10))
             if s > 0:
-                release = smooth(span(f, 182, 193))
-                settle = smooth(span(f, 194, 206))
+                release = smooth(span(f, STOMP + 12, STOMP + 20))
+                settle = smooth(span(f, STOMP + 20, C5_E))
                 point = [
                     11,
                     (
-                        (29 + 4 * smooth(span(f, 148, 159))) * load
+                        (29 + 4 * smooth(span(f, C5_S, STOMP - 6))) * load
                         - 1.55 * pulse(f, STOMP + 1, 2, 10)
                         + 0.35 * strike
                         + release * 18
@@ -496,9 +610,9 @@ def giant():
                     * (1 - settle),
                     3 + (load + strike) * 29 - release * 22 - 8 * settle,
                 ]
-                toe_lift = 22 * load * (1 - smooth(span(f, 138, 155)))
+                toe_lift = 22 * load * (1 - smooth(span(f, C4_E - 6, STOMP - 8)))
                 sole = Bone(point, author.axis(0, -toe_lift - 12 * release * (1 - settle)))
-                if f >= 215:
+                if f >= C6_S:
                     sole = Bone(*shot_sole(f))
             hip = torso.child([s * 7, -10, 0]).position
             ankle = sole.child([0, 9, -5]).position
@@ -510,7 +624,7 @@ def giant():
             place(foot, sole, 5, alpha=23)
 
     for f in model.keys:
-        if f >= 67:
+        if f >= C2_S + 9:
             pose(f)
     model.save()
     return {p.name: p.t for p in model.parts}
@@ -521,17 +635,17 @@ def glow(effect, bones, sources):
         light = effect.part(f"wisp{i}", "mote", art.motes())
         side = 1 if i % 2 else -1
         for f in effect.keys:
-            if not 78 <= f < 276:
+            if not C2_S + 18 <= f <= C6_E:
                 continue
-            close = 96 <= f < 120
-            shot = f >= 215
+            close = C3_S <= f <= C3_E
+            shot = f >= C6_S
             if shot and f < CHECK - 4:
                 continue
             life = 14 if effect.slot >= 3 else 21
             age = (f + 7 * i + i // 3) % life
-            origin = max(78, f - age)
+            origin = max(C2_S + 18, f - age)
             if shot:
-                origin = max(215, origin)
+                origin = max(C6_S, origin)
             u = age / life
             a = origin * 2.39 + i * 1.43
             speed = 1 + 1.8 * pulse(f, STOMP + 5, 6, 16) + pulse(f, CHECK + 4, 4, 11)
@@ -561,10 +675,10 @@ def summon(bones):
     bricks = [effect.part(f"block{i}", "masonry", art.block(0, 0, 0, 7, 3.5, 4, 0.45), True) for i in range(8)]
     for f in effect.keys:
         eye = camera(f)[0]
-        if f < 96:
-            charge = smooth(span(f, 32, 54))
-            expand = ease_out(span(f, 56, 87))
-            fade = 1 - 0.59 * smooth(span(f, 81, 95))
+        if f <= C2_E:
+            charge = smooth(span(f, C1_S + 4, C1_E))
+            expand = ease_out(span(f, C2_S + 1, C2_E - 4))
+            fade = 1 - 0.59 * smooth(span(f, C2_E - 10, C2_E))
             radius = (16 + 43 * expand) * (1 + 0.06 * math.sin(f * 1.8))
             center = [0, 11 + expand * 29, -6]
             aura.show(
@@ -575,12 +689,12 @@ def summon(bones):
                 27 * charge * fade,
             )
             pos = [0, 11 + expand * 29, 10 + expand * 18]
-            strength = 0.24 * charge * fade + 0.89 * pulse(f, 71, 5, 7)
+            strength = 0.24 * charge * fade + 0.89 * pulse(f, C2_S + 13, 5, 7)
             halo.billboard(f, pos, eye, radius * 1.5, strength * 31, f * 6)
-            t = span(f, 53, 83)
+            t = span(f, C2_S - 1, C2_E - 8)
             ring.show(f, [0, 0.55, 0], kit.yaw(f * 5), 4 + 67 * ease_out(t), 27 * (1 - t) * charge)
             for i, brick in enumerate(bricks):
-                u = span(f, 43 + i * 2, 77 + i)
+                u = span(f, C1_E - 6 + i, C2_S + 16 + i)
                 a = i * 2.4 + u * 5
                 r = (18 + 20 * math.sin(math.pi * u)) * (1 - ease_in(u, 4))
                 p = [r * math.cos(a), u * (31 + 6 * i), r * math.sin(a)]
@@ -591,7 +705,7 @@ def summon(bones):
                     1.6 * math.sin(math.pi * u),
                     31,
                 )
-        elif f < 148:
+        elif f <= C4_E:
             center = [0, 43, -14]
             aura.show(
                 f,
@@ -600,9 +714,9 @@ def summon(bones):
                 [63, 78, 1],
                 13 + 4 * math.sin(f * 0.94),
             )
-        if 99 <= f <= 114:
-            pos = [lerp(-6, 6, span(f, 99, 114)), 65, 12]
-            spark.billboard(f, pos, eye, 4.4 * pulse(f, 107, 6, 5), 21, 6 * f)
+        if C3_S + 2 <= f <= C3_E - 2:
+            pos = [lerp(-6, 6, span(f, C3_S + 2, C3_E - 2)), 65, 12]
+            spark.billboard(f, pos, eye, 4.4 * pulse(f, C3_S + 8, 5, 4), 21, 6 * f)
     glow(
         effect,
         bones,
@@ -628,7 +742,7 @@ def impacts(ball, bones, shot):
     for f in effect.keys:
         eye = camera(f)[0]
         center = add3(ball["t"][f], [0, 2, 0])
-        if 215 <= f < CHECK or f >= 276:
+        if C6_S <= f < CHECK or f >= C7_S:
             cone.show(f, center, author.axis(2, f * 24), 1, 30)
             ring.show(f, add3(center, [0, 0, 5 + f % 9]), IDENTITY, 5 + f % 9, 24 - 2 * (f % 9))
             continue
@@ -648,10 +762,10 @@ def impacts(ball, bones, shot):
                     )
             continue
         origin = shot_sole(f)[0] if shot else [11, 0.6, 32]
-        if not shot and age >= 22:
-            appear = ease_out(span(age, 22, 27))
+        if not shot and age >= 11:
+            appear = ease_out(span(age, 11, 15))
             for i, star in enumerate(stars):
-                a = i * math.tau / 3 + age * 0.25
+                a = i * math.tau / 3 + age * 0.30
                 pos = [-1 + math.sin(a) * 8, 7 + math.cos(a) * 1.6, 32 + math.cos(a) * 6]
                 star.billboard(f, pos, eye, (2.5 + 0.6 * math.sin(2 * a)) * appear, 31, age * 13)
         if shot:
@@ -739,24 +853,23 @@ SOUNDS += [
     ("pop", 0.47, 96, 0.18, [("006", 55, 1.51, 1, 0), ("2680", 8, 1.85, 0.45, 0.03)]),
 ]
 CUES = {
-    0: [(3, "drib_tap"), (11, "drib_tap"), (19, "drib_tap")],
-    1: [(0, "zoom_hit"), (9, "aura"), (20, "mortar")],
-    2: [(3, "mortar"), (10, "mortar"), (16, "lock"), (23, "stomp")],
-    3: [(0, "zoom_hit"), (8, "gleam")],
-    4: [(0, "windup"), (10, "mortar"), (18, "approach")],
+    0: [(3, "drib_tap"), (10, "drib_tap"), (17, "drib_tap")],
+    1: [(0, "zoom_hit"), (6, "aura"), (14, "mortar")],
+    2: [(2, "mortar"), (8, "mortar"), (13, "lock"), (20, "stomp")],
+    3: [(0, "zoom_hit"), (6, "gleam")],
+    4: [(0, "windup"), (8, "mortar"), (15, "approach")],
     5: [
         (0, "drib_tap"),
         (6, "windup"),
-        (16, "stomp"),
-        (17, "crush"),
-        (22, "mortar"),
-        (36, "windup"),
-        (42, "pop"),
-        (46, "drib_tap"),
-        (54, "drib_tap"),
+        (15, "stomp"),
+        (16, "crush"),
+        (21, "mortar"),
+        (27, "windup"),
+        (30, "pop"),
+        (34, "drib_tap"),
     ],
-    6: [(0, "sb_whoosh"), (8, "approach"), (19, "shot"), (22, "mortar"), (33, "lock")],
-    7: [(0, "sb_whoosh"), (14, "approach")],
+    6: [(0, "sb_whoosh"), (7, "approach"), (17, "shot"), (20, "mortar"), (30, "lock")],
+    7: [(0, "sb_whoosh"), (11, "approach")],
 }
 
 
@@ -859,10 +972,10 @@ def script(shot):
         if cut == 2:
             events += [(4, "op_3077 1 &")]
         if cut == 5 or (cut == 4 and shot):
-            exit_tick = 2 * (STOMP + 8 - CUTS[5][1]) if cut == 5 else 37
+            exit_tick = 2 * (STOMP + 6 - CUTS[5][1]) if cut == 5 else 30
             events += [(exit_tick, "move_sprite 0, -115, 162, 16")]
         if cut == 6:
-            events += [(46, "move_sprite 1, 48, 157, 10"), (89, "move_sprite 1, -160, 157, 16")]
+            events += [(36, "move_sprite 1, 48, 157, 10"), (68, "move_sprite 1, -160, 157, 16")]
         lines.append(wall._format_at_frames(events).rstrip())
         if cut == last:
             add("    at_frame L3 {", "        fade_out 1", "    }")

@@ -48,27 +48,32 @@ def k(seconds):
 T_CUT0 = 16 / KF
 T_AURA = 19 / KF
 T_CUT1 = 40 / KF
-STEP_FRAMES = 16
+STEP_FRAMES = 12
 RUN_CONTACTS = (4, 11, 18, 25, 32, 38, 44, 50, 56, 62, 68, 74)
-BRAKE_CONTACTS = (82, 87, 92, 98, 105, 114, 124, 136, 150)
+BRAKE_CONTACTS = (82, 86, 90, 95, 101, 108, 116, 125, 136)
 CONTACTS = RUN_CONTACTS + BRAKE_CONTACTS
 TOUCH_PHASE = 2 / 3
 T_AURA_HIT = 62 / KF
+T_CUT1B = (k(T_AURA_HIT) - 9) / KF
 T_L4_LAND = T_AURA_HIT + 19 / KF
 T_BRAKE = (RUN_CONTACTS[-1] + 2) / KF
 T_ZEBRA = BRAKE_CONTACTS[1] / KF
 T_WALK = (BRAKE_CONTACTS[-1] - STEP_FRAMES) / KF
 T_CUT2 = T_L4_LAND + 2 / KF
+T_CUT3 = 120 / KF
 T_HOLD_A = BRAKE_CONTACTS[-1] / KF
-T_HOLD_B = T_HOLD_A + 22 / KF
-EXIT_FRAMES = 12
+T_HOLD_B = T_HOLD_A + 16 / KF
+EXIT_FRAMES = 9
 EXIT_STEPS = 3
-T_END = T_HOLD_B + (EXIT_STEPS * EXIT_FRAMES + 3) / KF
+T_END = T_HOLD_B + (EXIT_STEPS * EXIT_FRAMES) / KF
 
 CUT_TIMES = [
     ("00", T_CUT0, T_CUT1),
-    ("01", T_CUT1, T_CUT2),
-    ("02", T_CUT2, T_END),
+    ("01", T_CUT1, T_CUT1B),
+    ("02", T_CUT1B, T_CUT2),
+    ("03", T_CUT2, T_CUT3),
+    ("04", T_CUT3, T_HOLD_B),
+    ("05", T_HOLD_B, T_END),
 ]
 CUTS = [(nn, k(a), k(b)) for nn, a, b in CUT_TIMES]
 FRAMES = CUTS[-1][2] + 2
@@ -357,6 +362,17 @@ def walker_track(body_nodes, slot_idx, run):
         waist["t"][f][1] = height
         for side, (target, rotation) in feet.items():
             kit.place_foot(joints, side, f, target, foot_frame=rotation)
+        # Keep subtle breeze/stride hair motion and breath alive through crosswalk & exit.
+        breeze = 18.0 * math.sin(t * 14.0 + slot_idx * 1.4) + 6.0 * math.cos(t * 21.0)
+        stride_bob = (18.0 if t >= T_HOLD_B else 9.0) * math.sin(math.pi * phase)
+        if T_HOLD_A <= t <= T_HOLD_B:
+            breath = 2.0 * math.sin((t - T_HOLD_A) * math.tau / max(0.1, T_HOLD_B - T_HOLD_A))
+            joints["chest"]["r"][f] = author.mul3(joints["chest"]["r"][f], author.euler([breath, 0.0, 0.0]))
+        if "hair_buck" in joints:
+            joints["hair_buck"]["r"][f] = author.euler([0.0, 0.0, max(4.0, 18.0 + 0.65 * breeze + abs(stride_bob))])
+        for hname, hsign in (("hailL", 1.0), ("hairR", -1.0)):
+            if hname in joints:
+                joints[hname]["r"][f] = author.euler([0.0, 0.0, hsign * (10.0 + 0.55 * breeze)])
     return [joints[n["name"]] for n in body_nodes]
 
 
@@ -548,10 +564,17 @@ def ball_track():
         pos = ball_position(t)
         dz = pos[2] - prev_z
         prev_z = pos[2]
-        spin_ang += dz * 22.0
+        spin_ang += dz * 22.0 + (2.5 if T_HOLD_A <= t <= T_HOLD_B else 0.0)
         t_list.append(pos)
         r_list.append(author.euler([spin_ang, 0.0, 0.0]))
-        s_list.append([1.0, 1.0, 1.0])
+        sc = kit.ball_impact_scale(t, T_AURA_HIT, squash=1.48, stretch=1.36, hold=0.14, launch_dur=0.22, axis="z")
+        if sc == [1.0, 1.0, 1.0]:
+            tap = max(
+                pulse(t, T_HOLD_B + 0.04, 0.03, 0.09) * 0.24,
+                max((pulse(t, cf / KF, 0.02, 0.06) for cf in RUN_CONTACTS[::2]), default=0.0) * 0.16,
+            )
+            sc = [1.0 + 0.5 * tap, 1.0 - tap, 1.0 + 0.5 * tap]
+        s_list.append(sc)
     return t_list, r_list, s_list
 
 
@@ -566,24 +589,61 @@ def camera_at(cut_nn, t):
     if cut_nn == "00":
         u = smooth(span(t, T_CUT0, T_CUT1))
         z = lead_z(t)
-        return [lerp(-79, -69, u), lerp(11, 6, u), z + lerp(-9, -22, u)], [0, 10.5, z - lerp(15, 12, u)]
+        return [lerp(-79, -66, u), lerp(11.5, 6.5, u), z + lerp(-9, -22, u)], [0, 10.5, z - lerp(15, 11, u)]
     if cut_nn == "01":
-        if t < T_AURA_HIT - 0.30:
-            z = lead_z(t)
-            return [-43, 5, z + 23], [0, 10, z - 4]
-        u = smooth(span(t, T_CUT1, T_CUT2))
+        u = smooth(span(t, T_CUT1, T_CUT1B))
+        z = lead_z(t)
+        return [lerp(-44, -36, u), lerp(5.2, 7.6, u), z + lerp(24, 15, u)], [0, 10.0, z - lerp(5, 2, u)]
+    if cut_nn == "02":
+        u = smooth(span(t, T_CUT1B, T_CUT2))
         follow = smooth(span(t, T_AURA_HIT - 0.14, T_L4_LAND + 0.10))
         lift = 4.5 * pulse(t, T_AURA_HIT + 0.23, 0.32, 0.40)
-        eye = [lerp(14, 9, follow), lerp(13, 19, u), L4_START_Z + lerp(53, 132, follow)]
+        eye = [lerp(16, 8, follow), lerp(13, 19.5, u), L4_START_Z + lerp(50, 128, follow)]
         look = [lerp(-2, -15, follow), lerp(11, 10.5, follow) + lift, L4_START_Z + lerp(-7, 33, follow)]
+        f = t * KF
+        e_hit, l_hit = kit.shake_dual(f, k(T_AURA_HIT), 4.2, 2.5, decay=2.4, length=10)
+        e_land, l_land = kit.shake_dual(f, k(T_L4_LAND), 3.2, 1.8, decay=2.0, length=8)
+        for beat, amp in ((k(T_AURA_HIT), 3.8), (k(T_L4_LAND), 2.4)):
+            dt = f - beat
+            if 0 <= dt <= 5:
+                sgn = 1.0 if int(round(f)) % 2 == 0 else -1.0
+                k_j = amp * math.exp(-dt / 2.2)
+                e_hit = add3(e_hit, [sgn * k_j, -sgn * k_j * 0.7, 0.0])
+                l_hit = add3(l_hit, [-sgn * k_j * 0.55, sgn * k_j * 0.45, 0.0])
+        return add3(eye, add3(e_hit, e_land)), add3(look, add3(l_hit, l_land))
+    if cut_nn == "03":
+        u = smooth(span(t, T_CUT2, T_CUT3))
+        z = lead_z(t) - WALKER_SPACING + 4.0
+        eye = [lerp(-74, -46, u), lerp(10.5, 16.5, u), z + lerp(-24, 34, u)]
+        look = [0.0, lerp(11.5, 12.8, u), z + lerp(2, 6, u)]
+        return eye, look
+    if cut_nn == "04":
+        u_in = smooth(span(t, T_CUT3, T_HOLD_A))
+        u_hold = span(t, T_HOLD_A, T_HOLD_B)
+        eye = [lerp(-71.0, -64.0, u_in) + 9.5 * u_hold, lerp(14.0, 14.8, u_in) + 0.7 * u_hold,
+               CROSSING_Z_CENTER + lerp(-5.0, 0.0, u_in) + 1.8 * u_hold]
+        look = [0.0, lerp(12.8, 13.4, u_in) + 0.4 * u_hold, CROSSING_Z_CENTER + lerp(-2.0, 0.0, u_in)]
         return eye, look
 
-    eye = [-66, 14.8, CROSSING_Z_CENTER]
-    look = [0, 13.4, CROSSING_Z_CENTER]
-    u = smooth(span(t, T_WALK - 0.42, T_HOLD_A - 0.25))
-    room = 1 - smooth(span(t, T_CUT2, T_WALK))
-    z = lead_z(t) - WALKER_SPACING + 3 + 3 * room
-    return lerp3([-73 - 7 * room, 9, z - 20 * room], eye, u), lerp3([0, 11.5, z], look, u)
+    u = smooth(span(t, T_HOLD_B, T_END))
+    z = lead_z(t) - WALKER_SPACING * 0.5
+    eye = [lerp(36.0, 46.0, u), lerp(10.5, 15.5, u), z + lerp(44.0, 26.0, u)]
+    look = [0.0, lerp(12.0, 13.2, u), z + lerp(4.0, 8.0, u)]
+    return eye, look
+
+
+def camera_roll(cut_nn, t):
+    if cut_nn == "00":
+        return lerp(-5.5, -10.5, smooth(span(t, T_CUT0, T_CUT1)))
+    if cut_nn == "01":
+        return lerp(9.0, 12.5, smooth(span(t, T_CUT1, T_CUT1B)))
+    if cut_nn == "02":
+        return -15.5 * pulse(t, T_AURA_HIT + 0.08, 0.14, 0.42)
+    if cut_nn == "03":
+        return lerp(11.0, 4.0, smooth(span(t, T_CUT2, T_CUT3)))
+    if cut_nn == "04":
+        return lerp(2.5, -3.5, smooth(span(t, T_CUT3, T_HOLD_B)))
+    return lerp(11.5, 6.0, smooth(span(t, T_HOLD_B, T_END)))
 
 
 class Part:
@@ -701,7 +761,7 @@ def atmosphere_and_payoff_effect():
 
     for f in range(FRAMES):
         t = f / KF
-        cut_nn = "00" if t < T_CUT1 else ("01" if t < T_CUT2 else "02")
+        cut_nn = next((nn for nn, a, b in CUT_TIMES if t < b), CUT_TIMES[-1][0])
         eye, _ = camera_at(cut_nn, t)
 
         mote_env = smooth(span(t, T_AURA, T_AURA + 0.22)) * (1.0 - smooth(span(t, T_BRAKE, T_WALK + 0.15)))
@@ -802,7 +862,7 @@ EFFECTS = (1, 2, 3)
 
 
 def cut_speed(nn):
-    return SPRINT_SPEED if nn in ("00", "01") else WALK_SPEED
+    return SPRINT_SPEED if nn in ("00", "01", "02") else WALK_SPEED
 
 
 def clip_table(ranges):
@@ -830,19 +890,19 @@ def player_clips():
 def camera_motion(rig_nodes):
     shots = []
     for nn, start, end in CUTS:
-        cut = [camera_at(nn, f / KF) for f in range(start, end)]
-        (eye, target), (eye0, target0) = cut[-1], cut[-2] if len(cut) > 1 else cut[-1]
-        cut.append((add3(eye, sub3(eye, eye0)), add3(target, sub3(target, target0))))
+        cut = [(*camera_at(nn, f / KF), math.radians(camera_roll(nn, f / KF))) for f in range(start, end)]
+        (eye, target, roll), (eye0, target0, _) = cut[-1], cut[-2] if len(cut) > 1 else cut[-1]
+        cut.append((add3(eye, sub3(eye, eye0)), add3(target, sub3(target, target0)), roll))
         shots.extend(cut)
     frames = len(shots)
     joints = []
     for node in rig_nodes:
         if node["name"] == "eye":
-            t = [eye for eye, _ in shots]
+            t = [eye for eye, _, _ in shots]
         elif node["name"] == "lookat":
-            t = [target for _, target in shots]
+            t = [target for _, target, _ in shots]
         elif node["name"] == "roll":
-            t = [[0, 1, 0]] * frames
+            t = [[math.sin(a), math.cos(a), 0.0] for _, _, a in shots]
         else:
             t = [node["t"]] * frames
         joints.append({"t": t, "r": [IDENTITY] * frames})
@@ -991,6 +1051,10 @@ def act_script():
     load_ball 0, 1
     load_ball_motion 0
     set_ball_pos 0, 0.0, 0.0, 0.0
+    load_effect 0, 0, 4
+    set_effect_mode 0, 0
+    set_effect_pos 0, 128.0, 96.0, -150.0
+    set_effect_scale 0, 8.0
 {effect_setup}    setup_begin &
     load_sprite 0, "mbv_c{SLOT:03d}"
     set_sprite_pos 0, 340, 166
@@ -1024,7 +1088,18 @@ def act_script():
                 "            op_3081 0, 1 &",
             ]
         elif nn == "01":
-            body.append("            set_player_pos L4, 0, 0.0, 0.0, 0.0 &")
+            body += [
+                "            set_player_pos L4, 0, 0.0, 0.0, 0.0 &",
+                "            set_effect_mode 0, 4 &",
+                '            play_effect_clip 0, "00", 1 &',
+            ]
+        elif nn == "03":
+            body.append("            set_effect_mode 0, 0 &")
+        elif nn == "05":
+            body += [
+                "            set_effect_mode 0, 4 &",
+                '            play_effect_clip 0, "00", 1 &',
+            ]
         extra = cut_events(nn, start, end)
         if nn == CUTS[-1][0]:
             extra += "        at_frame L5 {\n            fade_out 1\n        }\n"
@@ -1043,6 +1118,7 @@ def act_script():
         "    free_player L3, 2\n"
         "    free_player L4, 0\n"
         "    free_ball 0\n"
+        "    free_effect 0\n"
         + "".join(f"    free_effect {n}\n" for n in EFFECTS)
         + "    free_sprite 0\n"
         "    nameplate_destroy\n"
@@ -1106,8 +1182,7 @@ def build_name_images():
 
 def add_hissatsu():
     game = GameData()
-    doc = game.load()
-    commands = doc["commands"]
+    commands = game.load_commands()
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
@@ -1133,7 +1208,7 @@ def add_hissatsu():
         "actCodeAlt": 0,
     })
     commands[SLOT] = entry
-    return game.save(doc)
+    return game.save_commands(commands)
 
 
 def main():
@@ -1158,8 +1233,11 @@ def main():
     written = add_hissatsu()
     print(f"wrote {NAME} (slot {SLOT}, act {ACT}, Forest TP 36 Pow 52, 3-player): {', '.join(written)}")
     if args.player:
-        res = teach.teach_move(args.player, SLOT, level=1)
-        print(f"taught {res['cmd_name']} ({res['cmd_id']}) to {res['nickname']} ({res['unitNo']}) slot {res['slot']}")
+        players = GameData().load_players()
+        unit = next((p for p in players if str(p.get("unitNo")) == str(args.player)), None)
+        if not unit or SLOT not in [unit.get(f"learn{i}Command") for i in range(4)]:
+            res = teach.teach_move(args.player, SLOT, level=1)
+            print(f"taught {res['cmd_name']} ({res['cmd_id']}) to {res['nickname']} ({res['unitNo']}) slot {res['slot']}")
 
 
 if __name__ == "__main__":

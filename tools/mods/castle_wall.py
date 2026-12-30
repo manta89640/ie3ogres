@@ -76,29 +76,29 @@ def k(seconds):
     return round(seconds * KF)
 
 
-# ---------------------------------------------------------------- Master Timeline (seconds)
+# ---------------------------------------------------------------- Master Timeline (seconds, exact KF multiples)
 
 # Normal Block (4 cuts: 00 -> 01 -> 02 -> 03; Cut 03 unites wall rise + user turn + opponent knockback & fall in ONE shot!)
-T_CUT1 = 1.16           # End of opponent dribble cycles; begin zoom to perpendicular user
-T_CUT2 = 2.10           # End of perpendicular glance; begin weighty stomp cut
-T_STOMP_PEAK = 2.42     # High knee-lift & anticipation coil apex
-T_STOMP_HIT = 2.56      # Explosive downward boot slam!
-T_CUT3 = 3.00           # Begin unified continuous hero shot: trench -> wall rise -> opponent knockback -> fall -> hold!
-T_TRENCH_START = 3.04   # Straight fissure tears open from user's boot across lane ahead of dribbling opponent
-T_WALL_RISE = 3.16      # Grey-brick castle wall begins heaving out of split earth right in front of opponent
-T_OPP_KNOCK = 3.44      # Wall bursts up in opponent's face -> shockwave blasts opponent backward & pops ball loose!
-T_WALL_PEAK = 3.82      # Wall hits slight overshoot peak
-T_WALL_SETTLE = 3.98    # Wall settles solid onto foundation
-T_OPP_LAND = 4.10       # Opponent crashes flat onto pitch turf with dust burst & thud
-T_BLOCK_END = 5.64      # Monumental hero hold & fade-out
+T_CUT1 = 27 / KF        # 0.90s: End of opponent dribble cycles; begin zoom to perpendicular user
+T_CUT2 = 52 / KF        # 1.73s: End of perpendicular glance (<1.80s DRIB_LEN -> zero mid-stride freeze!)
+T_STOMP_PEAK = 61 / KF  # 2.03s: High knee-lift & anticipation coil apex
+T_STOMP_HIT = 65 / KF   # 2.17s: Explosive downward boot slam!
+T_CUT3 = 77 / KF        # 2.57s: Begin unified continuous hero shot: trench -> wall rise -> knockback -> fall!
+T_TRENCH_START = 78 / KF  # 2.60s: Straight fissure tears open from user's boot across lane
+T_WALL_RISE = 81 / KF   # 2.70s: Grey-brick castle wall begins heaving out of split earth
+T_OPP_KNOCK = 90 / KF   # 3.00s: Wall bursts up in opponent's face -> shockwave blasts opponent backward!
+T_WALL_PEAK = 100 / KF  # 3.33s: Wall hits slight overshoot peak
+T_WALL_SETTLE = 105 / KF  # 3.50s: Wall settles solid onto foundation
+T_OPP_LAND = 110 / KF   # 3.67s: Opponent crashes flat onto pitch turf with dust burst & thud
+T_BLOCK_END = 136 / KF  # 4.53s: Crisp vanilla-paced monumental hero hold & fade-out
 
 # Shoot Block unique cuts: 00_1 (incoming shot), 01_1 (zoom to user), 03_1 (clean wall rise), 04_1 (ball slams & spins!)
-T_SB0_DUR = 0.90        # 00_1 incoming shot duration
-T_SB1_DUR = 0.94        # 01_1 zoom to perpendicular user duration
-T_SB3_DUR = 1.18        # 03_1 clean wall rise + two-step turn duration (matches T_CUT3..4.18)
-T_SB4_HIT = 0.44        # 04_1 local time: ball slams squarely into center of wall
-T_SB4_PULL = 0.94       # 04_1 local time: camera pulls to heroic wide-front spin hold
-T_SB4_END = 1.96        # 04_1 local end (total SB ~ 5.88s!)
+T_SB0_DUR = 24 / KF     # 0.80s: 00_1 incoming shot duration
+T_SB1_DUR = 24 / KF     # 0.80s: 01_1 zoom to perpendicular user duration
+T_SB3_DUR = 32 / KF     # 1.07s: 03_1 clean wall rise + two-step turn duration
+T_SB4_HIT = 12 / KF     # 0.40s: 04_1 local time: ball slams squarely into center of wall
+T_SB4_PULL = 26 / KF    # 0.87s: 04_1 local time: camera pulls to heroic wide-front spin hold
+T_SB4_END = 52 / KF     # 1.73s: 04_1 local end (total SB ~ 5.23s!)
 
 # Normal cuts sit at [0 .. BLOCK_FRAMES - 1] with strictly disjoint end frames (zero 1-frame cut-boundary bleed!)
 NORMAL_CUTS = [
@@ -262,6 +262,11 @@ def _sample_channel(arr, f_float, default, is_rot=False):
 
 # ---------------------------------------------------------------- Camera Choreography
 
+def _apply_dual(eye, look, f, beat_f, eye_amp, look_amp, decay=2.8, length=10):
+    ed, ld = kit.shake_dual(f, beat_f, eye_amp, look_amp, decay=decay, length=length)
+    return add3(eye, ed), add3(look, ld)
+
+
 def camera_at(f):
     reg, lt = frame_region(f)
 
@@ -283,37 +288,34 @@ def camera_at(f):
             return eye, look
 
         if t < T_CUT3:
-            # Cut 02: Full-body low heroic 3/4 shot of user facing perpendicular (-X), stomping cleanly ABOVE banner!
+            # Cut 02: Dramatic low front-right hero cut (>=65 deg jump from Cut 01!) framing user's weighty stomp!
             u = smooth(span(t, T_CUT2, T_CUT3))
-            eye = lerp3([USER_X - 30.0, 13.0, USER_Z + 40.0], [USER_X - 35.0, 14.5, USER_Z + 46.0], u)
-            look = lerp3([USER_X - 2.0, 9.2, USER_Z], [USER_X - 3.0, 10.6, USER_Z], u)
-            eye = add3(eye, shake(f, k(T_STOMP_HIT), 3.8, decay=3.4, length=12))
-            look = add3(look, shake(f, k(T_STOMP_HIT), 1.6, decay=3.2, length=10))
+            eye = lerp3([USER_X - 38.0, 7.5, USER_Z - 14.0], [USER_X - 44.0, 11.5, USER_Z - 20.0], u)
+            look = lerp3([USER_X - 2.0, 9.6, USER_Z], [USER_X - 3.0, 11.2, USER_Z], u)
+            eye, look = _apply_dual(eye, look, f, k(T_STOMP_HIT), 4.6, 2.8, decay=3.2, length=11)
             return eye, look
 
         # Cut 03 (UNIFIED ZERO-TELEPORT HERO SHOT!):
-        # Starts framing user on right + lane ahead as opponent visibly dribbles IN -> trench tears -> wall heaves up
-        # RIGHT IN FRONT OF OPPONENT -> opponent blasts back & falls while user executes real two-step turn -> hero hold!
-        u_sweep = smooth(span(t, T_CUT3, T_OPP_LAND + 0.25))
+        u_sweep = smooth(span(t, T_CUT3, T_OPP_LAND + 0.20))
         u_rise = smooth(span(t, T_WALL_RISE, T_WALL_SETTLE + 0.10))
-        u_drift = span(t, T_OPP_LAND + 0.25, T_BLOCK_END)
+        u_drift = span(t, T_OPP_LAND + 0.20, T_BLOCK_END)
         eye = [
-            lerp(36.0, -6.0, u_sweep) + 5.0 * u_drift,
-            lerp(13.5, 21.5, u_rise) + 1.5 * u_drift,
-            lerp(116.0, 154.0, u_sweep) + 4.0 * u_drift,
+            lerp(36.0, -8.0, u_sweep) + 14.0 * u_drift,
+            lerp(13.5, 22.0, u_rise) + 4.5 * u_drift,
+            lerp(116.0, 152.0, u_sweep) + 12.0 * u_drift,
         ]
         look = [
-            lerp(18.0, 10.0, u_sweep),
-            lerp(10.5, 20.5, u_rise),
+            lerp(18.0, 10.0, u_sweep) - 2.0 * u_drift,
+            lerp(10.5, 21.0, u_rise) + 1.5 * u_drift,
             lerp(24.0, 12.0, u_sweep),
         ]
         if T_TRENCH_START <= t <= T_WALL_PEAK + 0.12:
-            amp = 2.0 * (1.0 - 0.35 * span(t, T_WALL_RISE, T_WALL_PEAK))
-            eye = add3(eye, [amp * math.sin(f * 12.1), amp * 0.8 * math.cos(f * 9.7), 0.0])
-            look = add3(look, [amp * 0.35 * math.cos(f * 8.9), amp * 0.35 * math.sin(f * 10.5), 0.0])
-        eye = add3(eye, shake(f, k(T_OPP_KNOCK), 3.8, decay=3.5, length=12))
-        eye = add3(eye, shake(f, k(T_WALL_PEAK), 2.8, decay=3.4, length=10))
-        eye = add3(eye, shake(f, k(T_OPP_LAND), 2.2, decay=2.6, length=8))
+            amp = 2.4 * (1.0 - 0.35 * span(t, T_WALL_RISE, T_WALL_PEAK))
+            eye = add3(eye, [amp * math.sin(f * 7.3), amp * 0.85 * math.cos(f * 5.7), 0.0])
+            look = add3(look, [amp * 0.55 * math.cos(f * 6.9), amp * 0.55 * math.sin(f * 8.3), 0.0])
+        eye, look = _apply_dual(eye, look, f, k(T_OPP_KNOCK), 4.8, 3.2, decay=3.5, length=12)
+        eye, look = _apply_dual(eye, look, f, k(T_WALL_PEAK), 3.4, 2.2, decay=3.0, length=9)
+        eye, look = _apply_dual(eye, look, f, k(T_OPP_LAND), 2.8, 1.8, decay=2.5, length=8)
         return eye, look
 
     if reg == "sb3":
@@ -332,14 +334,13 @@ def camera_at(f):
             art.WALL_Z_FRONT,
         ]
         if T_TRENCH_START <= t <= T_WALL_PEAK + 0.14:
-            amp = 2.2 * (1.0 - 0.35 * span(t, T_WALL_RISE, T_WALL_PEAK))
-            eye = add3(eye, [amp * math.sin(f * 12.1), amp * 0.85 * math.cos(f * 9.7), 0.0])
-            look = add3(look, [amp * 0.4 * math.cos(f * 8.9), amp * 0.4 * math.sin(f * 10.5), 0.0])
-        eye = add3(eye, shake(f, SB3_START + k(T_WALL_PEAK - T_CUT3), 3.4, decay=3.4, length=12))
+            amp = 2.4 * (1.0 - 0.35 * span(t, T_WALL_RISE, T_WALL_PEAK))
+            eye = add3(eye, [amp * math.sin(f * 7.3), amp * 0.85 * math.cos(f * 5.7), 0.0])
+            look = add3(look, [amp * 0.55 * math.cos(f * 6.9), amp * 0.55 * math.sin(f * 8.3), 0.0])
+        eye, look = _apply_dual(eye, look, f, SB3_START + k(T_WALL_PEAK - T_CUT3), 3.8, 2.4, decay=3.2, length=11)
         return eye, look
 
     if reg == "sb0":
-        # Cut 00_1 (Shoot Block): Low dynamic angle tracking the incoming shot hurtling downfield!
         u = span(lt, 0.0, T_SB0_DUR)
         bz = lerp(240.0, 125.0, u)
         eye = [lerp(-22.0, -30.0, u), lerp(20.0, 24.0, u), bz - 42.0]
@@ -347,14 +348,12 @@ def camera_at(f):
         return eye, look
 
     if reg == "sb1":
-        # Cut 01_1 (Shoot Block): Whip-zoom from incoming shot lane right onto the perpendicular user glancing over!
         u = ease_out(span(lt, 0.0, T_SB1_DUR), 2.1)
         eye = lerp3([20.0, 22.0, 72.0], [USER_X - 18.0, 18.2, USER_Z + 22.0], u)
         look = lerp3([12.0, 20.0, 32.0], [USER_X - 1.5, 18.0, USER_Z + 0.5], u)
         return eye, look
 
     if reg == "sb4":
-        # Cut 04_1 (Shoot Block): Whip-track shot into wall center, then wide hero spin hold framing wall + grounded user facing +Z!
         if lt < T_SB4_HIT:
             u = ease_in(span(lt, 0.0, T_SB4_HIT), 1.35)
             eye = lerp3([-18.0, 32.0, 232.0], [-10.0, 26.5, 136.0], u)
@@ -363,14 +362,14 @@ def camera_at(f):
             u = ease_out(span(lt, T_SB4_HIT, T_SB4_PULL), 2.0)
             eye = lerp3([-10.0, 26.5, 136.0], [2.0, 28.0, 148.0], u)
             look = lerp3([10.0, SHOT_HIT_Y, art.WALL_Z_FRONT], [12.5, 25.0, art.WALL_Z_FRONT], u)
-            eye = add3(eye, shake(f, SB4_START + k(T_SB4_HIT), 4.8, decay=4.2, length=15))
-            look = add3(look, shake(f, SB4_START + k(T_SB4_HIT), 2.0, decay=3.6, length=12))
+            eye, look = _apply_dual(eye, look, f, SB4_START + k(T_SB4_HIT), 5.4, 3.4, decay=4.0, length=14)
         else:
             u = smooth(span(lt, T_SB4_PULL, T_SB4_END))
-            eye = lerp3([2.0, 28.0, 148.0], [11.0, 29.0, 160.0], u)
+            eye = lerp3([2.0, 28.0, 148.0], [13.0, 30.0, 162.0], u)
             look = lerp3([12.5, 25.0, art.WALL_Z_FRONT], [13.5, 24.5, art.WALL_Z_FRONT], u)
-            rumble = 0.72
-            eye = add3(eye, [rumble * math.sin(f * 17.3), rumble * 0.65 * math.cos(f * 14.1), 0.0])
+            rumble = 0.85
+            eye = add3(eye, [rumble * math.sin(f * 7.3), rumble * 0.7 * math.cos(f * 5.7), 0.0])
+            look = add3(look, [rumble * 0.5 * math.cos(f * 6.9), rumble * 0.5 * math.sin(f * 8.3), 0.0])
         return eye, look
 
     return [0.0, 20.0, 120.0], [0.0, 20.0, 0.0]
@@ -380,20 +379,22 @@ def roll_degrees(f):
     reg, lt = frame_region(f)
     if reg == "normal":
         if lt < T_CUT1:
-            return -2.5
+            return lerp(-7.0, -2.5, span(lt, 0.0, T_CUT1))
         if lt < T_CUT2:
-            return 2.0 * smooth(span(lt, T_CUT1, T_CUT2))
+            return lerp(-4.0, 8.5, smooth(span(lt, T_CUT1, T_CUT2)))
         if lt < T_CUT3:
-            return 2.4 * pulse(lt, T_STOMP_HIT, 0.08, 0.36)
-        return 2.8 * pulse(lt, T_OPP_KNOCK, 0.10, 0.48)
+            if lt < T_STOMP_HIT:
+                return lerp(-9.5, -14.5, ease_in(span(lt, T_CUT2, T_STOMP_HIT), 1.8))
+            return lerp(16.0, 5.5, ease_out(span(lt, T_STOMP_HIT, T_CUT3), 2.0))
+        return lerp(-11.5, -4.5, smooth(span(lt, T_CUT3, T_BLOCK_END))) + 24.0 * pulse(lt, T_OPP_KNOCK, 0.12, 0.42)
     if reg == "sb0":
-        return -4.5
+        return -9.5
     if reg == "sb1":
-        return 2.0 * smooth(span(lt, 0.0, T_SB1_DUR))
+        return lerp(-4.0, 8.5, smooth(span(lt, 0.0, T_SB1_DUR)))
     if reg == "sb3":
-        return 0.0
+        return lerp(-12.0, 6.5, smooth(span(lt, 0.0, T_SB3_DUR)))
     if reg == "sb4":
-        return 3.4 * pulse(lt, T_SB4_HIT, 0.08, 0.42)
+        return lerp(-8.0, 5.0, smooth(span(lt, 0.0, T_SB4_END))) + 14.0 * pulse(lt, T_SB4_HIT, 0.08, 0.40)
     return 0.0
 
 
@@ -428,31 +429,31 @@ def ball_track():
                 rot.append(IDENTITY)
                 scl.append([1.0, 1.0, 1.0])
             elif t < T_OPP_KNOCK:
-                # Cut 03 opening (3.00..3.44s): Opponent dribbles visibly into rising wall with verbatim vanilla ball!
+                # Cut 03 opening: Opponent dribbles visibly into rising wall with verbatim vanilla ball!
                 bf = DRIB_BAL_F0 + (CUT3_DRIB_F0 - DRIB_PCM_F0) + (t - T_CUT3) * DRIB_FPS
                 bp = _sample_channel(drib_bal.get("t"), bf, [0.0, BALL_RADIUS, 0.0], is_rot=False)
                 br = _sample_channel(drib_bal.get("r"), bf, IDENTITY, is_rot=True)
                 pos.append([bp[0] + DRIB_OFF_X, bp[1], bp[2] + c3_z_off])
                 rot.append(br)
-                scl.append([1.0, 1.0, 1.0])
+                scl.append(kit.ball_impact_scale(t, T_OPP_KNOCK, squash=1.60, stretch=1.42, hold=0.14, launch_dur=0.22, axis="z"))
             else:
-                # Cut 03 knockback (3.44..5.64s): Ball pops continuously off opponent's boot, bounces twice & rolls loose!
-                u = span(t, T_OPP_KNOCK, T_BLOCK_END - 0.25)
-                bx = lerp(knock_bx, -18.0, ease_out(u, 1.85))
-                bz = lerp(knock_bz, 60.0, ease_out(u, 2.0))
-                if u < 0.34:
-                    by = BALL_RADIUS + 11.5 * math.sin((u / 0.34) * math.pi)
-                elif u < 0.58:
-                    by = BALL_RADIUS + 4.4 * math.sin(((u - 0.34) / 0.24) * math.pi)
-                elif u < 0.76:
-                    by = BALL_RADIUS + 1.5 * math.sin(((u - 0.58) / 0.18) * math.pi)
+                # Cut 03 knockback: Ball squashes on wall crash, pops continuously off boot, bounces & rolls loose!
+                u = span(t, T_OPP_KNOCK, T_BLOCK_END)
+                bx = lerp(knock_bx, -22.0, ease_out(u, 1.65))
+                bz = lerp(knock_bz, 66.0, ease_out(u, 1.75))
+                if u < 0.38:
+                    by = BALL_RADIUS + 12.0 * math.sin((u / 0.38) * math.pi)
+                elif u < 0.66:
+                    by = BALL_RADIUS + 4.8 * math.sin(((u - 0.38) / 0.28) * math.pi)
+                elif u < 0.88:
+                    by = BALL_RADIUS + 1.8 * math.sin(((u - 0.66) / 0.22) * math.pi)
                 else:
                     by = BALL_RADIUS
                 pos.append([bx, by, bz])
-                spin_x += 420.0 * (1.0 - 0.78 * u) / KF
-                spin_z -= 260.0 * (1.0 - 0.78 * u) / KF
+                spin_x += 460.0 * (1.0 - 0.65 * u) / KF
+                spin_z -= 280.0 * (1.0 - 0.65 * u) / KF
                 rot.append(author.euler([spin_x % 360.0, 0.0, spin_z % 360.0]))
-                scl.append([1.0, 1.0, 1.0])
+                scl.append(kit.ball_impact_scale(t, T_OPP_KNOCK, squash=1.60, stretch=1.42, hold=0.14, launch_dur=0.22, axis="z"))
         elif reg == "sb0":
             # Cut 00_1: Incoming shot streaks hard along -Z with elongated velocity stretch!
             u = span(lt, 0.0, T_SB0_DUR)
@@ -702,11 +703,21 @@ def defender_track(body_nodes, body_type=0):
         if reg == "normal":
             t = lt
             if t < T_CUT1:
-                pose = dict(GLANCE_START)
+                u = smooth(span(t, 0.0, T_CUT1))
+                pose = _interp_pose(GLANCE_START, GLANCE_LOCK, 0.35 * u)
+                pose["chest"] = add3(pose["chest"], [-2.2 * math.sin(t * 4.5), 4.0 * u, 0.0])
+                pose["head"] = add3(pose["head"], [0.0, 6.0 * u, 0.0])
             elif t < T_CUT2:
-                u = ease_out(span(t, T_CUT1, T_CUT1 + 0.55), 1.8)
-                pose = _interp_pose(GLANCE_START, GLANCE_LOCK, u)
-                pose["chest"] = add3(pose["chest"], [-1.2 * math.sin(t * 3.2), 0.0, 0.0])
+                u = ease_out(span(t, T_CUT1, T_CUT2), 1.45)
+                pose = _interp_pose(GLANCE_START, GLANCE_LOCK, 0.25 + 0.75 * u)
+                pose["waist"] = add3(pose["waist"], [8.0 * u, 10.0 * u, -3.0 * u])
+                pose["chest"] = add3(pose["chest"], [-3.5 * math.sin(t * 6.0), 12.0 * u, 2.0 * u])
+                pose["head"] = add3(pose["head"], [-4.0 * u, 10.0 * u, 0.0])
+                pose["arm1L"] = add3(pose["arm1L"], [-18.0 * u, 14.0 * u, 6.0 * u])
+                pose["arm1R"] = add3(pose["arm1R"], [-18.0 * u, -14.0 * u, -6.0 * u])
+                pose["arm2L"] = add3(pose["arm2L"], [0.0, -16.0 * u, 0.0])
+                pose["arm2R"] = add3(pose["arm2R"], [0.0, 16.0 * u, 0.0])
+                dip -= 0.9 * u
             elif t < T_CUT3:
                 # Cut 02: Lift left foot high -> explosive downward stomp -> snap into horizontal crossed arms!
                 if t < T_STOMP_PEAK:
@@ -741,19 +752,34 @@ def defender_track(body_nodes, body_type=0):
                         lerp(3.2, 0.6, settle) * rig["scale"],
                     ]
             else:
-                # Cut 03: Stands beside the rising wall with arms crossed, executing real two-step 90-deg turn to +Z!
+                # Cut 03: Active commanding posture beside rising wall — flares brace on eruption, locks arms crossed,
+                # turns torso dynamically into the shockwave and holds athletic chest-swell through fade-out!
                 u = smooth(span(t, T_TURN_S, T_TURN_E))
                 pose = _interp_pose(ARMS_CROSSED, ARMS_CROSSED_WATCH, u)
-                dip -= 0.8 * pulse(t, T_WALL_RISE + 0.08, 0.08, 0.22)
-                dip -= 0.7 * pulse(t, T_WALL_PEAK + 0.04, 0.06, 0.18)
-                pose["chest"] = add3(pose["chest"], [-1.3 * math.sin(t * 3.0), 0.0, 0.0])
+                flare = pulse(t, T_OPP_KNOCK, 0.18, 0.34)
+                settle_p = ease_out(span(t, T_WALL_PEAK, T_BLOCK_END), 1.4)
+                br = math.sin((t - T_CUT3) * 8.0)
+                pose["waist"] = add3(pose["waist"], [-12.0 * flare + 9.0 * settle_p + 2.5 * br, 16.0 * flare - 12.0 * settle_p, -6.0 * flare])
+                pose["chest"] = add3(pose["chest"], [-14.0 * flare - 11.0 * settle_p - 4.5 * br, -14.0 * flare + 10.0 * settle_p, 4.0 * flare])
+                pose["head"] = add3(pose["head"], [6.0 * flare - 6.0 * settle_p, -10.0 * flare + 8.0 * settle_p, 0.0])
+                pose["arm1L"] = add3(pose["arm1L"], [-24.0 * flare - 8.0 * settle_p + 4.5 * br, -18.0 * flare - 12.0 * settle_p, 18.0 * flare + 5.0 * settle_p])
+                pose["arm1R"] = add3(pose["arm1R"], [-24.0 * flare - 8.0 * settle_p + 4.5 * br,  18.0 * flare + 12.0 * settle_p, -18.0 * flare - 5.0 * settle_p])
+                pose["arm2L"] = add3(pose["arm2L"], [0.0, 26.0 * flare - 10.0 * settle_p, 0.0])
+                pose["arm2R"] = add3(pose["arm2R"], [0.0, -26.0 * flare + 10.0 * settle_p, 0.0])
+                dip -= 1.2 * pulse(t, T_WALL_RISE + 0.08, 0.08, 0.22)
+                dip -= 1.1 * pulse(t, T_WALL_PEAK + 0.04, 0.06, 0.20)
+                dip += 0.85 * br * settle_p
         elif reg == "sb3":
             t = T_CUT3 + lt
             u = smooth(span(t, T_TURN_S, T_TURN_E))
             pose = _interp_pose(ARMS_CROSSED, ARMS_CROSSED_WATCH, u)
-            dip -= 0.8 * pulse(t, T_WALL_RISE + 0.08, 0.08, 0.22)
-            dip -= 0.7 * pulse(t, T_WALL_PEAK + 0.04, 0.06, 0.18)
-            pose["chest"] = add3(pose["chest"], [-1.3 * math.sin(t * 3.0), 0.0, 0.0])
+            flare = pulse(t, T_WALL_PEAK, 0.22, 0.30)
+            pose["waist"] = add3(pose["waist"], [-10.0 * flare, 12.0 * flare, -4.0 * flare])
+            pose["chest"] = add3(pose["chest"], [-12.0 * flare - 2.4 * math.sin(t * 5.2), -10.0 * flare, 0.0])
+            pose["arm1L"] = add3(pose["arm1L"], [-20.0 * flare, -14.0 * flare, 14.0 * flare])
+            pose["arm1R"] = add3(pose["arm1R"], [-20.0 * flare,  14.0 * flare, -14.0 * flare])
+            dip -= 1.0 * pulse(t, T_WALL_RISE + 0.08, 0.08, 0.22)
+            dip -= 0.9 * pulse(t, T_WALL_PEAK + 0.04, 0.06, 0.18)
         elif reg == "sb0":
             pose = dict(GLANCE_START)
         elif reg == "sb1":
@@ -873,14 +899,19 @@ def opponent_track(body_nodes, body_type=0):
                     pf = [tf[0] + X_SHIFT_FALL, max(2.0, tf[1]), tf[2] + Z_SHIFT_FALL]
                     joints["waist"]["t"][f] = lerp3(pd, pf, w)
         else:
-            # Cut 03 knockback & fall (3.49..5.64s): Authentic Level-5 knockback, flip, turf crash, bounce & sprawl!
-            u = clamp01(span(t, T_XF0, T_OPP_LAND + 0.36))
+            # Cut 03 knockback & fall: Authentic Level-5 knockback, flip, turf crash, bounce & lively turf recoil!
+            u = clamp01(span(t, T_XF0, T_OPP_LAND + 0.56))
             vf = lerp(118.0, 140.0, u)
             for j_idx, node in enumerate(body_nodes):
                 nm = node["name"]
                 if nm == "root":
                     continue
-                joints[nm]["r"][f] = _sample_channel(mtn[j_idx].get("r"), vf, node["r"], is_rot=True)
+                vr = _sample_channel(mtn[j_idx].get("r"), vf, node["r"], is_rot=True)
+                if t > T_OPP_LAND + 0.26 and nm in ("chest", "head", "arm1L", "arm1R", "leg2R"):
+                    age = t - (T_OPP_LAND + 0.26)
+                    wob = math.sin(age * 9.0) * 14.0 * math.exp(-age * 0.75)
+                    vr = author.mul3(author.euler([wob, wob * 0.45, 0.0]), vr)
+                joints[nm]["r"][f] = vr
                 if j_idx == 2:
                     wt = _sample_channel(mtn[2].get("t"), vf, node["t"], is_rot=False)
                     joints["waist"]["t"][f] = [wt[0] + X_SHIFT_FALL, max(2.0, wt[1]), wt[2] + Z_SHIFT_FALL]
@@ -955,7 +986,11 @@ def build_motion_pacs():
         for nn, s, e in ALL_CUTS:
             clips.append((f"{nn[:2]}_df_s0{nn[2:]}", s, e))
         for nn, s, e in NORMAL_CUTS:
-            clips.append((f"{nn[:2]}_at_s0{nn[2:]}", TOTAL_FRAMES + s, TOTAL_FRAMES + e))
+            # Cut 02 hides L1 via op_3083 0; use a 1-frame offstage clip (matching vanilla & genjuu_storm)
+            if nn == "02":
+                clips.append((f"{nn[:2]}_at_s0{nn[2:]}", TOTAL_FRAMES + s, TOTAL_FRAMES + s))
+            else:
+                clips.append((f"{nn[:2]}_at_s0{nn[2:]}", TOTAL_FRAMES + s, TOTAL_FRAMES + e))
 
         pcm_nsbca = author.build_nsbca("pcm", total_p, combined)
         fname = f"pcm{ACT}{body_type:02d}.pac"
@@ -1460,9 +1495,9 @@ def wall_cues(cut):
 
 
 BLOCK_CUES = [
-    ("00", 0.18, "drib_tap"),
-    ("00", 0.54, "drib_tap"),
-    ("00", 0.90, "drib_tap"),
+    ("00", 0.16, "drib_tap"),
+    ("00", 0.44, "drib_tap"),
+    ("00", 0.72, "drib_tap"),
     ("01", 0.04, "zoom_hit"),
     *STOMP_CUES,
     *wall_cues("03"),
@@ -1525,6 +1560,7 @@ def block_act_script():
     set_effect_mode 0, 0
     set_effect_pos 0, 128.0, 96.0, -150.0
     set_effect_scale 0, 8.0
+    play_effect_clip 0, "00", 1
     load_effect 1, 1
     set_effect_pos 1, 0.0, 0.0, 0.0
     load_effect 2, 2
@@ -1556,14 +1592,18 @@ def block_act_script():
         ]
         if nn == "02":
             body += [
+                "            set_effect_mode 0, 4 &",
                 "            op_3083 L1, 0, 0 &",
                 "            op_3081 0, 0 &",
             ]
         elif nn == "03":
             body += [
+                "            set_effect_mode 0, 4 &",
                 "            op_3083 L1, 0, 1 &",
                 "            op_3081 0, 1 &",
             ]
+        else:
+            body.append("            set_effect_mode 0, 0 &")
         ev = _cue_events(nn, BLOCK_CUES)
         if nn == "01":
             ev.append((12, "move_sprite 0, 128, 162, 18"))
@@ -1626,6 +1666,7 @@ def shoot_block_act_script():
     set_effect_mode 0, 0
     set_effect_pos 0, 128.0, 96.0, -150.0
     set_effect_scale 0, 8.0
+    play_effect_clip 0, "00", 1
     load_effect 1, 1
     set_effect_pos 1, 0.0, 0.0, 0.0
     load_effect 2, 2
@@ -1667,9 +1708,13 @@ def shoot_block_act_script():
             f'            op_3048 "{base}_cm{suf}" &',
         ]
         if nn == "01_1":
-            body.append("            op_3081 0, 0 &")
+            body += ["            set_effect_mode 0, 0 &", "            op_3081 0, 0 &"]
         elif nn == "04_1":
-            body.append("            op_3081 0, 1 &")
+            body += ["            set_effect_mode 0, 4 &", "            op_3081 0, 1 &"]
+        elif nn in ("02", "03_1"):
+            body.append("            set_effect_mode 0, 4 &")
+        else:
+            body.append("            set_effect_mode 0, 0 &")
         ev = _cue_events(nn, SB_CUES)
         if nn == "01_1":
             ev.append((10, "move_sprite 0, 128, 135, 18"))
@@ -1771,8 +1816,7 @@ def build_name_images():
 
 def add_hissatsu(player_arg=None, slot_arg=None):
     game = GameData()
-    doc = game.load()
-    commands = doc["commands"]
+    commands = game.load_commands()
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
@@ -1798,11 +1842,11 @@ def add_hissatsu(player_arg=None, slot_arg=None):
         "actCodeAlt": BLOCK_ACT,
     })
     commands[SLOT] = entry
-    written = game.save(doc)
+    written = game.save_commands(commands)
 
-    target_player = player_arg if player_arg is not None else str(DEFAULT_PLAYER)
-    target_slot = slot_arg if slot_arg is not None else DEFAULT_SLOT
-    teach.teach_move(target_player, SLOT, slot_idx=target_slot, level=1, min_tp=80)
+    if player_arg is not None:
+        target_slot = slot_arg if slot_arg is not None else DEFAULT_SLOT
+        teach.teach_move(player_arg, SLOT, slot_idx=target_slot, level=1, min_tp=80)
     return written
 
 

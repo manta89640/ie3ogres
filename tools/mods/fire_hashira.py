@@ -62,35 +62,35 @@ def k(seconds):
     return round(seconds * KF)
 
 
-# ---------------------------------------------------------------- Authentic Vanilla IE3 Timeline (seconds)
+# ---------------------------------------------------------------- Authentic Vanilla IE3 Timeline (seconds, exact KF multiples)
 
-# Shared Cut 00: Grounded shift -> weighted inside-leg crane lift + sole ignition -> anticipation coil
-T_SHIFT_END = 0.14      # Smooth weight transfer onto planted left leg
-T_LIFT_PEAK = 0.44      # Weighted martial knee-raise & bent-elbow chin guard reach apex
-T_LIFT_LOCK = 0.56      # Natural follow-through settle into balanced stance
-T_IGNITE = 0.38         # Blazing calligraphic sole flames ignite under raised boot
-T_COIL = 1.24           # Grounded anticipation coil loading downward stomp power
-T_CUT1 = 1.54
+# Shared Cut 00: Grounded shift -> weighted inside-leg crane lift + sole ignition -> tight anticipation coil
+T_SHIFT_END = 3 / KF    # 0.10s: smooth weight transfer onto planted left leg
+T_IGNITE = 9 / KF       # 0.30s: blazing calligraphic sole flames ignite under raised boot
+T_LIFT_PEAK = 11 / KF   # 0.37s: weighted martial knee-raise & bent-elbow chin guard reach apex
+T_LIFT_LOCK = 14 / KF   # 0.47s: natural follow-through settle into balanced stance
+T_COIL = 19 / KF        # 0.63s: grounded anticipation coil loading downward stomp power
+T_CUT1 = 27 / KF        # 0.90s: crisp Cut 00 -> Cut 01 boundary
 
 # Cut 01 / 01_1: Explosive vertical bent-knee stomp slam -> blistering turf fire whip -> ground enso ignition
-T_STOMP = 1.69          # 0.15s (~4.5 keyframes): explosive weighty downward slam straight beneath knee!
-T_STOMP_FREEZE = 1.80   # Punchy 3-frame impact squash & hit-stop compression
-T_SURGE_END = 2.18      # Blistering turf fire slash rips to eruption zone & ignites swirling ground enso
-T_CUT2 = 2.26
+T_STOMP = 32 / KF       # 1.07s: explosive weighty downward slam straight beneath knee
+T_STOMP_FREEZE = 35 / KF  # 1.17s: punchy 3-frame impact squash & hit-stop compression
+T_SURGE_END = 45 / KF   # 1.50s: blistering turf fire slash rips to eruption zone & ignites swirling ground enso
+T_CUT2 = 48 / KF        # 1.60s: Cut 01 -> Cut 02 boundary (0.70s cut)
 
 # Cut 02 (Normal Block): Ground enso blazes -> Flame Pillar rockets skyward -> launches opponent aside
-T_ERUPT = 2.31          # Immediate explosive eruption straight out of the whip-pan!
-T_PILLAR_FULL = 2.75    # 0.44s accelerating eruption into roaring calligraphic column
-T_OPP_LAUNCH = 2.56     # Opponent blasts skyward right as surging flame column slams past
-T_CUT3 = 3.84
+T_ERUPT = 50 / KF       # 1.67s: immediate explosive eruption straight out of the whip-pan
+T_OPP_LAUNCH = 57 / KF  # 1.90s: opponent blasts skyward right as surging flame column slams past
+T_PILLAR_FULL = 63 / KF # 2.10s: accelerating eruption reaches roaring calligraphic column
+T_CUT3 = 91 / KF        # 3.03s: Cut 02 -> Cut 03 boundary (1.43s cut)
 
-# Cut 03 (Normal Block): Opponent crashes flat on turf, smoke curls up, defender sprints forward with ball!
-T_BALL_TAKE = 4.30      # Runner's stride taps & dribbles ball cleanly forward (synced to RoadRoller 04_df_s0)
-T_BLOCK_END = 5.34
+# Cut 03 (Normal Block): Opponent crashes flat on turf, smoke curls up, defender sprints forward with ball
+T_BALL_TAKE = 105 / KF  # 3.50s: runner's stride taps & dribbles ball cleanly forward (synced to RoadRoller 04_df_s0)
+T_BLOCK_END = 136 / KF  # 4.53s: crisp vanilla-paced finish (1.50s cut)
 
 # Cut 02_1 (Shoot Block): Ground enso -> pillar rockets up -> enemy shot slams into pillar -> braced clash
-T_SB_HIT = 3.04
-T_SB_END = 4.36
+T_SB_HIT = 72 / KF      # 2.40s
+T_SB_END = 114 / KF     # 3.80s
 
 CUT3_Z_SHIFT = -141.5   # Aligns RoadRoller 04_df_s0 start (142.0) directly to defender's Cut 02 z (~0.5) — zero teleport!
 
@@ -124,6 +124,12 @@ def frame_info(f):
     if f < SB_BASE:
         return False, f / KF
     return True, T_CUT1 + (f - SB_BASE) / KF
+
+
+def beat_frame(sec, is_sb):
+    if (not is_sb) or sec < T_CUT1:
+        return k(sec)
+    return SB_BASE + (k(sec) - SB_BRANCH_START)
 
 
 # ---------------------------------------------------------------- Level-5 Authentic Motion Sampler
@@ -433,14 +439,15 @@ def build_defender_joints(body_nodes, body_type=0):
             drop = lerp(0.07, 0.09, u)
         elif t < T_COIL:
             age = t - T_LIFT_LOCK
-            br = math.sin(age * 6.0)
-            pose = {nm: list(v) for nm, v in POSE_HASHIRA_LIFT.items()}
-            pose["chest"][0] += 1.8 * br
-            pose["leg1R"][0] -= 2.2 * br
-            pose["arm1L"][2] += 1.8 * br
-            pose["arm1R"][2] -= 1.8 * br
-            wx = 0.72 * hip_x + 0.04 * hip_x * math.sin(age * 4.5)
-            drop = 0.09 + 0.012 * br
+            u_c = smooth(span(t, T_LIFT_LOCK, T_COIL))
+            br = math.sin(age * 10.0)
+            pose = _interp_pose(POSE_HASHIRA_LIFT, POSE_COIL, 0.30 * u_c)
+            pose["chest"][0] += 3.2 * br
+            pose["leg1R"][0] -= 4.0 * br
+            pose["arm1L"][2] += 3.5 * br
+            pose["arm1R"][2] -= 3.5 * br
+            wx = 0.72 * hip_x + 0.06 * hip_x * math.sin(age * 7.5)
+            drop = lerp(0.09, 0.12, u_c) + 0.018 * br
         elif t < T_CUT1:
             u = ease_in(span(t, T_COIL, T_CUT1), 1.7)
             pose = _interp_pose(POSE_HASHIRA_LIFT, POSE_COIL, u)
@@ -478,19 +485,27 @@ def build_defender_joints(body_nodes, body_type=0):
             drop = lerp(0.31, 0.25, u)
             ik_r = fr_stomp
         elif not is_sb:
-            # Normal Block Cut 02: Seamless rise from POSE_STOMP_FOLLOW into grounded martial command raise,
-            # then smoothly lowers arm into ready athletic stance right before pushing off into Cut 03!
-            u_rise = ease_out(span(t, T_ERUPT, T_ERUPT + 0.30), 2.2)
+            # Normal Block Cut 02: Seamless rise from POSE_STOMP_FOLLOW into active martial command raise,
+            # driving torso & arms vigorously as the pillar erupts before smoothly loading into Cut 03!
+            u_rise = ease_out(span(t, T_ERUPT, T_ERUPT + 0.30), 2.0)
+            u_drive = smooth(span(t, T_ERUPT + 0.28, T_CUT3 - 0.34))
             u_prep = smooth(span(t, T_CUT3 - 0.34, T_CUT3))
-            gust = pulse(t, T_ERUPT + 0.18, 0.08, 1.00) * (1.0 - u_prep)
+            gust = pulse(t, T_ERUPT + 0.22, 0.08, 1.05) * (1.0 - u_prep)
+            surge_osc = math.sin((t - T_ERUPT) * 14.0) * (1.0 - u_prep)
             cmd_pose = _interp_pose(POSE_STOMP_FOLLOW, POSE_ERUPT_COMMAND, u_rise)
             pose = _interp_pose(cmd_pose, POSE_READY, u_prep)
-            pose["chest"][0] -= 4.5 * gust + 1.4 * math.sin(t * 24.0) * gust
-            pose["head"][0] -= 4.0 * gust
-            pose["arm1R"][0] -= 4.5 * math.sin(t * 14.0) * gust
-            wx = lerp(-0.05 * hip_x, 0.0, u_prep)
-            wz = 0.06 * leg
-            drop = lerp(lerp(0.25, 0.22, u_rise), 0.16, u_prep) - 0.015 * math.sin(t * 14.0) * gust
+            pose["waist"][0] -= 6.0 * u_drive * (1.0 - u_prep) + 3.5 * surge_osc
+            pose["waist"][1] -= 16.0 * u_drive * (1.0 - u_prep)
+            pose["chest"][0] -= 9.0 * gust + 8.0 * u_drive * (1.0 - u_prep) + 4.5 * surge_osc
+            pose["chest"][1] += 14.0 * u_drive * (1.0 - u_prep)
+            pose["head"][0] -= 6.0 * gust + 3.0 * surge_osc
+            pose["arm1R"][0] -= 22.0 * u_drive * (1.0 - u_prep) + 10.0 * surge_osc
+            pose["arm2R"][1] += 18.0 * u_drive * (1.0 - u_prep) + 8.0 * surge_osc
+            pose["arm1L"][1] -= 18.0 * u_drive * (1.0 - u_prep) - 8.0 * surge_osc
+            pose["arm2L"][1] -= 14.0 * u_drive * (1.0 - u_prep)
+            wx = lerp(-0.05 * hip_x, 0.0, u_prep) - 0.14 * hip_x * u_drive * (1.0 - u_prep)
+            wz = 0.06 * leg + 0.06 * leg * u_drive * (1.0 - u_prep)
+            drop = lerp(lerp(0.25, 0.21, u_rise), 0.16, u_prep) - 0.05 * u_drive * (1.0 - u_prep)
             ik_r = fr_stomp
         else:
             # Shoot Block Cut 02_1: Seamless from POSE_STOMP_FOLLOW -> Pillar Guard -> heavy impact brace!
@@ -550,56 +565,70 @@ def defender_right_sole_world(joints, f):
 
 # ---------------------------------------------------------------- L1: Opponent (100% REAL Level-5 Volcano Cut Knockback!)
 
-def _opp_volcano_frame_and_offset(t):
-    """Map Fire Pillar timeline t -> (volcano_pcm_frame, world_x_offset, world_y_add, world_z_offset).
-    100% continuous across Cut 00 -> Cut 01 -> Cut 02 -> Cut 03 (ZERO character teleports!).
+def _opp_volcano_frame_and_offset(cut_nn, f):
+    """Map (cut_nn, frame f) -> (volcano_pcm_frame, world_x_offset, world_y_add, world_z_offset).
+    Per-cut dispatch eliminates shared-boundary 1-frame rig snaps between Cut 00/01 and Cut 02/03.
     """
+    t = f / KF
+    f_cut1, f_launch, f_cut3 = k(T_CUT1), k(T_OPP_LAUNCH), k(T_CUT3)
     z_off_approach = (PILLAR_Z_NORMAL + 2.0) - 184.91821  # lands opponent at z=40.0 on f=82
-    if t < T_CUT1:
-        return 66.0, 2.5, 0.0, z_off_approach
-    if t < T_OPP_LAUNCH:
-        u = span(t, T_CUT1, T_OPP_LAUNCH)
+    if cut_nn == "00":
+        # Hidden offstage via op_3083 0 during Cut 00; smooth continuous approach stride (zero wrap snap)
+        vf = lerp(66.0, 79.0, clamp01(f / max(1, f_cut1)))
+        return vf, 2.5, 0.0, z_off_approach
+    if cut_nn == "01" or (cut_nn == "02" and f < f_launch):
+        u = span(f, f_cut1, f_launch)
         vf = lerp(66.0, 82.0, u)
         return vf, 2.5, 0.0, z_off_approach
-    if t < T_CUT3:
-        # Blasts smoothly upward & aside from pillar (z=40) to exact Cut 03 plummet start (18.33, 31.89, 42.00)!
-        u = span(t, T_OPP_LAUNCH, T_CUT3)
+    if cut_nn == "02":
+        # Blasts smoothly upward & aside from pillar (z=40) to exact Cut 03 plummet start (18.33, 31.89, 42.00)
+        u = span(f, f_launch, f_cut3)
         vf = lerp(82.0, 90.0, ease_out(u, 1.15))
         x_off = lerp(2.5, 18.32739 - (-2.82129), smooth(u))
         z_off = lerp(z_off_approach, 42.0 - 283.78857, ease_out(u, 1.15))
         y_add = (31.89478 - 21.89771) * u + 3.5 * math.sin(math.pi * u)
         return vf, x_off, y_add, z_off
-    # Cut 03: Volcano Cut 91..108 — plummets continuously from (18.33, 31.89, 42.00) flat onto turf at (17.7, 2.9, 54.9)!
-    u = clamp01((t - T_CUT3) / 0.78)
+    # Cut 03: Volcano Cut 91..108 — plummets from (18.33, 31.89, 42.00) flat onto turf at (17.7, 2.9, 54.9)
+    u = clamp01((t - T_CUT3) / 1.10)
     vf = lerp(91.0, 108.0, u)
     return vf, -3.0, 0.0, 42.0 - 89.90259
 
 
 def build_opponent_joints(body_nodes, body_type=0):
-    """Retargets Level-5's REAL hand-animated 22-joint Volcano Cut (pcm102330) approach, violent eruption
-    launch, airborne ragdoll tumble, brutal turf slam, bounce, and knocked-out sprawl across all 3 body types!"""
+    """Retargets Level-5's REAL hand-animated 22-joint Volcano Cut (pcm102330) per-cut (no shared-frame snaps)
+    across all 3 body types! Returns (joints_dict, cut_ranges_list)."""
     volc = _load_pcm(102330, body_type)["joints"]
-    joints = {n["name"]: {"t": [list(n["t"]) for _ in range(BLOCK_FRAMES)],
-                          "r": [n["r"]] * BLOCK_FRAMES}
-              for n in body_nodes}
+    joints = {n["name"]: {"t": [], "r": []} for n in body_nodes}
+    at_ranges = []
 
-    for f in range(BLOCK_FRAMES):
-        t = f / KF
-        vf, x_off, y_add, z_off = _opp_volcano_frame_and_offset(t)
-        joints["root"]["t"][f] = [0.0, 0.0, 0.0]
-        joints["root"]["r"][f] = IDENTITY
+    for nn, s, e in SHARED_CUTS + BLOCK_CUTS:
+        start_idx = len(joints["root"]["t"])
+        for f in range(s, e + 1):
+            t = f / KF
+            vf, x_off, y_add, z_off = _opp_volcano_frame_and_offset(nn, f)
+            joints["root"]["t"].append([0.0, 0.0, 0.0])
+            joints["root"]["r"].append(IDENTITY)
 
-        for j_idx, node in enumerate(body_nodes):
-            nm = node["name"]
-            if nm == "root":
-                continue
-            if j_idx == 2:
-                wt = _sample_channel(volc[2].get("t"), vf, node["t"], is_rot=False)
-                joints["waist"]["t"][f] = [wt[0] + x_off, max(2.2, wt[1] + y_add), wt[2] + z_off]
-            vr = _sample_channel(volc[j_idx].get("r"), vf, node["r"], is_rot=True)
-            joints[nm]["r"][f] = vr
+            for j_idx, node in enumerate(body_nodes):
+                nm = node["name"]
+                if nm == "root":
+                    continue
+                if j_idx == 2:
+                    wt = _sample_channel(volc[2].get("t"), vf, node["t"], is_rot=False)
+                    joints["waist"]["t"].append([wt[0] + x_off, max(2.2, wt[1] + y_add), wt[2] + z_off])
+                else:
+                    joints[nm]["t"].append(list(node["t"]))
+                vr = _sample_channel(volc[j_idx].get("r"), vf, node["r"], is_rot=True)
+                # Subtle post-impact recoil/groan settle after hitting the turf so L1 never locks stiff
+                if nn == "03" and (t - T_CUT3) > 0.72 and nm in ("chest", "head", "arm1L", "arm1R", "leg2R"):
+                    age = (t - T_CUT3) - 0.72
+                    wob = math.sin(age * 8.5) * 14.0 * math.exp(-age * 0.7)
+                    vr = author.mul3(author.euler([wob, wob * 0.45, 0.0]), vr)
+                joints[nm]["r"].append(vr)
+        end_idx = len(joints["root"]["t"]) - 1
+        at_ranges.append((f"{nn}_at_s0", start_idx, end_idx))
 
-    return joints
+    return joints, at_ranges
 
 
 def _opp_ball_anchor_z(t):
@@ -613,20 +642,25 @@ def ball_track():
     rr_bal = _load_bal(102450)["joints"][1]["t"]
     positions, rots, scales = [], [], []
     spin_ang = 0.0
+    f_cut1, f_launch, f_cut3 = k(T_CUT1), k(T_OPP_LAUNCH), k(T_CUT3)
     for f in range(TOTAL_FRAMES):
         is_sb, t = frame_info(f)
         if not is_sb:
-            if t < T_CUT1:
-                pos = [0.0, BALL_RADIUS, 71.0]
+            if f < f_cut1:
+                oz = 86.0 + (T_CUT1 - t) * 18.0
+                lead = 4.5 + 1.8 * (math.sin(t * 13.0) ** 2)
+                hop = 0.60 * abs(math.sin(t * 13.0))
+                pos = [0.3 * math.sin(t * 6.0), BALL_RADIUS + hop, oz - lead]
+                spin_ang -= 14.0
                 sc = [1.0, 1.0, 1.0]
-            elif t < T_OPP_LAUNCH:
+            elif f < f_launch:
                 oz = _opp_ball_anchor_z(t)
                 lead = 4.5 + 1.8 * (math.sin(t * 13.0) ** 2)
                 hop = 0.60 * abs(math.sin(t * 13.0))
                 pos = [0.3 * math.sin(t * 6.0), BALL_RADIUS + hop, oz - lead]
                 spin_ang -= 16.0
-                sc = [1.0, 1.0, 1.0]
-            elif t < T_CUT3:
+                sc = kit.ball_impact_scale(t, T_OPP_LAUNCH, squash=1.60, stretch=1.42, hold=0.14, launch_dur=0.22, axis="y")
+            elif f < f_cut3:
                 # Arcs cleanly out of the erupting pillar straight into RoadRoller Cut 03 entry (7.0, 7.9, 39.5)
                 u = span(t, T_OPP_LAUNCH, T_CUT3)
                 end_b = rr_bal[20]
@@ -634,8 +668,8 @@ def ball_track():
                 z = lerp(PILLAR_Z_NORMAL - 2.0, end_b[2] + CUT3_Z_SHIFT, smooth(u))
                 y = lerp(BALL_RADIUS, end_b[1], u) + 14.0 * math.sin(math.pi * u)
                 pos = [x, y, z]
-                spin_ang += 22.0 * (1.0 - 0.4 * u)
-                sc = [1.0, 1.0, 1.0]
+                spin_ang += 26.0 * (1.0 - 0.35 * u)
+                sc = kit.ball_impact_scale(t, T_OPP_LAUNCH, squash=1.60, stretch=1.42, hold=0.14, launch_dur=0.22, axis="y")
             else:
                 # 100% REAL Level-5 RoadRoller ball track (bal10245000 [20..42]) synced with smooth start!
                 u_raw = span(t, T_CUT3, T_BLOCK_END)
@@ -674,6 +708,11 @@ def ball_track():
 
 # ---------------------------------------------------------------- Authentic Vanilla IE3 Camera & Roll
 
+def _apply_dual(eye, look, f, beat_f, eye_amp, lookat_amp, decay=2.4, length=9):
+    ed, ld = kit.shake_dual(f, beat_f, eye_amp, lookat_amp, decay=decay, length=length)
+    return add3(eye, ed), add3(look, ld)
+
+
 def camera_at(f):
     is_sb, t = frame_info(f)
 
@@ -681,17 +720,17 @@ def camera_at(f):
     if t < T_CUT1:
         if t < T_LIFT_LOCK:
             u = ease_out(span(t, 0.0, T_LIFT_LOCK), 2.0)
-            eye = lerp3([-26.0, 10.0, 42.0], [-18.0, 11.2, 35.0], u)
+            eye = lerp3([-24.0, 10.0, 42.0], [-16.0, 11.2, 34.0], u)
             look = lerp3([0.0, 10.8, 0.0], [-0.5, 11.2, 0.8], u)
         elif t < T_COIL:
             u = smooth(span(t, T_LIFT_LOCK, T_COIL))
-            eye = lerp3([-18.0, 11.2, 35.0], [-24.0, 12.6, 37.0], u)
+            eye = lerp3([-16.0, 11.2, 34.0], [-20.0, 12.2, 36.0], u)
             look = lerp3([-0.5, 11.2, 0.8], [-0.5, 11.4, 0.8], u)
         else:
             u = ease_in(span(t, T_COIL, T_CUT1), 1.6)
-            eye = lerp3([-24.0, 12.6, 37.0], [-20.0, 9.5, 32.0], u)
+            eye = lerp3([-20.0, 12.2, 36.0], [-15.0, 9.5, 31.0], u)
             look = lerp3([-0.5, 11.4, 0.8], [-0.5, 10.6, 0.8], u)
-        eye = add3(eye, shake(t, T_IGNITE, 1.2, decay=0.14, length=0.24))
+        eye, look = _apply_dual(eye, look, f, beat_frame(T_IGNITE, is_sb), 1.8, 1.1, decay=2.2, length=7)
         return eye, look
 
     # Cut 01 / 01_1: BOMBASTIC worm's-eye punch-in on the explosive vertical stomp ->
@@ -699,18 +738,17 @@ def camera_at(f):
     if t < T_CUT2:
         if t < T_STOMP_FREEZE:
             u = ease_in(span(t, T_CUT1, T_STOMP), 1.8)
-            eye = lerp3([-34.0, 11.8, 22.0], [-25.5, 6.2, 16.5], u)
+            eye = lerp3([-38.0, 11.2, 16.0], [-26.5, 6.0, 13.5], u)
             look = lerp3([-0.5, 11.0, 1.5], [-1.0, 7.2, 3.0], u)
         else:
-            # High-velocity anime whip-pan skimming low over the blazing turf trail straight to the eruption zone!
             u = ease_out(span(t, T_STOMP_FREEZE, T_CUT2), 2.3)
             if not is_sb:
-                eye = lerp3([-25.5, 6.2, 16.5], [-40.0, 8.8, 52.0], u)
+                eye = lerp3([-26.5, 6.0, 13.5], [-42.0, 8.8, 52.0], u)
                 look = lerp3([-1.0, 7.2, 3.0], [2.0, 10.5, PILLAR_Z_NORMAL + 4.0], ease_out(span(t, T_STOMP_FREEZE, T_CUT2), 2.8))
             else:
-                eye = lerp3([-25.5, 6.2, 16.5], [-46.0, 10.5, 48.0], u)
+                eye = lerp3([-26.5, 6.0, 13.5], [-48.0, 10.5, 48.0], u)
                 look = lerp3([-1.0, 7.2, 3.0], [0.0, 14.5, PILLAR_Z_SB + 14.0], ease_out(span(t, T_STOMP_FREEZE, T_CUT2), 2.8))
-        eye = add3(eye, shake(t, T_STOMP, 3.8, decay=0.14, length=0.28))
+        eye, look = _apply_dual(eye, look, f, beat_frame(T_STOMP, is_sb), 5.4, 3.6, decay=2.8, length=9)
         return eye, look
 
     # Normal Block Cut 02: Bombastic low-to-high eruption angle showing grounded Defender (left), clear turf gap,
@@ -718,65 +756,64 @@ def camera_at(f):
     if not is_sb and t < T_CUT3:
         if t < T_PILLAR_FULL:
             u = ease_out(span(t, T_CUT2, T_PILLAR_FULL), 1.9)
-            eye = lerp3([-64.0, 11.5, 25.0], [-88.0, 24.5, 28.0], u)
+            eye = lerp3([-60.0, 11.0, 14.0], [-88.0, 24.5, 26.0], u)
             look = lerp3([0.0, 8.5, PILLAR_Z_NORMAL - 4.0], [4.0, 23.5, PILLAR_Z_NORMAL - 4.0], u)
         else:
             u = smooth(span(t, T_PILLAR_FULL, T_CUT3))
-            eye = lerp3([-88.0, 24.5, 28.0], [-96.0, 28.5, 36.0], u)
+            eye = lerp3([-88.0, 24.5, 26.0], [-96.0, 28.5, 36.0], u)
             look = lerp3([4.0, 23.5, PILLAR_Z_NORMAL - 4.0], [9.0, 25.0, PILLAR_Z_NORMAL + 2.0], u)
-        eye = add3(eye, shake(t, T_ERUPT, 3.4, decay=0.18, length=0.38))
-        eye = add3(eye, shake(t, T_OPP_LAUNCH, 2.6, decay=0.16, length=0.30))
+        eye, look = _apply_dual(eye, look, f, beat_frame(T_ERUPT, False), 5.6, 3.8, decay=3.2, length=12)
+        eye, look = _apply_dual(eye, look, f, beat_frame(T_OPP_LAUNCH, False), 4.4, 3.0, decay=2.8, length=10)
         return eye, look
 
     # Normal Block Cut 03: Authentic Level-5 RoadRoller 04_cm-style front-3/4 tracking shot!
-    # Tracks defender smoothly from z=0.5 -> z=75 right past the curling pillar smoke (z=38)
-    # and the knocked-out opponent slamming flat onto the turf (x=+18, z=55)!
     if not is_sb:
         u_raw = span(t, T_CUT3, T_BLOCK_END)
         u_prog = u_raw * (0.45 + 0.55 * ease_out(span(u_raw, 0.0, 0.22), 1.6))
         eye = lerp3([-26.0, 12.5, 56.0], [-21.0, 12.0, 130.0], clamp01(u_prog))
         look = lerp3([5.0, 11.2, 16.0], [1.0, 10.5, 90.0], clamp01(u_prog))
-        eye = add3(eye, shake(t, T_CUT3 + 0.24, 1.2, decay=0.12, length=0.22))
+        eye, look = _apply_dual(eye, look, f, beat_frame(T_CUT3 + 7 / KF, False), 2.4, 1.5, decay=2.2, length=7)
         return eye, look
 
     # Shoot Block Cut 02_1: Wide Panel 4 framing with Defender braced (left) & Flame Pillar clash (center)
     if t < T_SB_HIT:
         u = ease_out(span(t, T_CUT2, T_SB_HIT), 1.8)
-        eye = lerp3([-76.0, 16.0, 22.0], [-82.0, 21.0, 26.0], u)
+        eye = lerp3([-74.0, 15.5, 16.0], [-82.0, 21.0, 26.0], u)
         look = lerp3([0.0, 11.0, PILLAR_Z_SB - 6.0], [0.0, 19.5, PILLAR_Z_SB - 5.0], u)
     else:
         u = ease_out(span(t, T_SB_HIT, T_SB_END), 1.6)
         eye = lerp3([-74.0, 20.5, 28.0], [-68.0, 23.0, 38.0], u)
         look = lerp3([0.0, 19.5, PILLAR_Z_SB - 5.0], [0.0, 20.0, PILLAR_Z_SB - 4.0], u)
-        rumble = 0.75 * (1.0 - 0.35 * u)
-        eye = add3(eye, [rumble * math.sin(t * 64.0), rumble * math.cos(t * 52.0), 0.0])
-    eye = add3(eye, shake(t, T_ERUPT, 2.2, decay=0.18, length=0.35))
-    eye = add3(eye, shake(t, T_SB_HIT, 3.0, decay=0.22, length=0.40))
+        rumble = 0.95 * (1.0 - 0.30 * u)
+        eye = add3(eye, [rumble * math.sin(f * 7.3), rumble * math.cos(f * 5.7), 0.0])
+        look = add3(look, [rumble * 0.55 * math.cos(f * 6.9), rumble * 0.55 * math.sin(f * 8.3), 0.0])
+    eye, look = _apply_dual(eye, look, f, beat_frame(T_ERUPT, True), 3.6, 2.4, decay=2.8, length=10)
+    eye, look = _apply_dual(eye, look, f, beat_frame(T_SB_HIT, True), 5.2, 3.5, decay=3.6, length=14)
     return eye, look
 
 
 def camera_roll(f):
-    """Purposeful vanilla IE3 camera roll (subtle & grounded, matching RoadRoller/VolcanoCut/GrandQuake)."""
+    """Purposeful vanilla IE3 Dutch roll (16-17 deg peaks on stomp & eruption)."""
     is_sb, t = frame_info(f)
     if t < T_CUT1:
         if t < T_LIFT_LOCK:
-            return lerp(-6.0, -3.0, ease_out(span(t, 0.0, T_LIFT_LOCK), 2.0))
+            return lerp(-8.5, -4.0, ease_out(span(t, 0.0, T_LIFT_LOCK), 2.0))
         if t < T_COIL:
-            return lerp(-3.0, 2.0, smooth(span(t, T_LIFT_LOCK, T_COIL)))
-        return lerp(2.0, 5.0, ease_in(span(t, T_COIL, T_CUT1), 1.6))
+            return lerp(-4.0, 3.0, smooth(span(t, T_LIFT_LOCK, T_COIL)))
+        return lerp(3.0, 8.0, ease_in(span(t, T_COIL, T_CUT1), 1.6))
     if t < T_CUT2:
         if t < T_STOMP:
-            return lerp(8.0, 11.0, ease_in(span(t, T_CUT1, T_STOMP), 2.0))
+            return lerp(11.0, 16.5, ease_in(span(t, T_CUT1, T_STOMP), 2.0))
         if t < T_STOMP_FREEZE:
-            return lerp(11.0, -4.0, ease_out(span(t, T_STOMP, T_STOMP_FREEZE), 2.2))
-        return lerp(-4.0, -12.0, ease_out(span(t, T_STOMP_FREEZE, T_CUT2), 2.2))
+            return lerp(16.5, -6.0, ease_out(span(t, T_STOMP, T_STOMP_FREEZE), 2.2))
+        return lerp(-6.0, -17.0, ease_out(span(t, T_STOMP_FREEZE, T_CUT2), 2.2))
     if not is_sb and t < T_CUT3:
-        return lerp(-10.0, -2.0, smooth(span(t, T_CUT2, T_CUT3)))
+        return lerp(-15.5, -3.0, smooth(span(t, T_CUT2, T_CUT3)))
     if not is_sb:
-        return lerp(-5.5, -2.0, smooth(span(t, T_CUT3, T_BLOCK_END)))
+        return lerp(-9.5, -2.5, smooth(span(t, T_CUT3, T_BLOCK_END)))
     if t < T_SB_HIT:
-        return lerp(-4.0, -2.0, span(t, T_CUT2, T_SB_HIT))
-    return lerp(6.0, 3.0, ease_out(span(t, T_SB_HIT, T_SB_END), 1.8))
+        return lerp(-8.0, -3.0, span(t, T_CUT2, T_SB_HIT))
+    return lerp(13.5, 4.5, ease_out(span(t, T_SB_HIT, T_SB_END), 1.8))
 
 
 # ---------------------------------------------------------------- Build Motion, Camera & Ball Pacs
@@ -785,11 +822,10 @@ def build_motion_pacs():
     cmr_nsbmd = (DATA / "model" / "pac" / "cmr" / "cmr10235000.pac" / "00.nsbmd").read_bytes()
     cmr_nodes = kit.node_list("model/pac/cmr/cmr10235000.pac/00.nsbmd")
     cmr_nsbca = kit.camera_nsbca(cmr_nodes, ALL_CUTS, camera_at, camera_roll)
-    cmr_clips = [(f"{nn[:2]}_cm{nn[2:]}", s, e) for nn, s, e in ALL_CUTS]
     cmr_name = f"cmr{ACT * 100}.pac"
     kit.write_pac(
         DATA / "model" / "pac" / "cmr" / cmr_name,
-        [("00.nsbmd", cmr_nsbmd), ("01.nsbca", cmr_nsbca), ("02.ctb", kit.clip_table(cmr_clips, SPEED))],
+        [("00.nsbmd", cmr_nsbmd), ("01.nsbca", cmr_nsbca), ("02.ctb", kit.camera_clip_table(ALL_CUTS, SPEED))],
     )
     kit.add_pack_entries(DATA / "model" / "pac" / "cmr" / "pack.json", [{"code": ACT * 100, "file": cmr_name}])
 
@@ -820,7 +856,8 @@ def build_motion_pacs():
         df_j = build_defender_joints(nodes, body_type=bt)
         if bt == 0:
             ref_df_joints = df_j
-        at_j = build_opponent_joints(nodes, body_type=bt)
+        at_j, at_ranges = build_opponent_joints(nodes, body_type=bt)
+        at_len = len(at_j["root"]["t"])
         combined = []
         for n in nodes:
             nm = n["name"]
@@ -828,12 +865,12 @@ def build_motion_pacs():
                 "t": df_j[nm]["t"] + at_j[nm]["t"],
                 "r": df_j[nm]["r"] + at_j[nm]["r"],
             })
-        pcm_nsbca = author.build_nsbca("pcm", TOTAL_FRAMES + BLOCK_FRAMES, combined)
+        pcm_nsbca = author.build_nsbca("pcm", TOTAL_FRAMES + at_len, combined)
         clips = []
         for nn, s, e in ALL_CUTS:
             clips.append((f"{nn[:2]}_df_s0{nn[2:]}", s, e))
-        for nn, s, e in SHARED_CUTS + BLOCK_CUTS:
-            clips.append((f"{nn}_at_s0", TOTAL_FRAMES + s, TOTAL_FRAMES + e))
+        for cname, s, e in at_ranges:
+            clips.append((cname, TOTAL_FRAMES + s, TOTAL_FRAMES + e))
         pname = f"pcm{ACT}{bt:02d}.pac"
         kit.write_pac(
             DATA / "model" / "char" / "pcm" / pname,
@@ -1568,8 +1605,7 @@ def build_name_images():
 
 def add_hissatsu(player_arg=None):
     game = GameData()
-    doc = game.load()
-    commands = doc["commands"]
+    commands = game.load_commands()
     target = commands[SLOT]
     if target["actCode"] != ACT and (target["name"] or target["category"] or target["actCode"]):
         raise ValueError(f"command {SLOT} is already occupied")
@@ -1595,10 +1631,10 @@ def add_hissatsu(player_arg=None):
         "actCodeAlt": BLOCK_ACT,
     })
     commands[SLOT] = entry
-    written = game.save(doc)
+    written = game.save_commands(commands)
 
-    target_player = player_arg if player_arg is not None else str(DEFAULT_PLAYER)
-    teach.teach_move(target_player, SLOT, slot_idx=DEFAULT_SLOT, level=1, min_tp=80)
+    if player_arg is not None:
+        teach.teach_move(player_arg, SLOT, slot_idx=DEFAULT_SLOT, level=1, min_tp=80)
     return written
 
 
