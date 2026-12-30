@@ -244,11 +244,11 @@ function 1, 4097 {
             at_frame 55 {
                 play_se 2, 12 &
             }
+            at_frame 62 {
+                play_se 2, 10 &
+            }
             at_frame 70 {
                 play_se 2, 14 &
-            }
-            at_frame 83 {
-                play_se 2, 10 &
             }
             at_frame 0 {
                 set_effect_mode 0, 4 &

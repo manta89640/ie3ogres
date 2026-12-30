@@ -313,6 +313,51 @@ def settle(j, f):
         arm[f] = mul3(lowered, kit.transpose(chest))
 
 
+def brace_on_fist(j):
+    facing = kit.yaw(-22)
+    hip = kit.world_point(j, ["waist", "root"], 178)
+    shoulder = j["arm1R"]["t"][178]
+    anchor = add3(hip, apply3([shoulder[0] - 0.7, 0, shoulder[1] + 0.3], facing))
+    anchor[1] = 2.05
+    upper, lower = (-j[name]["t"][178][0] for name in ("arm2R", "arm3R"))
+    for f in range(166, keeper.F_FAIL_0):
+        drop = ramp(f, 165, 177)
+        sink = pulse(f, 180, 4, 8) + 0.65 * ramp(f, 187, 199)
+        waist = mul3(j["waist"]["r"][f], j["root"]["r"][f])
+        chest = mul3(euler([66 + 9 * sink, 0, 14 + 4 * sink]), facing)
+        head = mul3(euler([48 + 18 * sink, 0, -6]), facing)
+        pivot = kit.world_point(j, ["waist", "root"], f)
+        origin = add3(pivot, apply3(shoulder, chest))
+        down = kit.unit(sub3(anchor, origin))
+        reach = min(dist(anchor, origin), upper + lower)
+        bend = acos((reach**2 + upper**2 - lower**2) / (2 * reach * upper))
+        hinge = kit.unit(kit.cross(facing[6:], down))
+        back = kit.cross(hinge, down)
+        elbow = add3(origin, scale3(add3(scale3(down, cos(bend)), scale3(back, sin(bend))), upper))
+
+        def arm_frame(start, end, hinge=hinge):
+            axis = kit.unit(sub3(start, end))
+            return kit.basis(axis, scale3(hinge, -1), kit.cross(hinge, axis))
+
+        arm = arm_frame(origin, elbow)
+        forearm = arm_frame(elbow, anchor)
+        glove = mul3(euler([55, 0, 90]), facing)
+        rest = mul3(euler([0, 0, -25 + 11 * sink]), kit.yaw(16))
+        hanging = mul3(euler([0, 0, -62 - 6 * sink]), kit.yaw(-76))
+        for name, target in (
+            ("chest", mul3(chest, kit.transpose(waist))),
+            ("head", mul3(head, kit.transpose(chest))),
+            ("arm1R", mul3(arm, kit.transpose(chest))),
+            ("arm2R", mul3(forearm, kit.transpose(arm))),
+            ("arm3R", mul3(glove, kit.transpose(forearm))),
+            ("arm1L", mul3(rest, kit.transpose(chest))),
+            ("arm2L", mul3(hanging, kit.transpose(rest))),
+            ("arm3L", euler([33, 0, -17])),
+        ):
+            keys = j[name]["r"]
+            keys[f] = kit.blend_rotation(keys[f], target, drop)
+
+
 def dive(size):
     j = body(size, keeper.FRAMES)
     path = kit.pose_track(
@@ -417,6 +462,7 @@ def dive(size):
             offset[1] *= 0.58
             j["root"]["t"][f] = add3(j["root"]["t"][f], scale3(offset, contact))
     push_off(j, size)
+    brace_on_fist(j)
     return j
 
 
@@ -562,19 +608,16 @@ def fragments(move, joints):
 
 
 def clips(ranges, speed):
-    return author.build_ctb(
-        [
-            (
-                "04_ef_1" if n == "06_ef" else n,
-                a,
-                b,
-                speed
-                if n.startswith("06") or n.endswith("_1")
-                else {"01": 0.75, "02": 0.625, "04": 0.625, "05": 0.75}.get(n[:2], speed),
-            )
-            for n, a, b in ranges
-        ]
-    )
+    tracks = []
+    for name, start, end in ranges:
+        if name == "06_ef":
+            name = "04_ef_1"
+        if name.endswith("_1"):
+            tracks.append((name, start, end - 45 * speed, speed))
+        else:
+            rate = {"01": 0.75, "02": 0.625, "04": 0.625, "05": 0.75}.get(name[:2], speed)
+            tracks.append((name, start, end, rate))
+    return author.build_ctb(tracks)
 
 
 def punch_clips(suffix):
@@ -684,8 +727,8 @@ class FullMetalPunch(Move):
                     aim = add3(aim, [0, -8 * fall, -7 * pulse(f, 231, 11, 15)])
                 else:
                     u = span(f, 168, 200)
-                    eye = add3(pivot, [-27 + 16 * u, -10 + 4 * u, 36 - 4 * u])
-                    aim = add3(pivot, [3, -2, 2])
+                    eye = add3(pivot, [-36 + 10 * u, -7 - 3 * u, 34 - 6 * u])
+                    aim = add3(pivot, [1, -5 - 1.7 * ramp(f, 168, 179), 2])
                 for beat, power in (
                     (32, 1.1),
                     (91, 1.7),
@@ -693,6 +736,7 @@ class FullMetalPunch(Move):
                     (74, 1.6),
                     (104, 3.4),
                     (109, 4.4),
+                    (177, 0.9),
                     (220, 3.4),
                     (237, 2.3),
                 ):
@@ -957,7 +1001,7 @@ class FullMetalPunch(Move):
             ("02_cm", [(8, "lock")]),
             ("03_cm", [(21, "launch"), (50, "clash")]),
             ("04_cm", [(5, "blast"), (23, "land"), (67, "retract")]),
-            ("04_cm_1", [(4, "resist"), (33, "rupture"), (55, "fail_break"), (70, "land"), (83, "clatter")]),
+            ("04_cm_1", [(4, "resist"), (33, "rupture"), (55, "fail_break"), (62, "clatter"), (70, "land")]),
         ):
             marker = f'                op_3048 "{cut}" &\n            }}'
             assert marker in script

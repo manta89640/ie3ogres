@@ -26,6 +26,7 @@ from field_shots import BrainForce, Trident, ZealRocket, ZealShadow
 from full_metal_punch import broken_plates, dive, knuckles, mount
 from great_valley import MANUAL_ICONS, ieutil
 from nitro import nsbmd
+from nitro.author import ctb
 from stop_delay import StopDelay
 from test_custom_move_staging import clips, joints
 from zeal_beyond import TOE_LENGTH
@@ -305,7 +306,13 @@ def test_gauntlet():
             for channel in ("t", "r"):
                 assert dist(joint[channel][106], joint[channel][202]) < 0.01
         assert dist(cuff["s"][106], cuff["s"][202]) < 0.01
-        for f in range(218, keeper.FRAMES - 4):
+        fist = ["arm3R", "arm2R", "arm1R", "chest", "waist", "root"]
+        planted = [kit.world_point(player, fist, f, [-2, 0, 0]) for f in range(177, 201)]
+        assert max(dist(p, planted[0]) for p in planted) < 0.02
+        assert all(0 <= p[1] < 0.1 for p in planted)
+        neck = ["head", "chest", "waist", "root"]
+        assert kit.world_point(player, neck, 164)[1] - kit.world_point(player, neck, 180)[1] > 3
+        for f in range(218, 238):
             movement = sum(
                 dist(player[name]["r"][f], player[name]["r"][f + 4])
                 for name in ("head", "chest", "arm1R", "leg1L", "leg1R")
@@ -391,6 +398,17 @@ def check_bank(script, bank, sounds, samples=None):
 
 
 def test_cut_timing():
+    keeper_clips = [
+        *(DATA / f"model/char/pcm/pcm1096500{i}.pac/01.ctb" for i in range(3)),
+        *(DATA / f"effect3d/eff/eff1096500{i}.pac/02.ctb" for i in range(1, 4)),
+        DATA / "model/pac/cmr/cmr10965000.pac/02.ctb",
+        DATA / "model/pac/bal_pac/bal10965001.pac/01.ctb",
+    ]
+    for path in keeper_clips:
+        records = ctb.parse(path.read_bytes())["records"]
+        failure = [r["args"] for r in records if r["id"] == ctb.ID_CLIP and r["args"][0].endswith("_1")]
+        ((_, first, last, speed),) = failure
+        assert last - first == 79 * speed, path
     for move in (ZealShadow(), StopDelay(), Trident(), BrainForce(), ZealRocket()):
         script = (DATA / f"script/act/act00{move.act}.act").read_text()
         timelines = script.split("timeline 0 {")[1:]
