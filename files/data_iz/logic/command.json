@@ -15839,16 +15839,16 @@
       "actCodeAlt": 0
     },
     {
-      "category": 0,
+      "category": 7,
       "stCost": 0,
       "reserved02": [
         0,
         0
       ],
-      "tpCost": 0,
-      "power": 0,
+      "tpCost": 52,
+      "power": 86,
       "conditionIdx": 0,
-      "element": 0,
+      "element": 2,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15857,8 +15857,8 @@
       "partner2Param": 0,
       "partner2Value": 0,
       "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
+      "flags": 8,
+      "growthType": 202,
       "reserved15": [
         0,
         0,
@@ -15866,6 +15866,37 @@
       ],
       "nameStrIdx": 1533,
       "descStrIdx": 1534,
+      "actCode": 109580,
+      "actCodeAlt": 109589
+    },
+    {
+      "category": 0,
+      "stCost": 0,
+      "reserved02": [
+        0,
+        0
+      ],
+      "tpCost": 0,
+      "power": 0,
+      "conditionIdx": 0,
+      "element": 0,
+      "basicParam": 0,
+      "partnerCount": 0,
+      "partner1Param": 0,
+      "partner1Value": 0,
+      "reserved0E": 0,
+      "partner2Param": 0,
+      "partner2Value": 0,
+      "catchType": 0,
+      "flags": 0,
+      "growthType": 0,
+      "reserved15": [
+        0,
+        0,
+        0
+      ],
+      "nameStrIdx": 1536,
+      "descStrIdx": 1537,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15895,8 +15926,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1535,
-      "descStrIdx": 1536,
+      "nameStrIdx": 1538,
+      "descStrIdx": 1539,
       "actCode": 0,
       "actCodeAlt": 0
     },
@@ -15926,39 +15957,8 @@
         0,
         0
       ],
-      "nameStrIdx": 1537,
-      "descStrIdx": 1538,
-      "actCode": 0,
-      "actCodeAlt": 0
-    },
-    {
-      "category": 0,
-      "stCost": 0,
-      "reserved02": [
-        0,
-        0
-      ],
-      "tpCost": 0,
-      "power": 0,
-      "conditionIdx": 0,
-      "element": 0,
-      "basicParam": 0,
-      "partnerCount": 0,
-      "partner1Param": 0,
-      "partner1Value": 0,
-      "reserved0E": 0,
-      "partner2Param": 0,
-      "partner2Value": 0,
-      "catchType": 0,
-      "flags": 0,
-      "growthType": 0,
-      "reserved15": [
-        0,
-        0,
-        0
-      ],
-      "nameStrIdx": 1539,
-      "descStrIdx": 1540,
+      "nameStrIdx": 1540,
+      "descStrIdx": 1541,
       "actCode": 0,
       "actCodeAlt": 0
     }

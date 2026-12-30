@@ -11,7 +11,7 @@ MANUALS = (
 )
 
 
-def install(game):
+def install(game, manuals=MANUALS):
     commands = game.load_commands()
     items = game.doc('item.json')
     schema = table.parse_schema(items['schema'])
@@ -22,7 +22,7 @@ def install(game):
     stock = bytearray(stock_path.read_bytes())
     order = [i for i, in struct.iter_unpack('<H', order_path.read_bytes())]
 
-    for shop, item, command, price, last_shot, predecessor in MANUALS:
+    for shop, item, command, price, last_shot, predecessor in manuals:
         move = commands[command]
         assert move['category'] == 7 and move['element'] in (1, 2) and not move['partnerCount']
         raw = bytearray()

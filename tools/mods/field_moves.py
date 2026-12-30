@@ -51,7 +51,7 @@ GLYPHS = {
 PUNCH_PLATE = ((172, 9, 26), (443, 17, 26), (167, 30, 36), (172, 17, 25), (170, 52, 77))
 
 
-def lettering(slot, name):
+def lettering(slot, name, *, chain=False):
     banners = DATA / "pic3d/script/mbv_c"
     plates = DATA / "pic2d/cmd/mbd_c"
     banner = banners / f"mbv_c{slot}.png"
@@ -71,7 +71,8 @@ def lettering(slot, name):
             kit.cut_glyph(plates / f"mbd_c{source:08d}.png", kit.PLATE_INK, left, right)
             for source, left, right in PUNCH_PLATE
         ]
-    kit.plate_png(plate, plates / "mbd_c00000189.png", small, [1] * len(small))
+    mark = kit.cut_glyph(plates / "mbd_c00000143.png", {13}, 75, 95) if chain else None
+    kit.plate_png(plate, plates / "mbd_c00000189.png", small, [1] * len(small), mark=mark)
     path = plates / "meson.build"
     text = path.read_text()
     if plate.name not in text:
@@ -215,6 +216,8 @@ def save_script(act, text):
 
 
 class Move:
+    frame_ticks = 2
+    hide_stage = False
     bank = beyond.BANK
     cast = (("L1", 0, "_at_s0"),)
     speedlines = ()
@@ -244,7 +247,7 @@ class Move:
             slot,
             [
                 ("00.bin", b""),
-                ("01.ctb", kit.clip_table(clips, 0.5)),
+                ("01.ctb", kit.clip_table(clips, 1 / self.frame_ticks)),
                 ("02.nsbca", data),
                 ("03.bin", b""),
                 ("04.bin", b""),
@@ -262,7 +265,7 @@ class Move:
             [
                 ("00.nsbmd", (DATA / path).read_bytes()),
                 ("01.nsbca", data),
-                ("02.ctb", kit.clip_table(self.clips("_cm"), 0.5)),
+                ("02.ctb", kit.clip_table(self.clips("_cm"), 1 / self.frame_ticks)),
             ],
         )
         for size in range(3):
@@ -298,7 +301,8 @@ class Move:
         crush = pulse(f, self.hit, 1, 5)
         return [1 + 0.32 * crush, 1 + 0.32 * crush, 1 - 0.56 * crush + 1.6 * pulse(f, self.release + 3, 3, 14)]
 
-    def script(self):
+    def script(self, *, chain=False):
+        banner_y = 135 if chain else 162
         lines = ["function 1, 4097 {"]
 
         def add(*commands):
@@ -352,8 +356,12 @@ class Move:
         add(
             "setup_begin &",
             f'load_sprite 0, "mbv_c{self.slot}"',
-            "set_sprite_pos 0, 360, 162",
+            f"set_sprite_pos 0, 360, {banner_y}",
             "show_sprite 0, 1",
+        )
+        if chain:
+            add('load_sprite 1, "mbv_c003"', "set_sprite_pos 1, 256, 157", "show_sprite 1, 1")
+        add(
             "op_3087 0, 50, 0",
             "op_3078 L1",
             "op_3079",
@@ -368,21 +376,29 @@ class Move:
 
         def slide_start(key, duration):
             first, last = next((a, b) for _, a, b in self.CUTS if a <= key <= b)
-            if key + duration // 2 <= last:
+            if key + duration / self.frame_ticks <= last:
                 return key
-            if first <= self.release <= key and self.release + duration // 2 > last:
+            if first <= self.release <= key and self.release + duration / self.frame_ticks > last:
                 return last + 1
-            return max(first, last - duration // 2 - 1)
+            return max(first, last - duration // self.frame_ticks - 1)
 
+        exit_key = slide_start(self.release + 5, 14)
         events.extend(
             [
-                (slide_start(self.banner, 16), "move_sprite 0, 128, 162, 16 &"),
-                (slide_start(self.release + 5, 14), "move_sprite 0, -104, 162, 14 &"),
+                (slide_start(self.banner, 16), f"move_sprite 0, 128, {banner_y}, 16 &"),
+                (exit_key, f"move_sprite 0, -104, {banner_y}, 14 &"),
                 (self.hit, f"op_3077 {1 if dribble else 3} &"),
             ]
         )
+        if chain:
+            events.append((self.banner + 4, "move_sprite 1, 48, 157, 10 &"))
+            events.append((exit_key, "move_sprite 1, -160, 157, 14 &"))
         for n, first, last in self.CUTS:
             add("timeline 0 {", "    at_frame 0 {")
+            if self.hide_stage and first == 0:
+                add("        op_3071 0.0, 2000.0, 0.0, 0.0 &")
+                for actor, index, _ in self.cast:
+                    add(f"        op_3083 {actor}, {index}, 0 &")
             for actor, index, suffix in self.cast:
                 if first >= self.hide:
                     add(f"        set_player_pos {actor}, {index}, 0.0, -500.0, 0.0 &")
@@ -401,7 +417,7 @@ class Move:
             add(f'        op_3048 "{n}_cm" &', "    }")
             for f, cmd in sorted(events):
                 if first <= f <= last:
-                    tick = 2 * (f - first)
+                    tick = self.frame_ticks * (f - first)
                     add(
                         f"    at_frame {tick if cmd.startswith('op_3077') else max(1, tick)} {{",
                         "        " + cmd,
@@ -418,10 +434,13 @@ class Move:
             "free_effect 0",
             *(f"free_effect {i}" for i in self.EFFECTS),
             "free_sprite 0",
+            *(["free_sprite 1"] if chain else []),
             "nameplate_destroy",
         )
         if dribble:
             add("switch op_401a() {", "    case 2, 1, 2, 8", "    op_304d L1, L2", "    break 2", "}")
+        if self.hide_stage:
+            add("op_3071 0.0, 0.0, 0.0, 0.0 &")
         add("op_304c")
         return "\n".join(lines) + "\n}\n"
 
