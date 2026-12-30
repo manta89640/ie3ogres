@@ -6,6 +6,7 @@ import struct
 from math import dist
 
 import gorgeous_ray as ray
+import gorgeous_ray_sfx as sfx
 import hissatsu_kit as kit
 from actscript.store import Store
 from field_moves import foot, rig, stock
@@ -18,6 +19,10 @@ from test_field_moves import check_bank
 
 def test_command():
     move = ray.GorgeousRay()
+    samples = sfx.samples()
+    assert [(f, name) for f, name in move.cues if f < ray.TAPS[0]] == [(0, "implosion")]
+    assert [f for f, name in move.cues if name in sfx.BURSTS] == [16, 26, 32, 40, 48]
+    assert dict(move.cues)[ray.HIT] == "strike" and dict(move.cues)[ray.RELEASE] == "release"
     cmd = GameData().load_commands()[ray.SLOT]
     assert (cmd["name"], cmd["category"], cmd["partnerCount"], cmd["element"]) == ("ゴージャスレイ", 7, 0, 2)
     assert (cmd["tpCost"], cmd["power"], cmd["flags"]) == (52, 86, 8)
@@ -31,7 +36,7 @@ def test_command():
         assert text.index("op_3071 0.0, 2000.0") < text.index('op_3048 "00_cm"')
         assert text.index('op_3048 "05_cm"') < text.index("op_3071 0.0, 0.0")
         assert text.count("set_ball_pos 0, 0.0, -500.0, 0.0") == 1
-        check_bank(text, move.bank, move.sounds)
+        check_bank(text, move.bank, move.sounds, samples)
         for cut, (_, start, end) in zip(text.split("timeline 0 {")[1:], move.CUTS, strict=True):
             for tick, length in re.findall(r"at_frame (\d+) \{\s+move_sprite \d, .*?, \d+, (\d+) &", cut):
                 assert int(tick) + int(length) <= (end - start) * 4
@@ -92,7 +97,10 @@ def test_motion():
             assert dist(foot(player, "RL"[i % 2], f), pos[f]) > 3.3
         for f in range(ray.HIT, ray.RELEASE + 1):
             assert dist(foot(player, "L", f), pos[f]) < 2.1
-            assert pos[f] == pos[ray.HIT] and spin[f] == spin[ray.HIT]
+            assert spin[f] == spin[ray.HIT]
+    assert pos[ray.HIT] == pos[ray.HIT + 1]
+    assert pos[ray.RELEASE][2] - pos[ray.HIT][2] > 4
+    assert scale[ray.HIT + 1][2] < 0.45
     assert scale[ray.RELEASE][2] < 0.6 and scale[ray.RELEASE + 1][2] > 1.5
     assert all(0 < a[1] and a[2] < b[2] <= 522 for a, b in zip(pos[ray.RELEASE :], pos[ray.RELEASE + 1 :]))
 
