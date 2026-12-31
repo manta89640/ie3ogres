@@ -17,7 +17,8 @@ ENGLAND_WEAR = 573
 ENGLAND_BONUS = 510
 DAYBREAK = 154
 GHOST_DANCE = 3
-SOUTHAMPTON_KIT, ENGLAND_KIT = 969, 970
+VALLEY_KIT, SOUTHAMPTON_KIT, ENGLAND_KIT = 968, 969, 970
+SHROUD_KIT, GHOST_KIT, GHOST_WEAR = 937, 938, 614
 ENGLAND_NAMES = {
     3690: 'マイケル　シャコー', 2776: 'ローズ　スネルグローブ', 3668: 'スティーブ　ネベッツ',
     1059: 'デクスター　アンビー', 2748: 'ネブ　パファー', 3862: 'ベルニナ　ナイトオイル',
@@ -28,7 +29,8 @@ ENGLAND_NAMES = {
 }
 ENGLAND_SCOUTS = tuple(ENGLAND_NAMES)
 GHOST_TEAM, GHOST_MATCH, GHOST_BONUS = 680, 715, 499
-GHOST_MANUALS = {864: 496, 865: 467, 866: 495}
+TEMPEST_BREAK, ROYAL_CREST, CROSS_SLIDE = 864, 865, 866
+GHOST_MANUALS = {TEMPEST_BREAK: 496, ROYAL_CREST: 467, CROSS_SLIDE: 495}
 VILLAINS_TEAM, VILLAINS_MATCH, VILLAINS_BONUS = 681, 716, 498
 KAGAMI_TEAM, KAGAMI_MATCH, KAGAMI_BONUS = 682, 717, 497
 ANOTHER_TEAM, ANOTHER_MATCH, ANOTHER_BONUS = 683, 701, 495
@@ -96,26 +98,40 @@ def squad(game):
 
 
 def rewards(game):
-    items(game, MANUALS | CLEAR_MANUALS | GHOST_MANUALS, {ENGLAND_KIT: ('イングランド', ENGLAND_WEAR)})
+    wear = game.doc('wearset.json')['entries']
+    # Ghost Valley wears Great Valley's away colours as its home strip.
+    ghost = [dict(wear[VALLEY_WEAR + variant], kind=kind)
+             for kind, variant in enumerate((2, 3, 0, 1), 1)]
+    assert len(wear) == GHOST_WEAR or wear[GHOST_WEAR]['palette'] == ghost[0]['palette']
+    wear[GHOST_WEAR:GHOST_WEAR+4] = ghost
+    game.save_simple('wearset.json', wear)
+    kits = {ENGLAND_KIT: ('イングランド', ENGLAND_WEAR), SHROUD_KIT: (NAME, WEAR),
+            GHOST_KIT: ('ゴーストヴァリー', GHOST_WEAR)}
+    items(game, MANUALS | CLEAR_MANUALS | GHOST_MANUALS, kits)
     path = LOGIC / 'itemsortlist.dat'
     order = [i for i, in struct.iter_unpack('<H', path.read_bytes())]
     order = [item for item in order if item not in RETIRED_MANUALS]
     for item in (RAION_MANUAL, *CLEAR_MANUALS, *reversed(GHOST_MANUALS)):
         if item not in order:
             order.insert(order.index(856) + 1, item)
+    for kit in (VALLEY_KIT, SHROUD_KIT, GHOST_KIT):
+        if kit not in order:
+            order.insert(order.index(SOUTHAMPTON_KIT), kit)
     if ENGLAND_KIT not in order:
         order.insert(order.index(SOUTHAMPTON_KIT) + 1, ENGLAND_KIT)
     path.write_bytes(struct.pack(f'<{len(order)}H', *order))
     bonuses = game.doc('clbonus.json')['entries']
-    assert set(bonuses[REMATCH_BONUS]['dropItems']) <= {0, *RETIRED_MANUALS}
-    bonuses[REMATCH_BONUS] = dict(bonuses[12], dropItems=[0]*3, dropRates=[0]*3, extraDropRates=[0]*3)
+    shroud = [SHROUD_KIT, VALLEY_KIT, CROSS_SLIDE]
+    assert set(bonuses[REMATCH_BONUS]['dropItems']) <= {0, *RETIRED_MANUALS, *shroud}
+    bonuses[REMATCH_BONUS] = dict(bonuses[12], dropItems=shroud, dropRates=[25, 25, 50], extraDropRates=[0]*3)
     zodiac = bonuses[ZODIAC_STORY_BONUS]
     assert bonuses[ZODIAC_ROUTE_BONUS]['dropItems'] in ([0]*3, zodiac['dropItems'])
     bonuses[ZODIAC_ROUTE_BONUS] = dict(zodiac, dropRates=[25, 20, 10], extraDropRates=[0, 15, 0])
     assert bonuses[STORY_BONUS]['dropItems'] in ([0]*3, [RAION_MANUAL, 0, 0])
     bonuses[STORY_BONUS] = dict(bonuses[0], dropItems=[RAION_MANUAL, 0, 0], dropRates=[100, 0, 0])
-    assert bonuses[GHOST_BONUS]['dropItems'] in ([0, 0, 0], list(GHOST_MANUALS))
-    bonuses[GHOST_BONUS] = dict(bonuses[69], dropItems=list(GHOST_MANUALS), dropRates=[50]*3, extraDropRates=[0]*3)
+    drops = [TEMPEST_BREAK, ROYAL_CREST, GHOST_KIT]
+    assert bonuses[GHOST_BONUS]['dropItems'] in ([0]*3, list(GHOST_MANUALS), drops)
+    bonuses[GHOST_BONUS] = dict(bonuses[69], dropItems=drops, dropRates=[50, 50, 25], extraDropRates=[0]*3)
     drops = [SOUTHAMPTON_KIT, 995, ENGLAND_KIT]
     assert bonuses[ENGLAND_BONUS]['dropItems'] in ([0, 0, 0], drops)
     bonuses[ENGLAND_BONUS] = dict(bonuses[79], dropItems=drops, dropRates=[25, 20, 25])

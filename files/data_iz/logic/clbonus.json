@@ -12013,12 +12013,12 @@
       "dropItems": [
         864,
         865,
-        866
+        938
       ],
       "dropRates": [
         50,
         50,
-        50
+        25
       ],
       "extraDropRates": [
         0,
@@ -12107,14 +12107,14 @@
       "prestige": 80,
       "bonusExp": 476,
       "dropItems": [
-        0,
-        0,
-        0
+        937,
+        968,
+        866
       ],
       "dropRates": [
-        0,
-        0,
-        0
+        25,
+        25,
+        50
       ],
       "extraDropRates": [
         0,

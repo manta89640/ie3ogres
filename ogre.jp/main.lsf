@@ -786,6 +786,7 @@ Overlay overlay80
 {
 	After overlay16
 	Object main.nef.p/asm_overlay80_overlay80.s.o
+	Object main.nef.p/src_match_CLogicThinkMatchDrops.cpp.o
 }
 Overlay overlay81
 {

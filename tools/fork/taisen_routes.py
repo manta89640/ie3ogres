@@ -128,7 +128,7 @@ KITS = {
     541: 'Brockenborg', 545: 'Great Horn', 549: 'The Card', 553: 'Ogre', 557: 'Tenma',
     561: 'Great Valley', 565: 'Southampton', 569: 'Shroud Academy', 573: 'England',
     577: 'Eastleigh', 581: 'Portsmouth', 585: 'Fulham', 589: 'Liverpool', 593: 'Arsenal',
-    597: 'Manchester City', 601: 'Villains', 605: 'KA・GA・MI', 610: 'Another Valley',
+    597: 'Manchester City', 601: 'Villains', 605: 'KA・GA・MI', 610: 'Another Valley', 614: 'Ghost Valley',
 }
 ITEMS = {
     21: 'Premium Oden', 36: 'Warriors’ Pride', 37: 'Asian Qualifier Memories',
@@ -274,7 +274,7 @@ def build():
                 team, level, field, kit, bonus, bgm = struct.unpack_from('<HxBHH4xH4xH', games, match * 48)
                 prize = bonuses[bonus]
                 drops = [dict(id=item, name=item_label(item, items[item]), jp=label(items[item][:29]),
-                              base=base, extra=extra)
+                              base=base, extra=extra, kit=items[item][29] == 21)
                          for item, base, extra in zip(prize['dropItems'], prize['dropRates'],
                                                       prize['extraDropRates'], strict=True) if item]
                 squad = teams[team]

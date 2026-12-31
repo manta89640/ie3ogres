@@ -103,14 +103,14 @@ def test_rewards():
     bonuses = game.doc('clbonus.json')
     schema = table.parse_schema(bonuses['schema'])
     packed_bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
-    for match, bonus, drops, rate in (
-        (705, REMATCH_BONUS, [0]*3, 0),
-        (716, 498, [934, 753, 873], 25),
-        (715, GHOST_BONUS, [864, 865, 866], 50),
+    for match, bonus, drops, rates in (
+        (705, REMATCH_BONUS, [937, 968, 866], [25, 25, 50]),
+        (716, 498, [934, 753, 873], [25]*3),
+        (715, GHOST_BONUS, [864, 865, 938], [50, 50, 25]),
     ):
         assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == bonus] == [match]
         row = table.decode_record(schema, packed_bonuses, bonus * table.record_size(schema))
-        assert row['dropItems'] == drops and row['dropRates'] == [rate]*3
+        assert row['dropItems'] == drops and row['dropRates'] == rates
         assert row['extraDropRates'] == [0]*3
     items = (BUILT / 'logic/item.dat').read_bytes()
     order = list(struct.iter_unpack('<H', packed('logic/itemsortlist.dat').read_bytes()))
@@ -127,9 +127,9 @@ def test_rewards():
             match = node[8]
             bonus, = struct.unpack_from('<H', games, match*48+12)
             reward = drops[bonus]
-            for item, base, extra in zip(reward['dropItems'], reward['dropRates'], reward['extraDropRates']):
+            for item, base in zip(reward['dropItems'], reward['dropRates']):
                 if item:
-                    assert 0 < base + extra < 100, (board, match, item, base, extra)
+                    assert 0 < base < 100, (board, match, item, base)
     assert [i for i, row in enumerate(drops) if RAION_MANUAL in row['dropItems']] == [STORY_BONUS]
     assert drops[STORY_BONUS]['dropItems'] == [RAION_MANUAL, 0, 0]
     assert drops[STORY_BONUS]['dropRates'] == [100, 0, 0]

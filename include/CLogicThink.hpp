@@ -67,7 +67,11 @@ struct STacticsCmdInfo {
 };
 
 struct SItemData {
-    char name[0x22];
+    enum { Kit = 21 };
+    char name[29];
+    u8 category;
+    u16 commandId;
+    u16 price;
     u16 iconId;
     u8 tail[0x08];
 };
@@ -195,6 +199,7 @@ public:
     int buildTeamTacticsList(void *outBuf, int flag);
     s32 *getTeamTacticsBuffer(int teamIdx);
     SItemData *getItemData(u16 itemId);
+    BOOL canReceiveMatchDrop(u16 itemId, int quantity);
     int selectKeeperBaseCmd(Unit *unit, int randBit, int reserved);
     int selectBestUnitCmd(Unit *unit, int category, int arg3, int maxRange, int arg5);
     s8 getCommandActionOffset(int cmdId);
