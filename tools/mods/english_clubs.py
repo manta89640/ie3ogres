@@ -7,7 +7,7 @@ from pathlib import Path
 from great_valley import DATA, GameData, items, table
 from great_valley_recruits import PRINCIPAL, route_prompt
 from great_valley_story import call, encode, expr
-from shroud_academy import LOGIC, NODE
+from shroud_academy import ENGLAND, ENGLAND_BONUS, LOGIC, NODE
 from story_archive import pack, read_archive, ssd, text
 
 CLUB_STUDENT = 36154006
@@ -15,6 +15,8 @@ TITLE = 'イングランドクラブ対戦ルート'
 QUESTION = 'イングランドのクラブに挑戦する？'
 SOUTHAMPTON_HOME, SOUTHAMPTON_AWAY = 565, 567
 ARSENAL_MATCH = 710
+ENGLAND_MATCH, ENGLAND_LEVEL, ENGLAND_SLOT = 703, 60, 28
+CITY_SLOT, PRIZE_SLOT = 26, 27
 PRIME_LEGEND_MANUAL = 263
 FIRST_TEAM, FIRST_MATCH, FIRST_WEAR = 673, 706, 577
 FIRST_ITEM, FIRST_BONUS = 928, 504
@@ -28,7 +30,8 @@ CLUBS = (
     ('アーセナル', 44, (3667, 3666, 705, 3674, 2559, 3756, 2671, 3921, 2569, 2728, 3910, 3663, 3894, 3895, 3691, 3800)),
     ('マンシティ', 49, (930, 3879, 3724, 3636, 3899, 3679, 3649, 3878, 3830, 2517, 3779, 3670, 2810, 2540, 2589, 3925)),
 )
-POSITIONS = ((30, 44), (84, 44), (138, 44), (192, 44), (192, 106), (138, 106), (84, 106))
+POSITIONS = ((60, 44), (106, 44), (152, 44), (198, 44), (198, 106), (152, 106), (106, 106))
+FORMATIONS = (8, 9, 10, 22, 14, 48)
 TEMPLATES = (77, 76, 79, 81, 83, 86)
 ST_MARYS, FRATTON_PARK, WEMBLEY = 151, 152, 153
 STADIUMS = {706: ST_MARYS, 707: FRATTON_PARK, 708: ST_MARYS, 709: ST_MARYS,
@@ -41,7 +44,7 @@ def squads(game):
         code = FIRST_TEAM + i
         assert code not in teams or teams[code]['name'] == name
         team = copy.deepcopy(teams[50])
-        team.update(code=code, teamNo=code, name=name, fmtNormal=(1, 9, 26, 22, 9, 48)[i],
+        team.update(code=code, teamNo=code, name=name, fmtNormal=FORMATIONS[i],
                     captainUnitNo=roster[9], wearNo=FIRST_WEAR + 4*i, homeUniformFlg=1,
                     wearNoNext=0, teamNameNoNext=0)
         for slot, member in enumerate(team['members'], 1):
@@ -70,7 +73,7 @@ def fixtures(game):
         bonus, item = FIRST_BONUS+i, FIRST_ITEM+i
         assert bonuses[bonus]['dropItems'] in ([0]*3, [item, 0, 0])
         bonuses[bonus] = dict(bonuses[TEMPLATES[i]], dropItems=[item, 0, 0],
-                              dropRates=[100, 0, 0], extraDropRates=[0]*3)
+                              dropRates=[25, 0, 0], extraDropRates=[0]*3)
         start, source = (FIRST_MATCH+i)*48, TEMPLATES[i]*48
         assert struct.unpack_from('<H', raw, start)[0] in (0, FIRST_TEAM+i)
         raw[start:start+46] = raw[source:source+46]
@@ -80,6 +83,11 @@ def fixtures(game):
         struct.pack_into('<H', raw, start+6, player_kit)
         struct.pack_into('<H', raw, start+12, bonus)
         struct.pack_into('<H', raw, start+18, MUSIC[i])
+    start = ENGLAND_MATCH * 48
+    assert struct.unpack_from('<H', raw, start)[0] in (0, ENGLAND)
+    raw[start:start+46] = raw[79*48:79*48+46]
+    struct.pack_into('<HBBH', raw, start, ENGLAND, 1, ENGLAND_LEVEL, WEMBLEY)
+    struct.pack_into('<H', raw, start+12, ENGLAND_BONUS)
     size = table.record_size(schema)
     game.save_simple('games.json', [table.decode_record(schema, raw, i) for i in range(0, len(raw), size)])
     game.save_simple('clbonus.json', bonuses)
@@ -93,7 +101,7 @@ def board():
     else:
         assert labels[363:396] == struct.pack('<B32s', 11, TITLE.encode('cp932'))
     stock = list(NODE.iter_unpack((LOGIC / 'PracticeGame1F.dat').read_bytes()))
-    assert all(row[0] == 65535 for row in stock[21:27])
+    assert all(row[0] == 65535 for row in stock[21:ENGLAND_SLOT+1])
     nodes = [stock[-1]] * len(stock)
     nodes[0] = (0, 0, *POSITIONS[0], 0, 0, stock[0][6], b'0', 0, 21, -1, -1, -1, 0, 0)
     results = LOGIC / 'PracticeDataF.dat'
@@ -101,15 +109,21 @@ def board():
     for i, (name, _, _) in enumerate(CLUBS):
         slot, match = 21+i, FIRST_MATCH+i
         nodes[slot] = (1, slot, *POSITIONS[i+1], 0, FIRST_TEAM+i, name.encode('cp932'), b'0', match,
-                       slot-1 if i else 0, slot+1, -1, -1, 0, 0)
+                       slot-1 if i else 0, ENGLAND_SLOT if slot == CITY_SLOT else slot+1, -1, -1, 0, 0)
         offset = (205+i)*18
         if offset == len(data):
             data.extend(data[197*18:198*18])
         else:
             assert struct.unpack_from('<H', data, offset)[0] in (65535, match)
         struct.pack_into('<HH', data, offset, match, slot)
+    nodes[ENGLAND_SLOT] = (1, ENGLAND_SLOT, 60, 106, 0, ENGLAND, 'イングランド'.encode('cp932'), b'0',
+                           ENGLAND_MATCH, CITY_SLOT, PRIZE_SLOT, -1, -1, 0, 0)
+    # Reuse England's result row, keeping the existing City and chest save slots.
+    assert struct.unpack_from('<HH', data, 202*18) in ((ENGLAND_MATCH, 26), (ENGLAND_MATCH, ENGLAND_SLOT))
+    struct.pack_into('<HH', data, 202*18, ENGLAND_MATCH, ENGLAND_SLOT)
     prize = struct.pack('<H24sH22s', 0, 'なし'.encode('cp932'), PRIME_LEGEND_MANUAL, 'プライムレジェンド'.encode('cp932'))
-    nodes[27] = (2, 27, 30, 106, 0, *struct.unpack('<H26s22s', prize), 0, 26, -1, -1, -1, 0, 0)
+    nodes[PRIZE_SLOT] = (2, PRIZE_SLOT, 14, 106, 0, *struct.unpack('<H26s22s', prize),
+                         0, ENGLAND_SLOT, -1, -1, -1, 0, 0)
     if len(data) == 211*18:
         data.extend(data[201*18:202*18])
     assert struct.unpack_from('<HH', data, 211*18) in ((0, 25), (0, 27))

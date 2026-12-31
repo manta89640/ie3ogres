@@ -5,6 +5,7 @@ import json
 import re
 import struct
 import sys
+import unicodedata
 import zlib
 from pathlib import Path
 
@@ -18,7 +19,7 @@ ROUTES = {
     0: ('Principal Firewill', 50), 1: ('Exhibition', 2), 2: ('Mystery', 29),
     3: ('Daisuke', 45), 4: ('Detective Onigawara', 14), 5: ('Yuuka', 577),
     6: ('Dream', 41), 7: ('Souichirou', 574), 8: ('Hitomiko', 42), 9: ('Rushe', 664),
-    10: ('Shroud Academy', 669), 11: ('English Clubs', 678),
+    10: ('Shroud Academy', 672), 11: ('English Clubs', 678),
 }
 HOSTS = {10: 'Raimon gate · Roaming student', 11: 'Raimon gate · Stationary student'}
 TEAMS = {
@@ -137,7 +138,7 @@ ITEMS = {
     269: 'God Hand X', 281: 'Stinger', 322: 'Colo Colo Shoot', 414: 'Fuujin no Mai',
     416: 'Matador Feint', 419: 'Liar Shot', 423: 'U-Boat', 425: 'Angel Ball',
     429: 'Snow Angel', 433: 'Sneaking Raid', 438: 'Shinkuuma', 443: 'The Mountain',
-    446: 'Go to Hell', 632: 'Big Bang Hand', 646: 'Corona Hand', 647: 'Aurora Hand',
+    446: 'Go to Hell', 492: 'F-Death Zone 2', 494: 'F-NEO', 632: 'Big Bang Hand', 646: 'Corona Hand', 647: 'Aurora Hand',
     680: 'Bronze Power Pendant', 681: 'Silver Power Pendant', 682: 'Gold Power Pendant',
     683: 'Bronze Defense Pendant', 684: 'Silver Defense Pendant', 685: 'Gold Defense Pendant',
     701: 'Bakunetsu Storm', 717: 'Rose Splash', 733: 'Supernova', 737: 'Crossfire',
@@ -237,6 +238,12 @@ def build():
     worn = set()
     music = {label(key): re.sub(r'\[([^/]+)/[^]]+\]', r'\1', label(name))
              for key, name in struct.iter_unpack('<16s128s', (LOGIC / 'bgm_collection.bin').read_bytes())}
+    header = (LOGIC / 'fmt.pkh').read_bytes()
+    count, size = struct.unpack_from('<H4xI', header, 22)
+    codes = struct.unpack_from(f'<{count}I', header, 48)
+    formations = (LOGIC / 'fmt.pkb').read_bytes()
+    shapes = {code: unicodedata.normalize('NFKC', label(formations[i*size+5:i*size+64]))
+              for i, code in enumerate(codes)}
     fields = (LOGIC / 'fieldinf.dat').read_bytes()
     sprites = {rank: sprite(LOGIC.parent / f'pic3d/practice/JSD_B{image}.png')
                for rank, image in [('Clear', 14), ('S rank', 17)]}
@@ -288,11 +295,13 @@ def build():
                 track = f'P{bgm:02}'
                 jp = label(first)
                 venue = label(fields[field * 384 + 144:field * 384 + 168])
-                node.update(name=TEAMS.get(code, jp), jp=jp, crest=code, match=match, team=team,
+                opponent = 'Constellations' if team == 18 and jp == 'ゾディアックス' else TEAMS.get(code, jp)
+                node.update(name=opponent, jp=jp, crest=code, match=match, team=team,
                             squad=teams[team]['name'], level=level, field=FIELDS.get(field, venue),
                             fieldId=field, venue=venue, exp=prize['exp'], prestige=prize['prestige'],
                             bonusExp=prize['bonusExp'], bonus=bonus, drops=drops, kit=kit,
-                            opponentKit=squad['wearNo'], formation=formation, system=FORMATIONS.get(formation),
+                            opponentKit=squad['wearNo'], formation=formation, shape=shapes[formation],
+                            system=FORMATIONS.get(formation),
                             bgm=bgm, track=track, theme=BGM.get(bgm, track), song=music.get(track, ''),
                             roster=roster, tactics=[tactics[t['tacticsId']] for t in squad['tactics'] if t['tacticsId']])
                 if code not in sprites:
@@ -317,6 +326,8 @@ def build():
                 previous, slot = slot, next(iter(following), None)
         if seen != nodes.keys():
             raise ValueError(f'Board {board}: unreachable slots {nodes.keys() - seen}')
+        if badge is not None and badge not in sprites:
+            sprites[badge] = sprite(LOGIC.parent / f'pic2d/team/po_e/po_e{badge:08}.png')
         routes.append(dict(id=board, name=name, jp=label(title), badge=badge or ordered[1]['crest'],
                            custom=board >= 10, host=HOSTS.get(board), nodes=ordered))
     return dict(routes=routes, sprites=sprites, kits=kit_previews(game, worn))

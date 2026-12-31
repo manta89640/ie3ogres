@@ -8,10 +8,9 @@ from wembley import WEMBLEY, stadium
 def test_wembley():
     games = (BUILT / 'logic/games.dat').read_bytes()
     fixtures = list(struct.iter_unpack('<H2xH42x', games))
-    assert [i for i, row in enumerate(fixtures) if row[1] == WEMBLEY.field] == [703, 704, 710, 711]
-    for board, slot, match, team in ((10, 26, 703, 670), (10, 27, 704, 671),
-                                     (11, 25, 710, 677), (11, 26, 711, 678)):
-        route = (BUILT / f'logic/PracticeGame{board}F.dat').read_bytes()
+    assert [i for i, row in enumerate(fixtures) if row[1] == WEMBLEY.field] == [703, 710, 711]
+    route = (BUILT / 'logic/PracticeGame11F.dat').read_bytes()
+    for slot, match, team in ((25, 710, 677), (26, 711, 678), (28, 703, 670)):
         assert fixtures[match] == (team, WEMBLEY.field)
         assert struct.unpack_from('<H48xH', route, slot*74+10) == (team, match)
 

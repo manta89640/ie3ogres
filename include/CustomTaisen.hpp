@@ -1,0 +1,50 @@
+#pragma once
+
+namespace CustomTaisen {
+
+enum ShroudSlot {
+    AnotherValley = 22, LegacyShroud = 23, UltimaHand = 24, DeathBloom = 25,
+    Constellations = 27, Shroud = 28, GhostValley = 29, Villains = 30, Kagami = 31
+};
+enum EnglishSlot { Eastleigh = 21, City = 26, PrimeLegend = 27, England = 28 };
+
+inline bool won(const st_save_match_result &route, int slot)
+{
+    return ((route.result_ary[slot].battleData >> 5) & 0xff) != 0;
+}
+
+inline bool canScoutShroud(const st_save_match_result &route)
+{
+    return won(route, Shroud) || won(route, LegacyShroud);
+}
+
+inline void unlockAfterWin(st_save_match_result &route, int from, int to)
+{
+    if (won(route, from)) {
+        route.gameOK[1] |= 1u << to;
+    }
+}
+
+inline void openShroud(st_save_match_result &route)
+{
+    route.gameOK[0] |= (1u << AnotherValley) | (1u << Constellations) | (1u << UltimaHand) | (1u << DeathBloom) |
+                       (1u << Shroud) | (1u << Kagami) | (1u << Villains) | (1u << GhostValley);
+    unlockAfterWin(route, AnotherValley, Constellations);
+    unlockAfterWin(route, Shroud, Kagami);
+    unlockAfterWin(route, Kagami, Villains);
+    unlockAfterWin(route, Villains, GhostValley);
+}
+
+inline void openEnglishClubs(st_save_match_result &route)
+{
+    route.gameOK[0] |= (0x3fu << Eastleigh) | (1u << England);
+    unlockAfterWin(route, City, England);
+    // Prime Legend still depends on City's S rank alone.
+    u16 &prize = route.result_ary[PrimeLegend].battleData;
+    if (((route.result_ary[City].battleData >> 2) & 7) == 3 && (prize >> 13) < 2) {
+        prize = (prize & 0x1fff) | (2 << 13);
+        route.gameOK[1] |= 1u << PrimeLegend;
+    }
+}
+
+}

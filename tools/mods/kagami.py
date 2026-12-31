@@ -4,7 +4,7 @@ import struct
 import tempfile
 from pathlib import Path
 
-from great_v import FORMATION
+from great_v import DOT_PRISON
 from great_valley import GameData, items
 from mirror_leo import MIRROR
 from shroud_academy import KAGAMI_BONUS, KAGAMI_TEAM as TEAM, ZEUS_MATCH, route
@@ -60,7 +60,7 @@ def squad(game):
     teams = {t['code']: t for t in game.load_teams()}
     assert TEAM not in teams or teams[TEAM]['name'] == NAME
     team = copy.deepcopy(teams[10])
-    team.update(code=TEAM, teamNo=TEAM, name=NAME, fmtNormal=FORMATION, wearNo=WEAR, captainUnitNo=MIRROR)
+    team.update(code=TEAM, teamNo=TEAM, name=NAME, fmtNormal=DOT_PRISON, wearNo=WEAR, captainUnitNo=MIRROR)
     for slot, member in enumerate(team['members'], 1):
         unit = ROSTER[slot-1] if slot <= len(ROSTER) else 0
         member.update(unitNo=unit, rosterSlot=slot if unit else 0, uniformNo=slot if unit else 0,

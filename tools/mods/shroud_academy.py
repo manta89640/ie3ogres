@@ -1,4 +1,4 @@
-"""Install the Shroud Academy team and its Taisen route at Firewill's desk."""
+"""Install Shroud Academy and its level 99 route at the Raimon gate."""
 import copy
 import struct
 
@@ -15,8 +15,8 @@ ROSTER = (KEEPER, 345, 367, 431, 525, 387, 401, 534, CAPTAIN, 540, 512, 327, 451
 ENGLAND, ENGLAND_AWAY, SHROUD_AWAY = 670, 671, 672
 ENGLAND_WEAR = 573
 ENGLAND_BONUS = 510
-WEMBLEY = 153
 DAYBREAK = 154
+GHOST_DANCE = 3
 SOUTHAMPTON_KIT, ENGLAND_KIT = 969, 970
 ENGLAND_NAMES = {
     3690: 'マイケル　シャコー', 2776: 'ローズ　スネルグローブ', 3668: 'スティーブ　ネベッツ',
@@ -33,23 +33,22 @@ VILLAINS_TEAM, VILLAINS_MATCH, VILLAINS_BONUS = 681, 716, 498
 KAGAMI_TEAM, KAGAMI_MATCH, KAGAMI_BONUS = 682, 717, 497
 ANOTHER_TEAM, ANOTHER_MATCH, ANOTHER_BONUS = 683, 701, 495
 TEAM_K, TEAM_K_MATCH = 51, 80
+ZODIAC_TEAM, ZODIAC_STORY_MATCH, ZODIAC_ROUTE_MATCH = 18, 8, 718
+ZODIAC_PRACTICE_MATCH = 77
 ZEUS_MATCH = 53
 GENESIS_MATCH = 66
 MATCHES = {
-    21: (700, 69, 38, 26),
-    22: (ANOTHER_MATCH, TEAM_K_MATCH, ANOTHER_TEAM, 30),
-    26: (703, 79, ENGLAND, 32),
-    23: (702, 69, TEAM, SHROUD_LEVEL),
-    27: (704, 79, ENGLAND_AWAY, 99),
+    22: (ANOTHER_MATCH, TEAM_K_MATCH, ANOTHER_TEAM, 99),
+    27: (ZODIAC_ROUTE_MATCH, ZODIAC_STORY_MATCH, ZODIAC_TEAM, 99),
     28: (705, 69, SHROUD_AWAY, 99),
     31: (KAGAMI_MATCH, ZEUS_MATCH, KAGAMI_TEAM, 99),
     30: (VILLAINS_MATCH, GENESIS_MATCH, VILLAINS_TEAM, 99),
     29: (GHOST_MATCH, 69, GHOST_TEAM, 99),
 }
-# Retain the original save slots for Shroud's recruitment flag and both rewards.
-PATH = ((0, 30, 28), (21, 81, 28), (22, 135, 28), (26, 187, 28), (23, 187, 79),
-        (24, 98, 79), (27, 8, 79), (28, 8, 128), (31, 56, 128), (30, 104, 128), (29, 152, 128), (25, 200, 128))
-BONUS = 511
+# The board tests visibility with a 32-bit shift. Reuse the retired England slot.
+PATH = ((0, 14, 44), (22, 60, 44), (27, 106, 44), (24, 152, 44), (28, 198, 44),
+        (31, 198, 106), (30, 152, 106), (29, 106, 106), (25, 60, 106))
+ZODIAC_STORY_BONUS, ZODIAC_ROUTE_BONUS = 6, 511
 REMATCH_BONUS = 503
 EPSILON_MATCH = 64
 OGRE_MATCH = 90
@@ -91,6 +90,7 @@ def squad(game):
         base = teams[original]
         assert code not in teams or teams[code]['name'] == base['name']
         teams[code] = dict(base, code=code, teamNo=code, wearNo=base['wearNo'] + 2)
+    teams[SHROUD_AWAY]['fmtNormal'] = GHOST_DANCE
     game.write('team.json', dict(game.doc('team.json'), entries=list(teams.values())))
     return teams
 
@@ -107,9 +107,11 @@ def rewards(game):
         order.insert(order.index(SOUTHAMPTON_KIT) + 1, ENGLAND_KIT)
     path.write_bytes(struct.pack(f'<{len(order)}H', *order))
     bonuses = game.doc('clbonus.json')['entries']
-    for bonus in (BONUS, REMATCH_BONUS):
-        assert set(bonuses[bonus]['dropItems']) <= {0, *RETIRED_MANUALS}
-        bonuses[bonus] = dict(bonuses[12], dropItems=[0]*3, dropRates=[0]*3, extraDropRates=[0]*3)
+    assert set(bonuses[REMATCH_BONUS]['dropItems']) <= {0, *RETIRED_MANUALS}
+    bonuses[REMATCH_BONUS] = dict(bonuses[12], dropItems=[0]*3, dropRates=[0]*3, extraDropRates=[0]*3)
+    zodiac = bonuses[ZODIAC_STORY_BONUS]
+    assert bonuses[ZODIAC_ROUTE_BONUS]['dropItems'] in ([0]*3, zodiac['dropItems'])
+    bonuses[ZODIAC_ROUTE_BONUS] = dict(zodiac, dropRates=[25, 20, 10], extraDropRates=[0, 15, 0])
     assert bonuses[STORY_BONUS]['dropItems'] in ([0]*3, [RAION_MANUAL, 0, 0])
     bonuses[STORY_BONUS] = dict(bonuses[0], dropItems=[RAION_MANUAL, 0, 0], dropRates=[100, 0, 0])
     assert bonuses[GHOST_BONUS]['dropItems'] in ([0, 0, 0], list(GHOST_MANUALS))
@@ -127,9 +129,7 @@ def route(game, teams):
     for row in doc['entries']:
         table.encode_record(schema, row, raw)
     assert struct.unpack_from('<HBB', raw, 23*48) == (54, 1, SHROUD_LEVEL)
-    assert all(i in (702, 705) or struct.unpack_from('<H', raw, i*48+12)[0] != BONUS for i in range(len(raw)//48))
     assert all(i == 705 or struct.unpack_from('<H', raw, i*48+12)[0] != REMATCH_BONUS for i in range(len(raw)//48))
-    assert all(i in (703, 704) or struct.unpack_from('<H', raw, i*48+12)[0] != ENGLAND_BONUS for i in range(len(raw)//48))
     assert all(i == GHOST_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != GHOST_BONUS for i in range(len(raw)//48))
     assert all(i == VILLAINS_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != VILLAINS_BONUS for i in range(len(raw)//48))
     assert all(i == KAGAMI_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != KAGAMI_BONUS for i in range(len(raw)//48))
@@ -147,12 +147,25 @@ def route(game, teams):
     results = LOGIC / 'PracticeDataF.dat'
     result = struct.Struct('<9H')
     data = list(result.iter_unpack(results.read_bytes()))
-    for node, (match, template, team, level) in MATCHES.items():
+    for match, team, slot in ((700, 38, 21), (702, TEAM, 23), (704, ENGLAND_AWAY, 27)):
+        start = match * 48
+        if struct.unpack_from('<H', raw, start)[0] == team:
+            raw[start:start+46] = raw[699*48:699*48+46]
+        offset = 176 + slot
+        if data[offset][:2] == (match, slot):
+            data[offset] = (65535, *data[offset][1:])
+    for match, template, team, level in MATCHES.values():
         start = match * 48
         previous, = struct.unpack_from('<H', raw, start)
         assert previous in (0, team) or (match == ANOTHER_MATCH and previous == TEAM_K)
         raw[start:start+46] = raw[template*48:template*48+46]
         struct.pack_into('<HBB', raw, start, team, 1, level)
+        if team == ZODIAC_TEAM:
+            # Replace the Chapter 4 rule and event with the same team's practice settings.
+            practice = ZODIAC_PRACTICE_MATCH * 48
+            raw[start+10:start+12] = raw[practice+10:practice+12]
+            struct.pack_into('<H', raw, start+12, ZODIAC_ROUTE_BONUS)
+            raw[start+20:start+24] = raw[practice+20:practice+24]
         if team == ANOTHER_TEAM:
             struct.pack_into('<H', raw, start+12, ANOTHER_BONUS)
         if team == VILLAINS_TEAM:
@@ -164,12 +177,9 @@ def route(game, teams):
             struct.pack_into('<H', raw, start+12, GHOST_BONUS)
             epsilon_bgm, = struct.unpack_from('<H', raw, EPSILON_MATCH*48+18)
             struct.pack_into('<H', raw, start+18, epsilon_bgm)
-        if team in (ENGLAND, ENGLAND_AWAY):
-            struct.pack_into('<H', raw, start+4, WEMBLEY)
-            struct.pack_into('<H', raw, start+12, ENGLAND_BONUS)
-        if team in (TEAM, SHROUD_AWAY):
+        if team == SHROUD_AWAY:
             struct.pack_into('<H', raw, start+4, DAYBREAK)
-            struct.pack_into('<H', raw, start+12, REMATCH_BONUS if team == SHROUD_AWAY else BONUS)
+            struct.pack_into('<H', raw, start+12, REMATCH_BONUS)
             ogre_bgm, = struct.unpack_from('<H', raw, OGRE_MATCH*48+18)
             struct.pack_into('<H', raw, start+18, ogre_bgm)
     commands = game.load_commands()
@@ -178,7 +188,8 @@ def route(game, teams):
         following = PATH[i+1][0] if i+1 < len(PATH) else -1
         if slot in MATCHES:
             match, _, team, _ = MATCHES[slot]
-            label = (team, teams[team]['name'].encode('cp932'), b'0')
+            graphic = teams[team]['teamNameNoNext'] or team
+            label = (graphic, teams[team]['name'].encode('cp932'), b'0')
             kind = 1
         else:
             match = 0

@@ -26,7 +26,13 @@ def test_zodiacs_team():
     teams = {t['code']: t for t in game.load_teams()}
 
     story_team = teams[mod.ZODIAC_STORY_TEAM]
+    original = teams[mod.ZODIAC_ROUTE_TEAM]
     assert story_team['name'] == 'ゾディアックス'
+    assert story_team['teamNameNoNext'] == 574
+    for field in ('name', 'fmtNormal', 'wearNo', 'wearNoNext', 'defaultShoes', 'defaultShoesGK', 'defaultGlove', 'tactics'):
+        assert story_team[field] == original[field], field
+    bonus = game.doc('clbonus.json')['entries'][mod.ZODIAC_BONUS]
+    assert bonus['dropItems'] == [537, 570, 492] and bonus['dropRates'] == [100]*3
     assert story_team['captainUnitNo'] == mod.GEMINI
     assert story_team['wearNo'] == mod.ZODIAC_WEAR
     assert story_team['fmtNormal'] == mod.ZODIAC_FORMATION

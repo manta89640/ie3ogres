@@ -39,7 +39,7 @@ def fixture():
         table.encode_record(schema, row, data)
     start = 48 * EXHIBITION
     assert struct.unpack_from('<H', data, start)[0] in (0, TEAM)
-    data[start:start + 46] = data[702 * 48:702 * 48 + 46]
+    data[start:start + 46] = data[705 * 48:705 * 48 + 46]
     struct.pack_into('<HBBHH', data, start, TEAM, 1, SHROUD_LEVEL, DAYBREAK, WEAR)
     assert all(i == start or struct.unpack_from('<H', data, i+12)[0] != STORY_BONUS for i in range(0, len(data), 48))
     struct.pack_into('<H', data, start + 12, STORY_BONUS)

@@ -17,6 +17,8 @@ ZODIAC_STORY_TEAM = 18
 ZODIAC_ROUTE_TEAM = 574
 ZODIAC_WEAR = 185
 ZODIAC_FORMATION = 28
+ZODIAC_BONUS = 6
+FIRST_STAR_KIT, STARDUST_SHOES, DEATH_ZONE_TWO = 537, 570, 492
 RAIGA_CMD = 477
 UNIVERSE_BLAST_CMD = 288
 STAR_SCROLL_ITEM = 89
@@ -767,10 +769,17 @@ def patch_teams(teams):
     """Replace Team 18 with Zodiacs (11 signs, zero Leo/GV) and remove Leo from Team 574."""
     by_code = {t['code']: t for t in teams}
     team18 = by_code[ZODIAC_STORY_TEAM]
+    original = by_code[ZODIAC_ROUTE_TEAM]
     team18.update(
-        name='ゾディアックス',
-        fmtNormal=ZODIAC_FORMATION,
-        wearNo=ZODIAC_WEAR,
+        name=original['name'],
+        teamNameNoNext=ZODIAC_ROUTE_TEAM,
+        fmtNormal=original['fmtNormal'],
+        wearNo=original['wearNo'],
+        wearNoNext=original['wearNoNext'],
+        defaultShoes=original['defaultShoes'],
+        defaultShoesGK=original['defaultShoesGK'],
+        defaultGlove=original['defaultGlove'],
+        tactics=[dict(tactic) for tactic in original['tactics']],
         captainUnitNo=GEMINI,
         shootRateCorrect=38,
         passRateCorrect=25,
@@ -804,6 +813,15 @@ def patch_teams(teams):
     return teams
 
 
+def match_rewards(game):
+    bonuses = game.doc('clbonus.json')['entries']
+    bonus = bonuses[ZODIAC_BONUS]
+    drops = [FIRST_STAR_KIT, STARDUST_SHOES, DEATH_ZONE_TWO]
+    assert bonus['dropItems'] in ([961, 981, 494], drops)
+    bonus['dropItems'] = drops
+    game.save_simple('clbonus.json', bonuses)
+
+
 def patch_star_scroll_item(game):
     """Rename key item 89 from Saginuma's manual to the Zodiacs' star chart."""
     doc = game.doc('item.json')
@@ -825,6 +843,7 @@ def install():
     """Install the Chapter 4 Zodiacs subplot across team.json, item.json, act/, eve, and mch."""
     game = GameData()
     game.save_teams(patch_teams(game.load_teams()))
+    match_rewards(game)
     patch_star_scroll_item(game)
 
     act_folder = story.SCRIPTS / 'act'

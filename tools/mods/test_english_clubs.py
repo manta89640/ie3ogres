@@ -24,7 +24,7 @@ def test_route():
     assert titles[396] == 255
     stock, board = [list(NODE.iter_unpack(packed(f'logic/PracticeGame{i}F.dat').read_bytes())) for i in (1, 11)]
     assert len(stock) == len(board) == 34 and board[0][9] == 21
-    assert all(n[0] == 65535 for n in board[1:21] + board[28:])
+    assert all(n[0] == 65535 for n in board[1:21] + board[29:])
     results = list(struct.iter_unpack('<9H', packed('logic/PracticeDataF.dat').read_bytes()))
     games = (BUILT / 'logic/games.dat').read_bytes()
     bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
@@ -33,8 +33,16 @@ def test_route():
     schema = table.parse_schema(GameData().doc('clbonus.json')['schema'])
     assert [level for _, level, _ in CLUBS] == [14, 22, 34, 37, 44, 49]
     assert CLUBS[5][0] == 'マンシティ'
-    assert board[27][:2] == (2, 27) and board[27][8:13] == (0, 26, -1, -1, -1)
+    assert board[27][:2] == (2, 27) and board[27][8:13] == (0, 28, -1, -1, -1)
     assert results[211][:2] == (0, 27)
+    assert board[28][:2] == (1, 28) and board[28][5] == 670
+    assert board[28][8:13] == (703, 26, 27, -1, -1)
+    assert [r[1] for r in results if r[0] == 703] == [28]
+    assert struct.unpack_from('<HBBHH4xH4xH', games, 703*48) == (670, 1, 60, 153, 0, 510, 34)
+    path = (0, 21, 22, 23, 24, 25, 26, 28, 27)
+    for prev, slot in zip(path, path[1:]):
+        assert board[slot][9] == prev
+        assert (board[prev][2] == board[slot][2]) != (board[prev][3] == board[slot][3])
     prize, label = struct.unpack('<H22s', board[27][6][-2:]+board[27][7])
     assert board[27][5] == 0 and prize == 263
     manual = ieutil.decrypt_dat(items[prize*44:prize*44+44], 44)
@@ -46,18 +54,37 @@ def test_route():
         assert stock[slot][0] == 65535
         assert row[:2] == (1, slot) and row[5] == FIRST_TEAM+i and row[8] == match
         assert row[6].rstrip(b'\0').decode('cp932') == name
-        assert row[9:13] == (slot-1 if i else 0, slot+1, -1, -1)
+        assert row[9:13] == (slot-1 if i else 0, 28 if slot == 26 else slot+1, -1, -1)
         assert [r[1] for r in results if r[0] == match] == [slot]
         assert struct.unpack_from('<H', games, match*48+4)[0] == (151, 152, 151, 151, 153, 153)[i]
         assert struct.unpack_from('<HBB2xH4xH4xH', games, match*48) == (
             FIRST_TEAM+i, 1, level, 567 if i == 4 else 565, bonus, (1, 4, 1, 1, 34, 37)[i])
         assert [j for j in range(len(games)//48) if struct.unpack_from('<H', games, j*48+12)[0] == bonus] == [match]
         reward = table.decode_record(schema, bonuses, bonus*table.record_size(schema))
-        assert reward['dropItems'] == [item, 0, 0] and reward['dropRates'] == [100, 0, 0]
+        assert reward['dropItems'] == [item, 0, 0] and reward['dropRates'] == [25, 0, 0]
         record = ieutil.decrypt_dat(items[item*44:item*44+44], 44)
         assert record[:29].rstrip(b'\0').decode('cp932') == name+'ウェア'
         assert struct.unpack_from('<B8xH', record, 29) == (21, FIRST_WEAR+4*i)
         assert order.count((item,)) == 1
+
+
+def test_custom_formations():
+    header = (BUILT / 'logic/team.pkh').read_bytes()
+    codes = struct.unpack_from(f"<{struct.unpack_from('<H', header, 22)[0]}I", header, 48)
+    teams = (BUILT / 'logic/team.pkb').read_bytes()
+    games = (BUILT / 'logic/games.dat').read_bytes()
+    formations = {}
+    for board in (10, 11):
+        nodes = packed(f'logic/PracticeGame{board}F.dat').read_bytes()
+        for row in NODE.iter_unpack(nodes):
+            if row[0] == 1:
+                assert row[1] < 32
+                code, = struct.unpack_from('<H', games, row[8]*48)
+                formations[code], = struct.unpack_from('<H', teams, codes.index(code)*352 + 34)
+    assert len(set(formations.values())) == len(formations) == 13
+    assert [formations[team] for team in (683, 18, 672, 682, 681, 680)] == [1, 28, 3, 15, 20, 50]
+    assert [formations[team] for team in (673, 674, 675, 676, 677, 678, 670)] == [8, 9, 10, 22, 14, 48, 33]
+    assert [team for team, formation in formations.items() if formation == 50] == [680]
 
 
 def test_scouts():
@@ -167,6 +194,7 @@ def test_art():
 
 if __name__ == '__main__':
     test_route()
+    test_custom_formations()
     test_scouts()
     test_liverpool_dakuten()
     test_city_formation_title()

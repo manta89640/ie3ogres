@@ -4,7 +4,6 @@ import struct
 import tempfile
 from pathlib import Path
 
-from great_v import FORMATION
 from great_valley import GameData, items
 from kanpeki_no_daishou import SKILL
 from shroud_academy import GENESIS_MATCH, VILLAINS_BONUS, VILLAINS_TEAM as TEAM, route
@@ -12,6 +11,7 @@ from shroud_kit import install_uniforms
 from team_kit import team_graphics, team_uniform
 
 NAME = 'ヴィランズ'
+PHOENIX = 20
 WEAR, KIT = 601, 61
 UNIFORM, DEATH_BREAK, SKILL_BOOK = 934, 753, 873
 CAPTAIN = 190
@@ -71,7 +71,7 @@ def squad(game):
     teams = {team['code']: team for team in game.load_teams()}
     assert TEAM not in teams or teams[TEAM]['name'] == NAME
     team = copy.deepcopy(teams[33])
-    team.update(code=TEAM, teamNo=TEAM, name=NAME, fmtNormal=FORMATION,
+    team.update(code=TEAM, teamNo=TEAM, name=NAME, fmtNormal=PHOENIX,
                 captainUnitNo=copies[CAPTAIN], wearNo=WEAR)
     for slot, member in enumerate(team['members'], 1):
         unit = ROSTER[slot-1] if slot <= len(ROSTER) else 0

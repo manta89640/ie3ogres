@@ -5,7 +5,7 @@ import zlib
 from great_valley import DATA, ROOT, RAION_MANUAL, GameData, ieutil, sprite_palette, table
 from great_valley_recruits import (PRINCIPAL, RAIMON_STUDENT, ROUTE_QUESTION, SCOUT_EVENT, SHROUD,
                                    SHROUD_ENCOUNTERS, SHROUD_NAMES, STUDENT_QUESTION, gate_route, route_choice)
-from shroud_academy import STORY_BONUS, BONUS, CAPTAIN, GHOST_BONUS, KEEPER, MATCHES, NAME, NODE, REMATCH_BONUS, ROSTER, TEAM, WEAR
+from shroud_academy import STORY_BONUS, CAPTAIN, GHOST_BONUS, KEEPER, MATCHES, NAME, NODE, REMATCH_BONUS, ROSTER, TEAM, WEAR
 from shroud_academy import ENGLAND, ENGLAND_AWAY, ENGLAND_SCOUTS, ENGLAND_WEAR, SHROUD_AWAY, england_names
 from england_kit import TILES
 from shroud_kit import GREAT_VALLEY_TILES, NAME_TILES, OUTLINES, source_label
@@ -29,20 +29,22 @@ def test_route():
     route = list(NODE.iter_unpack(packed('logic/PracticeGame10F.dat').read_bytes()))
     stock = list(NODE.iter_unpack(packed('logic/PracticeGame0F.dat').read_bytes()))
     assert len(route) == len(stock) == 34
-    assert route[0][9:13] == (21, -1, -1, -1)
     results = list(struct.iter_unpack('<9H', packed('logic/PracticeDataF.dat').read_bytes()))
     games = (BUILT / 'logic/games.dat').read_bytes()
     teams = {row['code']: row for row in GameData().load_teams()}
-    order = (0, 21, 22, 26, 23, 24, 27, 28, 31, 30, 29, 25)
-    assert [route[i][8] for i in order[1:]] == [700, 701, 703, 702, 0, 704, 705, 717, 716, 715, 0]
+    order = (0, 22, 27, 24, 28, 31, 30, 29, 25)
+    assert [route[i][8] for i in order[1:]] == [701, 718, 0, 705, 717, 716, 715, 0]
+    assert {i for i, row in enumerate(route) if row[0] != 65535} == set(order)
+    assert route[0][9:13] == (22, -1, -1, -1)
+    assert all(row[0] not in (700, 702, 704) for row in results)
     assert len({route[i][2:4] for i in order}) == len(order)
     for a, b in zip(order, order[1:]):
         assert route[b][9] == a and (a == 0 or route[a][10] == b)
         assert (route[a][2] == route[b][2]) != (route[a][3] == route[b][3])
     for node, (match, _, team, level) in MATCHES.items():
-        assert stock[node][0] == 65535
+        assert level == 99 and stock[node][0] == 65535
         row = route[node]
-        assert row[:2] == (1, node) and row[5] == team
+        assert row[:2] == (1, node) and row[5] == (teams[team]['teamNameNoNext'] or team)
         assert row[6].rstrip(b'\0').decode('cp932') == teams[team]['name']
         assert row[8] == match and row[11:13] == (-1, -1)
         assert [r[1] for r in results if r[0] == match] == [node]
@@ -61,11 +63,40 @@ def test_route():
     assert academy['members'][8]['uniformNo'] == 10
 
 
+def test_constellations():
+    header = (BUILT / 'logic/team.pkh').read_bytes()
+    count, = struct.unpack_from('<H', header, 22)
+    start = struct.unpack_from(f'<{count}I', header, 48).index(18) * 352
+    team = (BUILT / 'logic/team.pkb').read_bytes()[start:start+352]
+    assert team[:32].rstrip(b'\0').decode('cp932') == 'ゾディアックス'
+    assert struct.unpack_from('<6H', team, 32) == (18, 28, 104, 185, 0, 574)
+    assert struct.unpack_from('<3H', team, 48) == (570, 571, 201)
+    board = packed('logic/PracticeGame10F.dat').read_bytes()
+    assert NODE.unpack_from(board, 27 * NODE.size)[5] == 574
+    banners = (BUILT / 'pic3d/mbd_s.pkh').read_bytes()
+    assert zlib.crc32(b'mbd_s574r.pac_') in {row[0] for row in struct.iter_unpack('<4I', banners)}
+    games = (BUILT / 'logic/games.dat').read_bytes()
+    story, practice, rematch = (games[i*48:i*48+46] for i in (8, 77, 718))
+    assert struct.unpack_from('<HBB', story) == (18, 1, 11)
+    assert struct.unpack_from('<HBB', rematch) == (18, 1, 99)
+    assert rematch[4:10] == story[4:10] and rematch[14:20] == story[14:20]
+    assert rematch[10:12] == practice[10:12] and rematch[20:24] == practice[20:24]
+    assert rematch[24:] == story[24:]
+    assert struct.unpack_from('<H4xH', story, 12) == (6, 32)
+    assert struct.unpack_from('<H4xH', rematch, 12) == (511, 32)
+    bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
+    assert bonuses[6*24:6*24+16] == bonuses[511*24:511*24+16]
+    assert struct.unpack_from('<3H3B', bonuses, 6*24+10) == (537, 570, 492, 100, 100, 100)
+    assert struct.unpack_from('<6B', bonuses, 511*24+16) == (25, 20, 10, 0, 15, 0)
+
+
 def test_rewards():
     game = GameData()
     games = (BUILT / 'logic/games.dat').read_bytes()
-    assert games[702*48+3] == games[23*48+3] == 34
-    for match in (21, 27, 90, 431, 702, 705):
+    assert games[712*48+3] == games[23*48+3] == 34
+    for retired in (700, 702, 704):
+        assert games[retired*48:retired*48+46] == games[699*48:699*48+46]
+    for match in (21, 27, 90, 431, 705):
         assert struct.unpack_from('<H', games, match*48+18) == (40,)
     for match in (64, 65, 715):
         assert struct.unpack_from('<H', games, match*48+18) == (18,)
@@ -73,7 +104,6 @@ def test_rewards():
     schema = table.parse_schema(bonuses['schema'])
     packed_bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
     for match, bonus, drops, rate in (
-        (702, BONUS, [0]*3, 0),
         (705, REMATCH_BONUS, [0]*3, 0),
         (716, 498, [934, 753, 873], 25),
         (715, GHOST_BONUS, [864, 865, 866], 50),
@@ -90,6 +120,16 @@ def test_rewards():
         assert descriptions[start:].split(b'\0', 1)[0] == entry['text'].encode('cp932')
     assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == STORY_BONUS] == [712]
     drops = [table.decode_record(schema, packed_bonuses, i) for i in range(0, len(packed_bonuses), 24)]
+    for board in (BUILT / 'logic').glob('PracticeGame*F.dat'):
+        for node in NODE.iter_unpack(board.read_bytes()):
+            if (node[0] & 255) not in (1, 3):
+                continue
+            match = node[8]
+            bonus, = struct.unpack_from('<H', games, match*48+12)
+            reward = drops[bonus]
+            for item, base, extra in zip(reward['dropItems'], reward['dropRates'], reward['extraDropRates']):
+                if item:
+                    assert 0 < base + extra < 100, (board, match, item, base, extra)
     assert [i for i, row in enumerate(drops) if RAION_MANUAL in row['dropItems']] == [STORY_BONUS]
     assert drops[STORY_BONUS]['dropItems'] == [RAION_MANUAL, 0, 0]
     assert drops[STORY_BONUS]['dropRates'] == [100, 0, 0]
@@ -110,7 +150,7 @@ def test_rewards():
         assert record[:29].rstrip(b'\0').decode('cp932') == game.load_commands()[move]['name']
         assert order.count((item,)) == 1
     route = packed('logic/PracticeGame10F.dat').read_bytes()
-    for slot, prizes, links in ((24, (860, 0), (23, 27)), (25, (0, 861), (29, -1))):
+    for slot, prizes, links in ((24, (860, 0), (27, 28)), (25, (0, 861), (29, -1))):
         entry = NODE.unpack_from(route, slot * NODE.size)
         assert entry[:2] == (2, slot) and entry[9:11] == links
         assert struct.unpack_from('<H24xH', route, slot * NODE.size + 10) == prizes
@@ -118,7 +158,7 @@ def test_rewards():
 
 def test_england_drops():
     games = (BUILT / 'logic/games.dat').read_bytes()
-    assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == 510] == [703, 704]
+    assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == 510] == [703]
     schema = table.parse_schema(GameData().doc('clbonus.json')['schema'])
     bonus = table.decode_record(schema, (BUILT / 'logic/clbonus.dat').read_bytes(), 510 * table.record_size(schema))
     assert bonus['dropItems'] == [969, 995, 970]
@@ -192,7 +232,7 @@ def test_art():
     for kind in ('po_e', 'pkup_e', 'mgu_tu', 'po_t', 'po_n', 'po_s', 'gmdn_s', 'mgu_td', 'pkup_t'):
         root = BUILT / 'pic2d/team'
         items = dict(read_archive(root / (kind + '.pkb'), root / (kind + '.pkh')))
-        for team in (TEAM, ENGLAND, ENGLAND_AWAY, SHROUD_AWAY):
+        for team in (TEAM, ENGLAND, ENGLAND_AWAY, SHROUD_AWAY, 574):
             assert items[team] == (root / kind / f'{kind}{team:08}.pac').read_bytes()
         assert items[668] == (root / kind / f'{kind}00000668.pac').read_bytes()
     for code, start in ((53, WEAR), (54, ENGLAND_WEAR)):
@@ -314,6 +354,7 @@ def test_scouts():
 
 if __name__ == '__main__':
     test_route()
+    test_constellations()
     test_rewards()
     test_england_drops()
     test_lettering()

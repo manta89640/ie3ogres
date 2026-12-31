@@ -1,6 +1,7 @@
 // clang-format off
 #include "Canvas.hpp"
 #include "GameData.hpp"
+#include "CustomTaisen.hpp"
 #include "CConfig.hpp"
 #include "CLogicThink.hpp"
 #include "CUtilGame.hpp"
@@ -39,26 +40,10 @@ void BuildPracticePath(char *outPath, const char *name, int index, BOOL withVers
         int title = GetPracticeTitleIndex();
         if (title == 10 || title == 11) {
             st_save_match_result &route = gGameData.saveGameData.matchResultData[index];
-            route.gameOK[0] |= (title == 10 ? 0x7ffu : 0x3fu) << 21;
             if (title == 10) {
-                const int shroudRematchSlot = 28, kagamiSlot = 31, villainsSlot = 30, ghostValleySlot = 29;
-                if ((route.result_ary[shroudRematchSlot].battleData >> 5) & 0xff) {
-                    route.gameOK[1] |= 1u << kagamiSlot;
-                }
-                if ((route.result_ary[kagamiSlot].battleData >> 5) & 0xff) {
-                    route.gameOK[1] |= 1u << villainsSlot;
-                }
-                if ((route.result_ary[villainsSlot].battleData >> 5) & 0xff) {
-                    route.gameOK[1] |= 1u << ghostValleySlot;
-                }
+                CustomTaisen::openShroud(route);
             } else {
-                // Only City's rank matters for this chest. The stock check walks the entire path.
-                const int citySlot = 26, prizeSlot = 27;
-                u16 &prize = route.result_ary[prizeSlot].battleData;
-                if (((route.result_ary[citySlot].battleData >> 2) & 7) == 3 && (prize >> 13) < 2) {
-                    prize = (prize & 0x1fff) | (2 << 13);
-                    route.gameOK[1] |= 1u << prizeSlot;
-                }
+                CustomTaisen::openEnglishClubs(route);
             }
             index = title;
         }
