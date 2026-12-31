@@ -97,7 +97,7 @@ def _is_voice_clip(node):
 
 def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None,
                    hide_units=None, mute_voices=True, stop_at_marker=None, halftime_gv=None,
-                   str_replace=None, stage_roles=None):
+                   str_replace=None, stage_roles=None, prepare_scene=None):
     """Rewrite actors, portraits, voice clips and dialogue windows idempotently."""
     unit_map = unit_map or {}
     lines = lines or {}
@@ -108,6 +108,8 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
     assert len(set(unit_map.values())) == len(unit_map), f'Non-injective unit_map: {unit_map}'
 
     tree = text.tree_from_insts(ssd.parse(script, False))
+    if prepare_scene:
+        prepare_scene(tree)
 
     # Strip any prior Great Valley halftime block so match patching is idempotent.
     if halftime_gv is not None:
@@ -117,7 +119,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
 
     actor_ops = VISUAL_ACTOR_OPS | find_actor_helpers(tree)
     stage_roles = stage_roles or {}
-    assert stage_roles.keys() <= hide_set
+    assert stage_roles.keys() <= hide_set | unit_map.keys()
     entrances = {unit: 0 for unit in stage_roles}
     active_roles = {unit: roles[0] for unit, roles in stage_roles.items()}
 

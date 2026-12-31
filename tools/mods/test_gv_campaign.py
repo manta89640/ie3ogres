@@ -1,5 +1,6 @@
 """Verify the Great Valley Chapters 1-10 FFI tournament spine scripts."""
 import struct
+from collections import Counter
 
 import gv_campaign as campaign
 import gv_fields
@@ -8,7 +9,7 @@ from great_valley import TEAM, UNITS, WEAR, YOROI
 from great_valley_story import call, expr, functions, ssd, text
 from gv_script import (
     ACTOR_INSTANCES, GV_HT_MARKER, GV_RECRUITS, GV_UNITS, UNIT_KITS,
-    DREAM, KARYU, LEO, MEIJI, NANRIKU, ROBOTEX, SANZOU, SHITOU, SUMA, YOSHIMINE, YUGE,
+    DREAM, KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX, SANZOU, SHITOU, SUMA, TAJIN, YOSHIMINE, YUGE,
     find_actor_helpers, rewrite_script,
 )
 from test_great_valley_recruits import archive
@@ -40,6 +41,7 @@ INVITEES = {
 STAGED_WINDOWS = {
     32010530: (2, 6), 32010540: (1, 2, 3), 32010600: (7,),
     32010950: (4, 6, 7), 32011100: (23,), 32011600: (2,), 32011800: (50, 86, 88, 89),
+    32020300: (9, 14), 32020350: (0, 3, 10, 11, 15), 32021000: (7, 18), 32031100: (7, 8, 9, 18),
     32020400: (0, 2, 3), 32020700: (21, 44), 32021100: (2, 31), 32021900: (20, 21),
     32030100: (11,), 32030800: (8,), 32030900: (41,), 32031200: (29, 30),
     32040900: (23,), 32041600: (73, 81), 32050300: (16, 17), 32050900: (6, 7, 9),
@@ -98,6 +100,53 @@ def _check_staging(eve):
         assert index > max(windows), code
 
 
+def _check_cast(eve):
+    for code, roles in campaign.SCENE_CAST.items():
+        live = set()
+        placed = set()
+        for inst in ssd.parse(eve[code], False):
+            args = inst.args
+            if inst.op in (0x3058, 0x3059) and args[1] == (1, 1):
+                (live.add if inst.op == 0x3058 else live.discard)(args[0][1])
+            if inst.op in (0x3065, 0x306E, 0x306F, 0x3088):
+                slot = 1 if inst.op == 0x3088 else 2
+                if args[slot + 1] == (1, 1) and args[slot][1] in GV_UNITS:
+                    assert args[slot][1] in live, (code, inst)
+            if inst.op in (0x305A, 0x305B, 0x3066, 0x3067) and args[1] == (1, 1):
+                if args[0][1] in GV_UNITS:
+                    assert args[0][1] in live, (code, inst)
+                    placed.add(args[0][1])
+        required = {unit for cast in roles.values() for unit in cast if unit in GV_UNITS}
+        assert required <= placed, (code, required - placed)
+
+    for code in (32020300, 32020350):
+        positions = {}
+        actions = Counter()
+        for inst in ssd.parse(eve[code], False):
+            if inst.op not in (0x305A, 0x305B, 0x3066, 0x3067, 0x306F):
+                continue
+            unit, kind = inst.args[:2]
+            if unit[1] not in GV_UNITS or kind != (1, 1):
+                continue
+            if inst.op == 0x305A:
+                positions.setdefault(unit[1], tuple(inst.args[2:5]))
+            elif inst.op == 0x306F:
+                actions[unit[1], inst.op, inst.args[2][1]] += 1
+            else:
+                actions[unit[1], inst.op] += 1
+                if inst.op == 0x305B:
+                    actions[unit[1], inst.op, inst.args[-1][1]] += 1
+        assert positions.keys() == set(UNITS[:11]) and len(set(positions.values())) == 11
+        if code == 32020300:
+            assert actions[LEO, 0x305B] == 8
+            assert actions[SANZOU, 0x305B, 74] == actions[SANZOU, 0x305B, 100] == 1
+            assert actions[SANZOU, 0x3067] == 8
+        else:
+            assert actions[TAJIN, 0x305B] == 3
+            assert actions[NARITA, 0x3067] == 8
+            assert actions[YOROI, 0x306F, LEO] == 1
+
+
 def _extract_windows(script, messages, stop_at=None):
     ins = ssd.parse(script, False)
     out = []
@@ -118,6 +167,7 @@ def test_campaign():
     eve, evet = archive('eve'), archive('evet')
     mch, mcht = archive('mch'), archive('mcht')
     _check_staging(eve)
+    _check_cast(eve)
     eve_specs, mch_specs = campaign.all_specs()
     assert len(eve_specs) == 222 and len(mch_specs) == 17
     assert not (set(eve_specs) & set(zodiacs_subplot.eve_specs()))

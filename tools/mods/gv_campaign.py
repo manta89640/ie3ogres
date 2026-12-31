@@ -8,6 +8,7 @@ from gv_ch5_7 import ch5_7_eve_specs, ch5_7_mch_specs
 from gv_ch8_9 import ch8_9_eve_specs, ch8_9_mch_specs
 from gv_ch10 import ch10_eve_specs, ch10_mch_specs
 import gv_fields
+from gv_cast import SCENE_CAST, join_scrimmage_runs
 from gv_script import (
     BIANCA, DREAM, KARYU, NARITA, ROBOTEX, SANZOU, SHITOU, SUMA, TAJIN, YOSHIMINE, apply_updates,
 )
@@ -60,6 +61,9 @@ def all_specs():
         eve.update(part)
     for code, roles in STAGE_ROLES.items():
         eve[code] = dict(eve[code], stage_roles=roles)
+    for code, roles in SCENE_CAST.items():
+        eve[code] = dict(eve[code], stage_roles={**STAGE_ROLES.get(code, {}), **roles})
+    eve[32020300]["prepare_scene"] = join_scrimmage_runs
     for code, replaces in gv_fields.OBJECTIVE_STR_REPLACES.items():
         spec = dict(eve[code])
         merged = dict(spec.get('str_replace') or {})
