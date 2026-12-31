@@ -6,6 +6,7 @@ from great_valley import JACKET, TEAM, UNITS, WEAR, YOROI
 from gv_jacket import JAPAN_JACKET
 from great_valley_story import call, encode, expr, functions, set_starting_lineup, ssd, story, text
 from gv_ch1_4 import KUDOU
+from gv_tryouts import CLUB_KITS, DAIKAKU, HEADPHONES
 from gv_script import (
     BIANCA, DREAM, GEMINI, KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX,
     SANZOU, SHITOU, SUMA, TAJIN, TRICK, UNIT_KITS, VISUAL_ACTOR_OPS,
@@ -33,7 +34,7 @@ FIELD_CHAPTER_MAPS = {
         {
             1: YOROI, 2: NARITA, 3: TAJIN, 11: TRICK, 30: BIANCA, 31: LEO,
             2338: LEO, 2352: MEIJI, 2381: KARYU, 2404: DREAM, 2472: SUMA,
-            3001: NANRIKU, 3002: YUGE, 3004: ROBOTEX, 3005: SHITOU, 3006: SANZOU,
+            3001: NANRIKU, 3002: YUGE, 3003: DAIKAKU, 3004: ROBOTEX, 3005: SHITOU, 3006: SANZOU,
         },
         {
             ('mr19b01', 10500): {2338: YOSHIMINE},
@@ -51,7 +52,7 @@ FIELD_CHAPTER_MAPS = {
         {},
     ),
     31040000: (
-        {10: TRICK, 11: LEO, 31: YOSHIMINE, 3002: YUGE, 3007: GEMINI},
+        {9: HEADPHONES, 10: TRICK, 11: LEO, 31: YOSHIMINE, 3002: YUGE, 3007: GEMINI},
         {},
     ),
     31050000: (
@@ -146,6 +147,21 @@ FIELD_CHAT_SPECS = {
             1: 'おかげで今日はいつもより|お店も活気が出てますよ！',
         },
     ),
+    32018360: dict(
+        unit_map={3003: DAIKAKU},
+        lines={0: 'あと１枚しか　撮れないや。|代表が決まるまで　とっとこうっと！'},
+    ),
+    32048150: dict(
+        unit_map={9: HEADPHONES},
+        lines={0: 'ちょっと　耳をすましてみてよ。|…ほら　あっちでも　こっちでも|ボールをける音がするだろ？'},
+    ),
+    32048340: dict(
+        unit_map={9: HEADPHONES},
+        lines={
+            0: '今日は　ヘッドホンを|家に置いてきたんだ。',
+            1: '決勝の大歓声だよ！|こればっかりは　ナマで聴かなきゃ|もったいないもんね！',
+        },
+    ),
     32048320: dict(
         unit_map={11: LEO},
         lines={0: '世界大会の切符はこの一戦だ。|決勝戦、絶対に獲るぞ！'},
@@ -153,8 +169,8 @@ FIELD_CHAT_SPECS = {
     32048350: dict(
         unit_map={31: YOSHIMINE},
         lines={
-            0: 'この試合に勝てばいよいよ世界ね。|グレイトヴァリーの名に恥じない|試合を見せましょう。',
-            1: '私も世界のピッチで|みんなと一緒に戦いたい。|その気持ちは変わらないわ。',
+            0: '決勝の大一番だ！　こいつは|いい絵になりそうだぜ！',
+            1: 'けどな　いつまでも外から|描いてばかりじゃ　つまらねえ。|今度は俺も　あの中に入るぜ！',
         },
     ),
     32058000: dict(
@@ -454,8 +470,8 @@ def _remap_field_nodes(nodes, umap, travel):
                 if uid in umap:
                     new_u = umap[uid]
                     args[0] = {'int': new_u}
-                    if op == 0x3058 and len(args) >= 3:
-                        args[2] = {'int': UNIT_KITS.get(new_u, WEAR)}
+                    if op == 0x3058 and (len(args) >= 3 or new_u in CLUB_KITS):
+                        args[2:3] = [{'int': UNIT_KITS.get(new_u, WEAR)}]
                 elif op == 0x3058 and uid in UNIT_KITS and len(args) >= 3:
                     args[2] = {'int': UNIT_KITS[uid]}
                 if travel and op == 0x3058 and len(args) >= 3 and args[0].get('int') in UNITS:
@@ -606,6 +622,11 @@ def _patch_roster_changes(tree, code):
                     assert end == start + 4
                     del body[start:end]
                     body[:] = [n for n in body if n.get('op') != 0x403F]
+    elif code in (32061500, 32061730, 32061850):
+        for _, fn, b in functions(tree):
+            if fn == 0x1017:
+                body = tree[b]['block']
+                body[:] = [n for n in body if n not in (call(0x40CF, 31, 1), call(0x40CB, 31, 0))]
     elif code in (32041600, 32070100):
         # Great Valley keeps its starters through both stock exchanges.
         exchanges = {
@@ -859,7 +880,7 @@ LEADER_KIND0_EVENTS = (
 
 PARTY_EVENTS = (
     32010100, 32010150, 32010200, 32010300, 32010400,
-    32011000, 32011700, 32011800, 32011850, 32041600, 32061550, 32070100,
+    32011000, 32011700, 32011800, 32011850, 32041600, 32061500, 32061550, 32070100,
     32061730, 32061850, 32069000, *LEADER_KIND0_EVENTS,
 )
 

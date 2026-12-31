@@ -137,7 +137,8 @@ def check_formation():
 
 
 def check_field_players(matches):
-    for match, roles in ((3, {1:1, 3002:3, 2338:10, 2381:1, 3005:8, 30:9, 10:11}), (17, {1:1, 10:11})):
+    selection = {YOROI:1, 2570:3, 3784:8, 3749:9, 460:11}
+    for match, roles in ((3, selection), (17, {1:1, 10:11})):
         data = matches[34010000 + match]
         tree = text.tree_from_insts(ssd.parse(data, False))
         seen = set()

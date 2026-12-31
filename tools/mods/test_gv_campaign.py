@@ -5,13 +5,14 @@ from collections import Counter
 import gv_campaign as campaign
 import gv_fields
 import zodiacs_subplot
-from great_valley import JACKET, TEAM, UNITS, WEAR, YOROI
+from great_valley import JACKET, ROOT, TEAM, UNITS, WEAR, YOROI, GameData
 from great_valley_story import call, expr, functions, ssd, text
 from gv_script import (
     ACTOR_INSTANCES, GV_HT_MARKER, GV_RECRUITS, GV_UNITS, UNIT_KITS,
     DREAM, KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX, SANZOU, SHITOU, SUMA, TAJIN, YOSHIMINE, YUGE,
     find_actor_helpers, rewrite_script,
 )
+from gv_tryouts import CLUB_KITS, CLUBS, DAIKAKU, TRIAL_MOVIES, TRIAL_NAMES, TRIAL_SIDES, VISITORS
 from test_great_valley_recruits import archive
 
 FORBIDDEN_NAMES = (
@@ -19,7 +20,7 @@ FORBIDDEN_NAMES = (
     '虎丸', 'とらまる', '風丸', 'かぜまる', '壁山', 'かべやま', '綱海', 'つなみ',
     '木暮', 'こぐれ', '飛鷹', 'とびたか', '不動', 'ふどう', '立向居', 'たちむかい',
     '基山', 'ヒロト', '緑川', 'みどりかわ', '栗松', 'くりまつ', '染岡', 'そめおか',
-    '佐久間', 'さくま', '土方', 'ひじかた', 'イナズマジャパン', 'ネオジャパン', '砂木沼', '瞳子',
+    '佐久間', 'さくま', '一斗', '武方', 'マックス', 'シャドウ', '土方', 'ひじかた', 'イナズマジャパン', 'ネオジャパン', '砂木沼', '瞳子',
 )
 BANNED_YOROI_PHRASES = (
     'サッカーやろうぜ', 'じいちゃん', 'ひいじい', '母ちゃん', 'かあちゃん',
@@ -28,19 +29,19 @@ BANNED_YOROI_PHRASES = (
 VANILLA_IJ_IDS = frozenset({
     1, 2, 3, 5, 10, 12, 30, 1097, 2338, 2352, 2381, 2404, 2472, 3001, 3002, 3004, 3005, 3006, 3007,
 })
-FIELD_IJ_IDS = VANILLA_IJ_IDS | frozenset({11, 31})
+FIELD_IJ_IDS = VANILLA_IJ_IDS | VISITORS.keys()
 TRIAL_AND_SIDELINE = frozenset({
     32010400, 32010500, 32010530, 32010540, 32010550, 32010610, 32010630, 32010640,
     32010700, 32011450, 32011700, 32011800, 32020700,
 })
 INVITEES = {
     32010500: YUGE, 32010510: SHITOU, 32010520: NANRIKU, 32010530: SUMA,
-    32010540: ROBOTEX, 32010550: SANZOU, 32010600: 3003, 32010610: MEIJI,
+    32010540: ROBOTEX, 32010550: SANZOU, 32010600: DAIKAKU, 32010610: MEIJI,
     32010620: KARYU, 32010630: YOSHIMINE, 32010640: DREAM, 32010650: LEO,
 }
 STAGED_WINDOWS = {
     32010530: (2, 6), 32010540: (1, 2, 3), 32010600: (7,),
-    32010950: (4, 6, 7), 32011100: (23,), 32011600: (2,), 32011800: (50, 86, 88, 89),
+    32010950: (4, 6, 7), 32011100: (23,), 32011600: (2,), 32011800: (52, 88, 90, 91),
     32020300: (9, 14), 32020350: (0, 3, 10, 11, 15), 32021000: (7, 18), 32031100: (7, 8, 9, 18),
     32020400: (0, 2, 3), 32020700: (21, 44), 32021100: (2, 31), 32021900: (20, 21),
     32030100: (11,), 32030800: (8,), 32030900: (41,), 32031200: (29, 30),
@@ -95,7 +96,7 @@ def _check_staging(eve):
                 if index in windows:
                     assert speaker in live, (code, index, speaker)
                     if code == 32010600:
-                        assert {12, 3003} <= live
+                        assert {12, DAIKAKU} <= live
                 index += 1
         assert index > max(windows), code
 
@@ -181,14 +182,94 @@ def _check_jackets(eve):
         assert outfits == {expected}, (code, outfits)
 
 
+def _check_selection_match(eve, evet, mch):
+    tree = text.tree_from_insts(ssd.parse(eve[32011700], False))
+    kickoff, = (tree[b]['block'] for _, fn, b in functions(tree) if fn == 0x1017)
+    finish, = (tree[b]['block'] for _, fn, b in functions(tree) if fn == 0x1013)
+    announcement = _extract_windows(eve[32011700], evet[32011700])[7]
+    for team, side in TRIAL_SIDES.items():
+        assert TRIAL_NAMES[team] in announcement
+        setup, = (n['block'] for n in kickoff if 'block' in n and call(0x2021, team - 13) in n['block'])
+        assert setup[0] == call(0x40F3, team, 1)
+        slots = {n['args'][1]['int']: n['args'][0]['int'] for n in setup if n.get('op') == 0x4073}
+        assert slots == dict(enumerate(side, 1))
+        guard = call(0x6008, expr(0x7003, expr(0x700F, {'var': 'G57'}, 8), 0 if team == 16 else 8))
+        cleanup = finish[finish.index(guard) + 1]['block']
+        assert cleanup[0] == call(0x40F3, TEAM, 1)
+        guests = set(side) - set(UNITS[:11])
+        assert {n.args[0][1] for n in text.insts_from_tree(cleanup) if n.op == 0x403F} == guests
+        for slot, unit in slots.items():
+            if unit in guests:
+                bit = 1 << (slot + 1)
+                check = call(0x6008, expr(0x7003, expr(0x4041, unit), 0))
+                assert setup[setup.index(check) + 1]['block'] == [
+                    call(0x403E, unit, 1), call(0x7001, {'ptr': 'G31'}, expr(0x700E, {'var': 'G31'}, bit))]
+                check = call(0x6008, expr(0x700F, {'var': 'G31'}, bit))
+                assert cleanup[cleanup.index(check) + 1]['block'] == [call(0x403F, unit)]
+
+    match = text.tree_from_insts(ssd.parse(mch[34010003], False))
+    halves = [match[b]['block'] for _, fn, b in functions(match) if fn == 0x1026]
+    assert [body[-1] for body in halves] == [call(0x7001, {'ptr': 'F4'}, phase) for phase in (10, 30)]
+    assert [n.args[0][1] for n in text.insts_from_tree(match) if n.op == 0x40B8] == [17, 19]
+    assert not any(n.op == 0x3003 and n.args[1][1] in (905201, 905301) for n in text.insts_from_tree(match))
+
+
+def _check_tryouts(eve, evet):
+    teams = {t['code']: t for t in GameData().load_teams()}
+    visitors = set(VISITORS.values())
+    assert len(visitors) == len(set(CLUB_KITS.values())) == 6
+    for unit, club in CLUBS.items():
+        assert unit in {m['unitNo'] for m in teams[club]['members']}
+        assert teams[club]['wearNo'] == CLUB_KITS[unit]
+    players = []
+    for team, name in TRIAL_NAMES.items():
+        assert teams[team]['wearNo'] == WEAR and teams[team]['name'] == name
+        assert tuple(m['unitNo'] for m in teams[team]['members'][:11]) == TRIAL_SIDES[team]
+        players.extend(m['unitNo'] for m in teams[team]['members'] if m['unitNo'])
+    assert len(set(players)) == len(players) == 22
+    assert set(players) == visitors | set(UNITS[:16])
+    games = (ROOT / 'build/files/data_iz/logic/games.dat').read_bytes()
+    for match in range(1, 5):
+        team, home, away = struct.unpack_from('<H4xHH', games, match * 48)
+        assert team in TRIAL_SIDES and (home, away) == (WEAR, WEAR + 2)
+
+    for code in (32010700, 32011700, 32011800):
+        scene = ssd.parse(eve[code], False)
+        spawns = [n for n in scene if n.op == 0x3058 and n.args[0][0] == 1 and n.args[0][1] in visitors]
+        assert {n.args[0][1] for n in spawns} == visitors
+        assert all(n.args[2] == (1, CLUB_KITS[n.args[0][1]]) for n in spawns)
+    assert visitors <= {n.args[1][1] for n in scene if n.op == 0x301A}
+    for code in (31200000, 32111000, 32111100, 32111200, 32111300):
+        for n in ssd.parse(eve[code], False):
+            if n.op in (0x301A, 0x301B, 0x3058):
+                assert n.args[0 if n.op == 0x3058 else 1][1] not in VISITORS
+
+    practice = ssd.parse(eve[32050500], False)
+    assert len(_extract_windows(eve[32050500], evet[32050500])) == 6
+    assert [n.args[1][1] for n in practice if n.op == 0x301A][-3:] == [YOROI, 14, 14]
+    assert not any(n.op in (0x30F9, 0x30FA, 0x4059) for n in practice)
+    assert any(n.op == 0x201B and n.args == [(1, 50600)] for n in practice)
+    assert any(n.op == 0x201D and '春奈' in n.args[-1][1] for n in practice if n.args and n.args[-1][0] == 3)
+    for code in (32041600, 32061500, 32061730, 32061850, 32070100):
+        for n in ssd.parse(eve[code], False):
+            if n.op in (0x403E, 0x403F, 0x40CB, 0x40CF, 0x40D1, 0x203A):
+                assert n.args[0] not in ((1, 11), (1, 31)), (code, n)
+
+
 def test_campaign():
     eve, evet = archive('eve'), archive('evet')
     mch, mcht = archive('mch'), archive('mcht')
     _check_jackets(eve)
     _check_staging(eve)
+    _check_tryouts(eve, evet)
+    _check_selection_match(eve, evet, mch)
+    for code in (32010400, 32010500, 32010510, 32010520, 32010530, 32010540, 32010550,
+                 32010700, 32010800, 32011700, 32011800, 34010003):
+        scene = ssd.parse((mch if code == 34010003 else eve)[code], False)
+        assert all(n.args[0][1] not in TRIAL_MOVIES for n in scene if n.op == 0x3010)
     _check_cast(eve)
     eve_specs, mch_specs = campaign.all_specs()
-    assert len(eve_specs) == 222 and len(mch_specs) == 17
+    assert len(eve_specs) == 222 and len(mch_specs) == 18
     assert not (set(eve_specs) & set(zodiacs_subplot.eve_specs()))
 
     total_rewritten_lines = 0
@@ -202,7 +283,7 @@ def test_campaign():
             if kwargs.get('stop_at_marker') is not None:
                 stop_inst = ssd.Inst(0x3070, 1, [(3, 'Daybreak')])
 
-            banned_actors = VANILLA_IJ_IDS - {12} if code == 32010600 else VANILLA_IJ_IDS
+            banned_actors = FIELD_IJ_IDS - {12} if code == 32010600 else FIELD_IJ_IDS
             ch1_3_active = (code < 32040000 and code not in TRIAL_AND_SIDELINE) or code in (34010003, 34010006, 34010007)
 
             tree = text.tree_from_insts(ins)
@@ -271,7 +352,7 @@ def test_campaign():
                 total_rewritten_lines += len(kwargs['halftime_gv'])
 
     # Spot-check that Great Valley team name is present across all 10 chapters.
-    for code in (32011700, 32011800, 32022000, 32031200, 32041600,
+    for code in (32011800, 32022000, 32031200, 32041600,
                  32052400, 32061800, 32071200, 32080380, 32081150, 32091600, 32100800, 32101600):
         wins = _extract_windows(eve[code], evet[code])
         assert any('グレイトヴァリー' in w for w in wins), code
@@ -310,7 +391,7 @@ def test_campaign():
                     for bad in FORBIDDEN_NAMES:
                         assert bad not in val, (code, hex(inst.op), bad, val)
 
-    # Verify 28 optional overworld field-chat events.
+    # Verify optional overworld field-chat events.
     for code, kwargs in gv_fields.FIELD_CHAT_SPECS.items():
         s, m = eve[code], evet.get(code, b'')
         assert rewrite_script(s, m, **kwargs) == (s, m), f'field chat {code} not idempotent'

@@ -8,9 +8,10 @@ from gv_ch5_7 import ch5_7_eve_specs, ch5_7_mch_specs
 from gv_ch8_9 import ch8_9_eve_specs, ch8_9_mch_specs
 from gv_ch10 import ch10_eve_specs, ch10_mch_specs
 import gv_fields
+import gv_tryouts
 from gv_cast import SCENE_CAST, join_scrimmage_runs
 from gv_script import (
-    BIANCA, DREAM, KARYU, NARITA, ROBOTEX, SANZOU, SHITOU, SUMA, TAJIN, YOSHIMINE, apply_updates,
+    BIANCA, DREAM, KARYU, LEO, NARITA, ROBOTEX, SANZOU, SHITOU, SUMA, TAJIN, YOSHIMINE, apply_updates,
 )
 
 # One role per entrance. None keeps an extra hidden when the speaker is already on stage.
@@ -75,6 +76,12 @@ def all_specs():
         overlap = set(mch) & set(part)
         assert not overlap, f'Duplicate match specs in {fn.__name__}: {sorted(overlap)}'
         mch.update(part)
+    gv_tryouts.cast_visitors(eve)
+    gv_tryouts.prepare_trials(eve, mch)
+    mch[34010018] = dict(
+        unit_map={11: LEO},
+        lines={0: 'おいおい　また必殺技かよ！|あいつら　いったい|どんな体力してんだ！？'},
+    )
     for code, spec in eve.items():
         if code >= 32010900:
             spec['travel'] = True
@@ -83,7 +90,14 @@ def all_specs():
 
 def install():
     eve, mch = all_specs()
+    eve[31200000] = dict(
+        unit_map={11: LEO},
+        lines={4: 'セントラルパークにもあるのか！|よーし　そっちも制覇してやるぜ！'},
+    )
+    for code in (32111000, 32111100, 32111200, 32111300):
+        eve[code] = dict(unit_map={11: LEO, 31: SANZOU, 9: gv_tryouts.HEADPHONES}, mute_voices=False)
     apply_updates(eve, mch)
+    gv_tryouts.install_teams()
     gv_fields.install()
 
 

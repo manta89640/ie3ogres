@@ -3,6 +3,7 @@ import struct
 import tempfile
 from pathlib import Path
 
+from gv_tryouts import CLUB_KITS
 from great_valley import UNITS, WEAR, YOROI
 from gv_jacket import JACKET, JAPAN_JACKET
 from great_valley_story import call, encode, expr, functions, ssd, story, text
@@ -14,7 +15,7 @@ ZODIAC_WEAR = 185
 GV_UNITS = frozenset(UNITS)
 GV_STARTERS = frozenset(UNITS[:11])
 GV_RECRUITS = frozenset(UNITS[11:16])
-UNIT_KITS = {**{u: WEAR for u in UNITS}, GEMINI: ZODIAC_WEAR}
+UNIT_KITS = {**{u: WEAR for u in UNITS}, GEMINI: ZODIAC_WEAR, **CLUB_KITS}
 GV_HT_MARKER = call(0x3070, {'str': 'GV_HT'})
 
 CANONICAL_STARTERS = {
@@ -151,7 +152,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
         else:
             return unit not in hide_set
         args[slot] = {'int': role}
-        if op == 0x3058 and role in UNIT_KITS and (staged or len(args) >= 3):
+        if op == 0x3058 and role in UNIT_KITS and (staged or role in CLUB_KITS or len(args) >= 3):
             previous = args[2].get('int') if len(args) >= 3 else None
             args[2:3] = [{'int': story_outfit(role, previous, travel)}]
         return True

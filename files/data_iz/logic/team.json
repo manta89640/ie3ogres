@@ -5262,17 +5262,17 @@
     },
     {
       "code": 16,
-      "name": "日本代表候補Ａ",
+      "name": "チャレンジャーズＡ",
       "nameTerminator": 0,
       "teamNo": 16,
       "fmtNormal": 27,
       "fmtMini": 104,
-      "wearNo": 481,
+      "wearNo": 561,
       "wearNoNext": 0,
       "teamNameNoNext": 0,
       "homeUniformFlg": 1,
       "emblemNo": 0,
-      "captainUnitNo": 1,
+      "captainUnitNo": 485,
       "defaultShoes": 971,
       "defaultShoesGK": 971,
       "defaultGlove": 991,
@@ -5290,7 +5290,7 @@
       ],
       "members": [
         {
-          "unitNo": 1,
+          "unitNo": 485,
           "rosterSlot": 1,
           "uniformNo": 1,
           "levelOffset": 0,
@@ -5298,7 +5298,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 2472,
+          "unitNo": 3909,
           "rosterSlot": 2,
           "uniformNo": 2,
           "levelOffset": 0,
@@ -5306,7 +5306,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3002,
+          "unitNo": 2570,
           "rosterSlot": 3,
           "uniformNo": 3,
           "levelOffset": 0,
@@ -5314,7 +5314,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 2404,
+          "unitNo": 3798,
           "rosterSlot": 4,
           "uniformNo": 4,
           "levelOffset": 0,
@@ -5322,7 +5322,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3,
+          "unitNo": 3713,
           "rosterSlot": 5,
           "uniformNo": 5,
           "levelOffset": 0,
@@ -5330,7 +5330,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 169,
+          "unitNo": 3924,
           "rosterSlot": 6,
           "uniformNo": 6,
           "levelOffset": 0,
@@ -5338,7 +5338,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 9,
+          "unitNo": 3852,
           "rosterSlot": 7,
           "uniformNo": 7,
           "levelOffset": 0,
@@ -5346,7 +5346,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 31,
+          "unitNo": 3865,
           "rosterSlot": 8,
           "uniformNo": 8,
           "levelOffset": 0,
@@ -5354,7 +5354,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 11,
+          "unitNo": 3819,
           "rosterSlot": 9,
           "uniformNo": 9,
           "levelOffset": 0,
@@ -5362,7 +5362,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 2338,
+          "unitNo": 3802,
           "rosterSlot": 10,
           "uniformNo": 10,
           "levelOffset": 0,
@@ -5370,7 +5370,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3004,
+          "unitNo": 3769,
           "rosterSlot": 11,
           "uniformNo": 11,
           "levelOffset": 0,
@@ -5583,17 +5583,17 @@
     },
     {
       "code": 17,
-      "name": "日本代表候補Ｂ",
+      "name": "チャレンジャーズＢ",
       "nameTerminator": 0,
       "teamNo": 17,
       "fmtNormal": 28,
       "fmtMini": 104,
-      "wearNo": 483,
+      "wearNo": 561,
       "wearNoNext": 0,
       "teamNameNoNext": 0,
       "homeUniformFlg": 1,
       "emblemNo": 0,
-      "captainUnitNo": 30,
+      "captainUnitNo": 3749,
       "defaultShoes": 971,
       "defaultShoesGK": 971,
       "defaultGlove": 991,
@@ -5611,7 +5611,7 @@
       ],
       "members": [
         {
-          "unitNo": 2381,
+          "unitNo": 3754,
           "rosterSlot": 1,
           "uniformNo": 1,
           "levelOffset": 0,
@@ -5619,7 +5619,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 2,
+          "unitNo": 358,
           "rosterSlot": 2,
           "uniformNo": 2,
           "levelOffset": 0,
@@ -5627,7 +5627,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3003,
+          "unitNo": 3829,
           "rosterSlot": 3,
           "uniformNo": 3,
           "levelOffset": 0,
@@ -5635,7 +5635,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 2352,
+          "unitNo": 3898,
           "rosterSlot": 4,
           "uniformNo": 4,
           "levelOffset": 0,
@@ -5643,7 +5643,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 5,
+          "unitNo": 3741,
           "rosterSlot": 5,
           "uniformNo": 5,
           "levelOffset": 0,
@@ -5651,7 +5651,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 1098,
+          "unitNo": 3876,
           "rosterSlot": 6,
           "uniformNo": 6,
           "levelOffset": 0,
@@ -5659,7 +5659,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3001,
+          "unitNo": 504,
           "rosterSlot": 7,
           "uniformNo": 7,
           "levelOffset": 0,
@@ -5667,7 +5667,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3005,
+          "unitNo": 3784,
           "rosterSlot": 8,
           "uniformNo": 8,
           "levelOffset": 0,
@@ -5675,7 +5675,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 30,
+          "unitNo": 3749,
           "rosterSlot": 9,
           "uniformNo": 14,
           "levelOffset": 0,
@@ -5683,7 +5683,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3006,
+          "unitNo": 3844,
           "rosterSlot": 10,
           "uniformNo": 10,
           "levelOffset": 0,
@@ -5691,7 +5691,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 10,
+          "unitNo": 460,
           "rosterSlot": 11,
           "uniformNo": 11,
           "levelOffset": 0,

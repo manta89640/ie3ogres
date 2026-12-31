@@ -1,4 +1,5 @@
 """Great Valley campaign build-up & side events: Chapters 4-5 (Fire Dragon & Knights of Queen)."""
+from great_valley_story import call, functions
 from gv_script import (
     BIANCA, CANONICAL_FULL, HIDE_DEFAULT, LEO, NANRIKU, SANZOU, SHITOU,
 )
@@ -10,6 +11,24 @@ CH5_MAP = {
     31: SANZOU,
 }
 HIDE_CH4_EXTRAS = HIDE_DEFAULT | {11, 31}
+
+
+def practice_handoff(tree):
+    for _, fn, b in functions(tree):
+        body = tree[b]['block']
+        grant = call(0x4059, 11, 239)
+        if fn != 0x1017 or grant not in body:
+            continue
+        start = body.index(call(0x3012, 0, 0)) + 2
+        shot = body.index(call(0x30F9, 11, 10, 483, 80))
+        camera = body.index(call(0x3014, 1, {'str': '2D_414'}), shot) + 2
+        handoff = body.index(call(0x305D, 14, 1, {'fixed': 45.0}, 10, 1), camera) - 2
+        assert [n['op'] for n in body[camera:camera + 2]] == [0x3062, 0x3063]
+        assert body[handoff] == call(0x6013, 0)
+        body.remove(grant)
+        body[start:handoff] = [
+            *body[camera:camera + 2], call(0x3004, 0, 25), call(0x3002, 20),
+        ]
 
 
 def ch4_5_buildup_eve_specs():
@@ -505,28 +524,13 @@ def ch4_5_buildup_eve_specs():
             },
         ),
 
-        # Ch 5: Japan Area Pitch — Sanzou, Leo vs Nanriku rivalry (with Trick & Yoroi).
         32050500: dict(
             unit_map=CH5_MAP,
             hide_units=HIDE_DEFAULT,
+            prepare_scene=practice_handoff,
             lines={
                 0: 'それじゃあさっそく始めましょうか。|よろいくん、準備はいい？',
-                3: 'ビアンカ殿、パスを願いますぞ！',
-                4: 'さんぞうさん、いい動きですね。|前よりもキレが増しているみたい。',
-                5: 'さんぞうさんだけじゃないです！|レオさんだって|気合い十分ですよ！',
-                6: '見てろトリック！|さらに磨き上げたオレの新シュート！|ぶち抜いてみせるぜーっ！！',
-                7: 'いい威力だ、レオ。|前より踏み込みが鋭くなったな。',
-                8: 'へへっ、どうだトリック！|エースストライカーの座は|オレがいただくぜ！',
-                9: 'グレイトヴァリーの攻撃陣が|さらに研ぎ澄まされた！',
-                10: '何言ってるんですかレオさん！|エースの座を掴むのは|この俺ですよ！',
-                11: 'ああ？　おまえみたいなガキが|トリックに勝てるとでも|思ってんのかよ！',
-                12: '…そっちこそ。|トリックさんに毎試合３点|持っていかれてるくせに！',
-                13: 'い、言っちゃいけねえことを…。',
-                14: 'なんりく、そこまで言うなら|よっぽど自信があるんだろうな！|来い、オレと勝負だ！！',
-                15: '望むところですよ！',
-                16: 'おい、止めなくていいのか？',
-                17: '放っておけ。|あのふたり、ちょうどいい|刺激になるだろ。',
-                18: 'ほら、こっちも練習を続けるぞ。',
+                3: 'よし　今度は２人ずつ来い！|どっちが打っても　俺が止めてやる！',
             },
         ),
 
@@ -678,7 +682,9 @@ def ch4_5_buildup_eve_specs():
                 2: 'まだ時間があるなら、|グラウンドで少し体を|動かしてきていいか？',
                 4: 'わかってる、遅れねえよ。|じゃあ行ってくる。',
                 5: 'ふふ、特訓で泥だらけになって|戻ってきたりしてね。',
-                8: 'ねえよろいくん。|レオくんとなんりくくんって|いいライバルだと思わない？',
+                8: 'ねえ　よろいくん。|さっきの練習　見てたわよ。',
+                9: '２人いっぺんに相手にしたら|休むひまも　ないじゃない。',
+                10: 'それなのに　シュートが来るたびに|どんどん　うれしそうな顔に|なるんだもの。',
                 12: 'ああ。ナイツオブクィーンが|どんなサッカーをするのか、|確かめてみてえな。',
                 18: 'でもナイツオブクィーンは|とても強いチームみたいね。|負けられないね、よろいくん！',
                 19: 'そうだキャプテン。|最近、ビアンカさんとしとうさん|よく話すようになったんですよ。',
