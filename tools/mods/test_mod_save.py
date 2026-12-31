@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 import iesave
-from great_valley import DATA, FORMATION, ROOT, TEAM, UNITS, WEAR, YOROI
+from great_valley import DATA, FORMATION, ROOT, TEAM, UNITS, WEAR, YOROI, ieutil
 
 
 def check_save():
@@ -72,6 +72,21 @@ def install_events(rom, events):
             struct.pack_into('<II', image, fat + entry * 8, start, end)
 
 
+def enable_binder_boundary_move(rom):
+    """Let Yuge learn his level 15 move at recruitment in the temporary replay only."""
+    logic = ROOT / 'build/files/data_iz/logic'
+    units = [unit for unit, in struct.iter_unpack('<H', (logic / 'unitno.dat').read_bytes())]
+    stats = (logic / 'unitstat.dat').read_bytes()
+    start = units.index(2570) * 72
+    record = ieutil.decrypt_dat(stats[start:start+72], 72)
+    assert struct.unpack_from('<HB', record, 52) == (479, 15)
+    record[54] = 1
+    with rom.open('r+b') as file, mmap.mmap(file.fileno(), 0) as image:
+        offset = image.find(stats)
+        assert offset > 0
+        image[offset+start:offset+start+72] = ieutil.encrypt_dat(record, 72)
+
+
 def check_recruitment(rom):
     from ingame_capture import OpeningMatchReplay, play_opening_match
 
@@ -91,5 +106,6 @@ if __name__ == '__main__':
         with tempfile.TemporaryDirectory() as temp:
             rom = Path(temp) / 'recruitment.nds'
             opening_fixture(rom)
+            enable_binder_boundary_move(rom)
             check_recruitment(rom)
     print('Mod save checks passed')
