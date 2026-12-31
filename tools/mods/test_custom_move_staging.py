@@ -16,6 +16,7 @@ import raiou_inferno
 import resonance
 import royal_crest
 import seven_seed_burn
+import tempest_break
 import the_crest
 import the_garrison
 import ultima_hand
@@ -43,6 +44,12 @@ def ball_folder(act, slot=1):
 
 def camera_folder(act):
     return DATA / f"model/pac/cmr/cmr{act}00.pac"
+
+
+def test_tempest_partners():
+    command = GameData().load_commands()[tempest_break.SLOT]
+    assert command["partnerCount"] == 2
+    assert [(command[f"partner{i}Param"], command[f"partner{i}Value"]) for i in (1, 2)] == [(15, 2), (15, 4)]
 
 
 def test_field_shots():
@@ -298,6 +305,7 @@ def test_block_poses():
 
 
 if __name__ == "__main__":
+    test_tempest_partners()
     test_field_shots()
     test_barrel_chase()
     test_void_conversion()

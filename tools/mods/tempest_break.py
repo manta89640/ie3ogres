@@ -13,7 +13,8 @@ from nitro import author
 
 SLOT, ACT, BANK = 496, 109690, "3D_9690"
 NAME = "テンペストブレイク"
-RAIOU_INFERNO, DARK_LEGACY, CROWN_HEAD = 487, 470, 494
+RAIOU_INFERNO = 487
+ELEMENT, WOOD, EARTH = 15, 2, 4
 LIFT, PORT, STARBOARD, TAKEOFF, HIT, RELEASE = 21, 65, 97, 121, 170, 185
 POSE_CUTS = [("00", 0, 31), ("01", 32, 47), ("02", 48, 79), ("03", 80, 110),
         ("04", 111, 133), ("05", 134, 163), ("06", 164, 191),
@@ -747,8 +748,8 @@ def main():
         raise ValueError(f"Command {SLOT} occupied")
     base = commands[RAIOU_INFERNO]
     assert (base["tpCost"], base["power"]) == (67,120)
-    commands[SLOT] = dict(base, id=SLOT, name=NAME, actCode=ACT, growthType=2, element=1, partner1Param=14, partner2Param=14,
-                          partner1Value=DARK_LEGACY, partner2Value=CROWN_HEAD,
+    commands[SLOT] = dict(base, id=SLOT, name=NAME, actCode=ACT, growthType=2, element=1,
+                          partner1Param=ELEMENT, partner1Value=WOOD, partner2Param=ELEMENT, partner2Value=EARTH,
                           description="[風/かぜ]　ＴＰ６７　３[人/にん]\nシュート[技/わざ]")
     lettering()
     motion()
