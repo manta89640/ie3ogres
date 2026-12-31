@@ -6,10 +6,11 @@ from multiprocessing import get_context
 from pathlib import Path
 
 import iesave
-from great_valley import FORMATION, ROOT, TEAM, UNITS, WEAR
+from great_valley import FORMATION, GARRISON, RAIOU_INFERNO, ROOT, TEAM, TWIN_RAION, UNITS, WEAR, YOROI
 from great_valley_story import call, encode, expr, functions, ssd, story, text
 from gv_fields import DEPARTURE, FINALS_LEVEL, finals_recruits
 from ingame_capture import A, START, OpeningMatchReplay
+from mirror_leo import LEO
 from test_mod_save import install_events, opening_events
 
 ROM = ROOT / 'build/ie3ogre.jp.nds'
@@ -51,6 +52,10 @@ def build_fixture(directory):
                   call(0x201b, progress), call(0x201a, count)]
         if chapter >= 4 and choice != ANNOUNCEMENT:
             branch.extend(finals_recruits())
+        if chapter >= 8:
+            # Skipping Shroud would trigger move recovery on the first reload.
+            branch.extend([call(0x4059, YOROI, GARRISON), call(0x4059, LEO, TWIN_RAION),
+                           call(0x4059, LEO, RAIOU_INFERNO)])
         if destination:
             branch.append(call(0x4090, {'str': destination}, -1, *[{'fixed': 0.0}] * 4))
         branch.append(call(0x2010, event))
