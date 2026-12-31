@@ -22,6 +22,7 @@ def check_save():
         team+'fmtWc': FORMATION, team+'tir.unitno_captain': YOROI,
         game+'cmd_binder[59]': 128, game+'vs_ground': 66,
         game+'matchResultData[0].result_ary[23].battleData': 1 << 5,
+        game+'matchResultData[0].result_ary[32].battleData': (2 << 5) | 1,
         game+'matchResultData[0].result_ary[28].battleData': 1 << 5,
         game+'matchResultData[0].result_ary[29].battleData': (1 << 5) | (3 << 2),
         game+'matchResultData[0].result_ary[30].battleData': (2 << 5) | (2 << 2),

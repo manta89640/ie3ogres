@@ -15,14 +15,24 @@ int main()
     st_save_match_result shroud = {}, clubs = {};
     openShroud(shroud);
     openEnglishClubs(clubs);
-    assert(shroud.gameOK[0] == (0x7fbu << 21));
+    assert(shroud.gameOK[0] == (0x7ffu << 21));
     assert(clubs.gameOK[0] == ((0x3fu << 21) | (1u << 28)));
     assert(!shroud.gameOK[1] && !clubs.gameOK[1] && !canScoutShroud(shroud));
-    shroud.result_ary[23].battleData = 1 << 5;
-    assert(canScoutShroud(shroud));
-    openShroud(shroud);
-    assert(!shroud.gameOK[1]);
-    shroud.result_ary[23].battleData = 0;
+    st_save_match_result legacy = {};
+    legacy.result_ary[23].battleData = 1 << 5;
+    legacy.gameOK[1] = (1u << 23) | (1u << Constellations);
+    assert(canScoutShroud(legacy));
+    openShroud(legacy);
+    assert(canScoutShroud(legacy) && !won(legacy, CityGate));
+    assert(legacy.gameOK[1] == (1u << Constellations));
+    st_save_match_result fresh = {};
+    fresh.result_ary[AnotherValley].battleData = 1 << 5;
+    openShroud(fresh);
+    assert(fresh.gameOK[1] == (1u << CityGate));
+    fresh.result_ary[CityGate].battleData = 1 << 5;
+    openShroud(fresh);
+    assert(fresh.gameOK[1] == ((1u << CityGate) | (1u << Constellations)));
+    assert(!canScoutShroud(fresh));
     st_save_match_result old = {};
     old.result_ary[Constellations].battleData = 1 << 5;
     old.result_ary[UltimaHand].battleData = 2 << 13;
@@ -52,7 +62,7 @@ int main()
 
     shroud.result_ary[22].battleData = 1 << 5;
     openShroud(shroud);
-    assert(shroud.gameOK[1] == (chest | (7u << 29) | (1u << 27)));
+    assert(shroud.gameOK[1] == (chest | (7u << 29) | (1u << CityGate)));
 
     assert(!(shroud.gameOK[1] & (1u << Senbatsu)));
     shroud.result_ary[GhostValley].battleData = 1 << 5;

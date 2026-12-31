@@ -3,8 +3,8 @@
 namespace CustomTaisen {
 
 enum ShroudSlot {
-    Kanpeki = 21, AnotherValley = 22, LegacyShroud = 23, UltimaHand = 24, DeathBloom = 25,
-    Senbatsu = 26, Constellations = 27, Shroud = 28, GhostValley = 29, Villains = 30, Kagami = 31
+    Kanpeki = 21, AnotherValley = 22, CityGate = 23, UltimaHand = 24, DeathBloom = 25,
+    Senbatsu = 26, Constellations = 27, Shroud = 28, GhostValley = 29, Villains = 30, Kagami = 31, LegacyShroud = 32
 };
 enum EnglishSlot { Eastleigh = 21, City = 26, PrimeLegend = 27, England = 28 };
 
@@ -15,7 +15,8 @@ inline bool won(const st_save_match_result &route, int slot)
 
 inline bool canScoutShroud(const st_save_match_result &route)
 {
-    return won(route, Shroud) || won(route, LegacyShroud);
+    int previous = route.result_ary[LegacyShroud].battleData ? LegacyShroud : CityGate;
+    return won(route, Shroud) || won(route, previous);
 }
 
 inline void unlockAfterWin(st_save_match_result &route, int from, int to)
@@ -27,9 +28,18 @@ inline void unlockAfterWin(st_save_match_result &route, int from, int to)
 
 inline void openShroud(st_save_match_result &route)
 {
-    route.gameOK[0] |= (1u << AnotherValley) | (1u << Constellations) | (1u << UltimaHand) | (1u << DeathBloom) | (1u << Senbatsu) |
+    // Slot 23 held Shroud on early saves. A nonzero archive marks the one-time transfer.
+    u16 &archive = route.result_ary[LegacyShroud].battleData;
+    if (!archive) {
+        archive = route.result_ary[CityGate].battleData | 1;
+        route.result_ary[CityGate].battleData = 0;
+        route.gameOK[1] &= ~(1ULL << CityGate);
+    }
+    route.gameOK[0] |= (1u << AnotherValley) | (1u << CityGate) | (1u << Constellations) |
+                       (1u << UltimaHand) | (1u << DeathBloom) | (1u << Senbatsu) |
                        (1u << Shroud) | (1u << Kagami) | (1u << Villains) | (1u << GhostValley) | (1u << Kanpeki);
-    unlockAfterWin(route, AnotherValley, Constellations);
+    unlockAfterWin(route, AnotherValley, CityGate);
+    unlockAfterWin(route, CityGate, Constellations);
     unlockAfterWin(route, Constellations, Shroud);
     u16 &prize = route.result_ary[UltimaHand].battleData;
     if (won(route, Shroud)) {

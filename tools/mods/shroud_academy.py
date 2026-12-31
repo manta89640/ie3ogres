@@ -36,6 +36,7 @@ VILLAINS_TEAM, VILLAINS_MATCH, VILLAINS_BONUS = 681, 716, 498
 KAGAMI_TEAM, KAGAMI_MATCH, KAGAMI_BONUS = 682, 717, 497
 ANOTHER_TEAM, ANOTHER_MATCH, ANOTHER_BONUS = 683, 701, 495
 SENBATSU_TEAM, SENBATSU_MATCH, SENBATSU_BONUS = 684, 719, 494
+CITY_TEAM, CITY_MATCH, CITY_BONUS, RIVERSIDE = 685, 721, 493, 6
 FFI_PRACTICE = 88
 TEAM_K, TEAM_K_MATCH = 51, 80
 ZODIAC_TEAM, ZODIAC_STORY_MATCH, ZODIAC_ROUTE_MATCH = 18, 8, 718
@@ -44,6 +45,7 @@ ZEUS_MATCH = 53
 GENESIS_MATCH = 66
 MATCHES = {
     22: (ANOTHER_MATCH, TEAM_K_MATCH, ANOTHER_TEAM, 99),
+    23: (CITY_MATCH, ZODIAC_PRACTICE_MATCH, CITY_TEAM, 99),
     27: (ZODIAC_ROUTE_MATCH, ZODIAC_STORY_MATCH, ZODIAC_TEAM, 99),
     28: (705, 69, SHROUD_AWAY, 99),
     31: (KAGAMI_MATCH, ZEUS_MATCH, KAGAMI_TEAM, 99),
@@ -51,8 +53,8 @@ MATCHES = {
     29: (GHOST_MATCH, 69, GHOST_TEAM, 99),
     26: (SENBATSU_MATCH, FFI_PRACTICE, SENBATSU_TEAM, 99),
 }
-# The board tests visibility with a 32-bit shift. Reuse the retired England slot.
-PATH = ((0, 14, 44), (22, 60, 44), (27, 106, 44), (28, 152, 44), (24, 198, 44),
+# The board tests visibility with a 32-bit shift. Slot 32 stays off the board.
+PATH = ((0, 13, 44), (22, 50, 44), (23, 87, 44), (27, 124, 44), (28, 161, 44), (24, 198, 44),
         (31, 198, 106), (30, 161, 106), (29, 124, 106), (26, 87, 106), (25, 50, 106), (21, 13, 106))
 ZODIAC_STORY_BONUS, ZODIAC_ROUTE_BONUS = 6, 511
 REMATCH_BONUS = 503
@@ -186,6 +188,9 @@ def route(game, teams):
             raw[start+10:start+12] = raw[practice+10:practice+12]
             struct.pack_into('<H', raw, start+12, ZODIAC_ROUTE_BONUS)
             raw[start+20:start+24] = raw[practice+20:practice+24]
+        if team == CITY_TEAM:
+            struct.pack_into('<H', raw, start+4, RIVERSIDE)
+            struct.pack_into('<H', raw, start+12, CITY_BONUS)
         if team == SENBATSU_TEAM:
             struct.pack_into('<H', raw, start+12, SENBATSU_BONUS)
         if team == ANOTHER_TEAM:

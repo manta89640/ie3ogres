@@ -35,7 +35,7 @@ def test_squad():
 def test_fixture():
     nodes = list(NODE.iter_unpack((LOGIC/'PracticeGame10F.dat').read_bytes()))
     assert nodes[22][5] == TEAM and nodes[22][6].rstrip(b'\0').decode('cp932') == NAME
-    assert nodes[22][8:11] == (ANOTHER_MATCH, 0, 27)
+    assert nodes[22][8:11] == (ANOTHER_MATCH, 0, 23)
     games = (LOGIC/'games.dat').read_bytes()
     assert struct.unpack_from('<HBB8xH', games, ANOTHER_MATCH*48) == (TEAM, 1, 99, ANOTHER_BONUS)
     assert struct.unpack_from('<H10xH', games, TEAM_K_MATCH*48) == (TEAM_K, TEAM_K_MATCH)

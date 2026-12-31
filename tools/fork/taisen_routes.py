@@ -58,7 +58,7 @@ TEAMS = {
     662: 'Kidou Whites', 591: 'First Raimon', 655: 'Specials', 642: 'Skill Stars',
     639: 'Ikemen Sparks', 634: 'Water Boys', 647: 'Keeper Stars', 622: 'Inazuma Legend',
     638: 'Charm Bombers', 648: 'Champ 2010', 665: 'Neo Raimon', 664: 'True World XI',
-    684: 'Inazuma Senbatsu', 683: 'Another Valley', 669: 'Shroud Academy', 670: 'England', 671: 'England',
+    685: 'City Gate', 684: 'Inazuma Senbatsu', 683: 'Another Valley', 669: 'Shroud Academy', 670: 'England', 671: 'England',
     672: 'Shroud Academy', 680: 'Ghost Valley', 681: 'Villains', 682: 'KA・GA・MI',
     673: 'Eastleigh', 674: 'Portsmouth', 675: 'Fulham', 676: 'Liverpool',
     677: 'Arsenal', 678: 'Manchester City',
@@ -129,7 +129,7 @@ KITS = {
     561: 'Great Valley', 565: 'Southampton', 569: 'Shroud Wear', 573: 'England',
     577: 'Eastleigh', 581: 'Portsmouth', 585: 'Fulham', 589: 'Liverpool', 593: 'Arsenal',
     597: 'Manchester City', 601: 'Villains', 605: 'KA・GA・MI', 610: 'Another Valley', 614: 'Ghost Valley',
-    618: 'Inazuma Senbatsu',
+    618: 'Inazuma Senbatsu', 622: 'City Gate',
 }
 ITEMS = {
     21: 'Premium Oden', 36: 'Warriors’ Pride', 37: 'Asian Qualifier Memories',

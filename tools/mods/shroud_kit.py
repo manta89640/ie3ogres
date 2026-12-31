@@ -350,7 +350,7 @@ def install_kit(game, team, wear_no):
     install_uniforms(game, wear_no, 53, uniform)
 
 
-def install_uniforms(game, wear_no, number, make_uniform, portrait_sources=(5101, 5102), source_wear=561):
+def install_uniforms(game, wear_no, number, make_uniform, portrait_sources=(5101, 5102), source_wear=561, sprite_set=SPRITE_SET):
     header = DATA / 'face2d/ppu.pkh'
     payload = DATA / 'face2d/ppu.pkb'
     index = header.read_bytes()
@@ -376,7 +376,7 @@ def install_uniforms(game, wear_no, number, make_uniform, portrait_sources=(5101
                     path = Path(temp) / body.name
                     path.write_bytes(data)
                     register_png(path, folder, f'fab{code}{body.name[7:]}')
-            row = dict(wear[source_wear+variant-1], teamNo=number, palette=code, param5=SPRITE_SET, param6=code)
+            row = dict(wear[source_wear+variant-1], teamNo=number, palette=code, param5=sprite_set, param6=code)
             offset = wear_no + variant - 1
             wear[offset:offset+1] = [row]
     game.save_simple('wearset.json', wear)

@@ -81,8 +81,8 @@ def test_custom_formations():
                 assert row[1] < 32
                 code, = struct.unpack_from('<H', games, row[8]*48)
                 formations[code], = struct.unpack_from('<H', teams, codes.index(code)*352 + 34)
-    assert len(set(formations.values())) == len(formations) == 14
-    assert [formations[team] for team in (683, 18, 672, 682, 681, 680, 684)] == [1, 28, 3, 15, 20, 50, 17]
+    assert len(set(formations.values())) == len(formations) == 15
+    assert [formations[team] for team in (683, 685, 18, 672, 682, 681, 680, 684)] == [1, 25, 28, 3, 15, 20, 50, 17]
     assert [formations[team] for team in (673, 674, 675, 676, 677, 678, 670)] == [8, 9, 10, 22, 14, 48, 33]
     assert [team for team, formation in formations.items() if formation == 50] == [680]
 

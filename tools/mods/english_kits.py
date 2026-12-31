@@ -155,6 +155,7 @@ def indexed(club, size, count=15):
 LABELS = ('po_t', 'po_n', 'gmdn_s', 'mgu_td', 'po_s', 'pkup_t')
 SOUTHAMPTON = 'サウサンプトン'
 GLYPHS = {
+    'ケ': (639, (16,31), (12,22), (13,23), (17,26), (118,125), (9,15)),
     'Ｋ': (51, (88,104), (69,80), (77,92), (75,84), (145,154), (36,42)),
     'Ａ': (621, (51,64), (45,53), (47,61), (54,64), (141,151), (20,26)),
     '・': (621, (68,71), (58,60), (65,66), (68,69), (153,154), (28,29)),
@@ -194,6 +195,14 @@ PICKUP = {'ゴ': 643, 'サ': 660, 'ホ': 61, 'ツ': 577, 'ラ': 488, 'セ': 636,
 
 def glyph(kind, char):
     index = LABELS.index(kind)
+    if char == 'ゲ':
+        base = glyph(kind, 'ケ')
+        marks = glyph(kind, 'ゴ')
+        width, top, bottom = ((7, 3, 8), (5, 14, 17), (6, 3, 6), (5, 3, 5), (4, 11, 13), (3, 4, 6))[index]
+        mask = Image.new('L', (base.width+1, base.height))
+        mask.paste(base)
+        mask.paste(marks.crop((marks.width-width, top, marks.width, bottom)), (mask.width-width, top))
+        return mask
     if char == 'ヴ':
         base = glyph(kind, 'ヴァ')
         width, cutoff = ((19, 9), (14, 0), (18, 0), (15, 0), (13, 0), (10, 8))[index]

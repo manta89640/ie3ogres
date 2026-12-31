@@ -32,8 +32,8 @@ def test_route():
     results = list(struct.iter_unpack('<9H', packed('logic/PracticeDataF.dat').read_bytes()))
     games = (BUILT / 'logic/games.dat').read_bytes()
     teams = {row['code']: row for row in GameData().load_teams()}
-    order = (0, 22, 27, 28, 24, 31, 30, 29, 26, 25, 21)
-    assert [route[i][8] for i in order[1:]] == [701, 718, 705, 0, 717, 716, 715, 719, 0, 0]
+    order = (0, 22, 23, 27, 28, 24, 31, 30, 29, 26, 25, 21)
+    assert [route[i][8] for i in order[1:]] == [701, 721, 718, 705, 0, 717, 716, 715, 719, 0, 0]
     assert results[197][:2] == (0, 21) and results[201][:2] == (0, 25)
     assert {i for i, row in enumerate(route) if row[0] != 65535} == set(order)
     assert route[0][9:13] == (22, -1, -1, -1)
