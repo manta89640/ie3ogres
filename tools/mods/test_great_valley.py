@@ -27,6 +27,9 @@ def check_players(game):
         assert player['element'] == '風林火山'.index('火林山風風林山風林火山林風山林火林林'[n-1])+1
         total = 410 if n in (2, 4, 6) else 455 if 12 <= n <= 16 else 435
         growth_tier = total
+        if n == 12:
+            assert (player['defenseLv1'], player['defenseLv99']) == (27, 80)
+            assert (player['luckLv1'], player['luckLv99']) == (24, 55)
         if n == 14:
             total = 447
             assert (player["shootLv1"], player["shootLv99"]) == (33, 79)
