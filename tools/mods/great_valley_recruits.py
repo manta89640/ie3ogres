@@ -1,9 +1,10 @@
-"""Enable chapter four name scouting at the player connection machine."""
+"""Set up Great Valley and postgame Japan scouting at the player connection machine."""
 import struct
 import tempfile
 from pathlib import Path
 
 from great_valley import DATA, UNITS
+from gv_script import rewrite_script
 from story_archive import pack, read_archive, ssd, text
 from great_valley_story import call, encode, expr
 
@@ -23,6 +24,35 @@ ROUTE_QUESTION = 'シュラウドルートに挑むかい？\\n「いいえ」�
 MACHINE = 35130473
 CHAPTER_FOUR = 31040000
 SEARCH_TIER = 204
+POSTGAME_TIER = 211
+G_MART_SCOUT = 3648
+STORY_MOVES = {
+    1: (429, 425, 410), 2: (236,), 10: (254, 259), 11: (239,), 30: (241,),
+    2338: (184,), 2381: (428,), 2404: (235,), 2472: (237,), 3001: (240, 160, 238),
+    3002: (225,), 3005: (344,), 3006: (315,),
+}
+# Name search folds voiced kana, mapping the ba series to the pa series.
+SEARCH_KANA = str.maketrans('がぎぐげござじずぜぞだぢづでどばびぶべぼ', 'かきくけこさしすせそたちつてとぱぴぷぺぽ')
+JAPAN = {
+    1: 'よし！　みんなでサッカーやろうぜ！',
+    2: 'サイドはオレにまかせてくれ！',
+    3: 'どんなシュートも止めてみせるッス！',
+    2404: 'でっかい波に乗っていこうぜ！',
+    2352: 'にししっ！　おもしろくなりそうだ！',
+    2472: '困ったときはオレを頼ってくれよ！',
+    3002: 'オレがゴールを守りぬいてみせる。|よろしく頼むぜ。',
+    30: 'おまえたちの試合は見ていた。|今度はオレも力を貸そう。',
+    3004: 'キミたちとプレーしてみたかったよ。',
+    3001: 'はい！|ゴールはボクに任せてください！',
+    10: 'いいだろう。|パスが来たら必ず決めてみせる。',
+    2381: 'よろしくお願いします！|どんどん打ってきてください！',
+    3005: 'へっ　オレを使いこなせるかな？',
+    2338: 'うん！　いっしょに風になろうよ！',
+    3006: 'よーし！　練習なら付き合うよ！',
+    5: 'オレにまかせるでやんす！',
+    11: 'エースの座はゆずらねえぞ！',
+    31: 'さっそく連携の練習をしよう！',
+}
 QUESTION = '名前で選手を探しますか？\\n「いいえ」で人脈システムへ。'
 
 
@@ -108,6 +138,26 @@ def route_prompt(script, messages, question, team):
     return encode(tree), messages + struct.pack('>I', size) + body
 
 
+def japan_scout(script, messages, unit):
+    script, messages = rewrite_script(script, messages, lines={
+        4: 'グレイトヴァリーに|スカウトする？',
+        5: JAPAN[unit],
+        6: 'また声をかけてくれよ。',
+        10: 'はいはい　もしもし！|グレイトヴァリーですね！',
+    })
+    if unit in STORY_MOVES:
+        tree = text.tree_from_insts(ssd.parse(script, False))
+        recruit = call(0x2003, {'var': 'G15'}, 5, {'var': 'G16'}, 0, 0)
+        accepted, = (node['block'] for node in tree[-1]['block'] if recruit in node.get('block', []))
+        after = accepted.index(recruit) + 1
+        accepted[after:after] = [
+            call(0x6008, expr(0x7004, expr(0x4041, unit), 0)),
+            {'block': [call(0x4059, unit, move) for move in STORY_MOVES[unit]]},
+        ]
+        script = encode(tree)
+    return script, messages
+
+
 def install_recruits():
     search = LOGIC / 'usearch.dat'
     scout = LOGIC / 'ScoutData.dat'
@@ -126,6 +176,14 @@ def install_recruits():
         index[target+38] = 201
         index[target+40] = index[offsets[source]+40]
         index[target+43] = 2
+    for unit in JAPAN:
+        target = offsets[unit]
+        assert index[target+38] in (255, POSTGAME_TIER)
+        reading = index[target+16:target+34].split(b'\0')[0].decode('cp932')
+        plain = reading.translate(SEARCH_KANA)
+        struct.pack_into('<18s', index, target+16, plain.encode('cp932'))
+        index[target+38] = POSTGAME_TIER
+        index[target+40] = index[offsets[G_MART_SCOUT]+40]
     tiers = bytearray(scout.read_bytes())
     struct.pack_into('<H', tiers, 2 + (SEARCH_TIER-1)*4, 8)
     struct.pack_into('<HH', tiers, 2 + 202*4, SHROUD_LEVEL, 100)
@@ -135,6 +193,10 @@ def install_recruits():
         paths = [DATA / 'script' / (name + ext) for ext in ('.pkb', '.pkh')]
         archives[name] = dict(read_archive(*paths))
     events, messages = archives['eve'], archives['evet']
+    source = SCOUT_EVENT + G_MART_SCOUT
+    for unit in JAPAN:
+        code = SCOUT_EVENT + unit
+        events[code], messages[code] = japan_scout(events[source], messages[source], unit)
     events[MACHINE], messages[MACHINE] = name_search(events[MACHINE], messages[MACHINE])
     events[PRINCIPAL], messages[PRINCIPAL] = route_choice(events[PRINCIPAL], messages[PRINCIPAL])
     events[RAIMON_STUDENT], messages[RAIMON_STUDENT], events[PRINCIPAL] = gate_route(
