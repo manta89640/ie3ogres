@@ -66,8 +66,8 @@ def install_pitch(logic):
 def install_menu(game):
     # Each fmtsm JSON row contains two consecutive 96-byte formation records.
     menus = game.doc('fmtsm.json')['entries']
-    coords = [80,160, 54,120, 80,130, 106,120, 32,110, 128,110,
-              68,92, 92,76, 32,48, 80,48, 128,48]
+    coords = [80,160, 51,130, 80,132, 109,130, 29,104, 131,104,
+              70,88, 90,76, 40,48, 80,48, 124,48]
     # D-pad neighbours in up, down, left, right order, including the bench.
     links = ((3,10,2,4), (5,1,4,3), (7,1,2,4), (6,1,3,12), (9,2,6,7), (11,4,7,12),
              (8,3,5,6), (10,7,9,11), (2,5,11,10), (1,8,9,11), (4,6,10,12),
@@ -77,9 +77,12 @@ def install_menu(game):
     game.save_simple('fmtsm.json', menus)
 
     intros = game.doc('pintro.json')['entries']
-    lower = ((1,12,11), (2,0,1), (3,16,2), (4,24,1), (7,8,0))
-    upper = ((5,0,15), (6,24,15), (8,16,10), (9,0,0), (10,12,0), (11,24,0))
+    lower = ((1,12,12), (2,4,4), (3,12,4), (4,20,4), (5,0,0), (6,24,0))
+    upper = ((7,8,14), (8,16,9), (9,2,0), (10,12,0), (11,22,0))
     intro = intros[FORMATION]
+    intro['slot5'] = [0] * 7
+    shifts = ((0,-1), (0,0), (0,0), (0,0), (8,-5), (-8,-5))
+    intro['tail'] = [value & 255 for shift in shifts for value in shift]
     intro['header'] = []
     for i, pos in enumerate(lower):
         intro['header'].extend([*pos, 4, 3, 4*(i+1), i+1])

@@ -1,3 +1,4 @@
+.public _Z13addIntroLabelPKh12EngineSelecthhhP18SBgMenuElementInitiii
 .public _ZN13CWirelessUtil11getLocalAidEv
 .public MI_CpuFill8
 .public gWirelessUtil

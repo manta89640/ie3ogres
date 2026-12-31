@@ -1844,8 +1844,8 @@ _0211B860:
 _0211B868: .word gBgMenuManager
 	arm_func_end FUN_ov85_0211b820
 
-	arm_func_start FUN_ov85_0211b86c
-FUN_ov85_0211b86c: ; 0x0211B86C
+	arm_func_start AddMainIntroPlayer
+AddMainIntroPlayer: ; 0x0211B86C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x30
 	mov r6, r3
@@ -1896,7 +1896,7 @@ FUN_ov85_0211b86c: ; 0x0211B86C
 	stmia sp, {r0, r11}
 	movne r4, r5
 	str r5, [sp, #8]
-	ldr r0, _0211BB14 ; =gBgMenuManager
+	ldr r0, IntroPlayerMenuManager ; =gBgMenuManager
 	movne r10, r5
 	str r4, [sp, #0xc]
 	mov r2, #1
@@ -1929,14 +1929,14 @@ FUN_ov85_0211b86c: ; 0x0211B86C
 	stmia sp, {r0, r11}
 	str r5, [sp, #8]
 	str r4, [sp, #0xc]
-	ldr r0, _0211BB14 ; =gBgMenuManager
+	ldr r0, IntroPlayerMenuManager ; =gBgMenuManager
 	str r10, [sp, #0x10]
 	mov r2, r1
 	mov r3, #6
 	bl _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
 	ldr r1, [r9, #0x38]
 	cmp r1, #0
-	beq _0211BA48
+	beq AddIntroElementIcon
 	mov r0, #0xc
 	mul r0, r6, r0
 	add r0, r1, r0, lsl #1
@@ -1960,18 +1960,18 @@ FUN_ov85_0211b86c: ; 0x0211B86C
 	stmia sp, {r0, r11}
 	str r5, [sp, #8]
 	str r4, [sp, #0xc]
-	ldr r0, _0211BB14 ; =gBgMenuManager
+	ldr r0, [r9, #0x5f0]
 	mov r1, r2
 	mov r3, #7
 	str r10, [sp, #0x10]
-	bl _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
-_0211BA48:
+	bl _Z13addIntroLabelPKh12EngineSelecthhhP18SBgMenuElementInitiii
+AddIntroElementIcon:
 	ldr r5, [r9, #0x4a0]
 	cmp r5, #0
 	addeq sp, sp, #0x30
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	mov r4, #0
-	ldr r0, _0211BB18 ; =gLogicThink
+	ldr r0, IntroPlayerLogic ; =gLogicThink
 	ldr r1, [sp, #0x14]
 	mov r3, r4
 	mov r2, #0xf
@@ -2016,16 +2016,16 @@ _0211BAA8:
 	str r1, [sp]
 	stmib sp, {r0, r1}
 	str r1, [sp, #0xc]
-	ldr r0, _0211BB14 ; =gBgMenuManager
+	ldr r0, [r9, #0x5f0]
 	mov r2, r1
 	mov r3, #7
 	str r1, [sp, #0x10]
-	bl _ZN14CBgMenuManager10addDynamicE12EngineSelecthhhP18SBgMenuElementInitiii
+	bl _Z13addIntroLabelPKh12EngineSelecthhhP18SBgMenuElementInitiii
 	add sp, sp, #0x30
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211BB14: .word gBgMenuManager
-_0211BB18: .word gLogicThink
-	arm_func_end FUN_ov85_0211b86c
+IntroPlayerMenuManager: .word gBgMenuManager
+IntroPlayerLogic: .word gLogicThink
+	arm_func_end AddMainIntroPlayer
 
 	arm_func_start FUN_ov85_0211bb1c
 FUN_ov85_0211bb1c: ; 0x0211BB1C
@@ -2062,7 +2062,7 @@ _0211BB54:
 	str r1, [sp, #8]
 	ldrb r1, [r2, #1]
 	ldrb r2, [r2, #2]
-	bl FUN_ov85_0211b86c
+	bl AddMainIntroPlayer
 _0211BBA0:
 	add r5, r5, #1
 	cmp r5, #6

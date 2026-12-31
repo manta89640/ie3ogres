@@ -809,6 +809,7 @@ Overlay overlay85
 {
 	After overlay16
 	Object main.nef.p/asm_overlay85_overlay85.s.o
+	Object main.nef.p/src_playscreen_MainIntroLabel.cpp.o
 }
 Overlay overlay86
 {

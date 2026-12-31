@@ -85,7 +85,7 @@ def check_formation():
 
     def check_shape(points):
         x, y = zip(*points)
-        assert x[4] == x[8] < x[1] < x[6] < x[0] == x[2] == x[9] < x[7] < x[3] < x[5] == x[10]
+        assert x[4] <= x[8] < x[1] < x[6] < x[0] == x[2] == x[9] < x[7] < x[3] < x[10] <= x[5]
         assert x[6] + x[7] == 2*x[0]
         assert y[0] > y[2] > y[1] == y[3] > y[4] == y[5] > y[7]
         assert y[1] > y[6] > y[7] > y[8] == y[9] == y[10]
@@ -101,21 +101,29 @@ def check_formation():
     icons = list(struct.iter_unpack('BB', menu[:22]))
     check_shape(icons)
     check_spacing(icons, 20, 28)
-    assert menu[3] * 2 == menu[5] + menu[9]
+    assert icons[4][0] < icons[8][0] and icons[5][0] > icons[10][0]
+    assert icons[6][1] < icons[4][1] and menu[5] - menu[3] <= 3
     assert set(menu[32:]) == set(range(1, 17))
     intro = (logic/'pintro.dat').read_bytes()[FORMATION*96:(FORMATION+1)*96]
     assert sorted(intro[:84:7]) == list(range(12))
     slots = {}
     for start, rows in ((0, 20), (42, 24)):
-        positions = {}
+        labels = []
         for i in range(start, start + 42, 7):
             role, x, y = intro[i:i+3]
             if role:
-                assert x + 8 <= 32 and y + 9 <= rows
-                positions[role] = (x, y)
-        check_spacing(positions.values(), 8, 9)
-        slots.update(positions)
-    assert slots[7][0] < slots[1][0] < slots[8][0]
+                assert (role <= 6) == (start == 0)
+                dx, dy = (0, 0) if start else struct.unpack_from('bb', intro, 84 + (i//7)*2)
+                assert x + 8 <= 32 and y + 8 <= rows
+                assert 0 <= x + dx <= 24 and 0 <= y + 7 + dy <= rows - 2
+                labels.append((x + dx, y + 7 + dy))
+                slots[role] = (x, y + (24 if start == 0 else 0))
+        check_spacing(labels, 8, 2)
+        if start:
+            check_spacing([slots[i] for i in range(7, 12)], 8, 9)
+    x, y = zip(*(slots[i] for i in range(1, 12)))
+    assert x[4] < x[8] < x[1] < x[6] < x[0] == x[2] == x[9] < x[7] < x[3] < x[10] < x[5]
+    assert y[0] > y[2] == y[1] == y[3] > y[4] == y[5] > y[6] > y[7] > y[8] == y[9] == y[10]
 
 
 def check_field_players(matches):
