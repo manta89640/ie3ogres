@@ -105,7 +105,7 @@ def test_rewards():
     schema = table.parse_schema(bonuses['schema'])
     packed_bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
     for match, bonus, drops, rates in (
-        (705, REMATCH_BONUS, [937, 968, 866], [25, 25, 50]),
+        (705, REMATCH_BONUS, [937, 988, 877], [25, 25, 50]),
         (716, 498, [934, 753, 733], [25]*3),
         (717, 497, [935, 441, 427], [25]*3),
         (719, 494, [939, 234, 271], [25]*3),
@@ -144,7 +144,7 @@ def test_rewards():
         assert chest_items.count(book) == 1
         assert all(book not in row['dropItems'] for row in drops)
         assert all(book not in shop for shop in shops)
-    assert [i for i, row in enumerate(drops) if RAION_MANUAL in row['dropItems']] == [STORY_BONUS]
+    assert [i for i, row in enumerate(drops) if RAION_MANUAL in row['dropItems']] == [STORY_BONUS, REMATCH_BONUS]
     assert drops[STORY_BONUS]['dropItems'] == [RAION_MANUAL, 0, 0]
     assert drops[STORY_BONUS]['dropRates'] == [100, 0, 0]
     assert drops[STORY_BONUS]['extraDropRates'] == [0]*3
@@ -176,6 +176,32 @@ def test_rewards():
         entry = NODE.unpack_from(route, slot * NODE.size)
         assert entry[:2] == (2, slot) and entry[9:11] == links
         assert struct.unpack_from('<H24xH', route, slot * NODE.size + 10) == prizes
+
+
+def test_gear():
+    items = (BUILT / 'logic/item.dat').read_bytes()
+    order = list(struct.iter_unpack('<H', packed('logic/itemsortlist.dat').read_bytes()))
+    stats = packed('logic/i_detail.dat').read_bytes()
+    for item, ogre, name, category, effect, stat, visual in (
+        (988, 619, 'シュラウドスパイク', 22, 252, 4, 107),
+        (989, 628, 'シュラウドグローブ', 23, 62, 6, 73),
+    ):
+        record = ieutil.decrypt_dat(items[item*44:(item+1)*44], 44)
+        original = ieutil.decrypt_dat(items[ogre*44:(ogre+1)*44], 44)
+        assert record[:29].rstrip(b'\0').decode('cp932') == name
+        assert record[29:38] == original[29:38]
+        assert struct.unpack_from('<BH6xH', record, 29) == (category, 0x4000 | effect, visual)
+        assert stats[effect*16+stat] == 18 and order.count((item,)) == 1
+    shoes = list(struct.iter_unpack('<BB2x2H', (BUILT / 'logic/shoesinfo.dat').read_bytes()))
+    gloves = list(struct.iter_unpack('<10H', (BUILT / 'logic/gloveinfo.dat').read_bytes()))
+    assert shoes[107][:2] == (0, 21) and shoes[107][2:] != shoes[28][2:]
+    assert gloves[73][0] != gloves[18][0] and gloves[73][2:] != gloves[18][2:]
+    for pack in ('pbs', 'pss'):
+        path = BUILT / 'model/char' / pack
+        models = dict(read_archive(path.with_suffix('.pkb'), path.with_suffix('.pkh')))
+        for body in (0, 100, 200):
+            ogre, shroud = models[body+17], models[body+21]
+            assert ogre[:-32] == shroud[:-32] and ogre[-32:] != shroud[-32:]
 
 
 def test_england_drops():
@@ -297,6 +323,7 @@ def test_england():
     count, = struct.unpack_from('<H', header, 22)
     keys = struct.unpack_from(f'<{count}I', header, 48)
     packed_teams = (BUILT / 'logic/team.pkb').read_bytes()
+    assert struct.unpack_from('<3H', packed_teams, keys.index(SHROUD_AWAY)*352+48) == (988, 988, 989)
     for team in (ENGLAND, ENGLAND_AWAY, SHROUD_AWAY):
         start = keys.index(team)*352
         squad = teams[team]
@@ -378,6 +405,7 @@ if __name__ == '__main__':
     test_route()
     test_constellations()
     test_rewards()
+    test_gear()
     test_england_drops()
     test_lettering()
     test_valley_badge()

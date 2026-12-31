@@ -2,6 +2,7 @@
 import copy
 import struct
 
+import shroud_gear
 from great_valley import (DATA, ROOT, WEAR as VALLEY_WEAR, MANUALS, RAION_MANUAL, RETIRED_MANUALS,
                           GameData, items, table)
 from great_valley_recruits import SHROUD, SHROUD_LEVEL, install_recruits
@@ -98,7 +99,8 @@ def squad(game):
         base = teams[original]
         assert code not in teams or teams[code]['name'] == base['name']
         teams[code] = dict(base, code=code, teamNo=code, wearNo=base['wearNo'] + 2)
-    teams[SHROUD_AWAY]['fmtNormal'] = GHOST_DANCE
+    teams[SHROUD_AWAY].update(fmtNormal=GHOST_DANCE, defaultShoes=shroud_gear.BOOTS,
+                              defaultShoesGK=shroud_gear.BOOTS, defaultGlove=shroud_gear.GLOVES)
     game.write('team.json', dict(game.doc('team.json'), entries=list(teams.values())))
     return teams
 
@@ -114,6 +116,7 @@ def rewards(game):
     kits = {ENGLAND_KIT: ('イングランド', ENGLAND_WEAR), SHROUD_KIT: ('シュラウド', WEAR),
             GHOST_KIT: ('ゴーストヴァリー', GHOST_WEAR)}
     items(game, MANUALS | CLEAR_MANUALS | GHOST_MANUALS, kits)
+    shroud_gear.install(game)
     path = LOGIC / 'itemsortlist.dat'
     order = [i for i, in struct.iter_unpack('<H', path.read_bytes())]
     order = [item for item in order if item not in RETIRED_MANUALS]
@@ -127,8 +130,9 @@ def rewards(game):
         order.insert(order.index(SOUTHAMPTON_KIT) + 1, ENGLAND_KIT)
     path.write_bytes(struct.pack(f'<{len(order)}H', *order))
     bonuses = game.doc('clbonus.json')['entries']
-    shroud = [SHROUD_KIT, VALLEY_KIT, CROSS_SLIDE]
-    assert set(bonuses[REMATCH_BONUS]['dropItems']) <= {0, *RETIRED_MANUALS, *shroud}
+    shroud = [SHROUD_KIT, shroud_gear.BOOTS, RAION_MANUAL]
+    previous = bonuses[REMATCH_BONUS]['dropItems']
+    assert previous in (shroud, [SHROUD_KIT, VALLEY_KIT, CROSS_SLIDE]) or set(previous) <= {0, *RETIRED_MANUALS}
     bonuses[REMATCH_BONUS] = dict(bonuses[12], dropItems=shroud, dropRates=[25, 25, 50], extraDropRates=[0]*3)
     zodiac = bonuses[ZODIAC_STORY_BONUS]
     assert bonuses[ZODIAC_ROUTE_BONUS]['dropItems'] in ([0]*3, zodiac['dropItems'])

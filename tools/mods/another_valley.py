@@ -7,6 +7,7 @@ from pathlib import Path
 from great_valley import GameData, MEIJI, items
 from gv_tryouts import DAIKAKU, HEADPHONES, ISA, KAIZU, SHURIKEN, TRIAL
 from shroud_academy import ANOTHER_BONUS, ANOTHER_TEAM as TEAM, TEAM_K, TEAM_K_MATCH, route
+from shroud_gear import GLOVES
 from shroud_kit import install_uniforms
 from team_kit import team_graphics, team_uniform
 
@@ -67,10 +68,10 @@ def rewards(game):
         path.write_bytes(struct.pack(f'<{len(order)}H', *order))
     bonuses = game.doc('clbonus.json')['entries']
     bonus = copy.deepcopy(bonuses[TEAM_K_MATCH])
-    bonus['dropItems'][0] = UNIFORM
+    bonus['dropItems'][:2] = [UNIFORM, GLOVES]
     bonus['dropRates'][0] = 25
     bonus['extraDropRates'][0] = 0
-    assert bonuses[ANOTHER_BONUS]['dropItems'] in ([0]*3, bonus['dropItems'])
+    assert bonuses[ANOTHER_BONUS]['dropItems'] in ([0]*3, [UNIFORM, 1002, 925], bonus['dropItems'])
     bonuses[ANOTHER_BONUS] = bonus
     game.save_simple('clbonus.json', bonuses)
 

@@ -40,7 +40,7 @@ def test_fixture():
     assert struct.unpack_from('<HBB8xH', games, ANOTHER_MATCH*48) == (TEAM, 1, 99, ANOTHER_BONUS)
     assert struct.unpack_from('<H10xH', games, TEAM_K_MATCH*48) == (TEAM_K, TEAM_K_MATCH)
     bonuses = (LOGIC/'clbonus.dat').read_bytes()
-    assert struct.unpack_from('<3H6B', bonuses, ANOTHER_BONUS*24+10) == (UNIFORM, 1002, 925, 25, 20, 1, 0, 15, 0)
+    assert struct.unpack_from('<3H6B', bonuses, ANOTHER_BONUS*24+10) == (UNIFORM, 989, 925, 25, 20, 1, 0, 15, 0)
     assert struct.unpack_from('<3H', bonuses, TEAM_K_MATCH*24+10) == (982, 1002, 925)
     item = ieutil.decrypt_dat((LOGIC/'item.dat').read_bytes()[UNIFORM*44:UNIFORM*44+44], 44)
     assert item[:29].rstrip(b'\0').decode('cp932') == NAME + 'ウェア'

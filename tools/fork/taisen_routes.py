@@ -145,13 +145,14 @@ ITEMS = {
     683: 'Bronze Defense Pendant', 684: 'Silver Defense Pendant', 685: 'Gold Defense Pendant',
     701: 'Bakunetsu Storm', 717: 'Rose Splash', 733: 'Supernova', 737: 'Crossfire',
     745: 'Meteor Blade', 750: 'Crossfire', 753: 'Death Break', 754: 'Shadow Ray',
-    832: 'Mugen the Hand', 864: 'Tempest Break', 865: 'Royal Crest', 866: 'Cross Slide',
+    832: 'Mugen the Hand', 864: 'Tempest Break', 865: 'Royal Crest', 866: 'Cross Slide', 877: 'Raion',
     901: 'Keeper Plus', 902: 'Speed Plus', 903: 'Shoot Plus',
     904: 'Defense Plus', 905: 'Offense Plus', 906: 'Recovery', 907: 'Cheating!',
     908: 'Charm Up!', 909: 'Handsome Up!', 913: 'Learning', 917: 'Lucky!', 918: 'Jinx',
     923: 'Never Give Up', 924: 'Get Fired Up!',
 }
 GEAR = {
+    'シュラウド': 'Shroud',
     '帝国': 'Teikoku', 'のろいの': 'Cursed', 'ワイルド': 'Wild', '御影専農': 'Mikage Sennou',
     '秋葉名戸': 'Shuuyou Meito', 'ニンジャ': 'Ninja', '千羽山': 'Senbayama', '木戸川': 'Kidokawa',
     'ディバイン': 'Divine', '稲妻ＫＦＣ': 'Inazuma KFC', '傘美野': 'Kasamino', 'サリーズ': 'Sallies',

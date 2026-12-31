@@ -6,7 +6,7 @@ from unicorn import Uc, UC_ARCH_ARM, UC_MODE_ARM
 from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_SP
 
 from great_valley import ROOT, ieutil
-from shroud_academy import NODE
+from shroud_academy import NODE, VALLEY_KIT
 
 BUILD = ROOT / 'build'
 LOGIC = BUILD / 'files/data_iz/logic'
@@ -35,7 +35,7 @@ def kit_drops(items):
             dropped = [item for item, rate in zip(rewards[:3], rewards[3:]) if item in kits and rate == 25]
             assert dropped and len(set(dropped)) == len(dropped), team
             found.update(dropped)
-    assert set(custom) <= found
+    assert set(custom) - found == {VALLEY_KIT}
     for offset in range(0, len(bonuses), 24):
         row = [i for i in struct.unpack_from('<3H', bonuses, offset+10) if i in kits]
         assert len(row) == len(set(row))
@@ -73,7 +73,7 @@ def check_ownership(records, kits):
     for kit in kits:
         assert accepts(kit, 0) and not accepts(kit, 1) and not accepts(kit, 2), kit
         assert not accepts(kit, 0, 2)
-    for item in (570, 864, 865, 866, 995):
+    for item in (570, 619, 864, 865, 866, 877, 988, 989, 995):
         assert accepts(item, 1) and accepts(item, 98) and not accepts(item, 99), item
 
 
@@ -81,4 +81,4 @@ if __name__ == '__main__':
     raw = (LOGIC / 'item.dat').read_bytes()
     kits = kit_drops([ieutil.decrypt_dat(record, 44) for record, in struct.iter_unpack('44s', raw)])
     check_ownership(raw, kits)
-    print(f'All custom kits drop, {len(kits)} kits checked for duplicate rewards, normal items stack')
+    print(f'All non-starter custom kits drop, {len(kits)} kits checked for duplicate rewards, normal items stack')
