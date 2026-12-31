@@ -1,3 +1,9 @@
+ie3ogre_cpp += custom_target('kit_colours',
+    input: ['playscreen/KitColours.csv', '../files/data_iz/logic/wearset.json'],
+    output: 'KitColours.h',
+    command: [find_program('python3', native: true), files('../tools/mods/kit_colours.py'), '@INPUT@', '@OUTPUT@'],
+)
+
 ie3ogre_cpp += files(
     'nitromain.cpp',
     'izmain.cpp',

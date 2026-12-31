@@ -127,3 +127,13 @@ The pack is fixed-size records (0x160 bytes), looked up by code = `teamNo` (`loa
 - **Extra block:** 8 x {s16 tacticsId, u16}, the hissatsu tactics (`tacticscmd`) the CPU may use.
 - **Teams are referenced by:** `games.json` `teamId` and `TournamentTeamNN.dat`.
 - **`teamtpmax`** is indexed by the team's average level, not by team.
+
+### Match shirts
+
+[KitColours.csv](../../src/playscreen/KitColours.csv) pairs outfield wear numbers and lists representative RGB colours for each shirt. An empty away column means the set has no alternate. Each side's keeper follows its outfield row when present. The keeper colours are for reference.
+
+For a new kit, sample the main fabric on the torso of `uni00` with `uni00_pl` in `model/char/ptb/ptb00{teamNo:02}{param9:02}.nsbtx`. Pick a representative lit shade and use the identifying stripe on patterned shirts. Southampton uses red. The four sprite-only sets use slot 10 of the `ppb` palette selected by `param6`. Meson checks the pairs against `wearset.json` and converts the RGB columns to integer Oklab coordinates scaled by 100.
+
+Match setup starts with each side's `wearNoNext` override or its equipped `wearNo`. A pair clashes when the squared distance ΔL² + 4(Δa² + Δb²) is below 23². Doubling the weight of each colour axis lets shirts of different hues stand apart even at similar brightness. The game tries changing the right shirt, then the left, then both. It stops at the first clear pair. If none clears, it uses the greatest distance, breaking ties in the same order with unchanged shirts first. The local-link guest keeps the game's reversed team order.
+
+Run `make` and then `.venv/bin/python tools/mods/test_kit_clash.py` to check the swatches, team coverage and all ordered matchups in the linked ARM code.

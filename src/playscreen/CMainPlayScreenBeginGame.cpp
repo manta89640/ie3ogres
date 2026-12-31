@@ -284,6 +284,68 @@ void CMainPlayScreenBeginGame::updateLate(void)
 {
 }
 
+namespace {
+struct ShirtColour {
+    s8 lightness;
+    s8 greenRed;
+    s8 blueYellow;
+    s8 alternateOffset;
+};
+
+const ShirtColour shirts[] = {
+#include "KitColours.h"
+};
+
+int shirtDistanceSquared(int left, int right)
+{
+    int lightness = shirts[left].lightness - shirts[right].lightness;
+    int greenRed = shirts[left].greenRed - shirts[right].greenRed;
+    int blueYellow = shirts[left].blueYellow - shirts[right].blueYellow;
+    return lightness * lightness + 4 * (greenRed * greenRed + blueYellow * blueYellow);
+}
+
+void switchShirt(st_team_info_read &team, int wear)
+{
+    if (shirts[wear].alternateOffset < 0) {
+        team.wearNoNext_ = wear + shirts[wear].alternateOffset;
+    } else {
+        team.homeUniformFlg = 0;
+    }
+}
+
+void assignMatchKits(st_team_info_read &left, st_team_info_read &right)
+{
+    left.homeUniformFlg = 1;
+    right.homeUniformFlg = 1;
+    unsigned leftWear = left.wearNoNext_ ? left.wearNoNext_ : left.wearNo_;
+    unsigned rightWear = right.wearNoNext_ ? right.wearNoNext_ : right.wearNo_;
+    const unsigned count = sizeof(shirts) / sizeof(shirts[0]);
+    if (leftWear >= count || rightWear >= count || shirts[leftWear].lightness < 0 ||
+        shirts[rightWear].lightness < 0) {
+        return;
+    }
+
+    enum { SwitchRight = 1, SwitchLeft = 2, ClearDistanceSquared = 23 * 23 };
+    int best = 0;
+    int bestDistance = shirtDistanceSquared(leftWear, rightWear);
+    for (int changes = 1; changes <= (SwitchRight | SwitchLeft) && bestDistance < ClearDistanceSquared; ++changes) {
+        int leftOffset = (changes & SwitchLeft) ? shirts[leftWear].alternateOffset : 0;
+        int rightOffset = (changes & SwitchRight) ? shirts[rightWear].alternateOffset : 0;
+        int distance = shirtDistanceSquared(leftWear + leftOffset, rightWear + rightOffset);
+        if (distance > bestDistance) {
+            best = changes;
+            bestDistance = distance;
+        }
+    }
+    if (best & SwitchRight) {
+        switchShirt(right, rightWear);
+    }
+    if (best & SwitchLeft) {
+        switchShirt(left, leftWear);
+    }
+}
+}
+
 void CMainPlayScreenBeginGame::close(void)
 {
     this->clearPlayBgVram();
@@ -292,29 +354,9 @@ void CMainPlayScreenBeginGame::close(void)
 
     st_team_info *team0 = gLogicThink.getTeamInfo(0);
     st_team_info *team1 = gLogicThink.getTeamInfo(1);
-    team0->tir.homeUniformFlg = 1;
-    team1->tir.homeUniformFlg = 1;
-
-    u16 wear0 = team0->tir.wearNoNext_ != 0 ? team0->tir.wearNoNext_ : team0->tir.wearNo_;
-    u16 wear1 = team1->tir.wearNoNext_ != 0 ? team1->tir.wearNoNext_ : team1->tir.wearNo_;
-    if (team1->tir.teamNo == EnglishClubRoute::Liverpool && wear0 == EnglishClubRoute::SouthamptonHome &&
-        wear1 == EnglishClubRoute::LiverpoolHome && !IsWirelessBattle()) {
-        team1->tir.homeUniformFlg = 0;
-    } else if (wear0 == wear1) {
-        u16 checkWear = team0->tir.wearNoNext_ != 0 ? team0->tir.wearNoNext_ : team0->tir.wearNo_;
-        BOOL useHome = (GetUniformInfo(checkWear)->kind != 3) ? TRUE : FALSE;
-        if (useHome == FALSE) {
-            u16 w0 = team0->tir.wearNoNext_ != 0 ? team0->tir.wearNoNext_ : team0->tir.wearNo_;
-            team0->tir.wearNoNext_ = w0 - 2;
-            u16 w1 = team1->tir.wearNoNext_ != 0 ? team1->tir.wearNoNext_ : team1->tir.wearNo_;
-            team1->tir.wearNoNext_ = w1 - 2;
-        }
-        if (!IsLocalLinkMatch()) {
-            team1->tir.homeUniformFlg = (useHome == FALSE) ? 1 : 0;
-            team0->tir.homeUniformFlg = useHome;
-        } else {
-            team0->tir.homeUniformFlg = (useHome == FALSE) ? 1 : 0;
-            team1->tir.homeUniformFlg = useHome;
-        }
+    if (IsLocalLinkMatch()) {
+        assignMatchKits(team1->tir, team0->tir);
+    } else {
+        assignMatchKits(team0->tir, team1->tir);
     }
 }
