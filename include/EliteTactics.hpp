@@ -38,9 +38,12 @@ inline bool inLane(Point from, Point to, Point p, int width)
            magnitude(dx * y - dy * x) < width * distance(from, to);
 }
 
-inline bool eligible(int level, int team, bool wireless, bool multiplayer)
+enum Difficulty { Standard, Improved, Elite };
+
+inline Difficulty difficulty(int level, int team, bool wireless, bool multiplayer)
 {
-    return level == 99 && team == 1 && !wireless && !multiplayer;
+    if (level < 1 || level > 99 || team != 1 || wireless || multiplayer) return Standard;
+    return level == 99 ? Elite : Improved;
 }
 
 inline int urgency(int lead, bool late)
@@ -87,6 +90,63 @@ struct Pitch {
         p.x = limit(p.x, -width, width);
         p.y = limit(p.y, ownGoal + 12, goal - 12);
         return p;
+    }
+
+    int pressurePass(int holder) const
+    {
+        if (goal - ball.y < 76 || space(ball) > 36) return -1;
+        int best = -1, bestScore = 0;
+        for (int i = 0; i < 11; ++i) {
+            const Player &receiver = team[i];
+            if (i == holder || !receiver.available || receiver.role == Keeper) continue;
+            Point target = receiver.pos;
+            int gain = target.y - ball.y;
+            int length = distance(ball, target);
+            if (gain < 8 || target.y > offside - 4 || length < 28 || length > 108 || length > range) continue;
+            int room = space(target);
+            if (room < 30 || obstacles(target, 14)) continue;
+            int score = limit(room, 0, 52) + gain / 2 - length / 4;
+            if (score > bestScore) {
+                best = i;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    bool sidestep(Point &target) const
+    {
+        Point ahead = {ball.x, ball.y + 44};
+        if (goal - ball.y < 76 || !obstacles(ahead, 14)) return false;
+        int best = 24;
+        for (int side = -1; side <= 1; side += 2) {
+            Point path = {ball.x + side * 28, ball.y + 30};
+            if (magnitude(path.x) > width || obstacles(path, 14)) continue;
+            int room = space(path);
+            if (room > best) {
+                best = room;
+                target = path;
+            }
+        }
+        return best > 24;
+    }
+
+    int closeDownPlayer() const
+    {
+        Point net = {0, ownGoal};
+        if (distance(ball, net) > 118) return -1;
+        int closest = -1, gap = 73;
+        for (int i = 0; i < 11; ++i) {
+            const Player &p = team[i];
+            if (!p.available) continue;
+            int d = distance(p.pos, ball);
+            if (d < 26) return -1;
+            if ((p.role == Defender || p.role == Midfielder) && d < gap) {
+                gap = d;
+                closest = i;
+            }
+        }
+        return closest;
     }
 
     Point support(int index, Point home) const

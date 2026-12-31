@@ -1,4 +1,4 @@
-"""Exercise the Lv. 99 cutoff and open-play decisions in headless melonDS."""
+"""Exercise both CPU difficulties and open-play decisions in headless melonDS."""
 import argparse
 import json
 from pathlib import Path
@@ -48,15 +48,19 @@ class LeagueReplay(OpeningMatchReplay):
         owner = self.u32(self.ball + 0x48)
         if owner < 32:
             self.owners.add(owner)
-        # The last two bools of TeamPlan are attacking and ready.
-        attacking, ready = self.bytes(self.plan + 0x2a8, 2)
-        if ready:
+        attacking = self.bytes(self.plan + 0x2a8, 1)[0]
+        difficulty = self.u32(self.plan + 0x2ac)
+        if difficulty:
+            assert difficulty == (2 if self.level == 99 else 1)
             self.seen.add(attacking)
         for slot in range(16, 27):
             state = self.u32(self.unit(slot) + 0x88)
             if state:
                 self.actions.add(self.u16(state + 0x1c))
-        if self.turnover and not self.switched and ready and attacking and 16 <= owner < 27:
+        if self.turnover and not self.switched and difficulty and attacking and 16 <= owner < 27:
+            # Wait until the kick-off receiver has control of the ball.
+            if self.u16(self.u32(self.unit(owner) + 0x88) + 0x1c) not in (24, 26, 27):
+                return
             # Hand possession to a home midfielder to test the transition in the same replay.
             midfielder = self.u32(self.unit(6) + 0x84)
             self.put(self.ball, self.bytes(midfielder, 8))
@@ -66,7 +70,7 @@ class LeagueReplay(OpeningMatchReplay):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--level", type=int, choices=(98, 99), default=99)
+    parser.add_argument("--level", type=int, choices=range(1, 100), metavar="1-99", default=99)
     parser.add_argument("--turnover", action="store_true")
     parser.add_argument("--rom", type=Path)
     parser.add_argument("--symbols", type=Path, default=ROOT / "build/main.nef.xMAP")
@@ -90,11 +94,9 @@ def main():
             unit = replay.unit(i)
             assert replay.u16(unit + 0x8e) & 8
             unit_id = replay.u16(unit + 0x4e) & 0x7fff
-            expected = min(99, args.level + offsets[unit_id])
+            expected = max(1, min(99, args.level + offsets[unit_id]))
             assert replay.bytes(replay.u32(unit + 0x68) + 0x4a, 1)[0] == expected
-        if args.level == 98:
-            assert not replay.seen
-        elif args.turnover:
+        if args.turnover:
             assert replay.switched and replay.seen == {0, 1}
         else:
             assert 1 in replay.seen and replay.actions.intersection({24, 26, 27})

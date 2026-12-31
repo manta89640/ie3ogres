@@ -20,13 +20,69 @@ static Pitch pitch()
     return p;
 }
 
+static void testImprovedDecisions()
+{
+    Pitch p = pitch();
+    p.team[2] = {{60, 36}, Forward, 75, 50, true, false, false};
+    Point path;
+    assert(p.pressurePass(1) == -1 && !p.sidestep(path));
+    p.opponents[1].pos = {0, 30};
+    assert(p.pressurePass(1) == 2);
+    p.offside = 35;
+    assert(p.pressurePass(1) == -1);
+    p.offside = 100;
+    p.range = 64;
+    assert(p.pressurePass(1) == -1);
+    p.range = 154;
+    p.opponents[2].pos = {30, 18};
+    assert(p.pressurePass(1) == -1);
+    assert(p.sidestep(path) && path.x < 0 && path.y > 0);
+    p.opponents[2].pos = {60, 42};
+    assert(p.pressurePass(1) == -1);
+    p.opponents[2].pos = {160, 235};
+    p.team[2].available = false;
+    assert(p.pressurePass(1) == -1);
+    p.team[2].available = true;
+    p.team[2].role = Keeper;
+    assert(p.pressurePass(1) == -1);
+    p.team[2].role = Forward;
+    p.team[2].pos = {105, 36};
+    assert(p.pressurePass(1) == -1);
+    p.team[2].pos = {60, 36};
+    p.goal = 70;
+    assert(p.pressurePass(1) == -1 && !p.sidestep(path));
+    p.goal = 176;
+    p.width = 25;
+    assert(!p.sidestep(path));
+
+    p = pitch();
+    p.team[1].pos = {40, -12};
+    assert(p.closeDownPlayer() == -1);
+    p.ownGoal = -105;
+    assert(p.closeDownPlayer() == 1);
+    p.team[2] = {{-30, -4}, Defender, 60, 80, true, false, false};
+    assert(p.closeDownPlayer() == 2);
+    p.team[2].available = false;
+    assert(p.closeDownPlayer() == 1);
+    p.team[3] = {{0, 18}, Forward, 70, 50, true, false, false};
+    assert(p.closeDownPlayer() == -1);
+    p.team[3].pos = {0, 35};
+    p.team[1].pos = {80, -10};
+    assert(p.closeDownPlayer() == -1);
+}
+
 int main()
 {
-    assert(eligible(99, 1, false, false));
-    assert(!eligible(98, 1, false, false));
-    assert(!eligible(99, 0, false, false));
-    assert(!eligible(99, 1, true, false));
-    assert(!eligible(99, 1, false, true));
+    assert(difficulty(0, 1, false, false) == Standard);
+    assert(difficulty(1, 1, false, false) == Improved);
+    assert(difficulty(98, 1, false, false) == Improved);
+    assert(difficulty(99, 1, false, false) == Elite);
+    for (int level = 98; level <= 99; ++level) {
+        assert(difficulty(level, 0, false, false) == Standard);
+        assert(difficulty(level, 1, true, false) == Standard);
+        assert(difficulty(level, 1, false, true) == Standard);
+    }
+    testImprovedDecisions();
     assert(saveKeeperTp(93, 45, 0, 75, 50));
     assert(!saveKeeperTp(93, 95, 0, 75, 50));
     assert(!saveKeeperTp(93, 45, 90, 75, 50));

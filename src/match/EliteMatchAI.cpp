@@ -13,11 +13,17 @@ using namespace EliteTactics;
 
 static int opponentLevel;
 
+static Difficulty opponentDifficulty(CUtilGame &game, int teamIdx)
+{
+    Difficulty level = difficulty(opponentLevel, teamIdx, gGameData.isWirelessMatch, gGameData.isMultiPlayer);
+    if (level == Standard || !IsTeamCpuControlled(teamIdx) || !IsUserTeam(0) || !game.hasThinkManager() ||
+        gLogicThink.isMiniBattle() || game.isEventPlaying() || game.isCutsceneActive()) return Standard;
+    return level;
+}
+
 BOOL CUtilGame::isEliteOpponent(int teamIdx)
 {
-    return eligible(opponentLevel, teamIdx, gGameData.isWirelessMatch, gGameData.isMultiPlayer) &&
-           IsTeamCpuControlled(teamIdx) && IsUserTeam(0) && thinkManager && !gLogicThink.isMiniBattle() &&
-           !isEventPlaying() && !isCutsceneActive();
+    return opponentLevel == 99 && opponentDifficulty(*this, teamIdx) == Elite;
 }
 
 static bool latePeriod()
@@ -115,7 +121,7 @@ struct TeamPlan {
     u32 time;
     u32 regained;
     bool attacking;
-    bool ready;
+    Difficulty difficulty;
 
     Point position(fx32 x, fx32 y) const
     {
@@ -131,7 +137,9 @@ struct TeamPlan {
         return result;
     }
 
-    bool prepare(CUtilGame &game, Unit *owner, int side);
+    bool prepare(CUtilGame &game, Unit *owner, int side, Difficulty level);
+    bool improve(CUtilGame &game, Unit *unit, int slot);
+    void pass(CUtilGame &game, Unit *unit, Point receiver);
     bool decide(CUtilGame &game, Unit *unit);
 };
 
@@ -150,12 +158,12 @@ bool canChain(CUtilGame &game, Unit *unit, Unit *owner)
     return false;
 }
 
-bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
+bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side, Difficulty level)
 {
     int phase = gGameData.getMatchPeriod();
     u32 now = gGameData.matchTime;
-    if (ready && time == now && period == phase && team == side && ownerId == owner->companionIdx) return true;
-    bool fresh = !ready || now < time || phase != period || team != side;
+    if (difficulty == level && time == now && period == phase && team == side && ownerId == owner->companionIdx) return true;
+    bool fresh = difficulty != level || now < time || phase != period || team != side;
     bool possession = owner->getTeamIdx() == side;
     int carrier = -1;
     Unit *anchor = game.getThinkTeamUnit(side, 0);
@@ -166,9 +174,11 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
     field.ownGoal = position(0, game.getGoalLineY(GetUnitPitchSide(anchor), 0)).y;
     field.width = ((gFieldEnvData.fieldBounds[2] - gFieldEnvData.fieldBounds[0]) >> (FX32_SHIFT + 1)) - 10;
     if (field.width < 40 || field.goal < 60 || field.ownGoal > -60) return false;
-    field.tempo = urgency(scoreMargin(side), latePeriod());
-    field.opponentFever = game.isTeamFeverActive(1 - side) != 0;
-    field.weakKeeper = false;
+    if (level == Elite) {
+        field.tempo = urgency(scoreMargin(side), latePeriod());
+        field.opponentFever = game.isTeamFeverActive(1 - side) != 0;
+        field.weakKeeper = false;
+    }
     for (int i = 0; i < 22; ++i) {
         int slot = i < 11 ? i : i - 11;
         Unit *u = game.getThinkTeamUnit(i < 11 ? side : 1 - side, slot);
@@ -179,6 +189,7 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
         p.role = game.getUnitPositionGroup(u);
         if (u->isGoalkeeper()) p.role = Keeper;
         p.available = u->isOnField() && u->canAct() && !u->thinkState->stunTimer;
+        if (level != Elite) continue;
         p.tired = exhausted(u);
         p.kick = u->getShoot();
         p.guard = u->getDefense();
@@ -186,22 +197,23 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
         if (i >= 11 && p.role == Keeper) field.weakKeeper = u->getCurrentTp() * 4 < u->getMaxTp();
     }
     if (carrier < 0) return false;
-    if (fresh) {
-        for (int i = 0; i < 11; ++i) field.touches[i] = 0;
-        regained = 0;
-    } else if (possession && !attacking) {
-        regained = now;
-    }
-    if (!possession && (fresh || ownerId != owner->companionIdx)) {
-        field.touches[carrier] = limit(field.touches[carrier] + 1, 0, 5);
-    }
-    field.counter = possession && regained && now - regained < 900;
     field.ball = position(owner->fieldPresence->pos.x, owner->fieldPresence->pos.y);
     if (possession) {
         field.offside = position(0, game.getUnitOffsideLineY(owner, 0, FALSE, TRUE)).y;
         field.range = game.getUnitPassRange(owner) >> FX32_SHIFT;
-    } else {
-        field.defend(carrier, marks);
+    }
+    if (level == Elite) {
+        if (fresh) {
+            for (int i = 0; i < 11; ++i) field.touches[i] = 0;
+            regained = 0;
+        } else if (possession && !attacking) {
+            regained = now;
+        }
+        if (!possession && (fresh || ownerId != owner->companionIdx)) {
+            field.touches[carrier] = limit(field.touches[carrier] + 1, 0, 5);
+        }
+        field.counter = possession && regained && now - regained < 900;
+        if (!possession) field.defend(carrier, marks);
     }
     team = side;
     period = phase;
@@ -209,7 +221,35 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
     ownerId = owner->companionIdx;
     time = now;
     attacking = possession;
-    ready = true;
+    difficulty = level;
+    return true;
+}
+
+void TeamPlan::pass(CUtilGame &game, Unit *unit, Point receiver)
+{
+    FieldPos target = world(receiver);
+    game.setUnitThinkTarget(unit, 0x1A, -1, NULL, &target, 0);
+    game.advanceShootMeter(2 + Random::RandB(5));
+}
+
+bool TeamPlan::improve(CUtilGame &game, Unit *unit, int slot)
+{
+    if (!attacking) {
+        if (field.closeDownPlayer() != slot) return false;
+        FieldPos target = world(field.ball);
+        game.clampAndSetUnitMovePath(unit, &target, TRUE, 0);
+        return true;
+    }
+    if (slot != holder || !game.isAwayClearAllowed()) return false;
+    int receiver = field.pressurePass(slot);
+    if (receiver >= 0) {
+        pass(game, unit, field.team[receiver].pos);
+        return true;
+    }
+    Point path;
+    if (!field.sidestep(path)) return false;
+    FieldPos target = world(path);
+    game.setUnitThinkTarget(unit, 0x18, -1, &target, NULL, 0);
     return true;
 }
 
@@ -218,6 +258,7 @@ bool TeamPlan::decide(CUtilGame &game, Unit *unit)
     int slot = 0;
     while (slot < 11 && game.getThinkTeamUnit(team, slot) != unit) ++slot;
     if (slot == 11 || !field.team[slot].available) return false;
+    if (difficulty == Improved) return improve(game, unit, slot);
     if (attacking && slot == holder) {
         if (!game.isAwayClearAllowed()) return false;
         for (int i = 0; i < 11; ++i) {
@@ -236,9 +277,7 @@ bool TeamPlan::decide(CUtilGame &game, Unit *unit)
             choice = field.attack(slot, unit->getDribble(), variation, false);
         }
         if (choice.action == Pass) {
-            FieldPos target = world(choice.target);
-            game.setUnitThinkTarget(unit, 0x1A, -1, NULL, &target, 0);
-            game.advanceShootMeter(2 + Random::RandB(5));
+            pass(game, unit, choice.target);
         } else {
             FieldPos target = world(choice.target);
             game.setUnitThinkTarget(unit, 0x18, -1, &target, NULL, 0);
@@ -262,19 +301,22 @@ bool TeamPlan::decide(CUtilGame &game, Unit *unit)
 void CUtilGame::beginCpuMatch(int level)
 {
     opponentLevel = level;
-    plan.ready = false;
+    plan.difficulty = Standard;
 }
 
 void CUtilGame::updateGoalkeeperThink(Unit *unit)
 {
-    if (opponentLevel == 99 && unit->thinkState && unit->isAwaySide() && !unit->isGoalkeeper() && gBall.ownerUnitIdx >= 0 &&
+    if (opponentLevel && unit->thinkState && unit->isAwaySide() && !unit->isGoalkeeper() && gBall.ownerUnitIdx >= 0 &&
         !getBallZoneIdx() && !isMatchStoppedOrEvent() && !isTacticsActive() &&
-        !UnitHasWaypoints(unit) && !unit->thinkState->forcedCmdId && isEliteOpponent(unit->getTeamIdx())) {
+        !UnitHasWaypoints(unit) && !unit->thinkState->forcedCmdId) {
         Unit *owner = GetUnit(gBall.ownerUnitIdx);
-        SUnitActionPlan *action = gLogicThink.updateUnitStamina(unit);
-        if (owner && owner->fieldPresence && !isUnitExemptFromEncount(owner) &&
-            action && !action->queuedAction && plan.prepare(*this, owner, unit->getTeamIdx()) &&
-            plan.decide(*this, unit)) return;
+        if (owner && owner->fieldPresence && (opponentLevel == 99 || owner == unit || !owner->isAwaySide())) {
+            int side = unit->getTeamIdx();
+            Difficulty level = opponentDifficulty(*this, side);
+            SUnitActionPlan *action = gLogicThink.updateUnitStamina(unit);
+            if (level != Standard && !isUnitExemptFromEncount(owner) && action && !action->queuedAction &&
+                plan.prepare(*this, owner, side, level) && plan.decide(*this, unit)) return;
+        }
     }
     updateDefaultUnitThink(unit);
 }
