@@ -5,6 +5,7 @@ from pathlib import Path
 
 from great_valley import GARRISON, JACKET, RAIOU_INFERNO, TWIN_RAION, GameData, TEAM as VALLEY_TEAM, UNITS, WEAR, YOROI, table
 from great_valley_story import TEAM_SELECTION, set_starting_lineup, call, encode, expr, functions, ssd, story, text
+import kagami
 import mirror_leo
 from shroud_academy import CAPTAIN, DAYBREAK, KEEPER, SHROUD_LEVEL, STORY_BONUS, TEAM, WEAR as SHROUD_KIT
 
@@ -15,6 +16,7 @@ SHROUD_WAIT = 81180
 SHROUD_READY = 81190
 AIRPORT_FLAG = 81200
 MIRROR = mirror_leo.MIRROR
+KAGE_SHITOU, KAGE_YUGE = kagami.COPIES[UNITS[1]], kagami.COPIES[UNITS[3]]
 MATCH_SCRIPT = 34010712
 EXHIBITION = 712
 AFTER_MATCH = 50
@@ -26,7 +28,7 @@ KARYU, TRICK = UNITS[0], UNITS[9]
 DOMON = 3145
 CAST = {YOROI: WEAR, LEO: WEAR, CAPTAIN: SHROUD_KIT, KEEPER: SHROUD_KIT}
 VALLEY = {unit: WEAR for unit in (YOROI, KARYU, TRICK, BIANCA, LEO, MIRROR)}
-KITS = {**CAST, **VALLEY, SANADA: SHROUD_KIT}
+KITS = {**CAST, **VALLEY, SANADA: SHROUD_KIT, KAGE_SHITOU: kagami.WEAR, KAGE_YUGE: kagami.WEAR}
 LEO_WAIT_POS = (1.0, 0.14, 9.2)
 
 
@@ -412,7 +414,13 @@ set &F3, 5
         (CAPTAIN, '……ふん。そっちにつく気か。|いいだろう。ふたりまとめて|刈り取ってやる。'),
         (LEO, '上等だっ！　おい、そこから左へ|一気に抜けられるか！？'),
         (MIRROR, '目ぇつぶってても抜けるっつーの！|じゃ、右はあんたに任せたぞ！'),
-        (YOROI, 'ほら、替えのウェアだ。|後半はレオがふたりだ！|頼んだぞ、かげレオ！')) + text.parse_text(f"""
+        (YOROI, 'ほら、替えのウェアだ。|後半はレオがふたりだ！|頼んだぞ、かげレオ！'),
+        (KAGE_SHITOU, 'やれやれ…。|そっちのよろいも　ひとりで|あのシュートを止める気か。'),
+        (YOROI, 'しとう！？　ゆげまで…！|おい　水たまりの中に|まだふたりいるぞ！'),
+        (KAGE_YUGE, '俺たちが　鏡の世界で|かげヨロイと練習してる技がある。|ザ・ギャリソンだ。'),
+        (KAGE_SHITOU, '左に俺　右にこいつ。|真ん中のあいつと　３人で踏み込んで|ゴールの前に城を築くのさ。'),
+        (KAGE_YUGE, 'だが　何度やっても足音がずれる。|３人の足音が　ひとつに重なれば|俺たちの城が完成するんだ。'),
+        (YOROI, 'ひとつに…？　そうか！|レオ！　もう一度　さっきみたいに|叫んでくれ！　おまえの声が合図だ！')) + text.parse_text(f"""
 fade_out 0
 op_40cd {BIANCA}, 0
 set &F4, op_4072({BIANCA})
@@ -442,9 +450,10 @@ op_4060 {SALEM}
 op_40fd 0
 fade_in 1
 """) + say((CAPTAIN, 'またそこに立つか、よろい。|同じ花をもう一輪咲かせてやる。|デスブルーム！！'),
-           (LEO, 'よろいっ、足もとだ！！'),
-           (MIRROR, 'まだだ！　２本目のツルが来るぞ！'),
-           (YOROI, '……見切ったぜ！|この壁は破らせねえ！|ザ・ギャリソン！！')) + text.parse_text(f"""
+           (MIRROR, 'よろい！　ツルは２本だ！|１本目につられんなよ！'),
+           (YOROI, 'ふたりとも　俺の両わきへ！|レオの声に合わせて　踏み込むぞ！'),
+           (LEO, 'よろいっ　足もとだっ！！'),
+           (YOROI, 'ザ・ギャリソン！！')) + text.parse_text(f"""
 fade_out 1
 op_40e7 0
 op_3006 1
@@ -456,10 +465,9 @@ op_40e7 1
 op_4060 {YOROI}
 op_40fd 0
 fade_in 1
-""") + say((KARYU, 'うおっ、すげえ壁だ…！|今度はぼくのとこまで|指一本触れさせなかったぞ！'),
-           (LEO, 'よろい、今の新技かよ！？|すっげえな！！'),
-           (CAPTAIN, '……ちっ。防いだか。'),
-           (YOROI, 'こっから反撃だ！|ふたりとも、前へ上がれっ！！')) + text.parse_text(f"""
+""") + say((KAGE_YUGE, '…聞いたか　シトウ。|今の足音…。'),
+           (KAGE_SHITOU, 'ああ。たったひとつだ。|…先を越されたと知ったら|あいつ　くやしがるぞ。'),
+           (YOROI, 'こっから反撃だ！|レオ！　かげレオ！|ふたりとも　前へ上がれっ！！')) + text.parse_text(f"""
 op_40fd 0
 op_40e7 0
 set &F3, 4

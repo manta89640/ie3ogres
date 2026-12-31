@@ -207,6 +207,16 @@ def test_match():
         if phase:
             assert tree[b - 1] == call(0x6012, expr(0x7003, {'var': 'F3'}, phase))
     garrison, counter = bodies[47], bodies[48]
+    knights = (arc.KAGE_SHITOU, arc.KAGE_YUGE)
+    for scene, expected in ((halftime, [*knights, *knights]), (garrison, list(reversed(knights)))):
+        portraits = [n for n in scene if n.get('op') == 0x301A and n['args'][1]['int'] in knights]
+        assert portraits == [call(0x301A, 1, unit, 0, 2, arc.kagami.WEAR) for unit in expected]
+    intro = list(dialogue(arc.encode(halftime[:enter]), messages[arc.MATCH_SCRIPT]))
+    assert any('かげヨロイ' in line and 'ザ・ギャリソン' in line for line in intro)
+    assert not any(n.get('op') == 0x4059 for n in walk(halftime))
+    assert not any(n.get('op') in (0x403E, 0x4073) and n['args'][0].get('int') in knights for n in walk(tree))
+    block = list(dialogue(arc.encode(garrison), messages[arc.MATCH_SCRIPT]))
+    assert block[3:5] == ['よろいっ　足もとだっ！！', 'ザ・ギャリソン！！']
     assert [n['args'][1]['int'] for n in garrison if n.get('op') == 0x3003] == [arc.BLOOM, arc.WALL]
     assert garrison[-1] == call(0x4067, arc.COUNTER_DELAY) and arc.COUNTER_DELAY >= 8
     assert not any(n.get('op') == 0x404E for n in garrison)
