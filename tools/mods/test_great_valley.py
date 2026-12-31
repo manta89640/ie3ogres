@@ -3,8 +3,9 @@ import struct
 import zlib
 from itertools import combinations
 
-from great_valley import (DATA, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SPRITE_SET, STATS, TEAM, UNITS, WEAR, YOROI,
-                          GameData, ieutil, sprite_palette, table)
+from great_valley import (DATA, JACKET, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SPRITE_SET, STATS, TEAM,
+                          TOWN_SET, UNITS, WEAR, YOROI, GameData, colors, ieutil, sprite_palette, table)
+from gv_jacket import JACKET_CODE, WALK, jacket_sprite
 from great_valley_story import (EVENTS, KINGDOM, PARTICIPANTS, TEAM_SELECTION, call, encode, expr, free_lineup,
                                 functions, set_starting_lineup, story, ssd, text, use_field_players)
 from great_v import DOT_PRISON, FORMATION, ITEM, NAME, RECORD, SLOT, WILD_PARK, formation_record
@@ -22,7 +23,7 @@ def check_players(game):
     for n, (unit, expected, profile) in enumerate(zip(UNITS, LEARN, PROFILES, strict=True), 1):
         player = players[unit]
         actual = tuple(player[f'learn{i}{field}'] for i in range(4) for field in ('Command', 'Level'))
-        assert actual == expected and player['defaultWearNo'] == WEAR, unit
+        assert actual == expected and player['defaultWearNo'] == JACKET, unit
         assert player['position'] == positions[n-1]
         assert player['element'] == '風林火山'.index('火林山風風林山風林火山林風山林火林林'[n-1])+1
         total = 410 if n in (2, 4, 6) else 455 if 12 <= n <= 16 else 435
@@ -246,7 +247,7 @@ def check_sprite_crests(body, code, keeper):
         pixels = [color for pair in data for color in (pair & 15, pair >> 4)]
         crests = sum(pair == badge for pair in zip(pixels, pixels[width:]))
         visible = frame < 12 or 20 <= frame < 32 or 40 <= frame < 46 or frame == 53
-        assert crests == int(visible), (code, frame, crests)
+        assert crests == int(visible and code % 100 != 50), (code, frame, crests)
 
 
 def check_sprites(game):
@@ -273,21 +274,33 @@ def check_sprites(game):
     def silhouette(tiles):
         return [(bool(pair & 15), bool(pair >> 4)) for pair in tiles]
 
+    for size in (0, 1):
+        code = size*10000 + 8250
+        stock = body(code)
+        jacket = body(TOWN_SET*1000000 + code)
+        assert jacket != stock and jacket == jacket_sprite(stock)
+        tiles, length = struct.unpack_from('<II', stock, 12)
+        assert silhouette(jacket[tiles:tiles+length]) == silhouette(stock[tiles:tiles+length])
+    assert palette(JACKET_CODE)[2:13] == struct.unpack('<11H', colors(WALK))
+
     kits = game.doc('wearset.json')['entries'][WEAR:WEAR+4]
     assert [row['param4'] for row in kits] == [1, 24, 1, 24]
     for variant, row in enumerate(kits, 1):
-        assert row['param5'] == SPRITE_SET
+        assert row['param5'] == TOWN_SET
         assert row['param6'] == 5100 + variant
-        colors = palette(row['param6'])
-        assert colors[2:13] == sprite_palette(row['param6'])
-        assert colors[:2] == palette(variant)[:2] and colors[13:] == palette(variant)[13:]
+        kit_colors = palette(row['param6'])
+        assert kit_colors[2:13] == sprite_palette(row['param6'])
+        assert kit_colors[:2] == palette(variant)[:2] and kit_colors[13:] == palette(variant)[13:]
 
     for row in kits[:2]:
         for size in (0, 1):
             for mode in (0, 50):
                 code = size * 10000 + row['param4'] * 100 + mode
                 stock = body(code)
-                edited = body(SPRITE_SET * 1000000 + code)
+                shared = body(SPRITE_SET * 1000000 + code)
+                edited = body(TOWN_SET * 1000000 + code)
+                changed = sum(bool(x & 15) + bool(x >> 4) for x in (a ^ b for a, b in zip(shared, edited, strict=True)))
+                assert changed == (48 if mode == 50 else 0), (code, changed)
                 offset, length = struct.unpack_from('<II', stock, 12)
                 end = offset + length
                 assert edited[:offset] == stock[:offset] and edited[end:] == stock[end:], code
@@ -351,7 +364,7 @@ def check_build(game):
                                   *[('pic2d/team', key, f'{key}{TEAM:08}.png') for key in ('po_e','mgu_tu','pkup_e')]]:
         pack = dict(story.read_archive(built/folder/(name+'.pkb'), built/folder/(name+'.pkh')))
         sources = list((DATA/folder/name).glob(pattern))
-        assert len(sources) == {'fab':14, 'ptb':4}.get(name, 1)
+        assert len(sources) == {'fab':21, 'ptb':5}.get(name, 1)
         for path in sources:
             key = int(path.stem[len(name):])
             expected = path if name == 'ptb' else built/folder/name/(path.stem+'.pac')

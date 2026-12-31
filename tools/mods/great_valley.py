@@ -14,6 +14,8 @@ DATA = ROOT / 'files/data_iz'
 TEAM = 668
 WEAR = 561
 SPRITE_SET = 2
+TOWN_SET = 4
+JACKET = 609
 UNITS = (3754, 3784, 485, 2570, 504, 358, 3749, 3802, 3713, 460, 3844,
          3898, 3769, 3798, 3741, 3909, 686, 954)
 YOROI = UNITS[2]
@@ -215,7 +217,7 @@ def install_kit(game, assets):
                 manifest.write_text(contents.replace(before, '        {"code": %d, "file": "%s"},\n' % (key,path.name) + before))
     for variant in range(1, 5):
         new_wear.append(dict(wear[variant], teamNo=51, palette=5100+variant, param6=5100+variant,
-                             param4=1 if variant % 2 else 24, param5=SPRITE_SET))
+                             param4=1 if variant % 2 else 24, param5=TOWN_SET))
     sync_sprite_palettes()
     wear[WEAR:WEAR+4] = new_wear
     game.save_simple('wearset.json', wear)
@@ -239,7 +241,7 @@ def squad(game):
         player = by_id[unit]
         position, element, tier, gp, tp, *stats = profile
         assert sum(stats) == tier
-        player['defaultWearNo'] = WEAR
+        player['defaultWearNo'] = JACKET
         player['position'] = ('GK', 'DF', 'MF', 'FW').index(position) + 1
         player['element'] = '風林火山'.index(element) + 1
         player['statTotalCap'] = tier + 20
@@ -326,6 +328,8 @@ if __name__ == '__main__':
         sync_sprite_palettes()
         sys.exit(0)
     game = GameData()
+    import gv_jacket
     install_kit(game, Path(sys.argv[1]))
+    gv_jacket.install()
     squad(game)
     items(game)

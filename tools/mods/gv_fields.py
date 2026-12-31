@@ -2,7 +2,8 @@
 import tempfile
 from pathlib import Path
 
-from great_valley import TEAM, UNITS, WEAR, YOROI
+from great_valley import JACKET, TEAM, UNITS, WEAR, YOROI
+from gv_jacket import JAPAN_JACKET
 from great_valley_story import call, encode, expr, functions, set_starting_lineup, ssd, story, text
 from gv_ch1_4 import KUDOU
 from gv_script import (
@@ -439,10 +440,10 @@ def _field_overrides(cond, rules):
     return overrides
 
 
-def _remap_field_nodes(nodes, umap):
+def _remap_field_nodes(nodes, umap, travel):
     for node in nodes:
         if 'block' in node:
-            _remap_field_nodes(node['block'], umap)
+            _remap_field_nodes(node['block'], umap, travel)
             continue
         op = node.get('op')
         args = node.get('args', [])
@@ -457,6 +458,8 @@ def _remap_field_nodes(nodes, umap):
                         args[2] = {'int': UNIT_KITS.get(new_u, WEAR)}
                 elif op == 0x3058 and uid in UNIT_KITS and len(args) >= 3:
                     args[2] = {'int': UNIT_KITS[uid]}
+                if travel and op == 0x3058 and len(args) >= 3 and args[0].get('int') in UNITS:
+                    args[2] = {'int': JACKET}
             if op in (0x306E, 0x306F) and len(args) >= 4 and args[3].get('int', 0) >= 1:
                 target = args[2].get('int')
                 if target in umap:
@@ -526,11 +529,16 @@ def patch_field_script(script, code):
         cond = tree[i + 1] if b == i + 2 else None
         active_map = {**umap, **_field_overrides(cond, rules)} if cond and rules else umap
         if fn == 4119 or (code == 31050000 and fn == 0x203C):
-            _remap_field_nodes(tree[b]['block'], active_map)
+            _remap_field_nodes(tree[b]['block'], active_map, code >= 31020000)
         elif fn == 4116:
             if cond is not None:
                 _remap_4015(cond, active_map)
             _remap_4015(tree[b], active_map)
+    if code >= 31020000:
+        def dress_party(node):
+            if node['op'] == 0x3058 and node['args'][1:3] == [{'int': 0}, {'int': JAPAN_JACKET}]:
+                node['args'][2] = {'int': JACKET}
+        _walk_all(tree, dress_party)
     if code in FINALS_CHAPTERS:
         _restore_finals_recruits(tree, code)
     return encode(tree)
@@ -858,13 +866,13 @@ PARTY_EVENTS = (
 
 def install():
     """Patch field scripts, playable Yoroi party events, and overworld chatter."""
-    apply_updates(FIELD_CHAT_SPECS)
+    apply_updates({code: dict(spec, travel=code >= 32020000) for code, spec in FIELD_CHAT_SPECS.items()})
 
     pair = [story.SCRIPTS / ('eve' + ext) for ext in ('.pkb', '.pkh')]
     records = dict(story.read_archive(*pair))
     changed = False
 
-    for code in sorted(FIELD_CHAPTER_MAPS.keys() | set(FINALS_CHAPTERS)):
+    for code in sorted(FIELD_CHAPTER_MAPS.keys() | set(FINALS_CHAPTERS) | set(range(31020000, 31120001, 10000))):
         new_s = patch_field_script(records[code], code)
         assert patch_field_script(new_s, code) == new_s, f'field {code} not idempotent'
         if records[code] != new_s:

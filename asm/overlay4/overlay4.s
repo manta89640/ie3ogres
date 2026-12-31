@@ -21296,7 +21296,7 @@ _020CF418:
 	add r1, r1, #0x68
 	ldr r0, [r0]
 	add r1, r1, #0x3c00
-	bl FUN_02055d68
+	bl _ZN17C2DAdventureLogic12restoreFieldEP13stRPGSaveData
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
 	bl _ZN4Unit12getRawUnitIdEv
@@ -22151,7 +22151,7 @@ _020D00AC:
 	add r1, r1, #0x68
 	ldr r0, [r0]
 	add r1, r1, #0x3c00
-	bl FUN_02055d68
+	bl _ZN17C2DAdventureLogic12restoreFieldEP13stRPGSaveData
 	add r0, r10, #0xd4
 	add r0, r0, #0x800
 	bl _ZN4Unit12getRawUnitIdEv
@@ -23250,7 +23250,7 @@ _020D10F0:
 	add r1, r0, #0x68
 	ldr r0, [r11]
 	add r1, r1, #0x3c00
-	bl FUN_02055d68
+	bl _ZN17C2DAdventureLogic12restoreFieldEP13stRPGSaveData
 	ldr r1, [r10, #0x67c]
 	mov r0, r5
 	bl _ZN11CLogicThink21getWirelessTeamRosterEi

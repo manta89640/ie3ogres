@@ -5,7 +5,7 @@ from collections import Counter
 import gv_campaign as campaign
 import gv_fields
 import zodiacs_subplot
-from great_valley import TEAM, UNITS, WEAR, YOROI
+from great_valley import JACKET, TEAM, UNITS, WEAR, YOROI
 from great_valley_story import call, expr, functions, ssd, text
 from gv_script import (
     ACTOR_INSTANCES, GV_HT_MARKER, GV_RECRUITS, GV_UNITS, UNIT_KITS,
@@ -163,9 +163,28 @@ def _extract_windows(script, messages, stop_at=None):
     return out
 
 
+def _check_jackets(eve):
+    for code in (32010900, 32010950):
+        spawns = [i for i in ssd.parse(eve[code], False) if i.op == 0x3058]
+        party = [i for i in spawns if i.args[0][0] == ssd.T_EXPR and i.args[1] == (1, 0)]
+        assert [i.args[2] for i in party[-5:-1]] == [(1, JACKET)] * 4
+        assert len(party[-1].args) == 2
+        if code == 32010900:
+            outfits = [i.args[2][1] for i in spawns if i.args[0] == (1, YOROI)]
+            assert WEAR in outfits and outfits[-1] == JACKET
+    for code in range(31020000, 31120001, 10000):
+        ins = ssd.parse(eve[code], False)
+        assert any(i.op == 0x3058 and i.args[1:3] == [(1, 0), (1, JACKET)] for i in ins), code
+    for code, expected in ((32010100, WEAR), (32011000, JACKET), (32020100, JACKET), (32020300, WEAR)):
+        outfits = {i.args[4][1] for i in ssd.parse(eve[code], False)
+                   if i.op == 0x301A and i.args[1][1] in GV_UNITS}
+        assert outfits == {expected}, (code, outfits)
+
+
 def test_campaign():
     eve, evet = archive('eve'), archive('evet')
     mch, mcht = archive('mch'), archive('mcht')
+    _check_jackets(eve)
     _check_staging(eve)
     _check_cast(eve)
     eve_specs, mch_specs = campaign.all_specs()
@@ -198,6 +217,11 @@ def test_campaign():
                         check_no_empty_while(n['block'])
             check_no_empty_while(tree)
 
+            def outfits(unit):
+                if unit in GV_UNITS and 32010900 <= code < 33000000:
+                    return ((1, WEAR), (1, JACKET))
+                return ((1, UNIT_KITS[unit]),)
+
             # Check no muted voice clips, no leftover vanilla IJ actors, and valid kits before stop marker.
             for inst in ins:
                 if stop_inst is not None and inst == stop_inst:
@@ -214,9 +238,9 @@ def test_campaign():
                     if kit is not None:
                         assert inst.args[2] == (1, 0), (code, u, inst)
                         if inst.op == 0x301A:
-                            assert len(inst.args) >= 5 and inst.args[4] == (1, kit), (code, u, inst)
+                            assert len(inst.args) >= 5 and inst.args[4] in outfits(u), (code, u, inst)
                         elif len(inst.args) >= 6:
-                            assert inst.args[5] == (1, kit), (code, u, inst)
+                            assert inst.args[5] in outfits(u), (code, u, inst)
                 if (inst.op in (0x3058, 0x3059) or inst.op in actor_helpers) and len(inst.args) >= 2 and inst.args[0][0] == 1 and inst.args[1][0] == 1 and inst.args[1][1] in ACTOR_INSTANCES:
                     u = inst.args[0][1]
                     assert u not in banned_actors, (code, 'leftover IJ actor', u, inst)
@@ -225,7 +249,7 @@ def test_campaign():
                     if inst.op == 0x3058 and len(inst.args) >= 3:
                         kit = UNIT_KITS.get(u)
                         if kit is not None:
-                            assert inst.args[2] == (1, kit), (code, u, inst)
+                            assert inst.args[2] in outfits(u), (code, u, inst)
 
             # Check every window (rewritten AND untouched) has zero vanilla character/team leaks.
             wins = _extract_windows(s, m, stop_at=stop_inst)
@@ -311,7 +335,8 @@ def test_campaign():
                         u = inst.args[0][1]
                         assert u not in FIELD_IJ_IDS, (code, 'leftover IJ field spawn', u)
                         if u in UNIT_KITS and len(inst.args) >= 3:
-                            assert inst.args[2] == (1, UNIT_KITS[u]), (code, u, inst)
+                            kit = JACKET if u in GV_UNITS and code >= 31020000 else UNIT_KITS[u]
+                            assert inst.args[2] == (1, kit), (code, u, inst)
             elif fn == 4116:
                 cond = tree[i + 1] if b == i + 2 else None
                 def collect_4015(obj):

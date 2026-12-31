@@ -30,6 +30,7 @@ ie3ogre_cpp += files(
     'C3DSprFile.cpp',
     'CameraController.cpp',
     'CCardCtrl.cpp',
+    'C2DAdventureLogic.cpp',
     'CUnitMan.cpp',
     'thread.cpp',
     'filesystem.cpp',

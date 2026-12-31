@@ -3340,7 +3340,7 @@ _02062E60:
 	add r1, r7, #0x3e8
 	ldr r0, [r0]
 	add r1, r1, #0x3800
-	bl FUN_02055d68
+	bl _ZN17C2DAdventureLogic17restoreStoryPartyEP13stRPGSaveData
 	ldr r0, _02062F88 ; =g3DGameMapObject
 	add r1, r7, #0x208
 	ldr r0, [r0]

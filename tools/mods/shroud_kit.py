@@ -5,7 +5,7 @@ import zlib
 from pathlib import Path
 
 from PIL import Image
-from great_valley import DATA, TEAM as GREAT_VALLEY, colors, register_png, sync_sprite_palettes
+from great_valley import DATA, SPRITE_SET, TEAM as GREAT_VALLEY, colors, register_png, sync_sprite_palettes
 from nitro import nsbtx
 
 CREST = ('ff00ff 100821 291852 392079 5a31bd 8352ee b483ff d5b4ff '
@@ -376,7 +376,7 @@ def install_uniforms(game, wear_no, number, make_uniform, portrait_sources=(5101
                     path = Path(temp) / body.name
                     path.write_bytes(data)
                     register_png(path, folder, f'fab{code}{body.name[7:]}')
-            row = dict(wear[560+variant], teamNo=number, palette=code, param6=code)
+            row = dict(wear[560+variant], teamNo=number, palette=code, param5=SPRITE_SET, param6=code)
             offset = wear_no + variant - 1
             wear[offset:offset+1] = [row]
     game.save_simple('wearset.json', wear)

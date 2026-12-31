@@ -75,6 +75,9 @@ def all_specs():
         overlap = set(mch) & set(part)
         assert not overlap, f'Duplicate match specs in {fn.__name__}: {sorted(overlap)}'
         mch.update(part)
+    for code, spec in eve.items():
+        if code >= 32010900:
+            spec['travel'] = True
     return eve, mch
 
 

@@ -443,7 +443,7 @@
 .public FUN_0204e79c
 .public _ZN14CRecordManager15getRecordHeaderEP13SRecordHeader
 .public FUN_02072dcc
-.public FUN_02055d68
+.public _ZN17C2DAdventureLogic12restoreFieldEP13stRPGSaveData
 .public FUN_0204c680
 .public _ZN4Unit8getSpCmdEi
 .public _ZN11CLogicThink15markCommandSeenEi

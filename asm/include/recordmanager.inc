@@ -92,7 +92,7 @@
 .public FUN_020444dc
 .public _ZN11AudioPlayer19loadSoundRecordDataEP16SSoundRecordData
 .public FUN_02072dcc
-.public FUN_02055d68
+.public _ZN17C2DAdventureLogic17restoreStoryPartyEP13stRPGSaveData
 .public FUN_0205fee0
 .public DSE_SsdSetOutputMode
 .public _ZN11AudioPlayer12setBgmVolumeEt

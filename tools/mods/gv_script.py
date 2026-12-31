@@ -4,6 +4,7 @@ import tempfile
 from pathlib import Path
 
 from great_valley import UNITS, WEAR, YOROI
+from gv_jacket import JACKET, JAPAN_JACKET
 from great_valley_story import call, encode, expr, functions, ssd, story, text
 
 KARYU, SHITOU, _YOROI, YUGE, NANRIKU, NARITA, BIANCA, LEO, TAJIN, TRICK, SANZOU = UNITS[:11]
@@ -74,10 +75,20 @@ def encode_message(line):
     return struct.pack('>I', len(body) + 4) + body
 
 
-def _set_portrait(node, unit):
+def story_outfit(unit, previous, travel):
+    if unit not in GV_UNITS:
+        return UNIT_KITS.get(unit)
+    if previous in (JAPAN_JACKET, JACKET):
+        return JACKET
+    if travel and previous in (None, 0):
+        return JACKET
+    return WEAR
+
+
+def _set_portrait(node, unit, travel):
     args = node['args']
     args[1] = {'int': unit}
-    kit = UNIT_KITS.get(unit)
+    kit = story_outfit(unit, args[4].get('int') if len(args) >= 5 else None, travel)
     if kit is not None:
         args[2] = {'int': 0}
         if len(args) >= 5:
@@ -97,7 +108,7 @@ def _is_voice_clip(node):
 
 def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None,
                    hide_units=None, mute_voices=True, stop_at_marker=None, halftime_gv=None,
-                   str_replace=None, stage_roles=None, prepare_scene=None):
+                   str_replace=None, stage_roles=None, prepare_scene=None, travel=False):
     """Rewrite actors, portraits, voice clips and dialogue windows idempotently."""
     unit_map = unit_map or {}
     lines = lines or {}
@@ -141,7 +152,8 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
             return unit not in hide_set
         args[slot] = {'int': role}
         if op == 0x3058 and role in UNIT_KITS and (staged or len(args) >= 3):
-            args[2:3] = [{'int': UNIT_KITS[role]}]
+            previous = args[2].get('int') if len(args) >= 3 else None
+            args[2:3] = [{'int': story_outfit(role, previous, travel)}]
         return True
 
     out_msgs = bytearray()
@@ -193,6 +205,8 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                     del nodes[i]
                     continue
 
+                if travel and op == 0x3058 and args[2:3] == [{'int': JAPAN_JACKET}] and 'int' not in args[0]:
+                    args[2] = {'int': JACKET}
                 if op == 0x3058 or op in actor_ops:
                     if not rewrite_actor(op, args, 0):
                         del nodes[i]
@@ -209,7 +223,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                     if uid in unit_map:
                         new_u = unit_map[uid]
                         args[1] = {'int': new_u}
-                        kit = UNIT_KITS.get(new_u)
+                        kit = story_outfit(new_u, args[5].get('int') if len(args) >= 6 else None, travel)
                         if kit is not None:
                             args[2] = {'int': 0}
                             if len(args) >= 6:
@@ -217,7 +231,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                 elif op == 0x301A and len(args) >= 4:
                     uid = args[1].get('int')
                     if uid in unit_map:
-                        _set_portrait(node, unit_map[uid])
+                        _set_portrait(node, unit_map[uid], travel)
                     elif isinstance(args[1].get('expr'), dict):
                         ex = args[1]['expr']
                         if ex.get('op') == 0x7009 and len(ex.get('args', [])) == 2 and ex['args'][1] == {'int': 32768}:
@@ -225,7 +239,8 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                             if inner in unit_map:
                                 new_u = unit_map[inner]
                                 ex['args'][0] = {'int': new_u}
-                                kit = UNIT_KITS.get(new_u)
+                                previous = args[4].get('int') if len(args) >= 5 else None
+                                kit = story_outfit(new_u, previous, travel)
                                 if kit is not None:
                                     args[2] = {'int': 0}
                                     if len(args) >= 5:
@@ -243,7 +258,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                 state['widx'] += 1
                 if not state['stopped'] and widx in speakers and state['last_portrait'] is not None:
                     assert not state['portrait_used'], f'Window {widx} shares op_301A with previous window'
-                    _set_portrait(state['last_portrait'], speakers[widx])
+                    _set_portrait(state['last_portrait'], speakers[widx], travel)
                 state['portrait_used'] = True
                 if not state['stopped'] and widx in lines:
                     node['args'] = [{'str': add_line(lines[widx])}]

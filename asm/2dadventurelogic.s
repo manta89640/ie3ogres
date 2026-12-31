@@ -1990,8 +1990,8 @@ FUN_02055d48: ; 0x02055D48
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_02055d48
 
-	arm_func_start FUN_02055d68
-FUN_02055d68: ; 0x02055D68
+	arm_func_start _ZN17C2DAdventureLogic12restoreFieldEP13stRPGSaveData
+_ZN17C2DAdventureLogic12restoreFieldEP13stRPGSaveData: ; 0x02055D68
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x54
 	str r0, [sp, #4]
@@ -2214,7 +2214,7 @@ _02056084:
 	mov r0, r4
 	add sp, sp, #0x54
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	arm_func_end FUN_02055d68
+	arm_func_end _ZN17C2DAdventureLogic12restoreFieldEP13stRPGSaveData
 
 	arm_func_start FUN_020560b4
 FUN_020560b4: ; 0x020560B4
