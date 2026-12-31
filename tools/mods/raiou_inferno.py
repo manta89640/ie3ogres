@@ -1777,8 +1777,8 @@ def add_hissatsu():
         "partnerCount": 2,     # 3P move
         "partner1Param": 14,
         "partner1Value": KAEN_IPPITSU_SLOT,
-        "partner2Param": 0,  # The lion pair is checked together by CLogicThink.
-        "partner2Value": 0,
+        "partner2Param": 14,
+        "partner2Value": RAION_SLOT,
         "flags": 0,
         "growthType": 2,
         "actCode": ACT,

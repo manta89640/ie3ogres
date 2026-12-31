@@ -149,7 +149,7 @@ def stage_move(core, command, record, act, game, commands, slots):
     write(save + 0x1c, "HH", core.u16(first + 0x4e), core.u16(second + 0x4e))
     if command == 487:
         write(core.u32(first + 0x68) + 0x38, "H", 483)
-        write(core.u32(second + 0x68) + 0x38, "H", 486)
+        write(core.u32(second + 0x68) + 0x38, "H", 468)
 
 
 def requirements(source):

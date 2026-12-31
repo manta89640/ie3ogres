@@ -11,7 +11,7 @@ from great_valley import GameData, LEARN, MANUALS, ROOT, UNITS, WEAR
 
 COMBINATIONS = {
     466:(3,11), 467:(11,3,10), 473:(3,2,4), 484:(5,10),
-    485:(6,7,8), 486:(8,9), 487:(8,9,10), 495:(2,4), 496:(10,9,11),
+    485:(6,7,8), 486:(8,9), 487:(8,10,9), 495:(2,4), 496:(10,9,11),
 }
 ROM = ROOT/'build/ie3ogre.jp.nds'
 RECORDER = ROOT/'tools/mods/test_hissatsu_debug.py'

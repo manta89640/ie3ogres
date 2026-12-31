@@ -61,6 +61,19 @@ def test_tempest_partners():
     assert [(command[f"partner{i}Param"], command[f"partner{i}Value"]) for i in (1, 2)] == [(15, 2), (15, 4)]
 
 
+def test_raiou_partners():
+    command = GameData().load_commands()[raiou_inferno.SLOT]
+    assert command["partnerCount"] == 2
+    assert [(command[f"partner{i}Param"], command[f"partner{i}Value"]) for i in (1, 2)] == [(14, 483), (14, 468)]
+    script = Store().source(command["actCode"])
+    assert "set &L1, op_4009()" in script
+    assert "set &L2, op_408b(L1, 487, 0)" in script
+    assert "set &L3, op_408b(L1, 487, 1)" in script
+    assert re.findall(r'play_player_clip (L\d), 0, "([^"]+)"', script) == [
+        ("L1", "00_at_s0"), ("L3", "00_at_b1"),
+        ("L2", "02_at_b0"), ("L2", "03_at_b0"), ("L2", "04_at_b0")]
+
+
 def test_field_shots():
     store = Store()
     commands = GameData().load_commands()
@@ -316,6 +329,7 @@ def test_block_poses():
 if __name__ == "__main__":
     test_link_shooter()
     test_tempest_partners()
+    test_raiou_partners()
     test_field_shots()
     test_barrel_chase()
     test_void_conversion()

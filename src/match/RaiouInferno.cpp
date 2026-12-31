@@ -6,7 +6,6 @@
 enum {
     Raion = 468,
     KaenIppitsu = 483,
-    TwinRaion = 486,
     RaiouInferno = 487
 };
 
@@ -22,13 +21,8 @@ int CLogicThink::checkCommandPartner(Unit *user, int command, Unit *candidate, B
     if (onField && !candidate->isOnField()) {
         return 2;
     }
-    if (role == 1) {
-        return candidate->findSpCmdSlot(KaenIppitsu) < 6 ? 0 : 4;
-    }
-    if (user->findSpCmdSlot(TwinRaion) < 6 || candidate->findSpCmdSlot(TwinRaion) < 6) {
-        return 0;
-    }
-    return user->findSpCmdSlot(Raion) < 6 && candidate->findSpCmdSlot(Raion) < 6 ? 0 : 4;
+    const int requiredMove = role == 1 ? KaenIppitsu : Raion;
+    return candidate->findSpCmdSlot(requiredMove) < 6 ? 0 : 4;
 }
 
 BOOL CLogicThink::resolveSlotPartners(Unit *user, int slot, u16 partners[2], BOOL onField)

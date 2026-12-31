@@ -821,7 +821,7 @@ static void setupMatchStateForAct(s32 actCode)
     }
     if (resolvedCmd == 487) {
         teachMoveWithPartners(uP1, 483, 0, 0, 0, 4);
-        teachMoveWithPartners(uP2, 486, 0, 0, 0, 4);
+        teachMoveWithPartners(uP2, 468, 0, 0, 0, 4);
     }
     if (uDef != NULL) {
         if (defIsGk) {
