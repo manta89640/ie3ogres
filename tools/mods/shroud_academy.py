@@ -31,11 +31,13 @@ GHOST_TEAM, GHOST_MATCH, GHOST_BONUS = 680, 715, 499
 GHOST_MANUALS = {864: 496, 865: 467, 866: 495}
 VILLAINS_TEAM, VILLAINS_MATCH, VILLAINS_BONUS = 681, 716, 498
 KAGAMI_TEAM, KAGAMI_MATCH, KAGAMI_BONUS = 682, 717, 497
+ANOTHER_TEAM, ANOTHER_MATCH, ANOTHER_BONUS = 683, 701, 495
+TEAM_K, TEAM_K_MATCH = 51, 80
 ZEUS_MATCH = 53
 GENESIS_MATCH = 66
 MATCHES = {
     21: (700, 69, 38, 26),
-    22: (701, 80, 51, 30),
+    22: (ANOTHER_MATCH, TEAM_K_MATCH, ANOTHER_TEAM, 30),
     26: (703, 79, ENGLAND, 32),
     23: (702, 69, TEAM, SHROUD_LEVEL),
     27: (704, 79, ENGLAND_AWAY, 99),
@@ -131,6 +133,7 @@ def route(game, teams):
     assert all(i == GHOST_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != GHOST_BONUS for i in range(len(raw)//48))
     assert all(i == VILLAINS_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != VILLAINS_BONUS for i in range(len(raw)//48))
     assert all(i == KAGAMI_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != KAGAMI_BONUS for i in range(len(raw)//48))
+    assert all(i == ANOTHER_MATCH or struct.unpack_from('<H', raw, i*48+12)[0] != ANOTHER_BONUS for i in range(len(raw)//48))
     original = (LOGIC / 'PracticeGame0F.dat').read_bytes()
     nodes = list(NODE.iter_unpack(original))
     assert all(row[0] == 65535 for row in nodes[21:])
@@ -146,9 +149,12 @@ def route(game, teams):
     data = list(result.iter_unpack(results.read_bytes()))
     for node, (match, template, team, level) in MATCHES.items():
         start = match * 48
-        assert struct.unpack_from('<H', raw, start)[0] in (0, team)
+        previous, = struct.unpack_from('<H', raw, start)
+        assert previous in (0, team) or (match == ANOTHER_MATCH and previous == TEAM_K)
         raw[start:start+46] = raw[template*48:template*48+46]
         struct.pack_into('<HBB', raw, start, team, 1, level)
+        if team == ANOTHER_TEAM:
+            struct.pack_into('<H', raw, start+12, ANOTHER_BONUS)
         if team == VILLAINS_TEAM:
             struct.pack_into('<H', raw, start+12, VILLAINS_BONUS)
         if team == KAGAMI_TEAM:

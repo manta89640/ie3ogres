@@ -241,6 +241,7 @@
         {"name": "mbd_s679l.pac_", "file": "mbd_s679l.png"},
         {"name": "mbd_s680r.pac_", "file": "mbd_s680r.png"},
         {"name": "mbd_s681r.pac_", "file": "mbd_s681r.png"},
-        {"name": "mbd_s682r.pac_", "file": "mbd_s682r.png"}
+        {"name": "mbd_s682r.pac_", "file": "mbd_s682r.png"},
+        {"name": "mbd_s683r.pac_", "file": "mbd_s683r.png"}
     ]
 }

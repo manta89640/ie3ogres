@@ -163,6 +163,8 @@ GLYPHS = {
     'Ｉ': (656, (93,95), (71,74), (87,89), (81,82), (165,166), (36,37)),
     'ズ': (604, (89,106), (75,90), (85,100), (79,88), (148,156), (37,44)),
     'ゴ': (630, (4,20), (3,15), (4,16), (14,24), (116,124), (36,44)),
+    'アナザー': (613, (5,74), (3,49), (2,58), (16,63), (105,147), (1,24)),
+    'ヴァリー': (668, (68,131), (50,93), (60,109), (60,110), (148,192), (27,46)),
     'サ': (650, (33,49), (24,35), (31,47), (38,48), (129,139), (19,26)),
     'ウ': (527, (5,19), (7,17), (5,18), (20,29), (105,112), (1,6)),
     'イ': (32, (5,19), (4,18), (5,19), (29,38), (105,114), (2,9)),
@@ -231,12 +233,12 @@ def glyph(kind, char):
         # The second dakuten shares columns with the following small ッ.
         right, top = ((15, 11), (12, 20), (11, 8), (9, 6), (7, 13), (6, 7))[index]
         mask.paste(0, (right, top, mask.width, mask.height))
-    if char == 'ヴァ' and kind == 'pkup_t':
+    if char.startswith('ヴァ') and kind == 'pkup_t':
         # The pickup donor joins the first mark to ウ. Use the separated pair from グ.
         marks = source.crop((5, 3, 8, 5)).point([255 if c == ink else 0 for c in range(256)], 'L')
         mask.paste(0, (5, 4, 9, 6))
         mask.paste(marks, (7, 3))
-    if char == 'ヴァ' and kind == 'po_s':
+    if char.startswith('ヴァ') and kind == 'po_s':
         marks = glyph('mgu_td', char).crop((12, 3, 15, 6))
         mask.paste(0, (9, 11, 12, 13))
         mask.paste(marks, (10, 10))
@@ -245,7 +247,8 @@ def glyph(kind, char):
 
 def lettering(image, name, kind):
     index = LABELS.index(kind)
-    slots = [glyph(kind, token) for token in re.findall('ヴァ|.', name)]
+    tokens = re.findall('ヴァ|.', name) if isinstance(name, str) else name
+    slots = [glyph(kind, token) for token in tokens]
     left, width = ((3,126), (2,92), (2,108), (2,116), (101,94), (1,46))[index]
     gap = min((5,4,4,3,3,2)[index], max(1, (width-sum(tile.width for tile in slots))//(len(slots)-1)))
     run = Image.new('L', (sum(tile.width for tile in slots)+gap*(len(slots)-1), image.height))
