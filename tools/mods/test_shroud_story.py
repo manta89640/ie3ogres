@@ -3,7 +3,7 @@ import struct
 import zlib
 
 import shroud_story as arc
-from great_valley import DATA, ROOT, STATS, WEAR, YOROI
+from great_valley import DATA, JACKET, ROOT, STATS, WEAR, YOROI
 from great_valley_story import call, expr, functions, ssd, story, text
 from gv_fields import finals_recruits
 from shroud_academy import DAYBREAK, SHROUD_LEVEL, TEAM
@@ -78,7 +78,7 @@ def test_exhibition():
                for i, _, b in functions(ftree) if ftree[i]['args'][0]['int'] >= 140}
     assert set(fblocks) == {140, 141, 142}
     assert fblocks[142][0] == 4119 and fblocks[142][2] == finals_recruits()
-    assert fblocks[140][0] == 4119 and call(0x3058, arc.LEO, 1, WEAR) in fblocks[140][2]
+    assert fblocks[140][0] == 4119 and call(0x3058, arc.LEO, 1, JACKET) in fblocks[140][2]
     assert fblocks[141][0] == 4116 and fblocks[141][2] == [call(0x2018, arc.ORPHEUS)]
 
     script, messages = eve[arc.ORPHEUS], evet[arc.ORPHEUS]
@@ -286,6 +286,8 @@ def test_mirror():
     allowed = {'nickname', 'fullname', 'description', 'furiganaName', 'unitNo', 'faceNo', 'facePal2D'}
     from test_save import stat_at
     leo, mirror = players[LEO], players[MIRROR]
+    assert (leo['defaultWearNo'], mirror['defaultWearNo']) == (JACKET, WEAR)
+    allowed.add('defaultWearNo')
     allowed.update(stat + level for stat in STATS for level in ('Lv1', 'Lv99'))
     assert {k for k in leo if not k.startswith('learn') and leo[k] != mirror[k]} == allowed
     assert mirror['nickname'] == 'かげレオ' and mirror['element'] == 1

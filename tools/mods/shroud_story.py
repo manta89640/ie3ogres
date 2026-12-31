@@ -3,7 +3,7 @@ import struct
 import tempfile
 from pathlib import Path
 
-from great_valley import GARRISON, RAIOU_INFERNO, TWIN_RAION, GameData, TEAM as VALLEY_TEAM, UNITS, WEAR, YOROI, table
+from great_valley import GARRISON, JACKET, RAIOU_INFERNO, TWIN_RAION, GameData, TEAM as VALLEY_TEAM, UNITS, WEAR, YOROI, table
 from great_valley_story import TEAM_SELECTION, set_starting_lineup, call, encode, expr, functions, ssd, story, text
 import mirror_leo
 from shroud_academy import CAPTAIN, DAYBREAK, KEEPER, SHROUD_LEVEL, STORY_BONUS, TEAM, WEAR as SHROUD_KIT
@@ -174,7 +174,8 @@ def squad():
     game.save_teams(teams)
     players = game.load_players()
     leo = next(p for p in players if p['unitNo'] == LEO)
-    mirror = dict(leo, unitNo=MIRROR, faceNo=MIRROR, facePal2D=MIRROR, nickname=mirror_leo.NICKNAME, fullname='鏡の世界のレオ',
+    mirror = dict(leo, unitNo=MIRROR, faceNo=MIRROR, facePal2D=MIRROR, defaultWearNo=WEAR,
+                  nickname=mirror_leo.NICKNAME, fullname='鏡の世界のレオ',
                   furiganaName='かがみのせかいのれお', description='[鏡/かがみ]の[世界/せかい]から[来/き]た　もうひとりのレオ。\n[左足/ひだりあし]のドリブルで　[仲間/なかま]を[助/たす]ける。')
     offsets = {'shoot': -2, 'dribble': 2, 'defense': -2, 'pass': 1, 'speed': 2, 'guts': -2, 'luck': 1}
     assert sum(offsets.values()) == 0
@@ -967,7 +968,7 @@ def patch_field(script):
     is_ready = expr(0x7003, {'var': 'G5'}, SHROUD_READY)
     shroud_active = expr(0x7010, is_wait, is_ready)
     spawn_block = [
-        call(0x3058, LEO, 1, WEAR),
+        call(0x3058, LEO, 1, JACKET),
         call(0x305A, LEO, 1, fixed(x), fixed(y), fixed(z)),
         call(0x6008, is_wait),
         {'block': [call(0x305C, LEO, 1, fixed(90.0))]},
