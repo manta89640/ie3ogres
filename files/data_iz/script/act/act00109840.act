@@ -126,9 +126,6 @@ function 1, 4097 {
         at_frame 34 {
             play_se 2, 8 &
         }
-        at_frame 36 {
-            op_3077 1 &
-        }
         at_frame 56 {
             play_se 2, 7 &
         }

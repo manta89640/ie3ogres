@@ -126,9 +126,6 @@ function 1, 4097 {
         at_frame 44 {
             play_se 2, 7 &
         }
-        at_frame 44 {
-            op_3077 1 &
-        }
         at_frame 48 {
             move_sprite 1, 48, 157, 10
         }

@@ -1387,11 +1387,6 @@ def block_act_script():
             ev.append((ign_tick + 2, "move_sprite 0, 128, 162, 16"))
         elif nn == "01":
             body += ["            op_3083 L1, 0, 1 &", "            op_3081 0, 1 &"]
-            st_tick = round((T_STOMP - T_CUT1) * KF / SPEED)
-            ev.append((st_tick, "op_3077 1 &"))
-        elif nn == "02":
-            er_tick = round((T_ERUPT - T_CUT2) * KF / SPEED)
-            ev.append((er_tick, "op_3077 1 &"))
         elif nn == "03":
             body.append("            set_effect_mode 0, 0 &")
             ev.append((44, "move_sprite 0, -104, 162, 18"))
@@ -1493,13 +1488,8 @@ def shoot_block_act_script():
             ev.append((ign_tick + 2, "move_sprite 0, 128, 135, 16"))
         elif nn == "01_1":
             body.append("            op_3081 0, 1 &")
-            st_tick = round((T_STOMP - T_CUT1) * KF / SPEED)
-            ev.append((st_tick, "op_3077 1 &"))
         elif nn == "02_1":
-            er_tick = round((T_ERUPT - T_CUT2) * KF / SPEED)
             hit_tick = round((T_SB_HIT - T_CUT2) * KF / SPEED)
-            ev.append((er_tick, "op_3077 1 &"))
-            ev.append((hit_tick, "op_3077 1 &"))
             ev.append((hit_tick + 4, "move_sprite 1, 48, 157, 10"))
             ev.append((hit_tick + 56, "move_sprite 0, -104, 135, 16"))
             ev.append((hit_tick + 56, "move_sprite 1, -160, 157, 16"))

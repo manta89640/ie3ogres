@@ -1584,8 +1584,6 @@ def block_act_script():
             ev.append((fire_tick, "op_3077 1 &"))
         elif nn == "03":
             body.append("            set_effect_mode 0, 0 &")
-            imp_tick = round((T_IMPACT - T_CUT3) * KF / SPEED)
-            ev.append((imp_tick, "op_3077 1 &"))
         elif nn == "05":
             ev.append((6, "move_sprite 0, -104, 162, 14"))
         extras = _format_at_frames(ev)
@@ -1694,7 +1692,6 @@ def shoot_block_act_script():
         elif nn == "03_1":
             body.append("            set_effect_mode 0, 0 &")
             imp_tick = round((T_IMPACT - T_CUT3) * KF / SPEED)
-            ev.append((imp_tick, "op_3077 1 &"))
             ev.append((imp_tick - 12, "move_sprite 0, 128, 135, 12"))
             ev.append((imp_tick + 4, "move_sprite 1, 48, 157, 10"))
         extras = _format_at_frames(ev)

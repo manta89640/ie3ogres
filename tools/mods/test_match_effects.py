@@ -56,10 +56,12 @@ def select_block(core, command):
     tap(core, 129, 177, 50)
     choices = core.video()[354*1024:380*1024]
     assert choices.count(bytes((162, 81, 32, 255))) > 300, "Missing move selection"
+    return save + 0x36
 
 
 def check_block(core, command, act, count):
-    select_block(core, command)
+    tp_address = select_block(core, command)
+    initial_tp = core.u16(tp_address)
     tap(core, 42, 174, 36)
 
     effects = core.u32(core.address("g3DGameEffect"))
@@ -103,6 +105,10 @@ def check_block(core, command, act, count):
     pool = core.address("Vram::sTexPool")
     assert core.u32(pool + 16) == 22 * 1024, f"{command} did not restore field sprites"
     main_heap(core, allocator)
+    commands = json.loads((ROOT / "files/data_iz/logic/command.json").read_text())["entries"]
+    cost = commands[command]["tpCost"]
+    spent = initial_tp - core.u16(tp_address)
+    assert spent == cost, (command, "TP spent", spent, "expected", cost)
 
 
 def stage_move(core, command, record, act, game, commands, slots):
