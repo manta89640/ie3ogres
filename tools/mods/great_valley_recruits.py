@@ -1,4 +1,4 @@
-"""Set up Great Valley and postgame Japan scouting at the player connection machine."""
+"""Set up story exclusives, Shroud and postgame Japan scouting at the player connection machine."""
 import struct
 import tempfile
 from pathlib import Path
@@ -11,8 +11,6 @@ from great_valley_story import call, encode, expr
 LOGIC = DATA / 'logic'
 RECRUITS = UNITS[11:16]
 SCOUT_EVENT = 33000000
-# Existing early-game encounters supply the spawn, phone directions and dialogue.
-ENCOUNTERS = ((3848, 147), (3611, 302), (3910, 108), (3706, 275), (399, 329))
 SHROUD = UNITS[16:]
 SHROUD_LEVEL = 34
 RAIMON_STUDENT = 36156509
@@ -23,7 +21,7 @@ PRINCIPAL = 36110526
 ROUTE_QUESTION = 'シュラウドルートに挑むかい？\\n「いいえ」で通常ルートだよ。'
 MACHINE = 35130473
 CHAPTER_FOUR = 31040000
-SEARCH_TIER = 204
+UNSEARCHABLE = 255
 POSTGAME_TIER = 211
 G_MART_SCOUT = 3648
 STORY_MOVES = {
@@ -158,17 +156,47 @@ def japan_scout(script, messages, unit):
     return script, messages
 
 
+def board_nodes(data):
+    offset = 2
+    for index in range(struct.unpack_from('<H', data)[0]):
+        start = offset
+        row = struct.unpack_from('<9H', data, offset)
+        offset += 18
+        if row[6] == 2:
+            offset += 4
+        elif row[6] == 3:
+            offset += 6 + struct.unpack_from('<H', data, offset+4)[0]
+        yield index, row, data[start:offset]
+
+
+def story_board(data, levels):
+    # Reuse a chapter-clear marker at Meiji's leaf, keeping all saved node indices.
+    nodes = list(board_nodes(data))
+    marker = next(raw for _, row, raw in nodes if row[6] == 3 and row[0] >> 8 == 140)
+    leaf, = (i for i, row, _ in nodes if row[3:5] == (384, 504))
+    _, row, old = nodes[leaf]
+    replacement = bytes([row[0] & 255]) + marker[1:6] + old[6:10] + marker[10:]
+    if old == replacement:
+        assert struct.unpack_from('<HH', levels, 2 + leaf*4) == (0, 8)
+        return data, levels
+    assert row[5:7] == (RECRUITS[0], 1)
+    assert struct.unpack_from('<HH', levels, 2 + leaf*4) == (RECRUITS[0], 32)
+    offset = 2 + sum(len(raw) for _, _, raw in nodes[:leaf])
+    levels = bytearray(levels)
+    struct.pack_into('<HH', levels, 2 + leaf*4, 0, 8)
+    return data[:offset] + replacement + data[offset+len(old):], bytes(levels)
+
+
 def install_recruits():
     search = LOGIC / 'usearch.dat'
     scout = LOGIC / 'ScoutData.dat'
     index = bytearray(search.read_bytes())
     offsets = {struct.unpack_from('<H', index, p+36)[0]: p for p in range(0, len(index), 44)}
-    assert all(unit in RECRUITS or index[p+38] != SEARCH_TIER for unit, p in offsets.items())
-    for unit, (source, _) in zip(RECRUITS, ENCOUNTERS, strict=True):
-        target, donor = offsets[unit], offsets[source]
-        index[target+38] = SEARCH_TIER
-        index[target+40] = index[donor+40]
-        index[target+43] &= ~16
+    # Keep the old encounters loadable for saves with an outstanding request.
+    for unit in RECRUITS:
+        target = offsets[unit]
+        index[target+38] = UNSEARCHABLE
+        index[target+43] &= 1
     assert all(index[p+38] != 203 for p in offsets.values())
     for unit, (source, _), (name, reading) in zip(SHROUD, SHROUD_ENCOUNTERS, SHROUD_NAMES, strict=True):
         target = offsets[unit]
@@ -185,9 +213,10 @@ def install_recruits():
         index[target+38] = POSTGAME_TIER
         index[target+40] = index[offsets[G_MART_SCOUT]+40]
     tiers = bytearray(scout.read_bytes())
-    struct.pack_into('<H', tiers, 2 + (SEARCH_TIER-1)*4, 8)
     struct.pack_into('<HH', tiers, 2 + 202*4, SHROUD_LEVEL, 100)
-    updates = {search: index, scout: tiers}
+    board, levels = LOGIC / 'JinmyakuData.dat', LOGIC / 'JinmyakuLV.dat'
+    nodes, costs = story_board(board.read_bytes(), levels.read_bytes())
+    updates = {search: index, scout: tiers, board: nodes, levels: costs}
     archives = {}
     for name in ('eve', 'evet'):
         paths = [DATA / 'script' / (name + ext) for ext in ('.pkb', '.pkh')]
@@ -204,7 +233,7 @@ def install_recruits():
     with tempfile.TemporaryDirectory() as temp:
         for name, records in archives.items():
             paths = [DATA / 'script' / (name + ext) for ext in ('.pkb', '.pkh')]
-            for unit, (source, team) in zip(RECRUITS + SHROUD, ENCOUNTERS + SHROUD_ENCOUNTERS, strict=True):
+            for unit, (source, team) in zip(SHROUD, SHROUD_ENCOUNTERS, strict=True):
                 event = records[SCOUT_EVENT + source]
                 if name == 'eve':
                     instructions = ssd.parse(event, False)

@@ -1,9 +1,13 @@
-"""Check the Great Valley name search, scout events and packed game data."""
+"""Check the finals announcement, returning saves and optional name scouting."""
 import struct
 
 from great_valley import DATA, ROOT, GameData
-from great_valley_recruits import (ENCOUNTERS, G_MART_SCOUT, JAPAN, MACHINE, POSTGAME_TIER,
-                                  RECRUITS, SCOUT_EVENT, japan_scout, name_search)
+from great_valley_recruits import (G_MART_SCOUT, JAPAN, MACHINE, POSTGAME_TIER,
+                                  RECRUITS, SCOUT_EVENT, UNSEARCHABLE, board_nodes, japan_scout,
+                                  name_search, story_board)
+from great_valley_story import call, functions, text
+from gv_ch1_4 import KUDOU
+from gv_fields import FINALS_CHAPTERS, finals_recruits, patch_field_script
 from iesave import CH1_LINEUP
 from story_archive import CHAPTER_1, read_archive, ssd
 
@@ -18,13 +22,56 @@ def archive(name):
     return dict(read_archive(*(packed('script/' + name + ext) for ext in ('.pkb', '.pkh'))))
 
 
+def check_departure(events, messages):
+    code = 32041600
+    scene = ssd.parse(events[code], False)
+    tree = text.tree_from_insts(scene)
+    departure, = (tree[b]['block'] for _, fn, b in functions(tree)
+                  if fn == 0x1017 and call(0x2018, 41700) in tree[b]['block'])
+    start = departure.index(call(0x4097)) + 1
+    assert departure[start:departure.index(call(0x3005, 1), start)] == finals_recruits()
+    assert [i.args[0][1] for i in scene if i.op == 0x403E and i.args[0][1] in RECRUITS] == list(RECRUITS)
+    cast = set()
+    windows = []
+    speaker = None
+    for i in scene:
+        if i.op in (0x3058, 0x3059) and i.args[1] == (1, 1) and i.args[0][0] == 1:
+            (cast.add if i.op == 0x3058 else cast.discard)(i.args[0][1])
+        elif i.op == 0x301A:
+            speaker = i.args[1][1]
+        elif i.op == 0x301C:
+            speaker = None
+        elif i.op == 0x301D:
+            offset, size = map(int, i.args[0][1][1:].split(','))
+            line = messages[code][offset+4:offset+size].rstrip(b'\0').decode('cp932')
+            if 69 <= len(windows) <= 83:
+                assert speaker in cast, (len(windows), speaker)
+            windows.append((speaker, line))
+    assert windows[70][0] == windows[71][0] == KUDOU
+    assert 'ＤＦ、メイジ、よしみね' in windows[70][1]
+    assert 'ＦＷ、ロボテックス、ドリーム' in windows[71][1] and 'すま！' in windows[71][1]
+    assert set(RECRUITS) <= {speaker for speaker, _ in windows[72:84]}
+    assert '仲間になった！' in windows[90][1]
+    for chapter in FINALS_CHAPTERS:
+        assert patch_field_script(events[chapter], chapter) == events[chapter]
+        tree = text.tree_from_insts(ssd.parse(events[chapter], False))
+        assert sum(tree[b]['block'] == finals_recruits() for _, fn, b in functions(tree) if fn == 0x1017) == 1
+
+
 def test_recruits():
     search = packed('logic/usearch.dat').read_bytes()
     tiers = packed('logic/ScoutData.dat').read_bytes()
-    assert struct.unpack_from('<HH', tiers, 2 + 203 * 4) == (8, 40)
     records = {struct.unpack_from('<H', search, p+36)[0]: search[p:p+44] for p in range(0, len(search), 44)}
-    assert {u for u, row in records.items() if row[38] == 204} == set(RECRUITS)
+    assert all(row[38] != 204 for row in records.values())
+    board = packed('logic/JinmyakuData.dat').read_bytes()
+    levels = packed('logic/JinmyakuLV.dat').read_bytes()
+    assert story_board(board, levels) == (board, levels)
+    nodes = list(board_nodes(board))
+    assert len(nodes) == 179 and nodes[148][1][6] == 3
+    assert not set(RECRUITS).intersection(row[5] for _, row, _ in nodes)
+    assert not set(RECRUITS).intersection(u for u, _ in struct.iter_unpack('<HH', levels[2:]))
     events, messages = archive('eve'), archive('evet')
+    check_departure(events, messages)
     assert set(JAPAN) == set(CH1_LINEUP) | {11, 31}
     assert POSTGAME_TIER == 200 + 11
     assert struct.unpack_from('<HH', tiers, 2 + (POSTGAME_TIER-1)*4) == (48, 200)
@@ -51,20 +98,13 @@ def test_recruits():
     commands = ssd.parse(machine[0], False)
     assert ssd.Inst(0x7008, 1, [(5, 65542), (1, 31040000)]) in commands
     assert all(any(i.op == op for i in commands) for op in (0x2029, 0x202A, 0x202E))
-    teams = {t['code']: {m['unitNo'] for m in t['members']} for t in GameData().load_teams()}
     for code in (CHAPTER_1, 35030050):
         assert not any(i.op == 0x403E and i.args[0][1] in RECRUITS for i in ssd.parse(events[code], False))
     assert 'グレイトヴァリー'.encode('cp932') not in messages[35030050]
-    for unit, (source, team) in zip(RECRUITS, ENCOUNTERS, strict=True):
+    for unit in RECRUITS:
         row = records[unit]
-        assert row[40] == records[source][40] and row[42] == 1
-        assert not row[43] & 16
-        assert row[:16].split(b'\0')[0] and row[16:34].split(b'\0')[0]
-        scene = ssd.parse(events[SCOUT_EVENT + unit], False)
-        assert messages[SCOUT_EVENT + unit] == messages[SCOUT_EVENT + source]
-        assert any(i.op == 0x3058 and i.args[0] == (5, 65551) for i in scene)
-        assert any(i.args[:2] == [(1, 332), (1, team)] for i in scene) and unit in teams[team]
-        assert any(i.args[:3] == [(5, 65551), (1, 5), (5, 65552)] for i in scene)
+        assert row[38] == UNSEARCHABLE == 255 and not row[43] & ~1
+        assert SCOUT_EVENT + unit in events and SCOUT_EVENT + unit in messages
 
 
 if __name__ == '__main__':

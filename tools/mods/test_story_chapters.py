@@ -8,6 +8,7 @@ from pathlib import Path
 import iesave
 from great_valley import FORMATION, ROOT, TEAM, UNITS, WEAR
 from great_valley_story import call, encode, expr, functions, ssd, story, text
+from gv_fields import DEPARTURE, FINALS_LEVEL, finals_recruits
 from ingame_capture import A, START, OpeningMatchReplay
 from test_mod_save import install_events, opening_events
 
@@ -22,6 +23,7 @@ ENDINGS = [
     (32091800, None, 0), (32109000, None, 0),
 ]
 CHECKPOINTS = (10040, 20150, 30200, 40200, 50200, 60200, 70200, 80200, 90200, 100200, 110200)
+ANNOUNCEMENT = len(ENDINGS) + 1
 SELECTOR = 999999
 SCRIPT = 'data.EventData.script.'
 
@@ -42,13 +44,17 @@ def build_fixture(directory):
     # Load a real field before exiting. Map teardown assumes its archive handles are open.
     blocks[146][-2:] = [call(0x201b, 10040), call(0x4019, {'str': 'mr88b41'}), call(0x4108, 38)]
     dispatch = [call(0x3002, 60), call(0x201a, SELECTOR)]
-    for chapter, (event, destination, count) in enumerate(ENDINGS, 1):
+    for choice, (event, destination, count) in enumerate(ENDINGS + [(32041600, 'mr07b03', 40)], 1):
+        chapter = 4 if choice == ANNOUNCEMENT else choice
+        progress = 41600 if choice == ANNOUNCEMENT else chapter * 10000 + 9000
         branch = [call(0x4063, chapter), call(0x7001, {'ptr': 'G6'}, 31000000 + chapter * 10000),
-                  call(0x201b, chapter * 10000 + 9000), call(0x201a, count)]
+                  call(0x201b, progress), call(0x201a, count)]
+        if chapter >= 4 and choice != ANNOUNCEMENT:
+            branch.extend(finals_recruits())
         if destination:
             branch.append(call(0x4090, {'str': destination}, -1, *[{'fixed': 0.0}] * 4))
         branch.append(call(0x2010, event))
-        dispatch.extend([call(0x6008, expr(0x7003, {'var': 'G8'}, SELECTOR + chapter)), {'block': branch}])
+        dispatch.extend([call(0x6008, expr(0x7003, {'var': 'G8'}, SELECTOR + choice)), {'block': branch}])
     blocks[143][:] = dispatch
     records = dict(story.read_archive(*(story.SCRIPTS / path.name for path in paths)))
     records[story.CHAPTER_1] = encode(tree)
@@ -112,7 +118,8 @@ class StoryReplay(OpeningMatchReplay):
         else:
             raise AssertionError('Chapter selector did not load')
 
-        target = struct.pack('<II', CHECKPOINTS[chapter], 31000000 + (chapter + 1) * 10000)
+        target = (struct.pack('<II', DEPARTURE, 31040000) if chapter == ANNOUNCEMENT else
+                  struct.pack('<II', CHECKPOINTS[chapter], 31000000 + (chapter + 1) * 10000))
         for step in range(1, 101):
             self.press()
             self.press(START if step % 2 == 0 else A)
@@ -143,23 +150,27 @@ class StoryReplay(OpeningMatchReplay):
         self.tap(120, 110, 360)
 
 
-def checkpoint(cart, chapter):
+def checkpoint(cart, chapter, departure=False):
     fields = iesave.parse(cart)
     assert fields['_copy'] is not None, (chapter, fields['_problems'])
     assert fields['head.chapterNo'] == fields['data.saveGameData.userData.chapterNo'] == chapter
-    assert fields[SCRIPT + 'variable[5]'] == CHECKPOINTS[chapter - 1], chapter
+    assert fields[SCRIPT + 'variable[5]'] == (DEPARTURE if departure else CHECKPOINTS[chapter - 1]), chapter
     assert fields[SCRIPT + 'variable[6]'] == fields[SCRIPT + 'file[2].code'] == 31000000 + chapter * 10000
     if chapter == 1:
         assert fields['head.PartyUnitNo[0]'] == 2470
     else:
-        assert fields['head.teamMems'] == fields['head.stockMems'] == 11
-        assert {fields[f'data.UnitData.unit_save[{i}].unitNo'] for i in range(11)} == set(UNITS[:11])
-        assert all(fields[f'data.TeamData.team_member[0].unitno_[{i}]'] == 0 for i in range(11, 16))
+        count = 16 if departure or chapter >= 5 else 11
+        assert fields['head.teamMems'] == fields['head.stockMems'] == count
+        assert {fields[f'data.UnitData.unit_save[{i}].unitNo'] for i in range(count)} == set(UNITS[:count])
+        assert all(fields[f'data.TeamData.team_member[0].unitno_[{i}]'] == 0 for i in range(count, 16))
         team = 'data.TeamData.team_info.'
         assert fields[team + 'tir.teamNo'] == TEAM and fields[team + 'tir.wearNo_'] == WEAR
         assert fields[team + 'tir.fmtNormal'] == fields[team + 'fmtWc'] == FORMATION
-        for i, unit in enumerate(UNITS[:11]):
+        for i, unit in enumerate(UNITS[:count]):
             assert fields[f'data.TeamData.team_member[0].unitno_[{i}]'] == unit, (chapter, i)
+    if departure:
+        for i in range(11, 16):
+            assert fields[f'data.UnitData.unit_save[{i}].lv'] == FINALS_LEVEL
     if chapter == 11:
         assert fields[SCRIPT + 'variable[11]'] == 1
     return fields
@@ -169,6 +180,12 @@ def stage(rom, directory, chapters):
     replay = StoryReplay(rom)
     replay.new_game()
     start = replay.save()
+    if 5 in chapters:
+        replay.ending(start, ANNOUNCEMENT)
+        cart = replay.write_save()
+        checkpoint(cart, 4, departure=True)
+        (directory / 'departure.sav').write_bytes(cart)
+        print('Kudou announced the five players and saved all 16 before the airport', flush=True)
     for chapter in chapters:
         replay.ending(start, chapter - 1)
         cart = replay.write_save()
@@ -177,10 +194,10 @@ def stage(rom, directory, chapters):
         print(f'Chapter {chapter - 1} advanced and saved at {CHECKPOINTS[chapter - 1]}', flush=True)
 
 
-def verify(replay, cart, chapter):
-    before = checkpoint(cart, chapter)
+def verify(replay, cart, chapter, departure=False):
+    before = checkpoint(cart, chapter, departure)
     replay.resume(cart)
-    after = checkpoint(replay.write_save(overwrite=True), chapter)
+    after = checkpoint(replay.write_save(overwrite=True), chapter, departure)
     assert after['_problems'] == {0: [], 1: []}, after['_problems']
     assert after['info.cnt'] == before['info.cnt'] + 1 and after['_copy'] != before['_copy']
     assert after['head.playTime'] > before['head.playTime']
@@ -213,6 +230,8 @@ def main():
         if 1 in chapters:
             replay.prologue()
             verify(replay, replay.write_save(), 1)
+        if 5 in later:
+            verify(replay, (directory / 'departure.sav').read_bytes(), 4, departure=True)
         for chapter in later:
             verify(replay, (directory / f'{chapter}.sav').read_bytes(), chapter)
 

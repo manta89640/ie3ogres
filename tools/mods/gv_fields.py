@@ -2,8 +2,9 @@
 import tempfile
 from pathlib import Path
 
-from great_valley import TEAM, WEAR, YOROI
+from great_valley import TEAM, UNITS, WEAR, YOROI
 from great_valley_story import call, encode, expr, functions, set_starting_lineup, ssd, story, text
+from gv_ch1_4 import KUDOU
 from gv_script import (
     BIANCA, DREAM, GEMINI, KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX,
     SANZOU, SHITOU, SUMA, TAJIN, TRICK, UNIT_KITS, VISUAL_ACTOR_OPS,
@@ -478,9 +479,48 @@ def _remap_4015(obj, umap):
             _remap_4015(x, umap)
 
 
+DEPARTURE = 41700
+FINALS_LEVEL = 12
+FINALS_CHAPTERS = range(31040000, 31110001, 10000)
+
+
+def finals_recruits():
+    joins = []
+    for slot, unit in enumerate(UNITS[11:16], 12):
+        missing = expr(0x7003, expr(0x4041, unit), 0)
+        space = expr(0x7005, expr(0x4040, 0), 100)
+        # A zero position recruits to stock without displacing a custom substitute.
+        position = expr(0x700B, slot, expr(0x7002, expr(0x40A3, slot)))
+        joins.extend([call(0x6008, expr(0x700F, missing, space)), {'block': [
+            call(0x403E, unit, FINALS_LEVEL, position), call(0x40D1, unit, 1),
+        ]}])
+
+    # Finish only a pending request for a player who has now joined.
+    requested = expr(0x700E, *(expr(0x7003, {'var': 'G15'}, u) for u in UNITS[11:16]))
+    active = expr(0x7003, expr(0x40CA, 10), expr(0x7009, 33000000, {'var': 'G15'}))
+    owned = expr(0x7004, expr(0x4041, {'var': 'G15'}), 0)
+    joins.extend([call(0x6008, expr(0x700F, requested, active, owned)), {'block': [
+        call(0x7001, {'ptr': 'G14'}, 1), call(0x7001, {'ptr': 'G15'}, 0),
+        call(0x7001, {'ptr': 'G16'}, 0), call(0x7001, {'ptr': 'G58'}, 0),
+        call(0x4048, expr(0x40CA, 10)),
+    ]}])
+    return joins
+
+
+def _restore_finals_recruits(tree, code):
+    # Older saves resume with the saved field. Reconcile on the next map entry.
+    guard = call(0x6012, expr(0x7003 if code == 31040000 else 0x7008, {'var': 'G5'}, DEPARTURE))
+    for i, fn, b in functions(tree):
+        if fn == 0x1017 and tree[i+1] == guard:
+            tree[b]['block'] = finals_recruits()
+            return
+    index = max(tree[i]['args'][0]['int'] for i, _, _ in functions(tree)) + 1
+    tree.extend([call(0x3001, index, 0x1017), guard, {'block': finals_recruits()}])
+
+
 def patch_field_script(script, code):
     """Idempotently remap field NPC spawns and op_4015 talk triggers for a chapter script."""
-    umap, rules = FIELD_CHAPTER_MAPS[code]
+    umap, rules = FIELD_CHAPTER_MAPS.get(code, ({}, {}))
     tree = text.tree_from_insts(ssd.parse(script, False))
     for i, fn, b in functions(tree):
         cond = tree[i + 1] if b == i + 2 else None
@@ -491,6 +531,8 @@ def patch_field_script(script, code):
             if cond is not None:
                 _remap_4015(cond, active_map)
             _remap_4015(tree[b], active_map)
+    if code in FINALS_CHAPTERS:
+        _restore_finals_recruits(tree, code)
     return encode(tree)
 
 
@@ -533,6 +575,15 @@ def _patch_trial_party(nodes):
                 condition['expr']['args'][0] = expr(0x4041, YOROI)
 
 
+def _stage_roll_call(body):
+    # Hibiki escorts the two late arrivals. Kudou speaks from the other side.
+    def coach_motion(node):
+        if node['op'] == 0x305F and node['args'][0] == {'int': 261}:
+            node['args'][0] = {'int': KUDOU}
+
+    _walk_all(body, coach_motion)
+
+
 def _patch_roster_changes(tree, code):
     if code in (32011000, 32011800, 32011850):
         helpers = (0x2038, 0x2039) if code == 32011800 else (0x2035, 0x2036)
@@ -548,7 +599,7 @@ def _patch_roster_changes(tree, code):
                     del body[start:end]
                     body[:] = [n for n in body if n.get('op') != 0x403F]
     elif code in (32041600, 32070100):
-        # Stock saves outgoing players for later reinstatement. Great Valley keeps its eleven.
+        # Great Valley keeps its starters through both stock exchanges.
         exchanges = {
             32041600: [
                 call(0x7001, {'ptr': 'G18'}, expr(0x404A, 2338)),
@@ -566,6 +617,12 @@ def _patch_roster_changes(tree, code):
             if fn == 0x1017:
                 body = tree[b]['block']
                 body[:] = [n for n in body if n not in exchanges[code]]
+                if code == 32041600 and call(0x2018, DEPARTURE) in body:
+                    _stage_roll_call(body)
+                    start = body.index(call(0x4097)) + 1
+                    end = body.index(call(0x3005, 1), start)
+                    assert start == end or body[start:end] == finals_recruits()
+                    body[start:end] = finals_recruits()
 
 
 def patch_playable_party(script, code):
@@ -807,7 +864,7 @@ def install():
     records = dict(story.read_archive(*pair))
     changed = False
 
-    for code in FIELD_CHAPTER_MAPS:
+    for code in sorted(FIELD_CHAPTER_MAPS.keys() | set(FINALS_CHAPTERS)):
         new_s = patch_field_script(records[code], code)
         assert patch_field_script(new_s, code) == new_s, f'field {code} not idempotent'
         if records[code] != new_s:

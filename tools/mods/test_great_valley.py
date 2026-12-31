@@ -156,7 +156,8 @@ def check_scripts(players):
         for inst in ssd.parse(events[code], False):
             assert inst.op not in (0x403F, 0x4129, 0x412A), (code, inst)
             if inst.op in (0x40D1, 0x4073) and inst.args[0][0] == 1:
-                assert inst.args[0][1] in lineup, (code, inst)
+                allowed = UNITS[:16] if code == 32041600 and inst.op == 0x40D1 else lineup
+                assert inst.args[0][1] in allowed, (code, inst)
             if inst.op == (0x203A if code == 32041600 else 0x203B) and code in (32041600, 32070100):
                 assert inst.args[0][0] != 1 or inst.args[0][1] not in (11, 31, 2338), (code, inst)
     assert [i.args for i in selection if i.op == 0x412E] == [[(1, FORMATION)]]
