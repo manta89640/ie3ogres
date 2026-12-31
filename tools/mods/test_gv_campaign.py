@@ -13,6 +13,7 @@ from gv_script import (
     find_actor_helpers, rewrite_script,
 )
 from gv_tryouts import CLUB_KITS, CLUBS, DAIKAKU, TRIAL_MOVIES, TRIAL_NAMES, TRIAL_SIDES, VISITORS
+from shroud_kit import source_label
 from test_great_valley_recruits import archive
 
 FORBIDDEN_NAMES = (
@@ -224,6 +225,15 @@ def _check_tryouts(eve, evet):
     players = []
     for team, name in TRIAL_NAMES.items():
         assert teams[team]['wearNo'] == WEAR and teams[team]['name'] == name
+        preview = source_label('po_s', team)
+        scoreboard = source_label('mgu_tu', team)
+        for y in range(23, 30):
+            for x in range(24, 29):
+                ink = scoreboard.getpixel((x, y))
+                if ink == 7:
+                    slot = preview.getpixel((64 + x, y))
+                    assert slot not in (12, 13, 14)
+                    assert preview.getpalette()[3*slot:3*slot+3] == scoreboard.getpalette()[3*ink:3*ink+3]
         assert tuple(m['unitNo'] for m in teams[team]['members'][:11]) == TRIAL_SIDES[team]
         players.extend(m['unitNo'] for m in teams[team]['members'] if m['unitNo'])
     assert len(set(players)) == len(players) == 22

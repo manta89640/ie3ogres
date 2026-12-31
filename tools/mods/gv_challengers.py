@@ -62,9 +62,13 @@ def badge(image, team, large=False, strip=False):
         rows = ('########.', '#########', '###..####', '###..####', '###..####', '#########',
                 '########.', '#########', '###..####', '###..####', '###..####', '#########', '########.') if large else (
                     '####.', '##.##', '##.##', '####.', '##.##', '##.##', '####.')
-    index = 12 if strip else 7
-    image = image.point([6 if c == index else c for c in range(256)]) if not strip else image
+    # The lineup preview overwrites slots 12–14 with its gray and team bar colors.
+    index = 9 if strip else 7
+    remap = {9: 15, 12: 11} if strip else {7: 6}
+    image = image.point([remap.get(c, c) for c in range(256)])
     palette = image.getpalette()
+    if strip:
+        palette[33:36] = bytes.fromhex('dead52')
     palette[3*index:3*index+3] = bytes.fromhex('bd2900' if team == 16 else '004a8b')
     image.putpalette(palette)
     mask = Image.new('L', image.size)
