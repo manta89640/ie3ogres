@@ -58,7 +58,7 @@ TEAMS = {
     662: 'Kidou Whites', 591: 'First Raimon', 655: 'Specials', 642: 'Skill Stars',
     639: 'Ikemen Sparks', 634: 'Water Boys', 647: 'Keeper Stars', 622: 'Inazuma Legend',
     638: 'Charm Bombers', 648: 'Champ 2010', 665: 'Neo Raimon', 664: 'True World XI',
-    683: 'Another Valley', 669: 'Shroud Academy', 670: 'England', 671: 'England',
+    684: 'Inazuma Senbatsu', 683: 'Another Valley', 669: 'Shroud Academy', 670: 'England', 671: 'England',
     672: 'Shroud Academy', 680: 'Ghost Valley', 681: 'Villains', 682: 'KA・GA・MI',
     673: 'Eastleigh', 674: 'Portsmouth', 675: 'Fulham', 676: 'Liverpool',
     677: 'Arsenal', 678: 'Manchester City',
@@ -67,7 +67,7 @@ REWARDS = {
     78: 'Gym Key', 1093: 'Tamano Gorou', 885: 'P Zone Press', 9: 'Matsuno Kuusuke',
     893: 'A River Wave', 894: 'S Play Drive', 408: 'Killer Fields', 915: 'Critical!',
     80: 'Lab Key', 910: 'Economy!', 927: 'Full Power!', 926: 'Revival!',
-    271: 'God Catch', 264: 'Death Rain', 922: 'Offense Force', 919: 'Speed Force',
+    234: 'Jet Stream', 271: 'God Catch', 264: 'Death Rain', 922: 'Offense Force', 919: 'Speed Force',
     921: 'Defense Force', 920: 'Shoot Force', 2473: 'Raimon Natsumi', 3008: 'Kudou Fuyuka',
     2474: 'Otonashi Haruna', 2475: 'Kino Aki', 174: 'Tiger Drive', 53: 'Last Notebook 2',
     925: 'Everyone Up!', 896: 'Black Thunder', 514: 'F-Brunzel', 895: 'Saint Flash',
@@ -129,6 +129,7 @@ KITS = {
     561: 'Great Valley', 565: 'Southampton', 569: 'Shroud Academy', 573: 'England',
     577: 'Eastleigh', 581: 'Portsmouth', 585: 'Fulham', 589: 'Liverpool', 593: 'Arsenal',
     597: 'Manchester City', 601: 'Villains', 605: 'KA・GA・MI', 610: 'Another Valley', 614: 'Ghost Valley',
+    618: 'Inazuma Senbatsu',
 }
 ITEMS = {
     21: 'Premium Oden', 36: 'Warriors’ Pride', 37: 'Asian Qualifier Memories',

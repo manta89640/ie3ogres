@@ -7,7 +7,7 @@ from nitro import nsbtx
 from shroud_kit import nameplate, register_texture, source_label
 
 
-def team_graphics(temp, team, name, remap):
+def team_graphics(temp, team, name, remap, pickup_name=None):
     badge = source_label('mgu_tu', team)
     pickup = Image.new('P', (40, 40))
     pickup.putpalette(badge.getpalette())
@@ -18,7 +18,7 @@ def team_graphics(temp, team, name, remap):
             image = nameplate(kind, (), badge, remap)
         else:
             image = nameplate(kind, TILES['po_t'][-3:] if kind == 'po_t' else ())
-        lettering(image, name, kind)
+        lettering(image, pickup_name if kind == 'pkup_t' and pickup_name else name, kind)
         images[kind] = image
     for kind, image in images.items():
         image.save(temp/'team.png', bits=4)

@@ -32,8 +32,8 @@ def test_route():
     results = list(struct.iter_unpack('<9H', packed('logic/PracticeDataF.dat').read_bytes()))
     games = (BUILT / 'logic/games.dat').read_bytes()
     teams = {row['code']: row for row in GameData().load_teams()}
-    order = (0, 22, 27, 28, 24, 31, 30, 29, 25, 21)
-    assert [route[i][8] for i in order[1:]] == [701, 718, 705, 0, 717, 716, 715, 0, 0]
+    order = (0, 22, 27, 28, 24, 31, 30, 29, 26, 25, 21)
+    assert [route[i][8] for i in order[1:]] == [701, 718, 705, 0, 717, 716, 715, 719, 0, 0]
     assert results[197][:2] == (0, 21) and results[201][:2] == (0, 25)
     assert {i for i, row in enumerate(route) if row[0] != 65535} == set(order)
     assert route[0][9:13] == (22, -1, -1, -1)
@@ -107,6 +107,7 @@ def test_rewards():
     for match, bonus, drops, rates in (
         (705, REMATCH_BONUS, [937, 968, 866], [25, 25, 50]),
         (716, 498, [934, 753, 0], [25, 25, 0]),
+        (719, 494, [939, 234, 271], [25]*3),
         (715, GHOST_BONUS, [864, 865, 938], [50, 50, 25]),
     ):
         assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == bonus] == [match]
@@ -167,7 +168,7 @@ def test_rewards():
         assert record[:29].rstrip(b'\0').decode('cp932') == game.load_commands()[move]['name']
         assert order.count((item,)) == 1
     route = packed('logic/PracticeGame10F.dat').read_bytes()
-    for slot, prizes, links in ((24, (860, 0), (28, 31)), (25, (861, 0), (29, 21)), (21, (0, 873), (25, -1))):
+    for slot, prizes, links in ((24, (860, 0), (28, 31)), (25, (861, 0), (26, 21)), (21, (0, 873), (25, -1))):
         entry = NODE.unpack_from(route, slot * NODE.size)
         assert entry[:2] == (2, slot) and entry[9:11] == links
         assert struct.unpack_from('<H24xH', route, slot * NODE.size + 10) == prizes

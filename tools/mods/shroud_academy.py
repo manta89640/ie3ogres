@@ -35,6 +35,8 @@ GHOST_MANUALS = {TEMPEST_BREAK: 496, ROYAL_CREST: 467, CROSS_SLIDE: 495}
 VILLAINS_TEAM, VILLAINS_MATCH, VILLAINS_BONUS = 681, 716, 498
 KAGAMI_TEAM, KAGAMI_MATCH, KAGAMI_BONUS = 682, 717, 497
 ANOTHER_TEAM, ANOTHER_MATCH, ANOTHER_BONUS = 683, 701, 495
+SENBATSU_TEAM, SENBATSU_MATCH, SENBATSU_BONUS = 684, 719, 494
+FFI_PRACTICE = 88
 TEAM_K, TEAM_K_MATCH = 51, 80
 ZODIAC_TEAM, ZODIAC_STORY_MATCH, ZODIAC_ROUTE_MATCH = 18, 8, 718
 ZODIAC_PRACTICE_MATCH = 77
@@ -47,10 +49,11 @@ MATCHES = {
     31: (KAGAMI_MATCH, ZEUS_MATCH, KAGAMI_TEAM, 99),
     30: (VILLAINS_MATCH, GENESIS_MATCH, VILLAINS_TEAM, 99),
     29: (GHOST_MATCH, 69, GHOST_TEAM, 99),
+    26: (SENBATSU_MATCH, FFI_PRACTICE, SENBATSU_TEAM, 99),
 }
 # The board tests visibility with a 32-bit shift. Reuse the retired England slot.
 PATH = ((0, 14, 44), (22, 60, 44), (27, 106, 44), (28, 152, 44), (24, 198, 44),
-        (31, 198, 106), (30, 152, 106), (29, 106, 106), (25, 60, 106), (21, 14, 106))
+        (31, 198, 106), (30, 161, 106), (29, 124, 106), (26, 87, 106), (25, 50, 106), (21, 13, 106))
 ZODIAC_STORY_BONUS, ZODIAC_ROUTE_BONUS = 6, 511
 REMATCH_BONUS = 503
 EPSILON_MATCH = 64
@@ -183,6 +186,8 @@ def route(game, teams):
             raw[start+10:start+12] = raw[practice+10:practice+12]
             struct.pack_into('<H', raw, start+12, ZODIAC_ROUTE_BONUS)
             raw[start+20:start+24] = raw[practice+20:practice+24]
+        if team == SENBATSU_TEAM:
+            struct.pack_into('<H', raw, start+12, SENBATSU_BONUS)
         if team == ANOTHER_TEAM:
             struct.pack_into('<H', raw, start+12, ANOTHER_BONUS)
         if team == VILLAINS_TEAM:
@@ -218,7 +223,7 @@ def route(game, teams):
             prizes = (0, empty, item, name) if item == SKILL_BOOK else (item, name, 0, empty)
             label = struct.unpack('<H26s22s', struct.pack('<H24sH22s', *prizes))
         board[slot] = (kind, slot, x, y, 0, *label, match, previous, following, -1, -1, 0, 0)
-        if match in (GHOST_MATCH, VILLAINS_MATCH, KAGAMI_MATCH):
+        if match in (GHOST_MATCH, VILLAINS_MATCH, KAGAMI_MATCH, SENBATSU_MATCH):
             # Keep English Clubs' result rows in place when extending the route.
             offset = next((i for i, row in enumerate(data) if row[0] == match), len(data))
             if offset == len(data):

@@ -151,12 +151,18 @@ def sprite_palette(code):
     shirt = palette('uni00')
     shorts = palette('pants00')
     socks = palette('socks00')
+    if code in (6401, 6403):
+        return (0x1cc4, 0x3927, socks[3], socks[7], shirt[0], shorts[2], shorts[10],
+                shirt[4], shirt[8], shirt[12], shirt[0])
     if code % 100 in (1, 3):
         boots = (0x1cc4, 0x3927)
         return (*boots, socks[3], socks[5], shirt[0], shorts[9], shorts[14],
                 shirt[10], shirt[15], shirt[4], shirt[0])
 
     gloves = palette('uni01')
+    if code == 6404:
+        return (socks[6], gloves[0], shirt[11], gloves[6], gloves[7], shorts[3],
+                shorts[14], shirt[12], shirt[15], shirt[2], shirt[8])
     return (socks[6], gloves[0], shirt[7], gloves[6], gloves[7], shorts[3],
             shorts[14], shirt[1], shirt[4], shirt[10], shirt[15])
 

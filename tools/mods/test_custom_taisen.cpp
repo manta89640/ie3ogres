@@ -15,7 +15,7 @@ int main()
     st_save_match_result shroud = {}, clubs = {};
     openShroud(shroud);
     openEnglishClubs(clubs);
-    assert(shroud.gameOK[0] == (0x7dbu << 21));
+    assert(shroud.gameOK[0] == (0x7fbu << 21));
     assert(clubs.gameOK[0] == ((0x3fu << 21) | (1u << 28)));
     assert(!shroud.gameOK[1] && !clubs.gameOK[1] && !canScoutShroud(shroud));
     shroud.result_ary[23].battleData = 1 << 5;
@@ -53,6 +53,11 @@ int main()
     shroud.result_ary[22].battleData = 1 << 5;
     openShroud(shroud);
     assert(shroud.gameOK[1] == (chest | (7u << 29) | (1u << 27)));
+
+    assert(!(shroud.gameOK[1] & (1u << Senbatsu)));
+    shroud.result_ary[GhostValley].battleData = 1 << 5;
+    openShroud(shroud);
+    assert(shroud.gameOK[1] & (1u << Senbatsu));
 
     clubs.result_ary[26].battleData = (1 << 5) | (2 << 2);
     openEnglishClubs(clubs);

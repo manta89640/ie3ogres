@@ -9,7 +9,7 @@ DATA = ROOT / 'files/data_iz'
 sys.path.insert(0, str(ROOT / 'tools/editor'))
 
 from nitro import nsbtx
-from great_valley import JACKET, TOWN_SET, UNITS, GameData
+from great_valley import JACKET, TOWN_SET, UNITS, WEAR, GameData
 from hissatsu_kit import read_png
 from gv_jacket import JACKET_CODE, JAPAN_JACKET, jacket_texture
 from story_archive import read_archive
@@ -61,7 +61,8 @@ def test_great_valley_uniforms():
         stock = texture(source)
         base = next(row for row in wear if row['teamNo'] * 100 + row['param9'] == source)
         for code in (home, home + 2):
-            row, = (row for row in wear if row['palette'] == code)
+            row, = (row for row in wear[WEAR:WEAR+4] if row['palette'] == code)
+            assert [r['kind'] for r in wear if r['palette'] == code] == [row['kind'], (row['kind']+1)%4+1]
             assert row['teamNo'] * 100 + row['param9'] == code
             assert row['teamNo'] * 100 + row['type'] == home
             assert (row['param4'], row['param8']) == (base['param4'], base['param8'])

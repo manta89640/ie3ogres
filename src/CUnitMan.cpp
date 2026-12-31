@@ -1,6 +1,7 @@
 // clang-format off
 #include "CUnitMan.hpp"
 #include "LinkShooter.hpp"
+#include "InazumaSenbatsu.hpp"
 #include "CAllocator.hpp"
 #include "CLogicThink.hpp"
 #include "CUtilGame.hpp"
@@ -11,33 +12,8 @@
 
 #ifndef NONMATCHING
 extern "C" {
-void _ZN8CUnitMan7hasUnitEti(void);
 void _ZN8CUnitMan15removeCompanionEs(void);
-void _ZN8CUnitMan13allocUnitSlotEv(void);
-void _Z13UnitSaveClearP12st_unit_save(void);
-void _ZN8CUnitMan15getManagerFlagsEv(void);
-void _ZN8CUnitMan19assignFieldPresenceEP4Unit(void);
-void _ZN8CUnitMan16assignThinkStateEP4Unit(void);
-void _ZN8CUnitMan14assignSaveSlotEP4Unit(void);
-void _ZN4Unit14setStatusFlagsEt(void);
-void _ZN4Unit14addStatusFlagsEt(void);
-void _ZN11CLogicThink11getUnitBaseEtP12st_unit_base(void);
 void _ZN4Unit11getSaveDataEv(void);
-void _Z12UnitSaveCopyP12st_unit_savePKS_(void);
-void _Z18UnitSaveSetTeamIdxP12st_unit_savei(void);
-void _Z17UnitSaveSetUnitNoP12st_unit_savet(void);
-void _Z19UnitSaveSetSchoolNoP12st_unit_saveh(void);
-void _ZN11CLogicThink11getTeamInfoEi(void);
-void _Z17UnitSaveSetWearNoP12st_unit_savet(void);
-void _ZN4Unit12setEnemyFlagEi(void);
-void _ZN4Unit12getRawUnitIdEv(void);
-void _ZN4Unit10isAwaySideEv(void);
-void _Z17UnitSaveSetItemIdP12st_unit_saveit(void);
-void _ZN11CLogicThink17equipUnitItemByNoEttii(void);
-void _ZN11CLogicThink12setUnitLevelEP4Unitii(void);
-void _ZN4Unit8fullHealEv(void);
-void _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData(void);
-void _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
 void _ZN4Unit13findSpCmdSlotEt(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
@@ -131,7 +107,6 @@ u16 CUnitMan::getUnitCount(void)
     return unitCount;
 }
 
-#ifdef NONMATCHING
 Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
 {
     Unit *unit = NULL;
@@ -200,180 +175,15 @@ Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
                 gLogicThink.applyUnitStatData((u16)slotIdx, &statData);
             }
 
+            if (teamIdx == 1 && teamInfo && !gGameData.isWirelessMatch && !gGameData.isMultiPlayer) {
+                InazumaSenbatsu::teach(tempSave, teamInfo->tir.teamNo);
+            }
             unit->save = origSave;
             UnitSaveCopy(unit->getSaveData(), &tempSave);
         }
     }
     return unit;
 }
-#else
-asm Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
-{
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    sub sp, sp, #0xb8
-    ldr r4, =gGameData
-    mov r5, r0
-    ldrb r4, [r4, #0x1a]
-    mov r8, r1
-    mov r9, r2
-    mov r7, r3
-    cmp r4, #0
-    mov r4, #0
-    bne _skipHasUnit
-    mov r1, r7
-    bl _ZN8CUnitMan7hasUnitEti
-    cmp r0, #0
-    addne sp, sp, #0xb8
-    movne r0, r4
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-_skipHasUnit:
-    mov r0, r5
-    mov r1, r8
-    bl _ZN8CUnitMan15removeCompanionEs
-    mov r0, r5
-    bl _ZN8CUnitMan13allocUnitSlotEv
-    movs r4, r0
-    beq _done
-    ldr r3, [r5, #8]
-    mov r1, #0
-    mov r2, #0x98
-    str r4, [r3, r8, lsl #2]
-    bl MI_CpuFill8
-    add r0, sp, #0x4c
-    bl _Z13UnitSaveClearP12st_unit_save
-    mov r0, r5
-    strh r8, [r4, #0x94]
-    bl _ZN8CUnitMan15getManagerFlagsEv
-    tst r0, #1
-    beq _skipField
-    mov r0, r5
-    mov r1, r4
-    bl _ZN8CUnitMan19assignFieldPresenceEP4Unit
-_skipField:
-    mov r0, r5
-    bl _ZN8CUnitMan15getManagerFlagsEv
-    tst r0, #2
-    beq _skipThink
-    mov r0, r5
-    mov r1, r4
-    bl _ZN8CUnitMan16assignThinkStateEP4Unit
-_skipThink:
-    mov r0, r5
-    mov r1, r4
-    bl _ZN8CUnitMan14assignSaveSlotEP4Unit
-    mov r0, r4
-    mov r1, #1
-    bl _ZN4Unit14setStatusFlagsEt
-    cmp r9, #0
-    mov r0, r4
-    bne _awayFlag
-    mov r1, #0x20
-    b _setSideFlag
-_awayFlag:
-    mov r1, #0x40
-_setSideFlag:
-    bl _ZN4Unit14addStatusFlagsEt
-    cmp r7, #0
-    beq _done
-    ldr r10, =gLogicThink
-    mov r1, r7
-    mov r0, r10
-    mov r2, r4
-    bl _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
-    cmp r0, #0
-    addeq sp, sp, #0xb8
-    mov r0, r4
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-    bl _ZN4Unit11getSaveDataEv
-    mov r6, r0
-    add r5, sp, #0x4c
-    mov r1, r6
-    mov r0, r5
-    bl _Z12UnitSaveCopyP12st_unit_savePKS_
-    mov r0, r5
-    str r5, [r4, #0x68]
-    bl _Z13UnitSaveClearP12st_unit_save
-    mov r0, r5
-    mov r1, r9
-    bl _Z18UnitSaveSetTeamIdxP12st_unit_savei
-    mov r1, r7
-    mov r0, r5
-    bl _Z17UnitSaveSetUnitNoP12st_unit_savet
-    ldrb r1, [r4, #0x4d]
-    mov r0, r5
-    bl _Z19UnitSaveSetSchoolNoP12st_unit_saveh
-    mov r0, r10
-    mov r1, r9
-    bl _ZN11CLogicThink11getTeamInfoEi
-    cmp r0, #0
-    beq _skipWear
-    ldrh r1, [r4, #0x58]
-    mov r0, r5
-    bl _Z17UnitSaveSetWearNoP12st_unit_savet
-_skipWear:
-    mov r0, r4
-    mov r1, r9
-    bl _ZN4Unit12setEnemyFlagEi
-    mov r0, r4
-    bl _ZN4Unit12getRawUnitIdEv
-    ldr r10, =gLogicThink
-    mov r7, r0
-    mov r0, r10
-    mov r1, r9
-    bl _ZN11CLogicThink11getTeamInfoEi
-    movs r9, r0
-    ldrneh r0, [r9, #0x30]
-    cmpne r0, #0
-    beq _skipShoes
-    mov r0, r4
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq _homeShoes
-    ldrh r2, [r9, #0x30]
-    mov r0, r5
-    mov r1, #0
-    bl _Z17UnitSaveSetItemIdP12st_unit_saveit
-    b _skipShoes
-_homeShoes:
-    mov r3, #0
-    str r3, [sp]
-    ldrh r2, [r9, #0x30]
-    mov r0, r10
-    mov r1, r7
-    bl _ZN11CLogicThink17equipUnitItemByNoEttii
-_skipShoes:
-    ldr r10, =gLogicThink
-    ldr r2, [sp, #0xd8]
-    mov r0, r10
-    mov r1, r4
-    mov r3, #0
-    bl _ZN11CLogicThink12setUnitLevelEP4Unitii
-    mov r0, r4
-    bl _ZN4Unit8fullHealEv
-    add r9, sp, #4
-    mov r0, r10
-    mov r1, r7
-    mov r2, r9
-    bl _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
-    cmp r0, #0
-    beq _restoreSave
-    mov r1, r8, lsl #0x10
-    mov r0, r10
-    mov r2, r9
-    mov r1, r1, lsr #0x10
-    bl _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
-_restoreSave:
-    mov r0, r4
-    str r6, [r4, #0x68]
-    bl _ZN4Unit11getSaveDataEv
-    mov r1, r5
-    bl _Z12UnitSaveCopyP12st_unit_savePKS_
-_done:
-    mov r0, r4
-    add sp, sp, #0xb8
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
-}
-#endif
 
 Unit *CUnitMan::copyUnit(s16 slotIdx, Unit *srcUnit)
 {
