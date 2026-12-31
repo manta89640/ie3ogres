@@ -29,7 +29,7 @@
 .public _ZN6Random5RandAEm
 .public FUN_02073a10
 .public _Z18FindActiveUnitByNoti
-.public FUN_020460fc
+.public _ZN9CRpgWorld17getScriptArgumentEv
 .public _ZN4Unit8getShootEv
 .public _ZN4Unit10getDribbleEv
 .public _ZN4Unit7getPassEv
@@ -40,10 +40,8 @@
 .public _ZN4Unit8getMaxStEv
 .public _ZN4Unit8getMaxTpEv
 .public _ZN4Unit11getSaveDataEv
-.public FUN_ov131_021419ac
-.public FUN_ov131_02141784
-.public FUN_ov131_02141364
-.public FUN_ov131_02141528
+.public _ZN10CUtilLogic13trainingLimitEP4Uniti
+.public _ZN10CUtilLogic9trainUnitEP4Unitii
 .public _Z24UnitSaveSetTrainingCountP12st_unit_saveh
 .public gLogicThink
 .public gRpgWorld

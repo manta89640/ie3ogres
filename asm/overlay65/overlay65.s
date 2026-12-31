@@ -837,7 +837,7 @@ _0211AA3C:
 	cmp r0, #0
 	beq _0211AA64
 	mov r0, r4
-	bl FUN_ov65_0211b96c
+	bl CheckIndividualTrainingLimit
 _0211AA64:
 	ldr r0, [r4, #0x3dc]
 	cmp r0, #0
@@ -1399,8 +1399,8 @@ FUN_ov65_0211b108: ; 0x0211B108
 _0211B1C4: .word g3DPlaneCtrl
 	arm_func_end FUN_ov65_0211b108
 
-	arm_func_start FUN_ov65_0211b1c8
-FUN_ov65_0211b1c8: ; 0x0211B1C8
+	arm_func_start DrawIndividualTrainingText
+DrawIndividualTrainingText: ; 0x0211B1C8
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x84
 	mov r4, #0
@@ -1475,43 +1475,19 @@ FUN_ov65_0211b1c8: ; 0x0211B1C8
 	ldrh r0, [r0, #0xb0]
 	mov r1, #0
 	bl _Z18FindActiveUnitByNoti
-	ldr r3, [sp, #0xb8]
-	mov r1, #0x2c
-	mla r1, r3, r1, r10
-	add r6, r0, #0x6c
-	ldrh r1, [r1, #0xb0]
-	ldr r0, _0211B49C ; =gLogicThink
-	add r2, sp, #0x3c
-	bl _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
-	ldr r0, _0211B4A0 ; =0x020A1540
-	ldrh r3, [sp, #0x78]
-	ldrb r10, [sp, #0x82]
-	ldrh r2, [r0, #0xd0]
-	cmp r3, #0
-	rsbeq r3, r5, #0x8000
-	mov r2, r2, asr r10
-	tst r2, #1
-	mov r1, #0
-	movne r10, #1
-	add r0, r3, #0x14
-	moveq r10, r1
-	mov r2, #0
-	b _0211B358
-_0211B348:
-	add r12, r6, r2
-	ldrb r12, [r12, #0xf]
-	add r2, r2, #1
-	add r1, r1, r12
-_0211B358:
-	cmp r2, #7
-	blt _0211B348
-	cmp r1, r0
-	movge r5, #8
-	bge _0211B37C
-	cmp r10, #0
-	bne _0211B37C
-	cmp r1, r3
-	movge r5, #8
+	mov r6, r0
+	ldr r0, .LtrainingWorld
+	bl _ZN9CRpgWorld17getScriptArgumentEv
+	and r0, r0, #0xff
+	ldr r1, .LtrainingOptions
+	add r1, r1, r0, lsl #3
+	ldr r2, [r1, #4]
+	ldr r0, .LtrainingLogic
+	mov r1, r6
+	ldr r0, [r0]
+	bl _ZN10CUtilLogic13trainingLimitEP4Uniti
+	cmp r0, #0
+	moveq r5, #8
 _0211B37C:
 	str r11, [sp]
 	mov r6, #0
@@ -1585,9 +1561,10 @@ _0211B37C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211B494: .word g3DPlaneCtrl
 _0211B498: .word gFont12Manager
-_0211B49C: .word gLogicThink
-_0211B4A0: .word unk_020A1540
-	arm_func_end FUN_ov65_0211b1c8
+.LtrainingWorld: .word gRpgWorld
+.LtrainingOptions: .word gIndividualTrainingOptions
+.LtrainingLogic: .word gUtilLogic
+	arm_func_end DrawIndividualTrainingText
 
 	arm_func_start FUN_ov65_0211b4a4
 FUN_ov65_0211b4a4: ; 0x0211B4A4
@@ -1963,8 +1940,8 @@ FUN_ov65_0211b954: ; 0x0211B954
 _0211B968: .word MI_CpuFill8
 	arm_func_end FUN_ov65_0211b954
 
-	arm_func_start FUN_ov65_0211b96c
-FUN_ov65_0211b96c: ; 0x0211B96C
+	arm_func_start CheckIndividualTrainingLimit
+CheckIndividualTrainingLimit: ; 0x0211B96C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r5, r0
 	ldr r0, [r5, #0x3d4]
@@ -1989,7 +1966,7 @@ FUN_ov65_0211b96c: ; 0x0211B96C
 	mov r2, #2
 	bl _ZN12C3DPlaneCtrl6setPosEiiss
 	ldr r0, _0211BB5C ; =0x020A9C40
-	bl FUN_020460fc
+	bl _ZN9CRpgWorld17getScriptArgumentEv
 	and r10, r0, #0xff
 	cmp r4, #1
 	bne _0211BA7C
@@ -2007,26 +1984,9 @@ FUN_ov65_0211b96c: ; 0x0211B96C
 	ldr r0, [r6]
 	mov r1, r7
 	mov r2, r10
-	bl FUN_ov131_021419ac
-	cmp r10, #0x14
+	bl _ZN10CUtilLogic13trainingLimitEP4Uniti
 	str r0, [r5, #0x3e4]
-	cmpne r10, #0x16
-	moveq r0, #1
-	streq r0, [r5, #0x4c4]
-	beq _0211BA50
-	mov r0, #0
-	str r0, [sp]
-	ldr r0, [r6]
-	mov r1, r7
-	mov r2, r10
-	mov r3, #1
-	bl FUN_ov131_02141528
-	str r0, [r5, #0x4c4]
-_0211BA50:
-	ldr r0, [r5, #0x3e4]
 	cmp r0, #0
-	ldrgt r0, [r5, #0x4c4]
-	cmpgt r0, #0
 	bgt _0211BA70
 	ldr r0, _0211BB68 ; =gAudioPlayer
 	mov r1, #9
@@ -2083,9 +2043,7 @@ _0211BB10:
 	ldr r0, [r5, #0x3e4]
 	mov r1, #0
 	cmp r0, #0
-	ldrgt r0, [r5, #0x4c4]
 	str r1, [r5, #0x3d0]
-	cmpgt r0, #0
 	str r1, [r5, #0x3d4]
 	mov r0, r5
 	bgt _0211BB4C
@@ -2099,10 +2057,10 @@ _0211BB4C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211BB58: .word g3DPlaneCtrl
 _0211BB5C: .word gRpgWorld
-_0211BB60: .word ov65_0211CC8C
+_0211BB60: .word gIndividualTrainingOptions
 _0211BB64: .word gUtilLogic
 _0211BB68: .word gAudioPlayer
-	arm_func_end FUN_ov65_0211b96c
+	arm_func_end CheckIndividualTrainingLimit
 
 	arm_func_start FUN_ov65_0211bb6c
 FUN_ov65_0211bb6c: ; 0x0211BB6C
@@ -2238,7 +2196,7 @@ _0211BD04:
 	bl _Z18FindActiveUnitByNoti
 	mov r9, r0
 	ldr r0, _0211BF5C ; =0x020A9C40
-	bl FUN_020460fc
+	bl _ZN9CRpgWorld17getScriptArgumentEv
 	and r0, r0, #0xff
 	cmp r0, #1
 	blo _0211BD68
@@ -2302,7 +2260,7 @@ _0211BD68:
 	mov r0, r10
 	mov r2, r4
 	add r3, sp, #0x14
-	bl FUN_ov65_0211b1c8
+	bl DrawIndividualTrainingText
 	ldrh r9, [r10, #0x88]
 	ldr r11, _0211BF64 ; =0x66666667
 	mov r2, #0xa
@@ -2673,7 +2631,7 @@ _0211C2AC:
 	mov r3, r8
 	mov r0, r5
 	add r1, r4, r1, lsl #5
-	bl FUN_ov65_0211b1c8
+	bl DrawIndividualTrainingText
 	str r7, [sp]
 	mov r0, #0x30
 	str r0, [sp, #4]
@@ -2987,7 +2945,7 @@ _0211C6B8:
 	mov r0, r9
 	mov r2, r5
 	add r3, sp, #0x40
-	bl FUN_ov65_0211b1c8
+	bl DrawIndividualTrainingText
 	ldr r1, [sp, #0x3c]
 	add r0, r9, r4, lsl #2
 	str r1, [r0, #0x434]
@@ -3329,8 +3287,8 @@ ov65_0211CC4C:
 	.byte 0x82, 0xF1, 0x81, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.global ov65_0211CC8C
-ov65_0211CC8C:
+	.global gIndividualTrainingOptions
+gIndividualTrainingOptions:
 	.byte 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x1E, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00
 	.byte 0x1F, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x21, 0x00, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00

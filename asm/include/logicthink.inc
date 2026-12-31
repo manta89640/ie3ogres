@@ -120,14 +120,7 @@
 .public _Z23UnitSaveSetSkillPercentP12st_unit_saveh
 .public FUN_02073384
 .public _ZN4Unit8getLevelEv
-.public _Z22UnitSaveSetShootAdjustP12st_unit_savea
-.public _Z24UnitSaveSetDribbleAdjustP12st_unit_savea
-.public _Z24UnitSaveSetDefenseAdjustP12st_unit_savea
-.public _Z21UnitSaveSetPassAdjustP12st_unit_savea
-.public _Z22UnitSaveSetSpeedAdjustP12st_unit_savea
-.public _Z21UnitSaveSetGutsAdjustP12st_unit_savea
-.public _Z21UnitSaveSetLuckAdjustP12st_unit_savea
-.public unk_020A1540
+.public _ZN11CLogicThink18calculateBaseStatsEP4UnitPK13SUnitStatData
 .public _ZN4Unit9getItemIdEi
 .public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020eef1c

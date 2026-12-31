@@ -3,8 +3,9 @@ import struct
 import zlib
 from itertools import combinations
 
-from great_valley import (DATA, JACKET, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SPRITE_SET, STATS, TEAM,
-                          TOWN_SET, UNITS, WEAR, YOROI, GameData, colors, ieutil, sprite_palette, table)
+from great_valley import (BARUTEMI, DATA, JACKET, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SALEM,
+                          SPRITE_SET, STATS, TEAM, TOWN_SET, UNITS, WEAR, YOROI, GameData, colors, ieutil,
+                          sprite_palette, table)
 from gv_jacket import JACKET_CODE, WALK, jacket_sprite
 from great_valley_story import (EVENTS, KINGDOM, PARTICIPANTS, TEAM_SELECTION, call, encode, expr, free_lineup,
                                 functions, set_starting_lineup, story, ssd, text, use_field_players)
@@ -15,6 +16,7 @@ from actscript.build import load_compression
 
 
 def check_players(game):
+    assert (SALEM, BARUTEMI) == (686, 954)
     players = {p['unitNo']: p for p in game.load_players()}
     commands = game.load_commands()
     curves = game.doc('status_up.json')['entries']
@@ -37,7 +39,7 @@ def check_players(game):
         if n == 18:
             assert player['defenseLv99'] == 82
         assert sum(player[s+'Lv99'] for s in STATS) == total
-        assert player['statTotalCap'] == total + 20
+        assert player['statTotalCap'] == (455 if unit in (SALEM, BARUTEMI) else total + 20)
         gp, tp, *stats = profile[3:]
         assert (player['tpLv1'], player['tpLv99']) == tp and player['tpCurve'] == 1, unit
         for key, maximum in zip(('gp', 'tp', *STATS), (gp, tp[1], *stats), strict=True):

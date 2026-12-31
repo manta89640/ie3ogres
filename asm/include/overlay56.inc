@@ -112,7 +112,7 @@
 .public FUN_0205b174
 .public FUN_ov16_0210eab4
 .public _s32_div_f
-.public FUN_0204e79c
+.public _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 .public _ZN4Unit18getHostPositionIdxEv
 .public _Z17UnitSaveSetItemIdP12st_unit_saveit
 .public FUN_ov16_020ee278

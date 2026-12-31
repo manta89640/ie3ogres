@@ -2842,7 +2842,7 @@ FUN_ov60_0211c54c: ; 0x0211C54C
 	mov r2, r7
 	mov r3, r8
 	str r8, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 	mov r0, r5
 	bl _ZN4Unit11getSaveDataEv
 	ldrb r0, [r0, #0x4a]

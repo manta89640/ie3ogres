@@ -16,8 +16,9 @@ WEAR = 561
 SPRITE_SET = 2
 TOWN_SET = 4
 JACKET = 609
+SALEM, BARUTEMI = 686, 954
 UNITS = (3754, 3784, 485, 2570, 504, 358, 3749, 3802, 3713, 460, 3844,
-         3898, 3769, 3798, 3741, 3909, 686, 954)
+         3898, 3769, 3798, 3741, 3909, SALEM, BARUTEMI)
 YOROI = UNITS[2]
 MEIJI = UNITS[11]
 EVENT_LEVEL = 100
@@ -244,7 +245,7 @@ def squad(game):
         player['defaultWearNo'] = JACKET
         player['position'] = ('GK', 'DF', 'MF', 'FW').index(position) + 1
         player['element'] = '風林火山'.index(element) + 1
-        player['statTotalCap'] = tier + 20
+        player['statTotalCap'] = tier if unit in (SALEM, BARUTEMI) else tier + 20
         player['tpLv1'], player['tpLv99'] = tp
         player['tpCurve'] = 1
         for key, value in zip(('gp', *STATS), (gp, *stats), strict=True):
@@ -256,8 +257,8 @@ def squad(game):
             player['defenseLv1'], player['luckLv1'] = 27, 24
         if n == 14:
             player['shootLv1'] = 33
-        if n in (17,18):
-            player['nickname'] = 'サーレム' if n == 17 else 'バルテミ'
+        if unit in (SALEM, BARUTEMI):
+            player['nickname'] = 'サーレム' if unit == SALEM else 'バルテミ'
         for j in range(4):
             player[f'learn{j}Command'], player[f'learn{j}Level'] = moves[j*2:j*2+2]
             player[f'learn{j}Grade'] = 0

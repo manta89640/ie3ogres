@@ -10,8 +10,8 @@
 .public FUN_020744f0
 .public _ZN4Unit11getSaveDataEv
 .public FUN_020748c8
-.public FUN_0204e79c
-.public FUN_02050ce0
+.public _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
+.public _Z19ApplyEquipmentStatsP13st_unit_statsPK15SEquipmentStats
 .public _Z7GetUniti
 .public _ZN4Unit8isActiveEv
 .public _ZN4Unit10getTeamIdxEv

@@ -854,7 +854,7 @@ _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit: ; 0x0206FC44
 	mov r3, #0
 	mov r2, #1
 	str r3, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end _ZN11CLogicThink21setUnitGoalkeeperFlagEP4Unit
@@ -882,7 +882,7 @@ _ZN11CLogicThink23clearUnitGoalkeeperFlagEP4Unit: ; 0x0206FCA4
 	mov r3, #0
 	mov r2, #1
 	str r3, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end _ZN11CLogicThink23clearUnitGoalkeeperFlagEP4Unit
@@ -2469,7 +2469,7 @@ _02071338:
 	mov r2, #1
 	mov r3, r4
 	str r4, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 _02071354:
 	add r6, r6, #1
 _02071358:
@@ -3214,7 +3214,7 @@ _02071D20:
 	mov r2, r6
 	mov r3, r4
 	str r7, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 	mov r0, r6
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}

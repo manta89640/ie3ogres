@@ -1089,6 +1089,10 @@ public:
     CUtilLogic();
     ~CUtilLogic() {}
 
+    int trainingLimit(Unit *unit, int param);
+    int trainUnit(Unit *unit, int param, int points);
+    BOOL canTrainCourse(Unit *unit, int course);
+
 private:
     u8 logicData[0x38];
 };

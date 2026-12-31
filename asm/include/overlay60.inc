@@ -126,7 +126,7 @@
 .public _ZN11CLogicThink11recruitUnitEitihib
 .public _ZN4Unit11getSaveDataEv
 .public _Z12UnitSaveCopyP12st_unit_savePKS_
-.public FUN_0204e79c
+.public _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 .public _ZN8CUnitMan12findUnitByNoEt
 .public _ZN4Unit12getCurrentStEv
 .public _ZN4Unit8getMaxStEv

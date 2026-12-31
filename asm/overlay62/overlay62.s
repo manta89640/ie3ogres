@@ -5814,11 +5814,11 @@ _0211F15C:
 	ldr r4, _0211F268 ; =0x020A9C40
 	str r6, [r5, #0x500]
 	mov r0, r4
-	bl FUN_020460fc
+	bl _ZN9CRpgWorld17getScriptArgumentEv
 	and r1, r0, #0xff
 	mov r0, r4
 	str r1, [r5, #0x18]
-	bl FUN_020460fc
+	bl _ZN9CRpgWorld17getScriptArgumentEv
 	cmp r0, #0
 	add r0, r5, #0x108
 	movlt r6, #1

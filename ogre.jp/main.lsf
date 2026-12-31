@@ -97,6 +97,7 @@ Static main
 	Object main.nef.p/src_CLogicThinkScout.cpp.o
 	Object main.nef.p/src_CLogicThinkCommandBinder.cpp.o
 	Object main.nef.p/asm_logicthink.s.o
+	Object main.nef.p/src_CLogicThinkTraining.cpp.o
 	Object main.nef.p/src_C3DDevice.cpp.o
 	Object main.nef.p/src_empty020871c8.cpp.o
 	Object main.nef.p/src_C3DVramMan.cpp.o

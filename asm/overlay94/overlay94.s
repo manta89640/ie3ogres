@@ -601,7 +601,7 @@ _02125500:
 	ldmfd sp!, {r3, r4, pc}
 _02125540:
 	ldr r0, _02125590 ; =0x020A9C40
-	bl FUN_020460fc
+	bl _ZN9CRpgWorld17getScriptArgumentEv
 	ldr r2, _02125594 ; =0x66666667
 	mov r1, r0, lsr #0x1f
 	smull r0, r3, r2, r0

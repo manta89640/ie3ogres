@@ -319,7 +319,7 @@ FUN_ov16_020ee1e4: ; 0x020EE1E4
 	str r3, [sp]
 	mov r3, r2
 	str r2, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 	mov r0, r7
 	mov r1, r4
 	bl _ZN11CLogicThink11getItemDataEt
@@ -339,7 +339,7 @@ FUN_ov16_020ee1e4: ; 0x020EE1E4
 	bne _020EE26C
 	mov r1, r4
 	add r0, r6, #0x6c
-	bl FUN_02050ce0
+	bl _Z19ApplyEquipmentStatsP13st_unit_statsPK15SEquipmentStats
 _020EE26C:
 	mov r0, #0
 	add sp, sp, #0x18
@@ -403,7 +403,7 @@ _020EE2F0:
 	mov r2, r6
 	mov r3, r7
 	str r7, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 _020EE34C:
 	add r10, r10, #1
 	cmp r10, #0x64
@@ -461,7 +461,7 @@ _020EE3C4:
 	mov r2, r6
 	mov r3, r9
 	stmia sp, {r7, r9}
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 _020EE418:
 	add r10, r10, #1
 	cmp r10, #0x64
@@ -982,7 +982,7 @@ _020EEABC:
 	mov r3, #0
 	mov r2, #1
 	str r3, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 	b _020EEB18
 _020EEB0C:
 	add sp, sp, #8
@@ -1068,7 +1068,7 @@ _020EEBE0:
 	mov r3, r9
 	mov r2, #1
 	str r9, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 _020EEC30:
 	ldr r1, _020EEC98 ; =0x00000FFF
 	ldr r0, _020EEC9C ; =gUnitMan
@@ -1092,7 +1092,7 @@ _020EEC30:
 	mov r3, r6
 	mov r2, #1
 	str r6, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 _020EEC8C:
 	mov r0, #0
 	add sp, sp, #8

@@ -773,7 +773,10 @@ unk_020A1608:
 	.space 0x04
 	.global unk_020A160C
 unk_020A160C:
-	.space 0x06
+	.space 0x04
+	.global gTrainingNotebookFlags
+gTrainingNotebookFlags:
+	.space 0x02
 	.global gCommandBinder
 gCommandBinder:
 	.space 0x2E

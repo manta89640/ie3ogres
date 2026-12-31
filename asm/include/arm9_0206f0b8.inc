@@ -48,7 +48,7 @@
 .public unk_020913F4
 .public _ZN4Unit12isGoalkeeperEv
 .public _ZN4Unit14addStatusFlagsEt
-.public FUN_0204e79c
+.public _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 .public _ZN4Unit17removeStatusFlagsEt
 .public _ZN11CLogicThink20isTeamKeeperRequiredEi
 .public gFormationSlots

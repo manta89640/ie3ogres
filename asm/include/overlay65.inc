@@ -73,14 +73,12 @@
 .public _ZN12C3DPlaneCtrl11getTexWidthEi
 .public _ZN12C3DPlaneCtrl12getTexHeightEi
 .public _ZN12CFontManager10setSpacingEii
-.public _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
 .public _ZN12CFontManager15drawTextTex4bppEPcPviiiiiPNS_11GlyphBoundsEiiNS_9AlignmentE
 .public _ZN12CFontManager12resetSpacingEv
 .public _ZN10C3DSprFile9uploadTexEiPvmhii
 .public _ZN12C3DPlaneCtrl8setTexSTEiiss
 .public _ZN12C3DPlaneCtrl8setTexWHEiiss
 .public gFont12Manager
-.public unk_020A1540
 .public _ZN12C3DPlaneCtrl12setColorMaskEit
 .public _ZN10C3DSprFile11tryFinalizeEi
 .public _ZN10C3DSprFile8isInVramEi
@@ -89,9 +87,8 @@
 .public _ZN14CScreenManager12setNextSceneE12EngineSelect9SceneType
 .public gSceneParams
 .public _s32_div_f
-.public FUN_020460fc
-.public FUN_ov131_021419ac
-.public FUN_ov131_02141528
+.public _ZN9CRpgWorld17getScriptArgumentEv
+.public _ZN10CUtilLogic13trainingLimitEP4Uniti
 .public gRpgWorld
 .public gUtilLogic
 .public _Z22StartShootSoundEffectAi

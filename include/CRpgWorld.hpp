@@ -9,6 +9,7 @@ class CRpgWorld
 public:
     void setPendingJoinUnit(int unitNo, int level);
     void getPendingJoinUnit(int *unitNo, int *level);
+    int getScriptArgument(void);
     void setScriptResult(int kind, int value);
 };
 

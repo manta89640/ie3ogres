@@ -24,7 +24,7 @@
 .public _ZN12C3DPlaneCtrl7acquireEv
 .public MI_CpuFill8
 .public _ZN7CConfig8getParamEPKc
-.public FUN_020460fc
+.public _ZN9CRpgWorld17getScriptArgumentEv
 .public FUN_020460f0
 .public _ZN7Archive19ReadNewUncompressExEPKcP9SFileDatalmi
 .public _ZN7Archive10DeallocateEP9SFileData

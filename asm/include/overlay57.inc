@@ -30,7 +30,7 @@
 .public _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 .public FUN_02056ed4
 .public FUN_02056b24
-.public FUN_0204e79c
+.public _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 .public g2DGChar
 .public gLogicThink
 .public _ZN7Archive5CloseEP9SFileDatai

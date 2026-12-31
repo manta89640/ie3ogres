@@ -43,7 +43,7 @@ FUN_ov64_02119f00: ; 0x02119F00
 	str r6, [r4, #0x70]
 	str r6, [r4, #0x74]
 	mov r0, r4
-	bl FUN_ov64_0211a2e4
+	bl ApplyIndividualTraining
 	mov r2, r5
 	add r0, r4, #0x7c
 	mov r1, r6
@@ -301,8 +301,8 @@ FUN_ov64_0211a2e0: ; 0x0211A2E0
 	bx lr
 	arm_func_end FUN_ov64_0211a2e0
 
-	arm_func_start FUN_ov64_0211a2e4
-FUN_ov64_0211a2e4: ; 0x0211A2E4
+	arm_func_start ApplyIndividualTraining
+ApplyIndividualTraining: ; 0x0211A2E4
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
@@ -338,7 +338,7 @@ _0211A348:
 	bl _Z18FindActiveUnitByNoti
 	mov r6, r0
 	ldr r0, _0211A618 ; =0x020A9C40
-	bl FUN_020460fc
+	bl _ZN9CRpgWorld17getScriptArgumentEv
 	ldr r1, _0211A61C ; =0x0211B82C
 	str r0, [r4, #0x5c]
 	ldr r7, [r1, r0, lsl #3]
@@ -419,118 +419,31 @@ _0211A43C:
 	ldr r0, [r5]
 	mov r1, r6
 	mov r2, r7
-	bl FUN_ov131_021419ac
+	bl _ZN10CUtilLogic13trainingLimitEP4Uniti
 	mov r10, r0
-	mov r0, #1
-	str r0, [sp]
-	ldr r0, [r5]
-	mov r1, r6
-	mov r2, r7
-	mov r3, r9
-	bl FUN_ov131_02141784
-	mov r11, r0
-	cmp r11, #0
-	ble _0211A5B0
-	ldr r0, [r5]
-	mov r1, r7
-	bl FUN_ov131_02141364
-	mov r5, r0
-	sub r0, r5, #0x14
-	cmp r0, #0x10
-	addls pc, pc, r0, lsl #2
-	b _0211A57C
-_0211A4CC: ; jump table
-	b _0211A564 ; case 0
-	b _0211A57C ; case 1
-	b _0211A570 ; case 2
-	b _0211A57C ; case 3
-	b _0211A57C ; case 4
-	b _0211A57C ; case 5
-	b _0211A57C ; case 6
-	b _0211A57C ; case 7
-	b _0211A57C ; case 8
-	b _0211A57C ; case 9
-	b _0211A510 ; case 10
-	b _0211A51C ; case 11
-	b _0211A534 ; case 12
-	b _0211A528 ; case 13
-	b _0211A540 ; case 14
-	b _0211A54C ; case 15
-	b _0211A558 ; case 16
-_0211A510:
-	mov r0, r6
-	bl _ZN4Unit8getShootEv
-	b _0211A578
-_0211A51C:
-	mov r0, r6
-	bl _ZN4Unit10getDribbleEv
-	b _0211A578
-_0211A528:
-	mov r0, r6
-	bl _ZN4Unit7getPassEv
-	b _0211A578
-_0211A534:
-	mov r0, r6
-	bl _ZN4Unit10getDefenseEv
-	b _0211A578
-_0211A540:
-	mov r0, r6
-	bl _ZN4Unit8getSpeedEv
-	b _0211A578
-_0211A54C:
-	mov r0, r6
-	bl _ZN4Unit7getGutsEv
-	b _0211A578
-_0211A558:
-	mov r0, r6
-	bl _ZN4Unit7getLuckEv
-	b _0211A578
-_0211A564:
-	mov r0, r6
-	bl _ZN4Unit8getMaxStEv
-	b _0211A578
-_0211A570:
-	mov r0, r6
-	bl _ZN4Unit8getMaxTpEv
-_0211A578:
-	str r0, [r4, #0x6c]
-_0211A57C:
-	ldr r1, [r4, #0x6c]
-	ldr r2, _0211A620 ; =0x0211B828
-	sub r1, r1, r11
-	mov r0, #0
-	str r1, [r4, #0x70]
-_0211A590:
-	add r1, r2, r0, lsl #3
-	ldr r1, [r1, #4]
-	cmp r5, r1
-	streq r0, [r4, #0x74]
-	beq _0211A5B0
-	add r0, r0, #1
-	cmp r0, #0xa
-	blt _0211A590
-_0211A5B0:
 	mov r5, #1
 	ldr r0, _0211A624 ; =0x02099F44
-	str r5, [sp]
 	ldr r0, [r0]
 	mov r1, r6
 	mov r2, r7
 	mov r3, r9
-	bl FUN_ov131_02141528
+	bl _ZN10CUtilLogic9trainUnitEP4Unitii
 	mov r1, #0
 	str r1, [r4, #0x78]
 	cmp r0, r10
 	ldr r1, [r4, #0x64]
 	streq r5, [r4, #0x78]
 	add r0, r1, r0
-	cmp r8, #0x13
 	str r0, [r4, #0x68]
+	cmp r0, r1
+	beq .LtrainingFinished
+	cmp r8, #0x13
 	addlt r8, r8, #1
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	and r1, r8, #0xff
 	bl _Z24UnitSaveSetTrainingCountP12st_unit_saveh
+.LtrainingFinished:
 	add sp, sp, #0x10
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211A60C: .word gAllocator
@@ -540,7 +453,7 @@ _0211A618: .word gRpgWorld
 _0211A61C: .word ov64_0211B82C
 _0211A620: .word ov64_0211B828
 _0211A624: .word gUtilLogic
-	arm_func_end FUN_ov64_0211a2e4
+	arm_func_end ApplyIndividualTraining
 
 	arm_func_start FUN_ov64_0211a628
 FUN_ov64_0211a628: ; 0x0211A628

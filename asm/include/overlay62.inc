@@ -120,7 +120,7 @@
 .public _ZN11AudioPlayer12FUN_0202b838Eiii
 .public _ZN10CAllocator8allocateEm
 .public MIi_CpuClearFast
-.public FUN_020460fc
+.public _ZN9CRpgWorld17getScriptArgumentEv
 .public FUN_ov16_020f5278
 .public _Znwm
 .public FUN_ov16_02110558

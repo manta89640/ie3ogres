@@ -9,6 +9,15 @@ class CDistanceMap;
 
 typedef enum {
     UNIT_PARAM_ELEMENT = 15,
+    UNIT_PARAM_GP = 20,
+    UNIT_PARAM_TP = 22,
+    UNIT_PARAM_KICK = 30,
+    UNIT_PARAM_BODY,
+    UNIT_PARAM_GUARD,
+    UNIT_PARAM_CONTROL,
+    UNIT_PARAM_SPEED,
+    UNIT_PARAM_GUTS,
+    UNIT_PARAM_STAMINA,
 } UnitParam;
 
 struct ScoutSearchEntry {
@@ -131,10 +140,29 @@ struct SUnitLearnCmd {
     u8 grade;
 };
 
+struct SEnergyGrowth {
+    u16 level1;
+    u16 level99;
+    u8 curve;
+    u8 reserved[3];
+};
+
+struct SStatGrowth {
+    u8 level1;
+    u8 level99;
+    u8 curve;
+    u8 reserved;
+};
+
 struct SUnitStatData {
-    u8 rawStats[0x2C];
+    SEnergyGrowth gp;
+    SEnergyGrowth tp;
+    SStatGrowth stats[7];
     SUnitLearnCmd learnCmd[4];
-    u8 tail[0x0C];
+    u16 statTotalCap;
+    u8 aiRates[8];
+    u8 limitBreakBit;
+    u8 reserved;
 };
 
 class CLogicThink
@@ -176,6 +204,11 @@ public:
     int sortUnitIdList(u16 *unitIds, int count, int sortMode, BOOL ascending);
     BOOL getUnitBase(u16 unitNo, st_unit_base *out);
     BOOL getUnitStatData(u16 unitNo, SUnitStatData *out);
+    u8 statAtLevel(const SStatGrowth *growth, int level);
+    u16 energyAtLevel(const SEnergyGrowth *growth, int level);
+    void calculateBaseStats(Unit *unit, const SUnitStatData *data);
+    void acceptTransferredTraining(Unit *unit);
+    BOOL refreshUnitStats(Unit *unit, BOOL includeTeamGear, int *learned, int flags, SUnitStatData *data);
     void setUnitLevel(Unit *unit, int level, BOOL showMessage);
     int getUnitParam(Unit *unit, int param, int reserved);
     BOOL recruitUnit(int teamIdx, u16 unitNo, int positionIdx, u8 joinFlags, int level, bool silent);

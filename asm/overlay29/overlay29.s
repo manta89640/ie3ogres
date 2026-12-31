@@ -350,7 +350,7 @@ _0211A358:
 	ldrb r1, [r4, r0]
 	ldr r0, _0211A648 ; =0x020A9C40
 	strb r1, [r7, #0x1d2]
-	bl FUN_020460fc
+	bl _ZN9CRpgWorld17getScriptArgumentEv
 	and r5, r0, #0xff
 	ldr r4, _0211A64C ; =0x66666667
 	mov r3, r5, lsr #0x1f

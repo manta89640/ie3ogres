@@ -20700,7 +20700,7 @@ _020CEAD0:
 	strh r9, [r10, #0xda]
 	str r6, [sp]
 	str r3, [sp, #4]
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 	ldr r0, [r4, #0x34]
 	cmp r0, #8
 	bne _020CEBE8
@@ -22563,18 +22563,9 @@ _020D06AC:
 	mov r1, #2
 	mov r2, #0
 	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
-	mov r0, #6
-	str r0, [sp]
-	mov r0, #0
-	str r0, [sp, #4]
-	mov r3, r0
 	ldr r0, _020D09D8 ; =gLogicThink
-	mov r2, #1
 	mov r1, r6
-	bl FUN_0204e79c
-	mov r0, r10
-	mov r1, r6
-	bl FUN_ov4_020d1cf4
+	bl _ZN11CLogicThink25acceptTransferredTrainingEP4Unit
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	ldrsh r4, [r0, #0x18]
@@ -23593,18 +23584,9 @@ _020D15EC:
 	mov r1, #2
 	mov r2, #0
 	bl _Z17UnitSaveSetItemIdP12st_unit_saveit
-	mov r0, #6
-	str r0, [sp]
-	mov r0, #0
-	str r0, [sp, #4]
-	mov r3, r0
 	ldr r0, _020D1CE4 ; =gLogicThink
-	mov r2, #1
 	mov r1, r6
-	bl FUN_0204e79c
-	mov r0, r10
-	mov r1, r6
-	bl FUN_ov4_020d1cf4
+	bl _ZN11CLogicThink25acceptTransferredTrainingEP4Unit
 	mov r0, r6
 	bl _ZN4Unit11getSaveDataEv
 	ldrsh r5, [r0, #0x18]
@@ -24035,211 +24017,6 @@ _020D1CE8: .word g2DAdventureLogic
 _020D1CEC: .word 0x00000449
 _020D1CF0: .word gRecordManager
 	arm_func_end FUN_ov4_020d0db4
-
-	arm_func_start FUN_ov4_020d1cf4
-FUN_ov4_020d1cf4: ; 0x020D1CF4
-	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-	sub sp, sp, #0x50
-	movs r9, r1
-	mov r10, r0
-	mov r4, #0
-	addeq sp, sp, #0x50
-	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	mov r0, r9
-	add r6, r9, #0x6c
-	bl _ZN4Unit12getRawUnitIdEv
-	mov r1, r0
-	ldr r0, _020D1E2C ; =gLogicThink
-	add r2, sp, #8
-	bl _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
-	mov r5, r4
-	b _020D1D44
-_020D1D34:
-	add r0, r6, r5
-	ldrb r0, [r0, #0xf]
-	add r5, r5, #1
-	add r4, r4, r0
-_020D1D44:
-	cmp r5, #7
-	blt _020D1D34
-	ldr r0, _020D1E30 ; =0x020A1540
-	ldrh r2, [sp, #0x44]
-	ldrb r1, [sp, #0x4e]
-	ldrh r0, [r0, #0xd0]
-	cmp r2, #0
-	ldreq r2, _020D1E34 ; =0x00007FFF
-	mov r0, r0, asr r1
-	tst r0, #1
-	movne r0, #1
-	moveq r0, #0
-	cmp r0, #0
-	addne sp, sp, #0x50
-	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	cmp r2, r4
-	addge sp, sp, #0x50
-	ldmgefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	sub r7, r4, r2
-	mov r11, #0
-	mvn r4, #0x7e
-	b _020D1DFC
-_020D1D9C:
-	mov r5, r11
-	b _020D1DF4
-_020D1DA4:
-	add r3, r6, r5
-	ldrb r8, [r3, #0xf]
-	mov r0, r10
-	mov r1, r9
-	mov r2, r5
-	bl FUN_ov4_020d1e38
-	sub r1, r0, #1
-	cmp r1, r4
-	addge r0, r8, r1
-	cmpge r0, #1
-	blt _020D1DF0
-	mov r3, r1, lsl #0x18
-	mov r0, r10
-	mov r1, r9
-	mov r2, r5
-	mov r3, r3, asr #0x18
-	bl FUN_ov4_020d1edc
-	subs r7, r7, #1
-	beq _020D1DFC
-_020D1DF0:
-	add r5, r5, #1
-_020D1DF4:
-	cmp r5, #7
-	blt _020D1DA4
-_020D1DFC:
-	cmp r7, #0
-	bgt _020D1D9C
-	mov r2, #6
-	str r2, [sp]
-	mov r3, #0
-	ldr r0, _020D1E2C ; =gLogicThink
-	mov r1, r9
-	mov r2, #1
-	str r3, [sp, #4]
-	bl FUN_0204e79c
-	add sp, sp, #0x50
-	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_020D1E2C: .word gLogicThink
-_020D1E30: .word unk_020A1540
-_020D1E34: .word 0x00007FFF
-	arm_func_end FUN_ov4_020d1cf4
-
-	arm_func_start FUN_ov4_020d1e38
-FUN_ov4_020d1e38: ; 0x020D1E38
-	stmfd sp!, {r3, lr}
-	cmp r2, #6
-	addls pc, pc, r2, lsl #2
-	b _020D1ED4
-_020D1E48: ; jump table
-	b _020D1E64 ; case 0
-	b _020D1E74 ; case 1
-	b _020D1E94 ; case 2
-	b _020D1E84 ; case 3
-	b _020D1EA4 ; case 4
-	b _020D1EC4 ; case 5
-	b _020D1EB4 ; case 6
-_020D1E64:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	ldrsb r0, [r0, #0x4f]
-	ldmfd sp!, {r3, pc}
-_020D1E74:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	ldrsb r0, [r0, #0x50]
-	ldmfd sp!, {r3, pc}
-_020D1E84:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	ldrsb r0, [r0, #0x51]
-	ldmfd sp!, {r3, pc}
-_020D1E94:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	ldrsb r0, [r0, #0x52]
-	ldmfd sp!, {r3, pc}
-_020D1EA4:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	ldrsb r0, [r0, #0x53]
-	ldmfd sp!, {r3, pc}
-_020D1EB4:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	ldrsb r0, [r0, #0x54]
-	ldmfd sp!, {r3, pc}
-_020D1EC4:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	ldrsb r0, [r0, #0x55]
-	ldmfd sp!, {r3, pc}
-_020D1ED4:
-	mov r0, #0
-	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov4_020d1e38
-
-	arm_func_start FUN_ov4_020d1edc
-FUN_ov4_020d1edc: ; 0x020D1EDC
-	stmfd sp!, {r4, lr}
-	mov r4, r3
-	cmp r2, #6
-	addls pc, pc, r2, lsl #2
-	ldmfd sp!, {r4, pc}
-_020D1EF0: ; jump table
-	b _020D1F0C ; case 0
-	b _020D1F20 ; case 1
-	b _020D1F48 ; case 2
-	b _020D1F34 ; case 3
-	b _020D1F5C ; case 4
-	b _020D1F84 ; case 5
-	b _020D1F70 ; case 6
-_020D1F0C:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	mov r1, r4
-	bl _Z22UnitSaveSetShootAdjustP12st_unit_savea
-	ldmfd sp!, {r4, pc}
-_020D1F20:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	mov r1, r4
-	bl _Z24UnitSaveSetDribbleAdjustP12st_unit_savea
-	ldmfd sp!, {r4, pc}
-_020D1F34:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	mov r1, r4
-	bl _Z24UnitSaveSetDefenseAdjustP12st_unit_savea
-	ldmfd sp!, {r4, pc}
-_020D1F48:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	mov r1, r4
-	bl _Z21UnitSaveSetPassAdjustP12st_unit_savea
-	ldmfd sp!, {r4, pc}
-_020D1F5C:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	mov r1, r4
-	bl _Z22UnitSaveSetSpeedAdjustP12st_unit_savea
-	ldmfd sp!, {r4, pc}
-_020D1F70:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	mov r1, r4
-	bl _Z21UnitSaveSetGutsAdjustP12st_unit_savea
-	ldmfd sp!, {r4, pc}
-_020D1F84:
-	mov r0, r1
-	bl _ZN4Unit11getSaveDataEv
-	mov r1, r4
-	bl _Z21UnitSaveSetLuckAdjustP12st_unit_savea
-	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov4_020d1edc
 
 	arm_func_start FUN_ov4_020d1f98
 FUN_ov4_020d1f98: ; 0x020D1F98

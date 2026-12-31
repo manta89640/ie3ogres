@@ -31,7 +31,7 @@ def test_squad():
         decoded = table.decode_record(schema, record, 0)
         assert {key: target[key] for key in decoded} == decoded
         expected = dict(source, unitNo=clone, faceNo=clone, facePal2D=clone, skinType=SKIN,
-                        defaultWearNo=AWAY, statTotalCap=source['statTotalCap']+70)
+                        defaultWearNo=AWAY, statTotalCap=sum(source[s+'Lv99'] for s in STATS)+70+20)
         for stat in ('gp', 'tp', *STATS):
             expected[stat+'Lv99'] += 10
             assert stat_at(target, stat, 99, curves) == stat_at(source, stat, 99, curves)+10

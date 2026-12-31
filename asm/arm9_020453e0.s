@@ -1103,12 +1103,12 @@ FUN_020460f0: ; 0x020460F0
 	bx lr
 	arm_func_end FUN_020460f0
 
-	arm_func_start FUN_020460fc
-FUN_020460fc: ; 0x020460FC
+	arm_func_start _ZN9CRpgWorld17getScriptArgumentEv
+_ZN9CRpgWorld17getScriptArgumentEv: ; 0x020460FC
 	add r0, r0, #0x5000
 	ldr r0, [r0, #0xba4]
 	bx lr
-	arm_func_end FUN_020460fc
+	arm_func_end _ZN9CRpgWorld17getScriptArgumentEv
 
 	arm_func_start FUN_02046108
 FUN_02046108: ; 0x02046108

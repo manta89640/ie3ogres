@@ -647,7 +647,7 @@ _0211A6E0:
 	mov r1, r8
 	mov r2, #1
 	mov r3, #0
-	bl FUN_0204e79c
+	bl _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 _0211A7A0:
 	add r4, r4, #1
 _0211A7A4:

@@ -3100,52 +3100,20 @@ _0211C930: .word g3DPlaneCtrl
 _0211C934: .word 0x66666667
 	arm_func_end FUN_ov45_0211c7dc
 
-	arm_func_start FUN_ov45_0211c938
-FUN_ov45_0211c938: ; 0x0211C938
+	arm_func_start DrawTrainingCourseRoster
+DrawTrainingCourseRoster: ; 0x0211C938
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-	sub sp, sp, #0x140
+	sub sp, sp, #0xa8
 	mov r10, r0
 	mov r0, #0
 	mov r9, r1
-	add r4, sp, #0xb8
-	mov r1, r0
-	add r3, sp, #0x78
-	add r2, sp, #0x38
-	stmia r4!, {r0, r1}
-	stmia r3!, {r0, r1}
-	stmia r2!, {r0, r1}
-	stmia r4!, {r0, r1}
-	stmia r3!, {r0, r1}
-	stmia r2!, {r0, r1}
-	stmia r4!, {r0, r1}
-	stmia r3!, {r0, r1}
-	stmia r2!, {r0, r1}
-	stmia r4!, {r0, r1}
-	stmia r3!, {r0, r1}
-	stmia r2!, {r0, r1}
-	stmia r4!, {r0, r1}
-	stmia r3!, {r0, r1}
-	stmia r2!, {r0, r1}
-	stmia r4!, {r0, r1}
-	stmia r3!, {r0, r1}
-	stmia r2!, {r0, r1}
-	stmia r4!, {r0, r1}
-	stmia r3!, {r0, r1}
-	stmia r2!, {r0, r1}
-	stmia r4, {r0, r1}
-	stmia r2, {r0, r1}
-	stmia r3, {r0, r1}
-	add r2, sp, #0x28
 	mov r4, r0
-	mov r1, #4
-_0211C9C8:
-	strb r0, [r2]
-	strb r0, [r2, #1]
-	strb r0, [r2, #2]
-	strb r0, [r2, #3]
-	add r2, r2, #4
+	add r2, sp, #0x28
+	mov r1, #16
+.LclearCourseRoster:
+	str r0, [r2], #4
 	subs r1, r1, #1
-	bne _0211C9C8
+	bne .LclearCourseRoster
 	mov r6, #0
 	b _0211CAB4
 _0211C9EC:
@@ -3156,50 +3124,21 @@ _0211C9EC:
 	cmp r1, r0
 	bge _0211CAB0
 	add r0, r10, r1, lsl #1
-	ldrh r5, [r0, #0x2c]
-	mov r7, #0
-	mov r1, r7
-	mov r0, r5
+	ldrh r0, [r0, #0x2c]
+	mov r1, #0
 	bl _Z18FindActiveUnitByNoti
 	cmp r0, #0
 	beq _0211CAB0
-	add r2, sp, #0x78
-	add r1, sp, #0xb8
+	add r1, sp, #0x28
 	add r3, r0, #0x1c
 	str r3, [r1, r6, lsl #2]
-	str r7, [r2, r6, lsl #2]
-	add r3, r0, #0x6c
-	b _0211CA58
-_0211CA40:
-	add r0, r3, r7
-	ldrb r1, [r0, #0xf]
-	ldr r0, [r2, r6, lsl #2]
-	add r7, r7, #1
-	add r0, r0, r1
-	str r0, [r2, r6, lsl #2]
-_0211CA58:
-	cmp r7, #7
-	blt _0211CA40
-	mov r1, r5, lsl #0x10
-	ldr r0, _0211CBE0 ; =gLogicThink
-	add r2, sp, #0xf8
-	mov r1, r1, lsr #0x10
-	bl _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
-	add r0, sp, #0x120
-	ldrh r2, [r0, #0x14]
-	add r1, sp, #0x38
-	ldr r0, _0211CBE4 ; =0x020A1540
-	cmp r2, #0
-	ldreq r2, _0211CBE8 ; =0x00007FFF
-	str r2, [r1, r6, lsl #2]
-	ldrb r1, [sp, #0x13e]
-	ldrh r0, [r0, #0xd0]
-	mov r0, r0, asr r1
-	tst r0, #1
-	movne r1, #1
-	moveq r1, #0
-	add r0, sp, #0x28
-	strb r1, [r0, r6]
+	mov r1, r0
+	ldr r0, .LcourseLogic
+	ldr r2, [r10, #0x20]
+	ldr r0, [r0]
+	bl _ZN10CUtilLogic14canTrainCourseEP4Uniti
+	add r1, sp, #0x68
+	str r0, [r1, r6, lsl #2]
 _0211CAB0:
 	add r6, r6, #1
 _0211CAB4:
@@ -3219,35 +3158,17 @@ _0211CAB4:
 	ldr r7, [sp, #0x20]
 	bl _ZN12C3DPlaneCtrl12getTexHeightEi
 	mov r8, r0
-	add r11, sp, #0x78
-	add r5, sp, #0xb8
+	add r11, sp, #0x68
+	add r5, sp, #0x28
 	b _0211CB9C
 _0211CB00:
 	ldr r0, [r5, r6, lsl #2]
 	cmp r0, #0
 	beq _0211CB98
-	ldr r0, [r10, #0x20]
-	cmp r0, #6
-	cmpne r0, #7
-	moveq r1, #1
-	beq _0211CB5C
-	add r1, sp, #0x38
-	ldr r2, [r1, r6, lsl #2]
 	ldr r0, [r11, r6, lsl #2]
-	add r1, r2, #0x14
-	cmp r0, r1
-	movge r1, #8
-	bge _0211CB5C
-	add r1, sp, #0x28
-	ldrb r1, [r1, r6]
-	cmp r1, #0
-	bne _0211CB58
-	cmp r0, r2
-	movge r1, #8
-	bge _0211CB5C
-_0211CB58:
-	mov r1, #1
-_0211CB5C:
+	cmp r0, #0
+	moveq r1, #8
+	movne r1, #1
 	str r8, [sp]
 	str r4, [sp, #4]
 	add r0, r6, r6, lsl #3
@@ -3281,14 +3202,12 @@ _0211CB9C:
 	mov r2, r7
 	str r4, [sp, #8]
 	bl _ZN10C3DSprFile9uploadTexEiPvmhii
-	add sp, sp, #0x140
+	add sp, sp, #0xa8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0211CBE0: .word gLogicThink
-_0211CBE4: .word unk_020A1540
-_0211CBE8: .word 0x00007FFF
+.LcourseLogic: .word gUtilLogic
 _0211CBEC: .word g3DPlaneCtrl
 _0211CBF0: .word gFont8
-	arm_func_end FUN_ov45_0211c938
+	arm_func_end DrawTrainingCourseRoster
 
 	arm_func_start FUN_ov45_0211cbf4
 FUN_ov45_0211cbf4: ; 0x0211CBF4
@@ -3509,7 +3428,7 @@ _0211CF04:
 	mov r0, r5
 	mov r1, r4
 	str r2, [r4, #4]
-	bl FUN_ov45_0211c938
+	bl DrawTrainingCourseRoster
 	ldr r0, [r4, #8]
 	mov r6, #0
 	cmp r0, #0
@@ -4007,8 +3926,8 @@ FUN_ov45_0211d590: ; 0x0211D590
 	bx lr
 	arm_func_end FUN_ov45_0211d590
 
-	arm_func_start FUN_ov45_0211d594
-FUN_ov45_0211d594: ; 0x0211D594
+	arm_func_start ApplyTrainingCourse
+ApplyTrainingCourse: ; 0x0211D594
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x14
 	ldr r1, _0211D878 ; =gDungeonManager
@@ -4054,21 +3973,19 @@ _0211D620:
 	bl _ZN4Unit10getDribbleEv
 	add r1, r9, r7, lsl #2
 	str r0, [r1, #0x50]
-	str r4, [sp]
 	ldrsb r3, [r5, #7]
 	ldr r0, [r10]
 	mov r1, r6
 	mov r2, #0x1e
-	bl FUN_ov131_02141528
+	bl _ZN10CUtilLogic9trainUnitEP4Unitii
 	add r2, r9, r8, lsl #2
 	str r0, [r2, #0xd0]
-	str r4, [sp]
 	ldrsb r3, [r5, #8]
 	ldr r0, [r10]
 	mov r1, r6
 	mov r2, #0x1f
 _0211D670:
-	bl FUN_ov131_02141528
+	bl _ZN10CUtilLogic9trainUnitEP4Unitii
 	add r1, r9, r7, lsl #2
 	str r0, [r1, #0xd0]
 	strb r4, [r9, #0x28]
@@ -4077,13 +3994,12 @@ _0211D684:
 	bl _ZN4Unit10getDefenseEv
 	add r2, r9, r8, lsl #2
 	str r0, [r2, #0x50]
-	str r4, [sp]
 	ldrsb r3, [r5, #9]
 	ldr r0, [r10]
 	mov r1, r6
 	mov r2, #0x20
 _0211D6A4:
-	bl FUN_ov131_02141528
+	bl _ZN10CUtilLogic9trainUnitEP4Unitii
 	add r1, r9, r8, lsl #2
 	str r0, [r1, #0xd0]
 	strb r11, [r9, #0x28]
@@ -4092,7 +4008,6 @@ _0211D6B8:
 	bl _ZN4Unit8getSpeedEv
 	add r2, r9, r8, lsl #2
 	str r0, [r2, #0x50]
-	str r4, [sp]
 	mov r1, r6
 	ldr r0, [r10]
 	mov r2, #0x22
@@ -4106,15 +4021,13 @@ _0211D6DC:
 	bl _ZN4Unit7getPassEv
 	add r1, r9, r7, lsl #2
 	str r0, [r1, #0x50]
-	str r4, [sp]
 	ldrsb r3, [r5, #8]
 	ldr r0, [r10]
 	mov r1, r6
 	mov r2, #0x1f
-	bl FUN_ov131_02141528
+	bl _ZN10CUtilLogic9trainUnitEP4Unitii
 	add r2, r9, r8, lsl #2
 	str r0, [r2, #0xd0]
-	str r4, [sp]
 	mov r1, r6
 	ldr r0, [r10]
 	mov r2, #0x21
@@ -4128,15 +4041,13 @@ _0211D730:
 	bl _ZN4Unit7getLuckEv
 	add r1, r9, r7, lsl #2
 	str r0, [r1, #0x50]
-	str r4, [sp]
 	ldrsb r3, [r5, #0xc]
 	ldr r0, [r10]
 	mov r1, r6
 	mov r2, #0x23
-	bl FUN_ov131_02141528
+	bl _ZN10CUtilLogic9trainUnitEP4Unitii
 	add r2, r9, r8, lsl #2
 	str r0, [r2, #0xd0]
-	str r4, [sp]
 	mov r1, r6
 	ldr r0, [r10]
 	mov r2, #0x24
@@ -4150,15 +4061,13 @@ _0211D784:
 	bl _ZN4Unit8getMaxTpEv
 	add r1, r9, r7, lsl #2
 	str r0, [r1, #0x50]
-	str r4, [sp]
 	ldrsb r3, [r5, #5]
 	ldr r0, [r10]
 	mov r1, r6
 	mov r2, #0x14
-	bl FUN_ov131_02141528
+	bl _ZN10CUtilLogic9trainUnitEP4Unitii
 	add r2, r9, r8, lsl #2
 	str r0, [r2, #0xd0]
-	str r4, [sp]
 	mov r1, r6
 	ldr r0, [r10]
 	mov r2, #0x16
@@ -4212,7 +4121,7 @@ _0211D878: .word gDungeonManager
 _0211D87C: .word gUtilLogic
 _0211D880: .word gAllocator
 _0211D884: .word ov45_02120ACC
-	arm_func_end FUN_ov45_0211d594
+	arm_func_end ApplyTrainingCourse
 
 	arm_func_start FUN_ov45_0211d888
 FUN_ov45_0211d888: ; 0x0211D888
@@ -4486,7 +4395,7 @@ _0211DB0C:
 	bl FUN_0204b540
 	str r0, [r4, #0x4c]
 	mov r0, r4
-	bl FUN_ov45_0211d594
+	bl ApplyTrainingCourse
 	add r0, r4, #0x190
 	mov r1, r5
 	bl FUN_ov16_020f5278

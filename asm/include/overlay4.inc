@@ -440,7 +440,7 @@
 .public gDeltaTime
 .public FUN_0205722c
 .public _Z12UnitSaveCopyP12st_unit_savePKS_
-.public FUN_0204e79c
+.public _ZN11CLogicThink16refreshUnitStatsEP4UnitiPiiP13SUnitStatData
 .public _ZN14CRecordManager15getRecordHeaderEP13SRecordHeader
 .public FUN_02072dcc
 .public _ZN17C2DAdventureLogic12restoreFieldEP13stRPGSaveData
@@ -502,7 +502,7 @@
 .public FUN_020744f0
 .public FUN_0204fd68
 .public FUN_0204d864
-.public _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
+.public _ZN11CLogicThink25acceptTransferredTrainingEP4Unit
 .public _ZN11AudioPlayer10stopEffectEim
 .public _s32_div_f
 .public _fflt

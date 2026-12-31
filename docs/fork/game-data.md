@@ -46,7 +46,27 @@ Each player is one row in four parallel tables: `unitno.json`, `unitbase.json`, 
 | 0x46 | u8 limit-break flag bit, pad |
 
   A stat at level L is `Lv1 + (Lv99 - Lv1) * status_up[curve][L-1] / 100`
-  (`FUN_0204e01c`). Only curves 0..5 have data.
+  (`CLogicThink::statAtLevel`). Only curves 0..5 have data.
+
+### Training on custom-moves
+
+`CLogicThinkTraining.cpp` reserves the seven natural level-99 values at every level.
+The budget is the stored cap plus 20 if the player's notebook bit is set, minus
+those seven values. A zero cap skips the total limit. Positive saved adjustments
+consume the budget. Negative adjustments from old saves give no credit. Each stat
+allows up to +50. GP and TP each have their own +20 limit and a maximum of 999.
+Equipment applies after growth and training.
+
+Both individual training and course results ask for the remaining allowance before
+each gain. Level changes leave saved adjustments alone, including legacy overtraining.
+Nine records have natural totals above their stored caps (2596, 2613, 2625, 2847,
+2887, 3188, 3191, 3213 and 3813). Their natural stats take priority and they can
+train only when the notebook creates room. Wireless trades check the recipient's
+budget on arrival. The existing round-robin deduction only removes excess incoming
+bonuses and stops at natural values.
+
+After `make`, run `.venv/bin/python tools/mods/test_training.py` with Unicorn and
+pyelftools installed. It runs the linked ARM routines against the packed tables.
 
   In `SUnitLearnCmd`, byte +2 is the learn level and byte +3 is the initial grade.
 - **NPCs** live in `unitno_npc.json` + `unitbase_npc.dat` (0x50 bytes, no stats). Their unitNos never

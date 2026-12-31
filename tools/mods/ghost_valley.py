@@ -69,7 +69,7 @@ def squad(game):
                       skinType=SKIN, defaultWearNo=AWAY)
         for stat in ('gp', 'tp', *STATS):
             target[stat+'Lv99'] += 10
-        target['statTotalCap'] += 10 * len(STATS)
+        target['statTotalCap'] = sum(target[stat+'Lv99'] for stat in STATS) + 20
     game.save_players(players)
     teams = {team['code']: team for team in game.load_teams()}
     assert TEAM not in teams or teams[TEAM]['name'] == NAME

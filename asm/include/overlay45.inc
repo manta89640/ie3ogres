@@ -96,9 +96,7 @@
 .public FUN_ov16_020f57b0
 .public _s32_div_f
 .public _Z18FindActiveUnitByNoti
-.public _ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData
 .public gLogicThink
-.public unk_020A1540
 .public _ZN12C3DPlaneCtrl9clearFlagEit
 .public _ZN4Unit9getUnitIdEv
 .public _ZN4Unit8getLevelEv
@@ -106,7 +104,7 @@
 .public FUN_ov16_020f8860
 .public _ZN4Unit8getShootEv
 .public _ZN4Unit10getDribbleEv
-.public FUN_ov131_02141528
+.public _ZN10CUtilLogic9trainUnitEP4Unitii
 .public _ZN4Unit10getDefenseEv
 .public _ZN4Unit8getSpeedEv
 .public _ZN4Unit7getPassEv
@@ -116,6 +114,7 @@
 .public _ZN4Unit8getMaxTpEv
 .public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
 .public _ZN10CAllocator10deallocateEPv
+.public _ZN10CUtilLogic14canTrainCourseEP4Uniti
 .public gUtilLogic
 .public gAllocator
 .public _Znwm
