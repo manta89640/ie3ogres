@@ -50,6 +50,7 @@ def test_link_shooter():
     game = GameData()
     command = game.load_commands()[84]
     assert (command['name'], command['category'], command['power']) == ('リンクシューター', 9, 120)
+    assert command['description'] == 'チェイン加算と\n連携弾が２０％増'
     players = {p['unitNo']: p for p in game.load_players()}
     for unit in (460, 3958):
         assert (players[unit]['learn2Command'], players[unit]['learn2Level']) == (84, 36)

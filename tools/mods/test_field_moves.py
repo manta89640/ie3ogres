@@ -69,7 +69,8 @@ def test_manuals():
         assert struct.unpack_from("<BHHH", record, 29) == (15, slot, 10000, MANUAL_ICONS[command["category"]])
         start = int.from_bytes(record[42:], "little") * 32
         manual = descriptions[start : start + 32].split(b"\0", 1)[0].decode("cp932")
-        assert manual == f"{'　風林火山'[element]}　ＴＰ{cost}　{command['partnerCount'] + 1}人の秘伝書"
+        players = "１２３"[command["partnerCount"]]
+        assert manual == f"{'　風林火山'[element]}　ＴＰ{tp}　{players}人の秘伝書"
         assert struct.unpack_from("<IHH", prices, item * 8) == (15, slot, 10000)
 
 

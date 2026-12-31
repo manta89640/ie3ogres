@@ -7,6 +7,7 @@ from gv_tryouts import CLUB_KITS
 from great_valley import UNITS, WEAR, YOROI
 from gv_jacket import JACKET, JAPAN_JACKET
 from great_valley_story import call, encode, expr, functions, ssd, story, text
+from mockup.nftr import decode_font
 
 KARYU, SHITOU, _YOROI, YUGE, NANRIKU, NARITA, BIANCA, LEO, TAJIN, TRICK, SANZOU = UNITS[:11]
 MEIJI, ROBOTEX, DREAM, YOSHIMINE, SUMA = UNITS[11:16]
@@ -71,6 +72,9 @@ def find_actor_helpers(tree):
 def encode_message(line):
     parts = line.split('|')
     assert 1 <= len(parts) <= 3 and all(0 < len(part) <= 18 for part in parts), line
+    missing = set(''.join(parts)).difference(decode_font('FONT12')['chars'])
+    if missing:
+        raise ValueError(f"Missing FONT12 glyphs {''.join(sorted(missing))} in {line}")
     body = line.replace('|', r'\n').encode('cp932') + b'\0'
     body += bytes(-len(body) % 4)
     return struct.pack('>I', len(body) + 4) + body

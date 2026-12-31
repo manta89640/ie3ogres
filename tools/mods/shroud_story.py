@@ -5,6 +5,7 @@ from pathlib import Path
 
 from great_valley import GARRISON, JACKET, RAIOU_INFERNO, TWIN_RAION, GameData, TEAM as VALLEY_TEAM, UNITS, WEAR, YOROI, table
 from great_valley_story import TEAM_SELECTION, set_starting_lineup, call, encode, expr, functions, ssd, story, text
+from gv_script import encode_message
 import kagami
 import mirror_leo
 from shroud_academy import CAPTAIN, DAYBREAK, KEEPER, SHROUD_LEVEL, STORY_BONUS, TEAM, WEAR as SHROUD_KIT
@@ -114,13 +115,9 @@ class Dialogue:
         self.data = bytearray(messages)
 
     def window(self, line):
-        parts = line.split('|')
-        assert 1 <= len(parts) <= 3 and all(0 < len(part) <= 18 for part in parts), line
-        body = line.replace('|', r'\n').encode('cp932') + b'\0'
-        body += bytes(-len(body) % 4)
-        size = len(body) + 4
-        window = call(0x301D, {'str': f'@{len(self.data)},{size}'})
-        self.data.extend(struct.pack('>I', size) + body)
+        record = encode_message(line)
+        window = call(0x301D, {'str': f'@{len(self.data)},{len(record)}'})
+        self.data.extend(record)
         return window
 
     def card(self, line):
@@ -385,7 +382,7 @@ op_406b {BIANCA}, 3600, 1
 op_4060 {TRICK}
 fade_in 1
 """) + say((BIANCA, 'っ…！　ひどい泥はねね…|ユニフォームまで台無しじゃ…っ！'),
-           (SANADA, '…まずい、芝が滑りすぎた。|計算外だ…悪かったな。'),
+           (SANADA, '…まずい、芝がすべりすぎた。|計算外だ…悪かったな。'),
            (LEO, 'ビアンカっ！！　立てるか！？'),
            (BIANCA, 'これくらい平気よ…いたっ！|ボールはライン割ってないわよね！？'),
            (TRICK, '安心しな、俺が拾った！|ビアンカ、無理すんなよ！'),
@@ -498,7 +495,7 @@ op_40e7 1
 op_40fd 0
 fade_in 1
 """) + say((CAPTAIN, 'くっ…！　右か、左かっ！？'),
-           (KEEPER, 'おい、サーレム！　今おまえの横から|「サーレム、うしろだ！」って――'),
+           (KEEPER, 'おい、サーレム！　今おまえの横から|「サーレム、うしろだ！」って……'),
            (CAPTAIN, 'わかってる！！|……っ！？　今の声、誰だ…！？'),
            (MIRROR, 'レオ！　トン、トン！'),
            (TRICK, 'おっそいぞーっ！　俺の１点目、|いつまで待たせんだよっ！！'),
@@ -661,7 +658,7 @@ timeline 0 {{
         call(0x3005, 0, 15),
         call(0x3059, LEO, 1),
         *hide_party(),
-        *dialogue.card('その夜――。'),
+        *dialogue.card('その夜……。'),
         *scene_setup(initial_cast, 'E307', (0.6, 6.0, 315)),
         *say((LEO, 'よろい、窓のとこまで来てくれ。|ちょっといいから！'),
              (YOROI, '声おとせ。明日は朝いちで|空港だぞ。みんなもう寝てる。', 'talk'),
@@ -692,12 +689,12 @@ timeline 0 {{
         *camera(0.7, 7.25, 315, 26),
         *say((CAPTAIN, 'おまえの必殺技「らいおん」。|あいつなら逆の足で出せる。|左右に抜ける力、欲しくないか？', 'talk'),
              (LEO, '……そりゃ欲しいよ！　だからこそ|呑み込むなんてダッセえマネしねえ！|あいつと並んで練習すんだ！'),
-             (CAPTAIN, '戯れ言を。今夜の雨で、あいつが|こっちへ抜けられるのは一か所だけだ。|夜明けスタジアム――屋上のピッチだ。'),
+             (CAPTAIN, 'たわごとを。今夜の雨で、あいつが|こっちへ抜けられるのは一か所だけだ。|夜明けスタジアムの屋上のピッチだ。'),
              (CAPTAIN, '取り返したければ来い。|勝てば手は出さん。|だが、ひとつ教えておく。', 'talk'),
              (CAPTAIN, '前半５分、俺がおまえらのゴールに|花を咲かせる。１１人そろってるうちに|止めてみろ。')),
         *camera(0.95, 8.0, 45, 22),
         *say((LEO, '待てバルテミ！　おまえ、あいつと|よく練習してたんだろ！？'),
-             (KEEPER, '…居残りのシュート練習な。いつも|おれの左を狙ってきたが、左手が腫れた|日だけ右へ蹴りやがった。', 'talk'),
+             (KEEPER, '…居残りのシュート練習な。いつも|おれの左を狙ってきたが、左手が|はれた日だけ右へ蹴りやがった。', 'talk'),
              (CAPTAIN, 'だからあいつは甘いんだ。行くぞ。'),
              (KEEPER, '…レオ、窓の下のほう見とけよ。|あいつ、続きを書いてたぜ。')),
         call(0x3013, 0, 0, 350),
@@ -814,7 +811,7 @@ def aftermath(dialogue):
              (YOROI, 'ビアンカから伝言だ。|「次のパスは私が出す。|泥だらけの芝なんてお断りよ」だとよ。')),
         *camera(0.7, 3.8, 45, 28, y=0.16),
         *say((YOROI, 'サーレム。さっきおまえ、誰に向かって|「わかってる」って叫んだんだ？'),
-             (CAPTAIN, '……っ。あれは――', 'alert'),
+             (CAPTAIN, '……っ。あれは……', 'alert'),
              (KEEPER, 'おれもはっきり聞いたぜ。|「サーレム、うしろだ！」ってな。|あれも観客の声かよ？', 'talk'),
              (CAPTAIN, '……いや。あいつだ。|試合が終わったあと、いつもひとりで|グラウンドの石を拾ってたやつだ。'),
              (MIRROR, 'おまえが声かけるまで、ずーっと|拾ってたもんな。'),

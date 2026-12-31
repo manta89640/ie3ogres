@@ -31,7 +31,7 @@ def install():
     entry = commands[SKILL]
     if entry['name'] != NAME and (entry['name'] or entry['category'] or entry['actCode']):
         raise ValueError(f'command {SKILL} is occupied')
-    entry.update(name=NAME, category=9, power=120, description='チェイン加算・連携シュート+20%')
+    entry.update(name=NAME, category=9, power=120, description='チェイン加算と\n連携弾が２０％増')
     game.save_commands(commands)
     players = game.load_players()
     for player in players:

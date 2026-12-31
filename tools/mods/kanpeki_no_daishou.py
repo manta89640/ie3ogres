@@ -44,7 +44,7 @@ def install():
     entry = commands[SKILL]
     if entry["name"] != NAME and (entry["name"] or entry["category"] or entry["actCode"]):
         raise ValueError(f"command {SKILL} is occupied")
-    entry.update(name=NAME, category=9, power=115, description="対決と技の威力15%増 GP消費30%増")
+    entry.update(name=NAME, category=9, power=115, description="対決と技＋１５％\nＧＰ消費３割増")
     game.save_commands(commands)
     build_plate()
 

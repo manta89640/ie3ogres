@@ -45,6 +45,7 @@ LEARN = (
 )
 RAION_MANUAL = 877
 MANUALS = {RAION_MANUAL: 468}
+FULL_WIDTH_DIGITS = str.maketrans('0123456789', '０１２３４５６７８９')
 RETIRED_MANUALS = {857: GARRISON, 858: TWIN_RAION, 859: RAIOU_INFERNO}
 MANUAL_ICONS = {7: 0xa3d, 8: 0xa3e, 5: 0xa3f, 6: 0xa40, 9: 0xa41}
 ROSTER_SLOTS = tuple(range(1, 17))
@@ -315,8 +316,11 @@ def items(game, manuals=None, kits=None):
             info = commands[cmd]
             skill = info['category'] == 9
             struct.pack_into('<BHHH', record, 29, 15, cmd, 0 if skill else 10000, MANUAL_ICONS[info['category']])
-            desc = (info['description'] if skill else
-                    f"{'　風林火山'[info['element']]}　ＴＰ{info['tpCost']}　{info['partnerCount']+1}人の秘伝書")
+            if skill:
+                desc = info['description']
+            else:
+                element = '　風林火山'[info['element']]
+                desc = f"{element}　ＴＰ{info['tpCost']}　{info['partnerCount'] + 1}人の秘伝書".translate(FULL_WIDTH_DIGITS)
         else:
             record[29] = 21
             struct.pack_into('<H',record,34,0x835)

@@ -161,7 +161,7 @@ def test_rewards():
     assert commands[83*36+6] == 115
     skill_text, = struct.unpack_from('<H', commands, 83*36+26)
     book_text = game.doc('item.str.json')['entries'][873]['slot']
-    text = '対決と技の威力15%増 GP消費30%増'.encode('cp932').ljust(32, b'\0')
+    text = '対決と技＋１５％\nＧＰ消費３割増'.encode('cp932').ljust(32, b'\0')
     assert descriptions[book_text*32:(book_text+1)*32] == text
     assert (BUILT / 'logic/command.STR').read_bytes()[skill_text*32:(skill_text+1)*32] == text
     for item, move, icon in ((RAION_MANUAL, 468, 0xa3f),
