@@ -3,7 +3,7 @@ import tempfile
 from pathlib import Path
 
 from great_valley import TEAM, WEAR, YOROI
-from great_valley_story import encode, expr, functions, set_starting_lineup, ssd, story, text
+from great_valley_story import call, encode, expr, functions, set_starting_lineup, ssd, story, text
 from gv_script import (
     BIANCA, DREAM, GEMINI, KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX,
     SANZOU, SHITOU, SUMA, TAJIN, TRICK, UNIT_KITS, VISUAL_ACTOR_OPS,
@@ -517,6 +517,57 @@ def _remap_party_actor(node, umap, *, kits=(403, 389)):
                 args[2] = {'int': umap[tuid]}
 
 
+def _patch_trial_party(nodes):
+    for node in nodes[:]:
+        if 'block' in node:
+            _patch_trial_party(node['block'])
+            continue
+        op, args = node['op'], node['args']
+        if op in (0x40CB, 0x40CD, 0x40CE, 0x40D1, 0x408A):
+            nodes.remove(node)
+        elif op == 0x40D0 and args[0] == {'int': 1}:
+            args[0] = {'int': YOROI}
+        elif op == 0x6008 and args == [expr(0x700E, expr(0x7003, expr(0x4041, 1), 1),
+                                           expr(0x7003, expr(0x4041, 1), 2))]:
+            for condition in args[0]['expr']['args']:
+                condition['expr']['args'][0] = expr(0x4041, YOROI)
+
+
+def _patch_roster_changes(tree, code):
+    if code in (32011000, 32011800, 32011850):
+        helpers = (0x2038, 0x2039) if code == 32011800 else (0x2035, 0x2036)
+        for _, fn, b in functions(tree):
+            body = tree[b]['block']
+            if fn in helpers:
+                _patch_trial_party(body)
+            elif code == 32011850 and fn == 0x1017:
+                if call(0x403F, 31) in body:
+                    start = body.index(call(0x6008, expr(0x7002, expr(0x700F, {'var': 'G57'}, 8))))
+                    end = body.index(call(0x2036), start)
+                    assert end == start + 4
+                    del body[start:end]
+                    body[:] = [n for n in body if n.get('op') != 0x403F]
+    elif code in (32041600, 32070100):
+        # Stock saves outgoing players for later reinstatement. Great Valley keeps its eleven.
+        exchanges = {
+            32041600: [
+                call(0x7001, {'ptr': 'G18'}, expr(0x404A, 2338)),
+                call(0x4129, 0, 2338), call(0x4129, 1, 3006),
+                call(0x40D1, 2338, 0), call(0x40D1, 3006, 0), call(0x403F, 2338), call(0x403F, 3006),
+                call(0x203A, 11, 0, 12, 0, 1), call(0x203A, 31, 0, 12, 0, 1),
+                call(0x40D1, 11, 1), call(0x40D1, 31, 1),
+            ],
+            32070100: [
+                call(0x4129, 2, 5), call(0x40D1, 5, 0), call(0x403F, 5), call(0x412A, 0),
+                call(0x203B, 2338, 0, {'var': 'F6'}, 0, 1), call(0x40D1, 2338, 1),
+            ],
+        }
+        for _, fn, b in functions(tree):
+            if fn == 0x1017:
+                body = tree[b]['block']
+                body[:] = [n for n in body if n not in exchanges[code]]
+
+
 def patch_playable_party(script, code):
     """Make Yoroi and Great Valley the playable overworld party from 32010100 onward."""
     tree = text.tree_from_insts(ssd.parse(script, False))
@@ -732,6 +783,7 @@ def patch_playable_party(script, code):
 
             _walk_all(tree[b]['block'], fix_615)
 
+    _patch_roster_changes(tree, code)
     return encode(tree)
 
 
@@ -742,7 +794,7 @@ LEADER_KIND0_EVENTS = (
 
 PARTY_EVENTS = (
     32010100, 32010150, 32010200, 32010300, 32010400,
-    32011000, 32011700, 32011800, 32011850, 32061550,
+    32011000, 32011700, 32011800, 32011850, 32041600, 32061550, 32070100,
     32061730, 32061850, 32069000, *LEADER_KIND0_EVENTS,
 )
 

@@ -12,11 +12,12 @@ from great_valley import DATA, FORMATION, ROOT, TEAM, UNITS, WEAR, YOROI, ieutil
 
 
 def check_save():
-    lineup = UNITS[:11] + (1, 3, 30, 10, 2381)
+    lineup = UNITS[:11]
     fields = iesave.chapter1_candidate(lineup=lineup)
     team = 'data.TeamData.team_info.'
     game = 'data.saveGameData.'
     expected = {
+        'head.teamMems': 11,
         team+'tir.teamNo': TEAM, team+'tir.wearNo_': WEAR, team+'tir.fmtNormal': FORMATION,
         team+'fmtWc': FORMATION, team+'tir.unitno_captain': YOROI,
         game+'cmd_binder[59]': 128, game+'vs_ground': 66,

@@ -142,14 +142,21 @@ def check_scripts(players):
     free_lineup(setup, TEAM_SELECTION)
     set_starting_lineup(setup)
     assert encode(setup) == events[TEAM_SELECTION]
-    lineup = UNITS[:11] + (1, 3, 30, 10, 2381)
+    lineup = UNITS[:11]
     slots = [(i.args[0][1], i.args[1][1]) for i in selection if i.op == 0x4073]
-    assert slots == list(zip(lineup, ROSTER_SLOTS, strict=True))
+    assert slots == list(zip(lineup, ROSTER_SLOTS[:11], strict=True))
     assert ssd.Inst(0x40F4, 1, [(1, YOROI)]) in selection
     assert ssd.Inst(0x40F3, 1, [(1, TEAM), (1, 1)]) in selection
     recruits = [i.args[0][1] for code in (32010100, 32010200, TEAM_SELECTION)
                 for i in ssd.parse(events[code], False) if i.op == 0x403E]
-    assert all(recruits.count(unit) == 1 for unit in lineup)
+    assert sorted(recruits) == sorted(lineup)
+    for code in (32011000, 32011800, 32011850, 32041600, 32070100):
+        for inst in ssd.parse(events[code], False):
+            assert inst.op not in (0x403F, 0x4129, 0x412A), (code, inst)
+            if inst.op in (0x40D1, 0x4073) and inst.args[0][0] == 1:
+                assert inst.args[0][1] in lineup, (code, inst)
+            if inst.op == (0x203A if code == 32041600 else 0x203B) and code in (32041600, 32070100):
+                assert inst.args[0][0] != 1 or inst.args[0][1] not in (11, 31, 2338), (code, inst)
     assert [i.args for i in selection if i.op == 0x412E] == [[(1, FORMATION)]]
     for item in (ITEM, 968):
         assert selection.count(ssd.Inst(0x404B, 1, [(1, item)])) == 1

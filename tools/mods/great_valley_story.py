@@ -70,25 +70,22 @@ def free_lineup(nodes, code):
 
 def set_starting_lineup(tree):
     scene, = (tree[b]['block'] for _, fn, b in functions(tree)
-              if fn == 0x1023 and call(0x403E, 2381, 1) in tree[b]['block'])
-    end = scene.index(call(0x4087, 1, 11))
-    early = frozenset({YOROI, 358, 460, 3713})
+              if fn == 0x1023 and call(0x4087, 1, 11) in tree[b]['block'])
+    starters = list(zip(UNITS[:11], ROSTER_SLOTS[:11], strict=True))
+    early = {YOROI, 358, 460, 3713}
+    start = next(i for i, node in enumerate(scene) if node.get('op') == 0x403E)
+    menu = scene.index(call(0x6009, 1), start)
+    assert all(n.get('op') in (0x403E, 0x40D1) for n in scene[start:menu])
+    recruits = [call(0x403E, unit, 1, slot) for unit, slot in starters if unit not in early]
+    scene[start:menu] = recruits + [call(0x40D1, unit, 1) for unit, _ in starters]
+
     header = [call(0x404B, GREAT_V_ITEM), call(SET_STARTING_FORMATION, FORMATION), call(0x404B, 968)]
-    recruits_new = [call(0x403E, unit, 1, slot) for unit, slot in zip(UNITS[:11], ROSTER_SLOTS[:11], strict=True)
-                    if unit not in early] + [call(0x403E, 1, 1), call(0x403E, 3, 1)]
-    recruits_old = [call(0x403E, unit, 1, slot) for unit, slot in zip(UNITS[:11], ROSTER_SLOTS[:11], strict=True)]
-    assigns = [call(0x4073, unit, slot) for unit, slot in zip(UNITS[:11] + (1, 3, 30, 10, 2381), ROSTER_SLOTS, strict=True)]
-    setup = header + recruits_new + assigns + [call(0x40F4, YOROI)]
-    legacy = header + recruits_old + assigns + [call(0x40F4, YOROI)]
-    start = scene.index(setup[0]) if setup[0] in scene else end
-    if scene[start:end] == legacy[:-1] + [call(0x40F4, UNITS[0])]:
-        scene[end-1] = setup[-1]
-    if start != end and scene[start:end] not in (
-        setup, [n for n in setup if n['op'] != 0x4073],
-        legacy, [n for n in legacy if n['op'] != 0x4073],
-    ):
-        raise ValueError("Unexpected team selection commands")
-    scene[start:end] = setup
+    end = scene.index(call(0x4087, 1, 11))
+    start = scene.index(header[0]) if header[0] in scene else end
+    assert all(n.get('op') in (0x404B, SET_STARTING_FORMATION, 0x403E, 0x4073, 0x40F4)
+               for n in scene[start:end])
+    assigns = [call(0x4073, unit, slot) for unit, slot in starters]
+    scene[start:end] = header + assigns + [call(0x40F4, YOROI)]
 
 
 def use_field_players(tree, match):

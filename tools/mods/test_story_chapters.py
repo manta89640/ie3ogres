@@ -34,6 +34,10 @@ def build_fixture(directory):
     opening = dict(story.read_archive(*paths))[story.CHAPTER_1]
     tree = text.tree_from_insts(ssd.parse(opening, False))
     blocks = {tree[i]['args'][0]['int']: tree[j]['block'] for i, _, j in functions(tree)}
+    # The historical opening shortcut also recruited the original Japan squad.
+    blocks[146][:] = [node for node in blocks[146]
+                      if node.get('op') not in (0x403E, 0x4073, 0x40D1)
+                      or node['args'][0]['int'] in UNITS[:11]]
     assert blocks[146][-2] == call(0x4019, {'str': 'mr02b09'})
     # Load a real field before exiting. Map teardown assumes its archive handles are open.
     blocks[146][-2:] = [call(0x201b, 10040), call(0x4019, {'str': 'mr88b41'}), call(0x4108, 38)]
@@ -148,6 +152,9 @@ def checkpoint(cart, chapter):
     if chapter == 1:
         assert fields['head.PartyUnitNo[0]'] == 2470
     else:
+        assert fields['head.teamMems'] == fields['head.stockMems'] == 11
+        assert {fields[f'data.UnitData.unit_save[{i}].unitNo'] for i in range(11)} == set(UNITS[:11])
+        assert all(fields[f'data.TeamData.team_member[0].unitno_[{i}]'] == 0 for i in range(11, 16))
         team = 'data.TeamData.team_info.'
         assert fields[team + 'tir.teamNo'] == TEAM and fields[team + 'tir.wearNo_'] == WEAR
         assert fields[team + 'tir.fmtNormal'] == fields[team + 'fmtWc'] == FORMATION
