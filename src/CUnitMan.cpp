@@ -7,6 +7,7 @@
 #include "CUtilGame.hpp"
 #include "CWirelessUtil.hpp"
 #include "GameData.hpp"
+#include "ShroudAcademy.hpp"
 #include "init/arm9_init.hpp"
 // clang-format on
 
@@ -177,6 +178,7 @@ Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
 
             if (teamIdx == 1 && teamInfo && !gGameData.isWirelessMatch && !gGameData.isMultiPlayer) {
                 InazumaSenbatsu::teach(tempSave, teamInfo->tir.teamNo);
+                ShroudAcademy::teach(tempSave, teamInfo->tir.teamNo, level);
             }
             unit->save = origSave;
             UnitSaveCopy(unit->getSaveData(), &tempSave);

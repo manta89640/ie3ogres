@@ -63,7 +63,7 @@ def test_match():
     assert shirt[9] == (25 | 6 << 5 | 8 << 10)
 
 
-def test_bonus_moves():
+def check_opponent_moves(cases):
     game = Training()
     cpu = game.cpu
     add = '_ZN8CUnitMan7addUnitEsiti'
@@ -81,23 +81,30 @@ def test_bonus_moves():
             game.write(cpu.reg_read(UC_ARM_REG_R2)+0x4e, 'H', cpu.reg_read(UC_ARM_REG_R1))
         if address == symbols[level]:
             temp, = struct.unpack('<I', cpu.mem_read(UNIT+0x68, 4))
-            game.write(temp+56, '4H', 10, 20, 30, 40)
+            game.write(temp+56, '4H', *native)
         cpu.reg_write(UC_ARM_REG_R0, int(address in (symbols[base], symbols[crc])))
         cpu.reg_write(UC_ARM_REG_PC, cpu.reg_read(UC_ARM_REG_LR))
 
     for name in skip:
         address = symbols[name]
         cpu.hook_add(UC_HOOK_CODE, load_player, begin=address, end=address)
-    for player, moves in zip(ROSTER, MOVES, strict=True):
-        for team, side, wireless in ((TEAM, 1, 0), (1, 1, 0), (TEAM, 0, 0), (TEAM, 1, 1)):
+    for opponent, match_level, player, native, moves in cases:
+        for team, side, wireless, multiplayer in ((opponent, 1, 0, 0), (1, 1, 0, 0), (opponent, 0, 0, 0),
+                                                  (opponent, 1, 1, 0), (opponent, 1, 0, 1)):
             cpu.mem_write(UNIT, bytes(152))
             cpu.mem_write(MANAGER, bytes(80))
             game.write(MANAGER+4, '5IH', UNIT, MANAGER+64, SAVE, SAVE+108, 0, 1)
             game.write(game.logic+0x24+side*76+32, 'H', team)
-            game.write(symbols['gGameData']+0x1a, 'BB', wireless, 0)
-            assert game.call(add, MANAGER, 0, side, player, 99) == UNIT
-            expected = moves if team == TEAM and side and not wireless else (0, 0)
-            assert struct.unpack('<6H', cpu.mem_read(SAVE+56, 12)) == (10, 20, 30, 40, *expected), player
+            game.write(symbols['gGameData']+0x1a, 'BB', wireless, multiplayer)
+            assert game.call(add, MANAGER, 0, side, player, match_level) == UNIT
+            expected = moves if team == opponent and side and not wireless and not multiplayer else (0, 0)
+            actual = struct.unpack('<6H', cpu.mem_read(SAVE+56, 12))
+            assert actual == (*native, *expected), (player, team, match_level, side, wireless, multiplayer, actual)
+
+
+def test_bonus_moves():
+    check_opponent_moves((TEAM, 99, player, (10, 20, 30, 40), moves)
+                         for player, moves in zip(ROSTER, MOVES, strict=True))
 
 
 if __name__ == '__main__':
