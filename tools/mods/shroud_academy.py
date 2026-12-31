@@ -109,7 +109,7 @@ def rewards(game):
     assert len(wear) == GHOST_WEAR or wear[GHOST_WEAR]['palette'] == ghost[0]['palette']
     wear[GHOST_WEAR:GHOST_WEAR+4] = ghost
     game.save_simple('wearset.json', wear)
-    kits = {ENGLAND_KIT: ('イングランド', ENGLAND_WEAR), SHROUD_KIT: (NAME, WEAR),
+    kits = {ENGLAND_KIT: ('イングランド', ENGLAND_WEAR), SHROUD_KIT: ('シュラウド', WEAR),
             GHOST_KIT: ('ゴーストヴァリー', GHOST_WEAR)}
     items(game, MANUALS | CLEAR_MANUALS | GHOST_MANUALS, kits)
     path = LOGIC / 'itemsortlist.dat'

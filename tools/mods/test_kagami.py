@@ -65,9 +65,14 @@ def test_fixture():
     games = (LOGIC/'games.dat').read_bytes()
     assert struct.unpack_from('<HBBH6xH4xH', games, 717*48) == (TEAM, 1, 99, 4, 497, 5)
     bonus = (LOGIC/'clbonus.dat').read_bytes()
-    assert struct.unpack_from('<3H6B', bonus, 497*24+10) == (935, 0, 0, 25, 0, 0, 0, 0, 0)
-    assert list(struct.iter_unpack('<H', (LOGIC/'itemsortlist.dat').read_bytes())).count((935,)) == 1
-    item = ieutil.decrypt_dat((LOGIC/'item.dat').read_bytes()[935*44:936*44], 44)
+    assert struct.unpack_from('<3H6B', bonus, 497*24+10) == (935, 441, 427, 25, 25, 25, 0, 0, 0)
+    order = list(struct.iter_unpack('<H', (LOGIC/'itemsortlist.dat').read_bytes()))
+    assert all(order.count((number,)) == 1 for number in (935, 441, 427))
+    items = (LOGIC/'item.dat').read_bytes()
+    for number, command in ((441, 464), (427, 463)):
+        manual = ieutil.decrypt_dat(items[number*44:(number+1)*44], 44)
+        assert struct.unpack_from('<BH', manual, 29) == (15, command)
+    item = ieutil.decrypt_dat(items[935*44:936*44], 44)
     assert struct.unpack_from('<B8xH', item, 29) == (21, WEAR)
 
 

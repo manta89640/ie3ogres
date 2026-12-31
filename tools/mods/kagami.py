@@ -11,6 +11,7 @@ from shroud_academy import KAGAMI_BONUS, KAGAMI_TEAM as TEAM, ZEUS_MATCH, route
 
 NAME = 'ＫＡ・ＧＡ・ＭＩ'
 WEAR, KIT, UNIFORM = 605, 62, 935
+BUNSHIN_PENGUIN, BUNSHIN_DEATH_ZONE = 441, 427
 GARRISON = 473
 # Original, mirror name, element, four moves, signature strength and mirror-world profile.
 REFLECTIONS = (
@@ -78,9 +79,9 @@ def rewards(game):
         order.insert(order.index(934)+1, UNIFORM)
         path.write_bytes(struct.pack(f'<{len(order)}H', *order))
     bonuses = game.doc('clbonus.json')['entries']
-    assert bonuses[KAGAMI_BONUS]['dropItems'] in ([0]*3, [UNIFORM, 0, 0])
-    bonuses[KAGAMI_BONUS] = dict(bonuses[ZEUS_MATCH], dropItems=[UNIFORM, 0, 0],
-                                  dropRates=[25, 0, 0], extraDropRates=[0]*3)
+    drops = [UNIFORM, BUNSHIN_PENGUIN, BUNSHIN_DEATH_ZONE]
+    assert bonuses[KAGAMI_BONUS]['dropItems'] in ([0]*3, [UNIFORM, 0, 0], drops)
+    bonuses[KAGAMI_BONUS] = dict(bonuses[ZEUS_MATCH], dropItems=drops, dropRates=[25]*3, extraDropRates=[0]*3)
     game.save_simple('clbonus.json', bonuses)
 
 

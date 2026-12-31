@@ -13,7 +13,7 @@ from team_kit import team_graphics, team_uniform
 NAME = 'ヴィランズ'
 PHOENIX = 20
 WEAR, KIT = 601, 61
-UNIFORM, DEATH_BREAK = 934, 753
+UNIFORM, DEATH_BREAK, SUPERNOVA = 934, 753, 733
 CAPTAIN = 190
 ROSTER = (181, 3898, 3741, 2142, 2150, 2151, 2147, CAPTAIN, 3769, 3909, 3798,
           2141, 2425, 188, 191, 189)
@@ -94,9 +94,10 @@ def rewards(game):
             order.insert(order.index(previous)+1, item)
     path.write_bytes(struct.pack(f'<{len(order)}H', *order))
     bonuses = game.doc('clbonus.json')['entries']
-    drops = [UNIFORM, DEATH_BREAK, 0]
-    assert bonuses[VILLAINS_BONUS]['dropItems'] in ([0]*3, [UNIFORM, DEATH_BREAK, SKILL_BOOK], drops)
-    bonuses[VILLAINS_BONUS] = dict(bonuses[GENESIS_MATCH], dropItems=drops, dropRates=[25, 25, 0], extraDropRates=[0]*3)
+    drops = [UNIFORM, DEATH_BREAK, SUPERNOVA]
+    assert bonuses[VILLAINS_BONUS]['dropItems'] in ([0]*3, [UNIFORM, DEATH_BREAK, SKILL_BOOK],
+                                                   [UNIFORM, DEATH_BREAK, 0], drops)
+    bonuses[VILLAINS_BONUS] = dict(bonuses[GENESIS_MATCH], dropItems=drops, dropRates=[25]*3, extraDropRates=[0]*3)
     game.save_simple('clbonus.json', bonuses)
 
 

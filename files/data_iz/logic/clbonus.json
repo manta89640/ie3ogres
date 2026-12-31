@@ -11964,13 +11964,13 @@
       "bonusExp": 252,
       "dropItems": [
         935,
-        0,
-        0
+        441,
+        427
       ],
       "dropRates": [
         25,
-        0,
-        0
+        25,
+        25
       ],
       "extraDropRates": [
         0,
@@ -11989,12 +11989,12 @@
       "dropItems": [
         934,
         753,
-        0
+        733
       ],
       "dropRates": [
         25,
         25,
-        0
+        25
       ],
       "extraDropRates": [
         0,

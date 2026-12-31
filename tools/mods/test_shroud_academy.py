@@ -106,7 +106,8 @@ def test_rewards():
     packed_bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
     for match, bonus, drops, rates in (
         (705, REMATCH_BONUS, [937, 968, 866], [25, 25, 50]),
-        (716, 498, [934, 753, 0], [25, 25, 0]),
+        (716, 498, [934, 753, 733], [25]*3),
+        (717, 497, [935, 441, 427], [25]*3),
         (719, 494, [939, 234, 271], [25]*3),
         (715, GHOST_BONUS, [864, 865, 938], [50, 50, 25]),
     ):
@@ -115,6 +116,9 @@ def test_rewards():
         assert row['dropItems'] == drops and row['dropRates'] == rates
         assert row['extraDropRates'] == [0]*3
     items = (BUILT / 'logic/item.dat').read_bytes()
+    shirt = ieutil.decrypt_dat(items[937*44:938*44], 44)
+    assert shirt[:29].rstrip(b'\0').decode('cp932') == 'シュラウドウェア'
+    assert struct.unpack_from('<B8xH', shirt, 29) == (21, WEAR)
     order = list(struct.iter_unpack('<H', packed('logic/itemsortlist.dat').read_bytes()))
     descriptions = (BUILT / 'logic/item.STR').read_bytes()
     for entry in game.doc('item.str.json')['entries']:

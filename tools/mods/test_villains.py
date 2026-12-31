@@ -94,14 +94,15 @@ def test_fixture():
     assert games[716*48+18:716*48+20] == games[66*48+18:66*48+20]
     items = (LOGIC/'item.dat').read_bytes()
     order = list(struct.iter_unpack('<H', (LOGIC/'itemsortlist.dat').read_bytes()))
-    for item, name in ((934, 'ヴィランズウェア'), (753, 'デスブレイク'), (873, 'かんぺきのだいしょう')):
+    manuals = {753: (460, 0xa3d), 733: (294, 0xa3d), 873: (83, 0xa41)}
+    for item, name in ((934, 'ヴィランズウェア'), (753, 'デスブレイク'), (733, 'スーパーノヴァ'), (873, 'かんぺきのだいしょう')):
         assert order.count((item,)) == 1
         raw = ieutil.decrypt_dat(items[item*44:(item+1)*44], 44)
         assert raw[:29].rstrip(b'\0').decode('cp932') == name
         if item == 934:
             assert struct.unpack_from('<B8xH', raw, 29) == (21, WEAR)
         else:
-            assert struct.unpack_from('<BH2xH', raw, 29) == ((15, 460, 0xa3d) if item == 753 else (15, 83, 0xa41))
+            assert struct.unpack_from('<BH2xH', raw, 29) == (15, *manuals[item])
     assert struct.unpack_from('<IHH', (LOGIC/'command_price.dat').read_bytes(), 873*8) == (15, 83, 0)
 
 

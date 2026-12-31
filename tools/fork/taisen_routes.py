@@ -126,7 +126,7 @@ KITS = {
     509: 'Orpheus', 513: 'The Kingdom', 517: 'Little Gigant', 521: 'Neo Japan',
     525: 'Team K', 529: 'Garshield', 533: 'Rose Griffon', 537: 'Red Matador',
     541: 'Brockenborg', 545: 'Great Horn', 549: 'The Card', 553: 'Ogre', 557: 'Tenma',
-    561: 'Great Valley', 565: 'Southampton', 569: 'Shroud Academy', 573: 'England',
+    561: 'Great Valley', 565: 'Southampton', 569: 'Shroud Wear', 573: 'England',
     577: 'Eastleigh', 581: 'Portsmouth', 585: 'Fulham', 589: 'Liverpool', 593: 'Arsenal',
     597: 'Manchester City', 601: 'Villains', 605: 'KA・GA・MI', 610: 'Another Valley', 614: 'Ghost Valley',
     618: 'Inazuma Senbatsu',
@@ -138,7 +138,8 @@ ITEMS = {
     242: 'Slingshot', 249: 'X Blast', 267: 'Hammer of Wrath', 268: 'Tamashii the Hand',
     269: 'God Hand X', 281: 'Stinger', 322: 'Colo Colo Shoot', 414: 'Fuujin no Mai',
     416: 'Matador Feint', 419: 'Liar Shot', 423: 'U-Boat', 425: 'Angel Ball',
-    429: 'Snow Angel', 433: 'Sneaking Raid', 438: 'Shinkuuma', 443: 'The Mountain',
+    427: 'Bunshin Death Zone', 429: 'Snow Angel', 433: 'Sneaking Raid', 438: 'Shinkuuma',
+    441: 'Bunshin Penguin', 443: 'The Mountain',
     446: 'Go to Hell', 492: 'F-Death Zone 2', 494: 'F-NEO', 632: 'Big Bang Hand', 646: 'Corona Hand', 647: 'Aurora Hand',
     680: 'Bronze Power Pendant', 681: 'Silver Power Pendant', 682: 'Gold Power Pendant',
     683: 'Bronze Defense Pendant', 684: 'Silver Defense Pendant', 685: 'Gold Defense Pendant',
@@ -176,7 +177,7 @@ def item_label(code, record):
     if record[29] == 21:
         wear = int.from_bytes(record[38:40], 'little')
         if wear in KITS:
-            return KITS[wear] + ' Kit'
+            return KITS[wear] if wear == 569 else KITS[wear] + ' Kit'
     for suffix, name in [('スパイク', 'Boots'), ('シューズ', 'Shoes'), ('グローブ', 'Gloves'), ('グラブ', 'Gloves')]:
         if jp.endswith(suffix) and jp.removesuffix(suffix) in GEAR:
             return f'{GEAR[jp.removesuffix(suffix)]} {name}'
