@@ -8,6 +8,7 @@ from gamedata import GameData, ieutil, table
 FORMATION = 50
 ITEM = 517
 NAME = 'Ｆ－Ｇｒｅａｔ　Ｖ'
+WILD_PARK = 4
 DOT_PRISON = 15
 SLOT = 136
 RECORD = 0x620
@@ -77,16 +78,13 @@ def install_menu(game):
     game.save_simple('fmtsm.json', menus)
 
     intros = game.doc('pintro.json')['entries']
-    lower = ((1,12,12), (2,4,4), (3,12,4), (4,20,4), (5,0,0), (6,24,0))
+    wild_park = intros[WILD_PARK]
     upper = ((7,8,14), (8,16,9), (9,2,0), (10,12,0), (11,22,0))
     intro = intros[FORMATION]
     intro['slot5'] = [0] * 7
-    shifts = ((0,-1), (0,0), (0,0), (0,0), (8,-5), (-8,-5))
-    intro['tail'] = [value & 255 for shift in shifts for value in shift]
-    intro['header'] = []
-    for i, pos in enumerate(lower):
-        intro['header'].extend([*pos, 4, 3, 4*(i+1), i+1])
-    intro['header'].extend([0] * (42 - len(intro['header'])))
+    intro['tail'] = wild_park['tail'].copy()
+    intro['header'] = wild_park['header'].copy()
+    intro['header'][::7] = range(1, 7)
     for i, pos in enumerate(upper):
         intro[f'slot{i}'] = [*pos, 4, 253, 4*(i+1), i+1]
     game.save_simple('pintro.json', intros)
