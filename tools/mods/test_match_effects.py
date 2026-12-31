@@ -68,11 +68,13 @@ def check_block(core, command, act, count):
     core.run(80)
     clock = core.address("gGameData")
     step = core.u16(core.address("gMatchFrameTimer") + 0xC0)
-    # Loading can finish with two consecutive clock updates. Sync to the next idle frame.
-    for _ in range(4):
+    # A loading stall can precede back-to-back updates. Wait for two regular cycles.
+    updates = []
+    for _ in range(12):
         previous = core.u32(clock + 4)
         core.run(1)
-        if core.u32(clock + 4) == previous:
+        updates.append(core.u32(clock + 4) != previous)
+        if updates[-4:] == [True, False, True, False]:
             break
     else:
         raise AssertionError(f"{command} did not settle into half-rate updates")

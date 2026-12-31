@@ -248,6 +248,37 @@ def check_sprites(game):
                 check_sprite_crests(edited, code, row['type'] == 2)
 
 
+def check_technique_banners(game):
+    path = ROOT / 'build/files/data_iz/pic3d/mbd_s'
+    payload = path.with_suffix('.pkb').read_bytes()
+    rows = list(struct.iter_unpack('<4I', path.with_suffix('.pkh').read_bytes()))
+    keys = [row[0] for row in rows]
+    assert keys == sorted(set(keys))
+    decompress = load_compression().lz_uncompress
+
+    def banner(team, side):
+        name = f'mbd_s{team:03}{side}.pac_'
+        key = zlib.crc32(name.encode())
+        assert key in keys, name
+        _, offset, size, _ = rows[keys.index(key)]
+        return decompress(payload[offset:offset+size])
+
+    home = banner(1, 'l')
+    away = banner(20, 'r')
+    opponents = {team['teamNo'] for team in game.load_teams() if team['teamNo'] > TEAM}
+    for team in {TEAM, 679} | opponents:
+        side = 'r' if team in opponents else 'l'
+        reference = away if side == 'r' else home
+        data = banner(team, side)
+        texture, size, palette = struct.unpack_from('<3I', data, 4)
+        assert size == 128 * 64 // 2
+        name_start = texture + 45 * 64
+        assert data[:name_start] == reference[:name_start], team
+        assert data[palette:] == reference[palette:], team
+        ink = 10 if side == 'r' else 7
+        assert any(ink in (pair & 15, pair >> 4) for pair in data[name_start:palette]), team
+
+
 def check_build(game):
     built = ROOT/'build/files/data_iz'
     header = (built/'logic/team.pkh').read_bytes()
@@ -285,6 +316,7 @@ if __name__ == '__main__':
     check_items(game)
     check_formation()
     check_sprites(game)
+    check_technique_banners(game)
     check_build(game)
     assert len(list(jobs())) == 37
     print('Great Valley checks passed')
