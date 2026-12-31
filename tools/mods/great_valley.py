@@ -17,17 +17,15 @@ SPRITE_SET = 2
 UNITS = (3754, 3784, 485, 2570, 504, 358, 3749, 3802, 3713, 460, 3844,
          3898, 3769, 3798, 3741, 3909, 686, 954)
 YOROI = UNITS[2]
-EVENT_LEVEL = 100
-GARRISON, TWIN_RAION, RAIOU_INFERNO = 473, 486, 487
 LEARN = (
     (82, 1, 469, 14, 234, 27, 493, 43),
     (122, 1, 211, 10, 495, 25, 137, 41),
-    (482, 1, 466, 13, 488, 30, GARRISON, EVENT_LEVEL),
+    (482, 1, 466, 13, 54, 24, 488, 45),
     (68, 1, 128, 1, 479, 15, 355, 37),
     (59, 1, 499, 9, 484, 33, 115, 46),
     (105, 1, 485, 18, 266, 30, 212, 42),
     (76, 1, 481, 17, 139, 28, 244, 40),
-    (468, 1, 477, 19, TWIN_RAION, EVENT_LEVEL, RAIOU_INFERNO, EVENT_LEVEL),
+    (56, 1, 468, 10, 477, 32, 65, 48),
     (66, 1, 217, 1, 470, 17, 365, 40),
     (480, 1, 483, 8, 84, 36, 496, 50),
     (494, 1, 250, 20, 281, 35, 467, 46),
@@ -39,9 +37,7 @@ LEARN = (
     (278, 1, 83, 1, 475, 30, 60, 51),
     (187, 1, 83, 1, 474, 30, 51, 47),
 )
-RAION_MANUAL = 877
-MANUALS = {RAION_MANUAL: 468}
-RETIRED_MANUALS = {857: GARRISON, 858: TWIN_RAION, 859: RAIOU_INFERNO}
+MANUALS = {857: 473, 858: 486, 859: 487}
 MANUAL_ICONS = {7: 0xa3d, 8: 0xa3e, 5: 0xa3f, 6: 0xa40, 9: 0xa41}
 ROSTER_SLOTS = tuple(range(1, 17))
 MID_HIGH, HIGH, DREAM, TOP = 410, 435, 447, 455
@@ -281,15 +277,6 @@ def items(game, manuals=None, kits=None):
         kits = {968: ('グレイトヴァリー', WEAR)}
     manuals = manuals or {}
     kits = kits or {}
-    if RAION_MANUAL in manuals:
-        for item, command in RETIRED_MANUALS.items():
-            raw = bytearray()
-            table.encode_record(schema, doc['entries'][item], raw)
-            record = ieutil.decrypt_dat(raw, 44)
-            assert not any(record[:42]) or struct.unpack_from('<BH', record, 29) == (15, command)
-            empty = bytes(42) + record[42:]
-            doc['entries'][item] = table.decode_record(schema, ieutil.encrypt_dat(empty, 44), 0)
-            descriptions['entries'][item]['text'] = ''
     for item in (*manuals, *kits):
         cmd = manuals.get(item)
         raw = bytearray()
