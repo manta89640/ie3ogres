@@ -7,6 +7,7 @@
 #include "CUnitMan.hpp"
 #include "Heijoushin.hpp"
 #include "KanpekiNoDaishou.hpp"
+#include "LinkShooter.hpp"
 #include "Random.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
@@ -278,10 +279,36 @@ asm int CUtilGame::calcUnitCommandBasePower(Unit *unit, const SCommandInfo *cmdI
 }
 #endif
 
+static bool hasLinkShooter(Unit *unit)
+{
+    return unit && unit->findSpCmdSlot(LinkShooter::Skill) < 6;
+}
+
+int CUtilGame::shootCommandPower(Unit *shooter, Unit *leader, const SCommandInfo *move, int type,
+                                 int mode, int context, Unit *opponent)
+{
+    int power = calcMatchPower(shooter, move, type, mode, context, opponent, 0);
+    power = KanpekiNoDaishou::commandPower(shooter, type, power);
+    if (!leader || !move || move->category != 7 || !move->partnerCount) {
+        return power;
+    }
+    u16 partners[2] = {0, 0};
+    int command = move - gLogicThink.getCommandInfo(0);
+    if (!gLogicThink.resolveCommandPartners(leader, command, partners)) {
+        return power;
+    }
+    Unit *first = partners[0] ? FindActiveUnitByNo(partners[0], FALSE) : NULL;
+    Unit *second = partners[1] ? FindActiveUnitByNo(partners[1], FALSE) : NULL;
+    return LinkShooter::combinationPower(power, move->partnerCount, hasLinkShooter(leader),
+                                         hasLinkShooter(first), hasLinkShooter(second));
+}
+
 int CUtilGame::applyShootChainEffect(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
 {
-    int power = calcMatchPower(unit, cmdInfo, powerType, mode, context, opponent, flags);
-    return flags ? power : KanpekiNoDaishou::commandPower(unit, powerType, power);
+    if (flags) {
+        return calcMatchPower(unit, cmdInfo, powerType, mode, context, opponent, flags);
+    }
+    return shootCommandPower(unit, unit, cmdInfo, powerType, mode, context, opponent);
 }
 
 #ifdef NONMATCHING

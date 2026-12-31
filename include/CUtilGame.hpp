@@ -851,6 +851,9 @@ public:
     void launchShootBall(fx32 targetX, fx32 targetY, int shootType, int zoneIdx, int arg5, int arg6, int arg7);
     int collectAvailableCommands(Unit *unit, Unit *opponent, int mode, BOOL isDefense, int *outCmds, int maxCount);
     void updateCommandEventState(Unit *unit, int cmdId);
+    int resolveGoalDuel(Unit *keeper, const SCommandInfo *command, ShootRecord *shot, fx32 height);
+    int shootCommandPower(Unit *shooter, Unit *leader, const SCommandInfo *move, int type,
+                          int mode, int context, Unit *opponent);
     int applyShootChainEffect(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags);
     u8 *getActiveRecordIndices(void);
     u8 *getEventPacketData(int idx);

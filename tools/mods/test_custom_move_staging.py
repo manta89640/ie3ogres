@@ -46,6 +46,15 @@ def camera_folder(act):
     return DATA / f"model/pac/cmr/cmr{act}00.pac"
 
 
+def test_link_shooter():
+    game = GameData()
+    command = game.load_commands()[84]
+    assert (command['name'], command['category'], command['power']) == ('リンクシューター', 9, 120)
+    players = {p['unitNo']: p for p in game.load_players()}
+    for unit in (460, 3958):
+        assert (players[unit]['learn2Command'], players[unit]['learn2Level']) == (84, 36)
+
+
 def test_tempest_partners():
     command = GameData().load_commands()[tempest_break.SLOT]
     assert command["partnerCount"] == 2
@@ -305,6 +314,7 @@ def test_block_poses():
 
 
 if __name__ == "__main__":
+    test_link_shooter()
     test_tempest_partners()
     test_field_shots()
     test_barrel_chase()

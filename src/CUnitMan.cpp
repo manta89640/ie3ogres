@@ -1,5 +1,6 @@
 // clang-format off
 #include "CUnitMan.hpp"
+#include "LinkShooter.hpp"
 #include "CAllocator.hpp"
 #include "CLogicThink.hpp"
 #include "CUtilGame.hpp"
@@ -794,7 +795,7 @@ u16 Unit::getSpCmd(int slot)
     if (slot < 0 || slot > 6) {
         return 0;
     }
-    return getSaveData()->spCmd_[slot];
+    return LinkShooter::learnedCommand(getUnitId(), slot, getSaveData()->spCmd_[slot]);
 }
 
 u16 Unit::getPartnerNo(int cmdSlot, int partnerSlot)

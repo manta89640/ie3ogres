@@ -5,6 +5,8 @@
 #include "CLogicThink.hpp"
 #include "CThinkManager.hpp"
 #include "CUnitMan.hpp"
+#include "LinkShooter.hpp"
+#include "Random.hpp"
 #include "playscreen/CMainPlayScreenEvent3D.hpp"
 // clang-format on
 
@@ -57,7 +59,7 @@ void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void);
 void _ZN9CUtilGame23updateUserEncountStreakEi(void);
 void _ZN9CUtilGame24applyEncountSupportBuffsEP4UnitS1_Pv(void);
 void _ZN9CUtilGame24calcDefenderMarkPositionEP4UnitP8FieldPosS2_(void);
-void _ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord(void);
+void _ZN9CUtilGame15resolveGoalDuelEP4UnitPK12SCommandInfoP11ShootRecordl(void);
 void _ZN9CUtilGame24onSpecialCommandResolvedEiP4Unit(void);
 void _ZN9CUtilGame25calcAttackFormationTargetEP4UnitP8FieldPosS2_Ph(void);
 void _ZN9CUtilGame25calcKeeperFormationTargetEP4UnitP8FieldPosS2_Ph(void);
@@ -283,9 +285,6 @@ void _ZN9CUtilGame29checkBallOrEncountInteractionEv(void);
 void _s32_div_f(void);
 extern u8 gGameData[];
 extern u8 gMatchBattleCtrl[];
-extern u8 gMatchScHoseiPerStrA[];
-extern u8 gMatchScHoseiPerStrB[];
-extern u8 gMatchScHoseiPerStrC[];
 extern u8 gPlayScreenCtx[];
 extern u8 gTeamTacticsTable[];
 extern u8 gWirelessUtil[];
@@ -6426,7 +6425,7 @@ L__ZN9CUtilGame21resolveAntiShootChainEP4UnitP9BallState__0214E4C0:
     mov r1, r9
     mov r3, r4
     str r11, [sp]
-    bl _ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord
+    bl _ZN9CUtilGame15resolveGoalDuelEP4UnitPK12SCommandInfoP11ShootRecordl
     mov r5, r0
     ldrsb r0, [r4, #0xc]
     bl _Z7GetUniti
@@ -6475,370 +6474,90 @@ L__ZN9CUtilGame21resolveAntiShootChainEP4UnitP9BallState__0214E590:
 }
 #endif
 
-#ifdef NONMATCHING
-extern "C" void _ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord(void) {}
-#else
-extern "C" asm void _ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord(void)
+static bool winsByLevel(int difference)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x10
-    mov r6, r3
-    mov r8, r1
-    ldrsh r1, [r6, #8]
-    ldr r10, =gLogicThink
-    mov r9, r0
-    mov r0, r10
-    mov r11, #0
-    bl _ZN11CLogicThink14getCommandInfoEi
-    mov r4, r0
-    mov r0, r9
-    mov r1, #1
-    bl _ZN9CUtilGame24getAntiShootRecordBeforeEi
-    mov r5, r0
-    ldrb r2, [r5, #0x29]
-    mov r0, r9
-    mov r1, #2
-    mov r2, r2, lsl #0x18
-    mov r7, r2, lsr #0x1c
-    bl _ZN9CUtilGame24getAntiShootRecordBeforeEi
-    ldrb r1, [r0, #0x29]
-    cmp r7, #5
-    mov r1, r1, lsl #0x18
-    mov r1, r1, lsr #0x1c
-    cmpeq r1, #5
-    bne L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E674
-    ldrsh r7, [r0, #0x22]
-    ldrsh r1, [r0, #0x26]
-    ldrsh r5, [r5, #0x22]
-    mov r0, r10
-    bl _ZN11CLogicThink14getCommandInfoEi
-    mov r4, r0
-    mov r0, r10
-    mov r1, r7
-    bl _ZN11CLogicThink14getCommandInfoEi
-    mov r7, r0
-    mov r0, r10
-    mov r1, r5
-    bl _ZN11CLogicThink14getCommandInfoEi
-    ldrsb r1, [r4, #6]
-    ldrsb r2, [r7, #6]
-    ldrsb r3, [r0, #6]
-    cmp r1, r2
-    ble L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E664
-    cmp r1, r3
-    bgt L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E6B0
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E664:
-    cmp r2, r1
-    cmpgt r2, r3
-    movgt r4, r7
-    b L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E6AC
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E674:
-    cmp r7, #5
-    bne L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E6B0
-    ldr r10, =gLogicThink
-    ldrsh r7, [r5, #0x22]
-    ldrsh r1, [r5, #0x26]
-    mov r0, r10
-    bl _ZN11CLogicThink14getCommandInfoEi
-    mov r4, r0
-    mov r0, r10
-    mov r1, r7
-    bl _ZN11CLogicThink14getCommandInfoEi
-    ldrsb r2, [r4, #6]
-    ldrsb r1, [r0, #6]
-    cmp r2, r1
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E6AC:
-    movle r4, r0
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E6B0:
-    ldrsh r1, [r6, #0xa]
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink14getCommandInfoEi
-    mov r5, r0
-    ldrsb r0, [r6, #0xc]
-    bl _Z7GetUniti
-    mov r7, r0
-    bl _Z19IsWirelessMatchModev
-    cmp r0, #0
-    bne L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E7AC
-    mov r0, r8
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E7AC
-    mov r0, r8
-    bl _ZN4Unit8getLevelEv
-    mov r10, r0
-    mov r0, r7
-    bl _ZN4Unit8getLevelEv
-    sub r0, r10, r0
-    mvn r10, #0
-    cmp r0, #0x14
-    movgt r10, #0x5a
-    bgt L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E760
-    cmp r0, #0x12
-    movgt r10, #0x32
-    bgt L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E760
-    cmp r0, #0x10
-    movgt r10, #0x28
-    bgt L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E760
-    cmp r0, #0xe
-    movgt r10, #0x1e
-    bgt L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E760
-    cmp r0, #0xc
-    movgt r10, #0x14
-    bgt L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E760
-    cmp r0, #0xa
-    movgt r10, #0xa
-    bgt L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E760
-    cmp r0, #8
-    movgt r10, #8
-    bgt L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E760
-    cmp r0, #6
-    movgt r10, #5
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E760:
-    cmn r10, #1
-    beq L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E77C
-    mov r0, #0x64
-    bl _ZN6Random5RandBEm
-    mov r11, #1
-    cmp r0, r10
-    movhs r11, #0
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E77C:
-    cmp r11, #0
-    beq L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E7AC
-    ldrb r0, [r5, #0x12]
-    mov r1, #1
-    add sp, sp, #0x10
-    cmp r0, #1
-    cmpne r0, #2
-    movne r1, #0
-    mov r0, #6
-    cmp r1, #0
-    moveq r0, #0
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E7AC:
-    bl _Z19IsWirelessMatchModev
-    cmp r0, #0
-    bne L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E87C
-    mov r0, r7
-    bl _ZN4Unit10isAwaySideEv
-    cmp r0, #0
-    beq L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E87C
-    mov r0, r7
-    bl _ZN4Unit8getLevelEv
-    mov r10, r0
-    mov r0, r8
-    bl _ZN4Unit8getLevelEv
-    sub r0, r10, r0
-    mvn r10, #0
-    cmp r0, #0x14
-    movge r10, #0x5a
-    bge L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E840
-    cmp r0, #0x12
-    movge r10, #0x32
-    bge L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E840
-    cmp r0, #0x10
-    movge r10, #0x28
-    bge L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E840
-    cmp r0, #0xe
-    movge r10, #0x1e
-    bge L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E840
-    cmp r0, #0xc
-    movge r10, #0x14
-    bge L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E840
-    cmp r0, #0xa
-    movge r10, #0xa
-    bge L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E840
-    cmp r0, #8
-    movge r10, #8
-    bge L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E840
-    cmp r0, #6
-    movge r10, #5
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E840:
-    cmn r10, #1
-    beq L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E85C
-    mov r0, #0x64
-    bl _ZN6Random5RandBEm
-    mov r11, #1
-    cmp r0, r10
-    movhs r11, #0
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E85C:
-    cmp r11, #0
-    beq L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E87C
-    ldrb r0, [r4]
-    add sp, sp, #0x10
-    cmp r0, #7
-    moveq r0, #7
-    movne r0, #8
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E87C:
-    ldrb r0, [r6, #0x12]
-    mov r1, #0
-    mov r3, #4
-    cmp r0, #0
-    subne r1, r0, #1
-    ldrb r0, [r4]
-    add r0, r0, #0xfb
-    and r0, r0, #0xff
-    cmp r0, #3
-    movls r0, #1
-    movhi r0, #0
-    cmp r0, #0
-    movne r3, #9
-    bne L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E8E4
-    ldrb r0, [r6, #0xf]
-    tst r0, #1
-    movne r2, #1
-    moveq r2, #0
-    cmp r2, #0
-    movne r3, #6
-    bne L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E8E4
-    tst r0, #4
-    movne r0, #1
-    moveq r0, #0
-    cmp r0, #0
-    movne r3, #5
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E8E4:
-    str r1, [sp]
-    mov r0, #0
-    stmib sp, {r0, r8}
-    mov r6, #0
-    mov r0, r9
-    mov r1, r7
-    mov r2, r4
-    str r6, [sp, #0xc]
-    bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
-    mov r6, r0
-    mov r0, r9
-    bl _ZN9CUtilGame18getShootChainBonusEv
-    mul r1, r6, r0
-    ldr r11, =0x51EB851F
-    mov r0, r1, lsr #0x1f
-    smull r1, r10, r11, r1
-    mov r1, #0
-    add r10, r0, r10, asr #5
-    mov r0, r9
-    mov r2, r1
-    bl _ZN9CUtilGame22applyShootCommandBonusEP4UnitPK12SCommandInfo
-    mov r0, r9
-    mov r1, #1
-    add r6, r6, r10
-    bl _ZN9CUtilGame24getAntiShootRecordBeforeEi
-    ldrb r2, [r0, #0x29]
-    mov r0, r9
-    mov r1, #2
-    mov r2, r2, lsl #0x18
-    mov r10, r2, lsr #0x1c
-    bl _ZN9CUtilGame24getAntiShootRecordBeforeEi
-    ldrb r0, [r0, #0x29]
-    cmp r10, #5
-    mov r0, r0, lsl #0x18
-    mov r0, r0, lsr #0x1c
-    cmpeq r0, #5
-    bne L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E9C0
-    ldr r10, =gConfig
-    ldr r1, =gMatchScHoseiPerStrA
-    mov r0, r10
-    bl _ZN7CConfig8getParamEPKc
-    mul r1, r6, r0
-    mov r0, r1, lsr #0x1f
-    smull r1, r2, r11, r1
-    add r2, r0, r2, asr #5
-    ldr r1, =gMatchScHoseiPerStrB
-    mov r0, r10
-    add r6, r6, r2
-    bl _ZN7CConfig8getParamEPKc
-    mul r1, r6, r0
-    smull r0, r2, r11, r1
-    mov r0, r1, lsr #0x1f
-    add r2, r0, r2, asr #5
-    add r6, r6, r2
-    b L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E9EC
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E9C0:
-    cmp r10, #5
-    bne L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E9EC
-    ldr r0, =gConfig
-    ldr r1, =gMatchScHoseiPerStrC
-    bl _ZN7CConfig8getParamEPKc
-    mul r1, r6, r0
-    ldr r2, =0x51EB851F
-    mov r0, r1, lsr #0x1f
-    smull r1, r3, r2, r1
-    add r3, r0, r3, asr #5
-    add r6, r6, r3
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214E9EC:
-    ldrb r0, [r5]
-    mov r10, #0
-    add r0, r0, #0xfb
-    and r0, r0, #0xff
-    cmp r0, #3
-    movls r0, #1
-    movhi r0, r10
-    cmp r0, #0
-    beq L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA30
-    str r10, [sp]
-    str r10, [sp, #4]
-    str r7, [sp, #8]
-    mov r0, r9
-    mov r1, r8
-    mov r2, r5
-    mov r3, #0xa
-    b L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA9C
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA30:
-    mov r0, r8
-    bl _ZN4Unit14getThinkActionEv
-    cmp r0, #0x1e
-    beq L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA50
-    mov r0, r8
-    bl _ZN4Unit14getThinkActionEv
-    cmp r0, #0x31
-    bne L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA64
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA50:
-    str r10, [sp]
-    str r10, [sp, #4]
-    str r7, [sp, #8]
-    mov r0, r9
-    b L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA80
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA64:
-    ldr r0, [sp, #0x38]
-    str r10, [sp]
-    str r10, [sp, #4]
-    cmp r0, #0x6000
-    str r7, [sp, #8]
-    mov r0, r9
-    bge L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA90
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA80:
-    mov r1, r8
-    mov r2, r5
-    mov r3, #7
-    b L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA9C
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA90:
-    mov r1, r8
-    mov r2, r5
-    mov r3, #8
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EA9C:
-    str r10, [sp, #0xc]
-    bl _ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i
-    cmp r6, r0
-    ble L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EAC4
-    ldrb r0, [r4]
-    add sp, sp, #0x10
-    cmp r0, #7
-    moveq r0, #7
-    movne r0, #8
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-L__ZN9CUtilGame24calcShootChainPowerBonusEP4UnitPK12SCommandInfoP11ShootRecord__0214EAC4:
-    ldrb r0, [r5, #0x12]
-    mov r1, #1
-    cmp r0, #1
-    cmpne r0, #2
-    movne r1, #0
-    mov r0, #6
-    cmp r1, #0
-    moveq r0, #0
-    add sp, sp, #0x10
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
+    static const u8 chance[] = {5, 8, 10, 20, 30, 40, 50, 90};
+    if (difference < 6) {
+        return false;
+    }
+    int index = difference >= 20 ? 7 : (difference - 6) / 2;
+    return Random::RandB(100) < chance[index];
 }
-#endif
+
+static int chainStepPower(int power, const AntiShootRecord *step)
+{
+    Unit *chainer = GetUnit(step->shooterIdx);
+    bool skilled = chainer && chainer->findSpCmdSlot(LinkShooter::Skill) < 6;
+    return LinkShooter::chainPower(power, gConfig.getParam("MATCH_SC_HOSEI_PER"), skilled);
+}
+
+int CUtilGame::resolveGoalDuel(Unit *keeper, const SCommandInfo *, ShootRecord *shot, fx32 height)
+{
+    AntiShootRecord *latest = getAntiShootRecordBefore(1);
+    AntiShootRecord *earlier = getAntiShootRecordBefore(2);
+    bool chained = latest && latest->resultType == AntiShootRecord::ShootChain;
+    bool twice = chained && earlier && earlier->resultType == AntiShootRecord::ShootChain;
+    const SCommandInfo *attack = gLogicThink.getCommandInfo(shot->shooterCmd);
+    Unit *shooter = GetUnit(shot->shooterIdx);
+    Unit *leader = shooter;
+    if (chained) {
+        AntiShootRecord *first = twice ? earlier : latest;
+        const SCommandInfo *opening = gLogicThink.getCommandInfo(first->blockerSkill);
+        const SCommandInfo *finish = gLogicThink.getCommandInfo(latest->shooterSkill);
+        const SCommandInfo *middle = twice ? gLogicThink.getCommandInfo(earlier->shooterSkill) : NULL;
+        int openingPower = (s8)opening->skillBonus;
+        int finishPower = (s8)finish->skillBonus;
+        if (openingPower > finishPower && (!middle || openingPower > (s8)middle->skillBonus)) {
+            attack = opening;
+            leader = GetUnit(first->blockerIdx);
+        } else if (middle && (s8)middle->skillBonus > openingPower && (s8)middle->skillBonus > finishPower) {
+            attack = middle;
+            leader = GetUnit(earlier->shooterIdx);
+        } else {
+            attack = finish;
+        }
+    }
+
+    const SCommandInfo *defense = gLogicThink.getCommandInfo(shot->keeperCmd);
+    int save = defense->catchType == 1 || defense->catchType == 2 ? 6 : 0;
+    int goal = attack->category == 7 ? 7 : 8;
+    if (!IsWirelessMatchMode()) {
+        if (keeper->isAwaySide() && winsByLevel(keeper->getLevel() - shooter->getLevel() - 1)) {
+            return save;
+        }
+        if (shooter->isAwaySide() && winsByLevel(shooter->getLevel() - keeper->getLevel())) {
+            return goal;
+        }
+    }
+
+    int mode = shot->shootMode ? shot->shootMode - 1 : 0;
+    int type = 4;
+    if (attack->category >= 5 && attack->category <= 8) {
+        type = 9;
+    } else if (shot->shootFlags & 1) {
+        type = 6;
+    } else if (shot->shootFlags & 4) {
+        type = 5;
+    }
+    int power = shootCommandPower(shooter, leader, attack, type, mode, 0, keeper);
+    power += power * getShootChainBonus() / 100;
+    applyShootCommandBonus(NULL, NULL);
+    if (twice) {
+        power = chainStepPower(power, earlier);
+    }
+    if (chained) {
+        power = chainStepPower(power, latest);
+    }
+
+    int keeperType = 7;
+    if (defense->category >= 5 && defense->category <= 8) {
+        keeperType = 10;
+    } else if (keeper->getThinkAction() != 30 && keeper->getThinkAction() != 49 && height >= 6 * FX32_ONE) {
+        keeperType = 8;
+    }
+    int guard = applyShootChainEffect(keeper, defense, keeperType, 0, 0, shooter, 0);
+    return power > guard ? goal : save;
+}
 
 #ifdef NONMATCHING
 int CUtilGame::getShootBlockActionType(Unit *unit, ShootRecord *rec)
