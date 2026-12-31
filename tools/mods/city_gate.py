@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from english_kits import ramp, set_pixels, stock_pixels
 from great_valley import DATA, GameData, colors, items, register_png, table
 from nitro import nsbtx
-from shroud_academy import CITY_TEAM as TEAM, CITY_MATCH as ROUTE_MATCH, CITY_BONUS as ROUTE_BONUS, RIVERSIDE
+from shroud_academy import CITY_REMATCH, CITY_TEAM as TEAM, CITY_MATCH as ROUTE_MATCH, CITY_BONUS as ROUTE_BONUS, RIVERSIDE
 from shroud_kit import install_uniforms, register_texture
 from team_kit import team_graphics
 
@@ -176,7 +176,7 @@ def squad(game):
     teams = {team['code']: team for team in game.load_teams()}
     assert TEAM not in teams or teams[TEAM]['name'] == NAME
     for code, other in teams.items():
-        if code in (16, 17, 18, 574) or (code >= 668 and code != TEAM):
+        if code in (16, 17, 18, 574) or (code >= 668 and code not in (TEAM, CITY_REMATCH)):
             assert not set(ROSTER).intersection(m['unitNo'] for m in other['members'])
     team = copy.deepcopy(teams[26])
     team.update(name=NAME, code=TEAM, teamNo=TEAM, wearNo=WEAR, fmtNormal=teams[39]['fmtNormal'], captainUnitNo=KEEPER)

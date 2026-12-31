@@ -5,7 +5,7 @@ from city_gate import (GameData, KEEPER, KIT, MATCH_SCRIPT, NAME, RIVERSIDE, ROS
                        STORY_BONUS, STORY_MATCH, TEAM, UNIFORM, URATA, WEAR, crest)
 from city_gate_story import (BANK, GROUND, REGROUP, RESULT, RETURN, RIVER, TRAINING, call, expr, functions,
                              kickoff, match_script, patch_event, script_tree, travel)
-from shroud_academy import NODE
+from shroud_academy import CITY_REMATCH, NODE
 from shroud_kit import source_label
 from test_ghost_valley import BUILT, LOGIC, archive as assets
 from test_great_valley_recruits import archive
@@ -18,7 +18,7 @@ def test_squad():
     teams = {t['code']: t for t in game.load_teams()}
     assert len(set(ROSTER)) == len(ROSTER) == 11
     for code, team in teams.items():
-        if code in (16, 17, 18, 574) or (code >= 668 and code != TEAM):
+        if code in (16, 17, 18, 574) or (code >= 668 and code not in (TEAM, CITY_REMATCH)):
             assert not set(ROSTER).intersection(m['unitNo'] for m in team['members'])
     scouts = {m['unitNo'] for t in teams.values() if 100 <= t['code'] < 300 for m in t['members']}
     assert set(ROSTER) <= scouts
@@ -45,7 +45,8 @@ def test_fixtures():
     assert fields[RIVERSIDE*384+144:].split(b'\0', 1)[0].decode('cp932') == '河川敷グラウンド'
     for match, level, rule, bonus, event in ((STORY_MATCH, 9, 4, STORY_BONUS, MATCH_SCRIPT),
                                              (ROUTE_MATCH, 99, 1, ROUTE_BONUS, 34010000)):
-        assert struct.unpack_from('<HBBH4xHH6xI6xH', games, match*48) == (TEAM, 1, level, RIVERSIDE, rule, bonus, event, 8)
+        team = TEAM if match == STORY_MATCH else CITY_REMATCH
+        assert struct.unpack_from('<HBBH4xHH6xI6xH', games, match*48) == (team, 1, level, RIVERSIDE, rule, bonus, event, 8)
         assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == bonus] == [match]
         assert struct.unpack_from('<H4xB', bonuses, bonus*24+10) == (UNIFORM, 25)
 

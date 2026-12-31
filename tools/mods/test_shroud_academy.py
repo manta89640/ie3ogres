@@ -79,7 +79,7 @@ def test_constellations():
     games = (BUILT / 'logic/games.dat').read_bytes()
     story, practice, rematch = (games[i*48:i*48+46] for i in (8, 77, 718))
     assert struct.unpack_from('<HBB', story) == (18, 1, 11)
-    assert struct.unpack_from('<HBB', rematch) == (18, 1, 99)
+    assert struct.unpack_from('<HBB', rematch) == (687, 1, 99)
     assert rematch[4:10] == story[4:10] and rematch[14:20] == story[14:20]
     assert rematch[10:12] == practice[10:12] and rematch[20:24] == practice[20:24]
     assert rematch[24:] == story[24:]
@@ -323,7 +323,8 @@ def test_england():
     count, = struct.unpack_from('<H', header, 22)
     keys = struct.unpack_from(f'<{count}I', header, 48)
     packed_teams = (BUILT / 'logic/team.pkb').read_bytes()
-    assert struct.unpack_from('<3H', packed_teams, keys.index(SHROUD_AWAY)*352+48) == (988, 988, 989)
+    for team in (TEAM, SHROUD_AWAY):
+        assert struct.unpack_from('<3H', packed_teams, keys.index(team)*352+48) == (988, 988, 989)
     for team in (ENGLAND, ENGLAND_AWAY, SHROUD_AWAY):
         start = keys.index(team)*352
         squad = teams[team]

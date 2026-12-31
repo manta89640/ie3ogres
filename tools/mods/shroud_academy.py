@@ -38,16 +38,28 @@ KAGAMI_TEAM, KAGAMI_MATCH, KAGAMI_BONUS = 682, 717, 497
 ANOTHER_TEAM, ANOTHER_MATCH, ANOTHER_BONUS = 683, 701, 495
 SENBATSU_TEAM, SENBATSU_MATCH, SENBATSU_BONUS = 684, 719, 494
 CITY_TEAM, CITY_MATCH, CITY_BONUS, RIVERSIDE = 685, 721, 493, 6
+CITY_REMATCH, ZODIAC_REMATCH = 686, 687
 FFI_PRACTICE = 88
 TEAM_K, TEAM_K_MATCH = 51, 80
 ZODIAC_TEAM, ZODIAC_STORY_MATCH, ZODIAC_ROUTE_MATCH = 18, 8, 718
 ZODIAC_PRACTICE_MATCH = 77
 ZEUS_MATCH = 53
 GENESIS_MATCH = 66
+REMATCH_SOURCES = {CITY_REMATCH: CITY_TEAM, ZODIAC_REMATCH: ZODIAC_TEAM}
+ROUTE_GEAR = {
+    ANOTHER_TEAM: (170, 999),
+    CITY_REMATCH: (594, 644),
+    ZODIAC_REMATCH: (616, 625),
+    SHROUD_AWAY: (shroud_gear.BOOTS, shroud_gear.GLOVES),
+    KAGAMI_TEAM: (618, 627),
+    VILLAINS_TEAM: (617, 626),
+    GHOST_TEAM: (588, 1002),
+    SENBATSU_TEAM: (169, 219),
+}
 MATCHES = {
     22: (ANOTHER_MATCH, TEAM_K_MATCH, ANOTHER_TEAM, 99),
-    23: (CITY_MATCH, ZODIAC_PRACTICE_MATCH, CITY_TEAM, 99),
-    27: (ZODIAC_ROUTE_MATCH, ZODIAC_STORY_MATCH, ZODIAC_TEAM, 99),
+    23: (CITY_MATCH, ZODIAC_PRACTICE_MATCH, CITY_REMATCH, 99),
+    27: (ZODIAC_ROUTE_MATCH, ZODIAC_STORY_MATCH, ZODIAC_REMATCH, 99),
     28: (705, 69, SHROUD_AWAY, 99),
     31: (KAGAMI_MATCH, ZEUS_MATCH, KAGAMI_TEAM, 99),
     30: (VILLAINS_MATCH, GENESIS_MATCH, VILLAINS_TEAM, 99),
@@ -78,6 +90,10 @@ def england_names():
     return ''.join(rows)
 
 
+def equip(team, boots, gloves):
+    team.update(defaultShoes=boots, defaultShoesGK=boots, defaultGlove=gloves)
+
+
 def squad(game):
     teams = {t['code']: t for t in game.load_teams()}
     for code, template, name, captain, wear, roster in (
@@ -95,12 +111,13 @@ def squad(game):
             member.update(unitNo=unit, rosterSlot=slot if unit else 0,
                           uniformNo=number if unit else 0, levelOffset=0, aiCmdMode=0)
         teams[code] = team
+    equip(teams[TEAM], shroud_gear.BOOTS, shroud_gear.GLOVES)
     for code, original in ((ENGLAND_AWAY, ENGLAND), (SHROUD_AWAY, TEAM)):
         base = teams[original]
         assert code not in teams or teams[code]['name'] == base['name']
         teams[code] = dict(base, code=code, teamNo=code, wearNo=base['wearNo'] + 2)
-    teams[SHROUD_AWAY].update(fmtNormal=GHOST_DANCE, defaultShoes=shroud_gear.BOOTS,
-                              defaultShoesGK=shroud_gear.BOOTS, defaultGlove=shroud_gear.GLOVES)
+    equip(teams[ENGLAND], 168, 995)
+    teams[SHROUD_AWAY]['fmtNormal'] = GHOST_DANCE
     game.write('team.json', dict(game.doc('team.json'), entries=list(teams.values())))
     return teams
 
@@ -149,6 +166,14 @@ def rewards(game):
 
 
 def route(game, teams):
+    for code, source in REMATCH_SOURCES.items():
+        original = teams[source]
+        assert code not in teams or teams[code]['name'] == original['name']
+        teams[code] = dict(original, code=code, teamNo=code, teamNameNoNext=original['teamNameNoNext'] or source)
+    for code, gear in ROUTE_GEAR.items():
+        equip(teams[code], *gear)
+    game.save_teams(list(teams.values()))
+
     doc = game.doc('games.json')
     schema = table.parse_schema(doc['schema'])
     raw = bytearray()
@@ -183,16 +208,16 @@ def route(game, teams):
     for match, template, team, level in MATCHES.values():
         start = match * 48
         previous, = struct.unpack_from('<H', raw, start)
-        assert previous in (0, team) or (match == ANOTHER_MATCH and previous == TEAM_K)
+        assert previous in (0, team, REMATCH_SOURCES.get(team)) or (match == ANOTHER_MATCH and previous == TEAM_K)
         raw[start:start+46] = raw[template*48:template*48+46]
         struct.pack_into('<HBB', raw, start, team, 1, level)
-        if team == ZODIAC_TEAM:
+        if team == ZODIAC_REMATCH:
             # Replace the Chapter 4 rule and event with the same team's practice settings.
             practice = ZODIAC_PRACTICE_MATCH * 48
             raw[start+10:start+12] = raw[practice+10:practice+12]
             struct.pack_into('<H', raw, start+12, ZODIAC_ROUTE_BONUS)
             raw[start+20:start+24] = raw[practice+20:practice+24]
-        if team == CITY_TEAM:
+        if team == CITY_REMATCH:
             struct.pack_into('<H', raw, start+4, RIVERSIDE)
             struct.pack_into('<H', raw, start+12, CITY_BONUS)
         if team == SENBATSU_TEAM:

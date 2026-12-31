@@ -329,6 +329,8 @@ def check_technique_banners(game):
         _, offset, size, _ = rows[keys.index(key)]
         return decompress(payload[offset:offset+size])
 
+    for rematch, graphic in ((686, 685), (687, 574)):
+        assert banner(rematch, 'r') == banner(graphic, 'r')
     home = banner(1, 'l')
     away = banner(20, 'r')
     opponents = {team['teamNo'] for team in game.load_teams() if team['teamNo'] > TEAM}

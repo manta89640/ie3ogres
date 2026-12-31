@@ -133,7 +133,8 @@ KITS = {
 }
 ITEMS = {
     21: 'Premium Oden', 36: 'Warriors’ Pride', 37: 'Asian Qualifier Memories',
-    43: 'Epsilon Kai Ticket', 96: 'Old Pin Badge', 179: 'The Typhoon', 223: 'The Hurricane',
+    43: 'Epsilon Kai Ticket', 96: 'Old Pin Badge', 168: 'Predator X', 170: 'F50 Adizero',
+    179: 'The Typhoon', 223: 'The Hurricane',
     228: 'Gunshot', 229: 'Bakunetsu Screw', 232: 'Pegasus Shot', 240: 'Eiffel Drive',
     242: 'Slingshot', 249: 'X Blast', 267: 'Hammer of Wrath', 268: 'Tamashii the Hand',
     269: 'God Hand X', 281: 'Stinger', 322: 'Colo Colo Shoot', 414: 'Fuujin no Mai',
@@ -152,7 +153,9 @@ ITEMS = {
     923: 'Never Give Up', 924: 'Get Fired Up!',
 }
 GEAR = {
-    'シュラウド': 'Shroud',
+    'シュラウド': 'Shroud', 'てんくうの': 'Heaven', 'まかいの': 'Underworld',
+    'ホワイト': 'White', 'ウイング': 'Wing', 'ハヤブサ': 'Falcon', 'はがねの': 'Steel',
+    'はかいの': 'Destruction', '時空の': 'Space-Time',
     '帝国': 'Teikoku', 'のろいの': 'Cursed', 'ワイルド': 'Wild', '御影専農': 'Mikage Sennou',
     '秋葉名戸': 'Shuuyou Meito', 'ニンジャ': 'Ninja', '千羽山': 'Senbayama', '木戸川': 'Kidokawa',
     'ディバイン': 'Divine', '稲妻ＫＦＣ': 'Inazuma KFC', '傘美野': 'Kasamino', 'サリーズ': 'Sallies',
@@ -183,6 +186,24 @@ def item_label(code, record):
         if jp.endswith(suffix) and jp.removesuffix(suffix) in GEAR:
             return f'{GEAR[jp.removesuffix(suffix)]} {name}'
     return ITEMS.get(code, REWARDS.get(code, jp))
+
+
+def equipment(squad, items, details):
+    slots = [('Boots', 'defaultShoes'), ('GK gloves', 'defaultGlove')]
+    if squad['defaultShoesGK'] != squad['defaultShoes']:
+        slots.insert(1, ('GK boots', 'defaultShoesGK'))
+    gear = []
+    for slot, field in slots:
+        code = squad[field]
+        if not code:
+            continue
+        record = items[code]
+        effect = int.from_bytes(record[30:32], 'little') & 0x3fff
+        stats = details[effect*16+4:effect*16+11]
+        names = ('Kick', 'Body', 'Guard', 'Control', 'Speed', 'Guts', 'Stamina')
+        bonus = ', '.join(f'+{value} {name}' for name, value in zip(names, stats) if value)
+        gear.append(dict(role=slot, id=code, name=item_label(code, record), jp=label(record[:29]), bonus=bonus))
+    return gear
 
 
 def kit_previews(game, worn):
@@ -236,6 +257,7 @@ def build():
     games = b''.join(records(game.doc('games.json')))
     bonuses = game.doc('clbonus.json')['entries']
     items = [ieutil.decrypt_dat(row, 44) for row in records(game.doc('item.json'))]
+    details = (LOGIC / 'i_detail.dat').read_bytes()
     players = {p['unitNo']: p for p in game.doc('unitbase.json')['entries']}
     tactics = game.tactics_names()
     worn = set()
@@ -298,7 +320,7 @@ def build():
                 track = f'P{bgm:02}'
                 jp = label(first)
                 venue = label(fields[field * 384 + 144:field * 384 + 168])
-                opponent = 'Constellations' if team == 18 and jp == 'ゾディアックス' else TEAMS.get(code, jp)
+                opponent = 'Constellations' if match == 718 and jp == 'ゾディアックス' else TEAMS.get(code, jp)
                 node.update(name=opponent, jp=jp, crest=code, match=match, team=team,
                             squad=teams[team]['name'], level=level, field=FIELDS.get(field, venue),
                             fieldId=field, venue=venue, exp=prize['exp'], prestige=prize['prestige'],
@@ -307,6 +329,8 @@ def build():
                             system=FORMATIONS.get(formation),
                             bgm=bgm, track=track, theme=BGM.get(bgm, track), song=music.get(track, ''),
                             roster=roster, tactics=[tactics[t['tacticsId']] for t in squad['tactics'] if t['tacticsId']])
+                if board in (10, 11):
+                    node['gear'] = equipment(squad, items, details)
                 if code not in sprites:
                     sprites[code] = sprite(LOGIC.parent / f'pic2d/team/po_e/po_e{code:08}.png')
             else:

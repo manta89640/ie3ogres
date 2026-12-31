@@ -7,7 +7,7 @@ from pathlib import Path
 from great_valley import DATA, GameData, items, table
 from great_valley_recruits import PRINCIPAL, route_prompt
 from great_valley_story import call, encode, expr
-from shroud_academy import ENGLAND, ENGLAND_BONUS, LOGIC, NODE
+from shroud_academy import ENGLAND, ENGLAND_BONUS, LOGIC, NODE, equip
 from story_archive import pack, read_archive, ssd, text
 
 CLUB_STUDENT = 36154006
@@ -32,6 +32,7 @@ CLUBS = (
 )
 POSITIONS = ((60, 44), (106, 44), (152, 44), (198, 44), (198, 106), (152, 106), (106, 106))
 FORMATIONS = (8, 9, 10, 22, 14, 48)
+CLUB_GEAR = ((602, 652), (175, 647), (167, 657), (608, 658), (982, 1004), (977, 1006))
 TEMPLATES = (77, 76, 79, 81, 83, 86)
 ST_MARYS, FRATTON_PARK, WEMBLEY = 151, 152, 153
 STADIUMS = {706: ST_MARYS, 707: FRATTON_PARK, 708: ST_MARYS, 709: ST_MARYS,
@@ -51,6 +52,7 @@ def squads(game):
             unit = roster[slot-1] if slot <= len(roster) else 0
             member.update(unitNo=unit, rosterSlot=slot if unit else 0, uniformNo=slot if unit else 0,
                           levelOffset=0, aiCmdMode=0)
+        equip(team, *CLUB_GEAR[i])
         teams[code] = team
     game.write('team.json', dict(game.doc('team.json'), entries=list(teams.values())))
 

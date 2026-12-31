@@ -82,9 +82,52 @@ def test_custom_formations():
                 code, = struct.unpack_from('<H', games, row[8]*48)
                 formations[code], = struct.unpack_from('<H', teams, codes.index(code)*352 + 34)
     assert len(set(formations.values())) == len(formations) == 15
-    assert [formations[team] for team in (683, 685, 18, 672, 682, 681, 680, 684)] == [1, 25, 28, 3, 15, 20, 50, 17]
+    assert [formations[team] for team in (683, 686, 687, 672, 682, 681, 680, 684)] == [1, 25, 28, 3, 15, 20, 50, 17]
     assert [formations[team] for team in (673, 674, 675, 676, 677, 678, 670)] == [8, 9, 10, 22, 14, 48, 33]
     assert [team for team, formation in formations.items() if formation == 50] == [680]
+
+
+def test_custom_equipment():
+    logic = BUILT / 'logic'
+    header = (logic / 'team.pkh').read_bytes()
+    count, = struct.unpack_from('<H', header, 22)
+    codes = struct.unpack_from(f'<{count}I', header, 48)
+    rows = struct.iter_unpack('352s', (logic / 'team.pkb').read_bytes())
+    teams = {code: data for code, (data,) in zip(codes, rows, strict=True)}
+    items = (logic / 'item.dat').read_bytes()
+    effects = (logic / 'i_detail.dat').read_bytes()
+    games = (logic / 'games.dat').read_bytes()
+
+    def strength(item, category):
+        record = ieutil.decrypt_dat(items[item*44:(item+1)*44], 44)
+        kind, effect = struct.unpack_from('<BH', record, 29)
+        assert kind == category and effect & 0x4000
+        offset = (effect & 0x3fff)*16
+        return effects[offset+6] if category == 23 else max(effects[offset+4], effects[offset+8])
+
+    outfits = set()
+    for board in (10, 11):
+        previous = (0, 0)
+        for node in NODE.iter_unpack((logic / f'PracticeGame{board}F.dat').read_bytes()):
+            if node[0] != 1:
+                continue
+            team, = struct.unpack_from('<H', games, node[8]*48)
+            boots, keeper, gloves = struct.unpack_from('<3H', teams[team], 48)
+            assert boots == keeper
+            power = strength(boots, 22), strength(gloves, 23)
+            if board == 10:
+                assert min(power) >= 15
+            else:
+                assert all(a < b for a, b in zip(previous, power))
+                previous = power
+            outfits.add((boots, gloves))
+    assert len(outfits) == 15
+    for rematch, story, graphic in ((686, 685, 685), (687, 18, 574)):
+        original = bytearray(teams[story])
+        struct.pack_into('<H', original, 32, rematch)
+        struct.pack_into('<H', original, 42, graphic)
+        original[48:54] = teams[rematch][48:54]
+        assert teams[rematch] == original
 
 
 def test_scouts():
@@ -195,6 +238,7 @@ def test_art():
 if __name__ == '__main__':
     test_route()
     test_custom_formations()
+    test_custom_equipment()
     test_scouts()
     test_liverpool_dakuten()
     test_city_formation_title()
