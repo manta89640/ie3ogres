@@ -163,8 +163,8 @@ def _ch1_specs():
 
         # Ch 1: Meeting Yuge.
         32010500: dict(
-            unit_map={1: YOROI, 11: TAJIN, 3001: NANRIKU, 3002: YUGE},
-            hide_units=EXTRA_IJ_CH1_3,
+            unit_map={1: YOROI, 11: TAJIN, 3001: NANRIKU, 3002: YUGE, 2472: SUMA},
+            hide_units=EXTRA_IJ_CH1_3 - {2472},
             lines={
                 0: 'なあ、おまえも響木さんに|呼ばれたのか？',
                 1: '…だったら？',
@@ -208,37 +208,35 @@ def _ch1_specs():
             },
         ),
 
-        # Ch 1: Trick introduces Leo while Masaru challenges Trick.
+        # Ch 1: Trick introduces Suma while Masaru challenges Trick.
         32010530: dict(
-            unit_map={1: YOROI, 10: TRICK, 3002: YUGE},
-            hide_units=EXTRA_IJ_CH1_3,
-            speakers={2: LEO, 6: LEO, 10: LEO},
+            unit_map={1: YOROI, 10: TRICK, 3002: YUGE, 2472: SUMA, 3004: ROBOTEX},
+            hide_units=EXTRA_IJ_CH1_3 - {2472, 3004},
             lines={
-                0: 'トリック、レオと知り合いだったのか？',
+                0: 'トリック、すまと知り合いだったのか？',
                 1: 'ああ、合宿前に少しだけな。|俺のシュート練に付き合ってくれた|頼もしいやつなんだ。',
                 2: 'おう、あんたがよろいか！|トリックから鉄壁の噂は聞いてるぞ。|よろしく頼む！',
                 3: '見つけたぞ、トリック！|さあパワーアップしたオレと|勝負しろ！',
                 4: '木戸川のエース「武方 勝」が|今度こそおまえを止める！|みたいな？',
-                5: 'しかしレオ、北海道から急に|呼び出されて大丈夫だったのか？',
+                5: 'しかし、すま。こんなに急に|呼び出されて大丈夫だったのか？',
                 6: 'なーに、心配すんな！|でっかい舞台の話と聞いて|飛んできたんだ！',
-                7: 'そうか。改めてよろしく頼む、レオ。',
+                7: 'そうか。改めてよろしく頼む、すま。',
                 8: 'ちょっ！　オレを無視すんなっつーの！',
                 9: '響木さんはまだか。|アキに聞いてみるか。',
                 10: 'なんか面白そうなことが|始まりそうな気配だな！|楽しみだぜ！',
             },
         ),
 
-        # Ch 1: Reunion with Trick.
+        # Ch 1: Reunion with Robotex.
         32010540: dict(
-            unit_map={1: YOROI, 3006: SANZOU},
-            hide_units=EXTRA_IJ_CH1_3,
-            speakers={1: TRICK, 2: TRICK, 3: TRICK, 6: TRICK},
+            unit_map={1: YOROI, 3006: SANZOU, 3004: ROBOTEX},
+            hide_units=EXTRA_IJ_CH1_3 - {3004},
             lines={
-                0: 'トリックか。|久しぶりだな、調子はどうだ。',
+                0: 'ロボテックスか。|久しぶりだな、調子はどうだ。',
                 1: 'やあ、よろい。|以前より守りの構えが|一段とどっしりしたな。',
                 2: 'これからは対戦相手としてじゃなく|同じピッチの仲間として|上を目指せるのが楽しみだ。',
                 3: 'よろしく頼むぞ、よろい。',
-                4: 'ああ、こっちも頼りにしてる。|よろしくな、トリック。',
+                4: 'ああ、こっちも頼りにしてる。|よろしくな、ロボテックス。',
                 5: '響木さんはまだか。|アキに聞いてみるか。',
                 6: 'なぜ呼ばれたかはまだわからんが、|おまえがいるなら面白い舞台が|待っているはずだ。',
             },
@@ -246,8 +244,8 @@ def _ch1_specs():
 
         # Ch 1: Meeting Sanzou (sutra scholar).
         32010550: dict(
-            unit_map={1: YOROI, 3002: YUGE, 3006: SANZOU},
-            hide_units=EXTRA_IJ_CH1_3,
+            unit_map={1: YOROI, 3002: YUGE, 3006: SANZOU, 2472: SUMA, 3004: ROBOTEX},
+            hide_units=EXTRA_IJ_CH1_3 - {2472, 3004},
             lines={
                 0: '……あんたが三蔵か。|古文書を背負って全国を回ってる|って噂の。',
                 1: 'おお、拙僧をご存じでしたか。|「法師 三蔵」と申します。|サッカーもまた修行の道ゆえ。',
@@ -274,19 +272,17 @@ def _ch1_specs():
         # Ch 1: Megane's twin brother Kazuto.
         32010600: dict(
             unit_map={1: YOROI},
-            hide_units=EXTRA_IJ_CH1_3,
-            speakers={7: 3003},
+            hide_units=EXTRA_IJ_CH1_3 - {12},
             lines={
                 2: 'どうも、キミがよろいくんですね。',
-                7: 'ボクの実力は本物ですよ！|兄さんと同じ顔だからって甘くみると|痛い目をみますよ。',
                 9: '響木さんはまだか。|アキに聞いてみるか。',
             },
         ),
 
-        # Ch 1: Quick check-ins (Tajin, Karyu, Leo, Narita).
+        # Ch 1: Quick check-ins (Meiji, Karyu, Yoshimine, Dream).
         32010610: dict(
             hide_units=EXTRA_IJ_CH1_3,
-            speakers={0: TAJIN},
+            speakers={0: MEIJI},
             lines={
                 0: '特訓の準備はバッチリだぜ！|今日は思いっきり|暴れ回ってやるからな！',
             },
@@ -299,7 +295,7 @@ def _ch1_specs():
             },
         ),
         32010630: dict(
-            unit_map={2338: LEO},
+            unit_map={2338: YOSHIMINE},
             hide_units=EXTRA_IJ_CH1_3,
             lines={
                 0: '谷底から這い上がったあの頃の|夢を、このあいだ久しぶりに見たんだ。',
@@ -308,7 +304,7 @@ def _ch1_specs():
         ),
         32010640: dict(
             hide_units=EXTRA_IJ_CH1_3,
-            speakers={0: NARITA, 1: NARITA},
+            speakers={0: DREAM, 1: DREAM},
             lines={
                 0: 'ウチの顧問、集合連絡を|伝え忘れてやがってさ！|ギリギリ間に合ったんだぜ！',
                 1: 'おかげで朝から全力ダッシュだ。|ったく、しょうがねえよな！',
@@ -556,8 +552,8 @@ def _ch1_specs():
 
         # Ch 1: Scouting Raimon Ground (Bianca route) — Kudou watches, Natsumi leaves.
         32011450: dict(
-            unit_map=CANONICAL_STARTERS,
-            hide_units=EXTRA_IJ_CH1_3,
+            unit_map={**CANONICAL_STARTERS, 3004: ROBOTEX},
+            hide_units=EXTRA_IJ_CH1_3 - {3004},
             lines={
                 0: 'おまえらか。|こっちの様子を見に来たのか？',
                 2: 'やれやれ、無駄足じゃないか。',
@@ -1166,14 +1162,14 @@ def _ch3_specs():
         32030100: dict(
             unit_map={
                 1: YOROI, 3: TAJIN, 10: TRICK, 30: BIANCA, 2381: KARYU,
-                2404: NARITA, 3001: NANRIKU, 3002: YUGE,
+                2404: NARITA, 3001: NANRIKU, 3002: YUGE, 3004: LEO,
             },
-            hide_units=EXTRA_IJ_CH1_3 - {2404},
-            speakers={11: TRICK, 35: TAJIN},
+            hide_units=EXTRA_IJ_CH1_3 - {2404, 3004},
+            speakers={35: TAJIN},
             lines={
                 0: 'もうこんな時間だ！|やばいぞ、朝練が始まっちゃう！',
                 9: '…っ！　ご、ごめん！|俺、ちょっと急いでるから！',
-                10: 'トリックさん、お願いします！',
+                10: 'レオさん、お願いします！',
                 11: 'ナイスパスだ、なんりく！',
                 12: 'よし、いい連携よ！',
                 13: 'なんりくくん、本当にいい動きだわ。|常に先回りしてボールを|取りに行っている。',

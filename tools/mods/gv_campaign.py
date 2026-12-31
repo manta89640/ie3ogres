@@ -8,7 +8,37 @@ from gv_ch5_7 import ch5_7_eve_specs, ch5_7_mch_specs
 from gv_ch8_9 import ch8_9_eve_specs, ch8_9_mch_specs
 from gv_ch10 import ch10_eve_specs, ch10_mch_specs
 import gv_fields
-from gv_script import apply_updates
+from gv_script import (
+    BIANCA, DREAM, KARYU, NARITA, ROBOTEX, SANZOU, SHITOU, SUMA, TAJIN, YOSHIMINE, apply_updates,
+)
+
+# One role per entrance. None keeps an extra hidden when the speaker is already on stage.
+STAGE_ROLES = {
+    32010950: {12: (14,)},
+    32011100: {2352: (TAJIN,)},
+    32011600: {2404: (NARITA,)},
+    32011800: {12: (DREAM, 15, None)},
+    32020400: {12: (KARYU,)},
+    32020700: {5: (None, None, TAJIN, TAJIN)},
+    32021100: {5: (None, KARYU)},
+    32021900: {12: (KARYU,)},
+    32030800: {3004: (KARYU, KARYU)},
+    32030900: {2472: (TAJIN,)},
+    32031200: {12: (NARITA,)},
+    32040900: {12: (None, SHITOU)},
+    32041600: {11: (YOSHIMINE,), 31: (SUMA,)},
+    32050300: {12: (SANZOU,)},
+    32050900: {12: (SANZOU,)},
+    32051700: {2381: (BIANCA, BIANCA)},
+    32051900: {12: (SANZOU,)},
+    32052100: {12: (SANZOU,)},
+    32052250: {12: (SANZOU, SANZOU)},
+    32061500: {12: (SANZOU, None)},
+    32070950: {12: (ROBOTEX, ROBOTEX)},
+    32080280: {12: (ROBOTEX,)},
+    32081150: {11: (TAJIN,)},
+    32090550: {12: (ROBOTEX, ROBOTEX)},
+}
 
 
 def all_specs():
@@ -28,6 +58,8 @@ def all_specs():
         overlap = set(eve) & set(part)
         assert not overlap, f'Duplicate event specs in {fn.__name__}: {sorted(overlap)}'
         eve.update(part)
+    for code, roles in STAGE_ROLES.items():
+        eve[code] = dict(eve[code], stage_roles=roles)
     for code, replaces in gv_fields.OBJECTIVE_STR_REPLACES.items():
         spec = dict(eve[code])
         merged = dict(spec.get('str_replace') or {})

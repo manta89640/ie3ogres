@@ -97,7 +97,7 @@ def _is_voice_clip(node):
 
 def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None,
                    hide_units=None, mute_voices=True, stop_at_marker=None, halftime_gv=None,
-                   str_replace=None):
+                   str_replace=None, stage_roles=None):
     """Rewrite actors, portraits, voice clips and dialogue windows idempotently."""
     unit_map = unit_map or {}
     lines = lines or {}
@@ -116,6 +116,32 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                 del tree[i:b + 1]
 
     actor_ops = VISUAL_ACTOR_OPS | find_actor_helpers(tree)
+    stage_roles = stage_roles or {}
+    assert stage_roles.keys() <= hide_set
+    entrances = {unit: 0 for unit in stage_roles}
+    active_roles = {unit: roles[0] for unit, roles in stage_roles.items()}
+
+    def rewrite_actor(op, args, slot):
+        if len(args) < slot + 2 or args[slot + 1].get('int') not in ACTOR_INSTANCES:
+            return True
+        unit = args[slot].get('int')
+        staged = unit in stage_roles and args[slot + 1]['int'] == 1
+        if staged:
+            if op == 0x3058:
+                active_roles[unit] = stage_roles[unit][entrances[unit]]
+                entrances[unit] += 1
+            role = active_roles[unit]
+            if role is None:
+                return False
+        elif unit in unit_map:
+            role = unit_map[unit]
+        else:
+            return unit not in hide_set
+        args[slot] = {'int': role}
+        if op == 0x3058 and role in UNIT_KITS and (staged or len(args) >= 3):
+            args[2:3] = [{'int': UNIT_KITS[role]}]
+        return True
+
     out_msgs = bytearray()
     state = {'stopped': False, 'widx': 0, 'last_portrait': None, 'portrait_used': False}
 
@@ -165,42 +191,17 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                     del nodes[i]
                     continue
 
-                if hide_set and (op == 0x3058 or op in actor_ops) and len(args) >= 2:
-                    inst_id = args[1].get('int')
-                    uid = args[0].get('int')
-                    if inst_id in ACTOR_INSTANCES and uid in hide_set:
+                if op == 0x3058 or op in actor_ops:
+                    if not rewrite_actor(op, args, 0):
                         del nodes[i]
                         continue
-                    if op in (0x306E, 0x306F) and len(args) >= 4:
-                        if args[3].get('int') in ACTOR_INSTANCES and args[2].get('int') in hide_set:
-                            del nodes[i]
-                            continue
-
-                if op == 0x3058 and len(args) >= 2 and args[1].get('int') in ACTOR_INSTANCES:
-                    uid = args[0].get('int')
-                    if uid in unit_map:
-                        new_u = unit_map[uid]
-                        args[0] = {'int': new_u}
-                        kit = UNIT_KITS.get(new_u)
-                        if kit is not None and len(args) >= 3:
-                            args[2] = {'int': kit}
-                elif op in actor_ops and len(args) >= 2:
-                    if args[1].get('int') in ACTOR_INSTANCES:
-                        uid = args[0].get('int')
-                        if uid in unit_map:
-                            args[0] = {'int': unit_map[uid]}
-                    if op in (0x306E, 0x306F) and len(args) >= 4 and args[3].get('int') in ACTOR_INSTANCES:
-                        tuid = args[2].get('int')
-                        if tuid in unit_map:
-                            args[2] = {'int': unit_map[tuid]}
-                elif op == 0x3065 and len(args) >= 4 and args[3].get('int') in ACTOR_INSTANCES:
-                    uid = args[2].get('int')
-                    if uid in unit_map:
-                        args[2] = {'int': unit_map[uid]}
-                elif op == 0x3088 and len(args) >= 3 and args[2].get('int') in ACTOR_INSTANCES:
-                    uid = args[1].get('int')
-                    if uid in unit_map:
-                        args[1] = {'int': unit_map[uid]}
+                    if op in (0x306E, 0x306F) and not rewrite_actor(op, args, 2):
+                        del nodes[i]
+                        continue
+                elif op == 0x3065:
+                    rewrite_actor(op, args, 2)
+                elif op == 0x3088:
+                    rewrite_actor(op, args, 1)
                 elif op == 0x301B and len(args) >= 5:
                     uid = args[1].get('int')
                     if uid in unit_map:
@@ -249,6 +250,8 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
             i += 1
 
     walk_nodes(tree)
+    for unit, count in entrances.items():
+        assert count in (0, len(stage_roles[unit])), (unit, count)
 
     if hide_set:
         def check_no_hidden_portraits(nodes, stopped=False):

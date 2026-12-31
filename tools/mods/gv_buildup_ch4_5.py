@@ -803,8 +803,8 @@ def ch4_5_buildup_eve_specs():
 
         # Ch 5: England Party — Yoroi's formalwear, Bianca's fashion pride & Leo's temper!
         32051700: dict(
-            unit_map=CH5_MAP,
-            hide_units=HIDE_DEFAULT,
+            unit_map={unit: role for unit, role in CH5_MAP.items() if unit != 2381},
+            hide_units=HIDE_DEFAULT | {2381},
             speakers={10: BIANCA},
             lines={
                 0: 'よろいくん、はいこれ。|さっきイギリス街で準備した正装よ。|せっかくだし着替えてみる？',

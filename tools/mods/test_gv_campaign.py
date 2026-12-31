@@ -8,6 +8,7 @@ from great_valley import TEAM, UNITS, WEAR, YOROI
 from great_valley_story import call, expr, functions, ssd, text
 from gv_script import (
     ACTOR_INSTANCES, GV_HT_MARKER, GV_RECRUITS, GV_UNITS, UNIT_KITS,
+    DREAM, KARYU, LEO, MEIJI, NANRIKU, ROBOTEX, SANZOU, SHITOU, SUMA, YOSHIMINE, YUGE,
     find_actor_helpers, rewrite_script,
 )
 from test_great_valley_recruits import archive
@@ -27,7 +28,74 @@ VANILLA_IJ_IDS = frozenset({
     1, 2, 3, 5, 10, 12, 30, 1097, 2338, 2352, 2381, 2404, 2472, 3001, 3002, 3004, 3005, 3006, 3007,
 })
 FIELD_IJ_IDS = VANILLA_IJ_IDS | frozenset({11, 31})
-TRIAL_AND_SIDELINE = frozenset({32010400, 32010700, 32011700, 32011800, 32020700})
+TRIAL_AND_SIDELINE = frozenset({
+    32010400, 32010500, 32010530, 32010540, 32010550, 32010610, 32010630, 32010640,
+    32010700, 32011450, 32011700, 32011800, 32020700,
+})
+INVITEES = {
+    32010500: YUGE, 32010510: SHITOU, 32010520: NANRIKU, 32010530: SUMA,
+    32010540: ROBOTEX, 32010550: SANZOU, 32010600: 3003, 32010610: MEIJI,
+    32010620: KARYU, 32010630: YOSHIMINE, 32010640: DREAM, 32010650: LEO,
+}
+STAGED_WINDOWS = {
+    32010530: (2, 6), 32010540: (1, 2, 3), 32010600: (7,),
+    32010950: (4, 6, 7), 32011100: (23,), 32011600: (2,), 32011800: (50, 86, 88, 89),
+    32020400: (0, 2, 3), 32020700: (21, 44), 32021100: (2, 31), 32021900: (20, 21),
+    32030100: (11,), 32030800: (8,), 32030900: (41,), 32031200: (29, 30),
+    32040900: (23,), 32041600: (73, 81), 32050300: (16, 17), 32050900: (6, 7, 9),
+    32051700: (10,), 32051900: (17, 18, 19), 32052100: (1, 2, 3), 32052250: (6, 8, 10),
+    32061500: (7, 8), 32070950: (0, 3, 27, 28), 32080280: (13, 14), 32081150: (82,),
+    32090550: (5, 7, 11, 14),
+}
+
+
+def _check_staging(eve):
+    field = text.tree_from_insts(ssd.parse(eve[31010000], False))
+    placed = set()
+    triggered = set()
+    for i, fn, b in functions(field):
+        if fn not in (4116, 4119) or b != i + 2:
+            continue
+        cond = field[i + 1]
+        maps, flags = gv_fields._cond_maps_and_g5(cond)
+        if 10500 not in flags:
+            continue
+        for inst in text.insts_from_tree([field[b]]):
+            if fn == 4119 and inst.op == 0x3058:
+                placed.update((area, inst.args[0][1]) for area in maps)
+            if fn == 4116 and inst.op in (0x200E, 0x2010):
+                code = inst.args[0][1]
+                if code in INVITEES:
+                    assert expr(0x7003, expr(0x4015), INVITEES[code]) in cond['args'], code
+                    triggered.add(code)
+    assert triggered == INVITEES.keys()
+    for code, unit in INVITEES.items():
+        area = 'mr07b03' if code <= 32010600 else 'mr19b01'
+        assert (area, unit) in placed, (area, unit)
+        ins = ssd.parse(eve[code], False)
+        assert any(x.op == 0x301A and x.args[1] == (1, unit) for x in ins), code
+        if code <= 32010540:
+            assert any(x.op == 0x30FF and x.args == [(1, unit), (1, 1), (1, 0)] for x in ins), code
+
+    assert campaign.STAGE_ROLES.keys() <= STAGED_WINDOWS.keys()
+    for code, windows in STAGED_WINDOWS.items():
+        live = set()
+        speaker = None
+        index = 0
+        for inst in ssd.parse(eve[code], False):
+            if inst.op in (0x3058, 0x3059) and inst.args[1] == (1, 1) and inst.args[0][0] == 1:
+                (live.add if inst.op == 0x3058 else live.discard)(inst.args[0][1])
+            elif inst.op == 0x301A:
+                speaker = inst.args[1][1]
+            elif inst.op == 0x301C:
+                speaker = None
+            elif inst.op == 0x301D:
+                if index in windows:
+                    assert speaker in live, (code, index, speaker)
+                    if code == 32010600:
+                        assert {12, 3003} <= live
+                index += 1
+        assert index > max(windows), code
 
 
 def _extract_windows(script, messages, stop_at=None):
@@ -49,6 +117,7 @@ def _extract_windows(script, messages, stop_at=None):
 def test_campaign():
     eve, evet = archive('eve'), archive('evet')
     mch, mcht = archive('mch'), archive('mcht')
+    _check_staging(eve)
     eve_specs, mch_specs = campaign.all_specs()
     assert len(eve_specs) == 222 and len(mch_specs) == 17
     assert not (set(eve_specs) & set(zodiacs_subplot.eve_specs()))
@@ -64,6 +133,7 @@ def test_campaign():
             if kwargs.get('stop_at_marker') is not None:
                 stop_inst = ssd.Inst(0x3070, 1, [(3, 'Daybreak')])
 
+            banned_actors = VANILLA_IJ_IDS - {12} if code == 32010600 else VANILLA_IJ_IDS
             ch1_3_active = (code < 32040000 and code not in TRIAL_AND_SIDELINE) or code in (34010003, 34010006, 34010007)
 
             tree = text.tree_from_insts(ins)
@@ -87,7 +157,7 @@ def test_campaign():
                                    for a in inst.args), (code, inst)
                 if inst.op in (0x301A, 0x301B) and len(inst.args) >= 4 and inst.args[1][0] == 1:
                     u = inst.args[1][1]
-                    assert u not in VANILLA_IJ_IDS, (code, 'leftover IJ portrait', u, inst)
+                    assert u not in banned_actors, (code, 'leftover IJ portrait', u, inst)
                     if ch1_3_active:
                         assert u not in GV_RECRUITS, (code, 'Ch4 recruit in Ch1-3 active portrait', u, inst)
                     kit = UNIT_KITS.get(u)
@@ -99,7 +169,7 @@ def test_campaign():
                             assert inst.args[5] == (1, kit), (code, u, inst)
                 if (inst.op in (0x3058, 0x3059) or inst.op in actor_helpers) and len(inst.args) >= 2 and inst.args[0][0] == 1 and inst.args[1][0] == 1 and inst.args[1][1] in ACTOR_INSTANCES:
                     u = inst.args[0][1]
-                    assert u not in VANILLA_IJ_IDS, (code, 'leftover IJ actor', u, inst)
+                    assert u not in banned_actors, (code, 'leftover IJ actor', u, inst)
                     if ch1_3_active:
                         assert u not in GV_RECRUITS, (code, 'Ch4 recruit in Ch1-3 active scene', u, inst)
                     if inst.op == 0x3058 and len(inst.args) >= 3:

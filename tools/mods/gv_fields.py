@@ -34,15 +34,14 @@ FIELD_CHAPTER_MAPS = {
             3001: NANRIKU, 3002: YUGE, 3004: ROBOTEX, 3005: SHITOU, 3006: SANZOU,
         },
         {
-            ('mr07b03', 11400): frozenset({3004}),
-            ('mr19b01', 10500): frozenset({2338}),
+            ('mr19b01', 10500): {2338: YOSHIMINE},
         },
     ),
     31020000: (
         {3: TAJIN, 30: BIANCA, 3002: YUGE, 3005: SHITOU},
         {
-            ('mr19i05', None): frozenset({3004}),
-            ('mr19i08', None): frozenset({12}),
+            ('mr19i05', None): {3004: ROBOTEX},
+            ('mr19i08', None): {12: KARYU},
         },
     ),
     31030000: (
@@ -66,7 +65,7 @@ FIELD_CHAPTER_MAPS = {
     ),
     31070000: (
         {},
-        {('mr22i03', None): frozenset({12})},
+        {('mr22i03', None): {12: ROBOTEX}},
     ),
 }
 
@@ -430,22 +429,19 @@ def _cond_maps_and_g5(cond):
     return maps, g5s
 
 
-def _hidden_for_cond(cond, hide_rules):
+def _field_overrides(cond, rules):
     maps, g5s = _cond_maps_and_g5(cond)
-    hidden = set()
-    for (req_map, req_g5), units in hide_rules.items():
+    overrides = {}
+    for (req_map, req_g5), units in rules.items():
         if req_map in maps and (req_g5 is None or req_g5 in g5s):
-            hidden.update(units)
-    return hidden
+            overrides.update(units)
+    return overrides
 
 
-def _remap_field_nodes(nodes, umap, hidden):
-    i = 0
-    while i < len(nodes):
-        node = nodes[i]
+def _remap_field_nodes(nodes, umap):
+    for node in nodes:
         if 'block' in node:
-            _remap_field_nodes(node['block'], umap, hidden)
-            i += 1
+            _remap_field_nodes(node['block'], umap)
             continue
         op = node.get('op')
         args = node.get('args', [])
@@ -453,9 +449,6 @@ def _remap_field_nodes(nodes, umap, hidden):
             uid = args[0].get('int')
             inst = args[1].get('int')
             if inst is not None and inst >= 1:
-                if uid in hidden:
-                    del nodes[i]
-                    continue
                 if uid in umap:
                     new_u = umap[uid]
                     args[0] = {'int': new_u}
@@ -463,7 +456,10 @@ def _remap_field_nodes(nodes, umap, hidden):
                         args[2] = {'int': UNIT_KITS.get(new_u, WEAR)}
                 elif op == 0x3058 and uid in UNIT_KITS and len(args) >= 3:
                     args[2] = {'int': UNIT_KITS[uid]}
-        i += 1
+            if op in (0x306E, 0x306F) and len(args) >= 4 and args[3].get('int', 0) >= 1:
+                target = args[2].get('int')
+                if target in umap:
+                    args[2] = {'int': umap[target]}
 
 
 def _remap_4015(obj, umap):
@@ -484,16 +480,14 @@ def _remap_4015(obj, umap):
 
 def patch_field_script(script, code):
     """Idempotently remap field NPC spawns and op_4015 talk triggers for a chapter script."""
-    umap, hide_rules = FIELD_CHAPTER_MAPS[code]
+    umap, rules = FIELD_CHAPTER_MAPS[code]
     tree = text.tree_from_insts(ssd.parse(script, False))
     for i, fn, b in functions(tree):
         cond = tree[i + 1] if b == i + 2 else None
+        active_map = {**umap, **_field_overrides(cond, rules)} if cond and rules else umap
         if fn == 4119 or (code == 31050000 and fn == 0x203C):
-            hidden = _hidden_for_cond(cond, hide_rules) if cond else set()
-            _remap_field_nodes(tree[b]['block'], umap, hidden)
+            _remap_field_nodes(tree[b]['block'], active_map)
         elif fn == 4116:
-            hidden = _hidden_for_cond(cond, hide_rules) if cond else set()
-            active_map = {k: v for k, v in umap.items() if k not in hidden}
             if cond is not None:
                 _remap_4015(cond, active_map)
             _remap_4015(tree[b], active_map)
