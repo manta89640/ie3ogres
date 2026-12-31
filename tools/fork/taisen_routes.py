@@ -74,7 +74,7 @@ REWARDS = {
     270: 'Maou the Hand', 3015: 'Rococo Urupa', 886: 'Invincible Lance', 214: 'Heaven Drive',
     911: 'Super Technique!', 266: 'Ijigen the Hand', 912: 'Element Boost', 288: 'The End',
     916: 'No Element', 183: 'Thunder Beast', 914: 'Slack Off', 268: 'Tamashii the Hand',
-    860: 'Ultima Hand', 861: 'Death Bloom', 263: 'Prime Legend',
+    860: 'Ultima Hand', 861: 'Death Bloom', 873: 'The Price of Perfection', 263: 'Prime Legend',
 }
 FIELDS = {
     3: 'Teikoku', 4: 'Zeus', 8: 'Nose', 9: 'Mikage Sennou', 10: 'Shuuyou Meito',
@@ -144,7 +144,7 @@ ITEMS = {
     701: 'Bakunetsu Storm', 717: 'Rose Splash', 733: 'Supernova', 737: 'Crossfire',
     745: 'Meteor Blade', 750: 'Crossfire', 753: 'Death Break', 754: 'Shadow Ray',
     832: 'Mugen the Hand', 864: 'Tempest Break', 865: 'Royal Crest', 866: 'Cross Slide',
-    873: 'The Price of Perfection', 901: 'Keeper Plus', 902: 'Speed Plus', 903: 'Shoot Plus',
+    901: 'Keeper Plus', 902: 'Speed Plus', 903: 'Shoot Plus',
     904: 'Defense Plus', 905: 'Offense Plus', 906: 'Recovery', 907: 'Cheating!',
     908: 'Charm Up!', 909: 'Handsome Up!', 913: 'Learning', 917: 'Lucky!', 918: 'Jinx',
     923: 'Never Give Up', 924: 'Get Fired Up!',

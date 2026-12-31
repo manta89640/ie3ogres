@@ -15,7 +15,7 @@ int main()
     st_save_match_result shroud = {}, clubs = {};
     openShroud(shroud);
     openEnglishClubs(clubs);
-    assert(shroud.gameOK[0] == (0x7dau << 21));
+    assert(shroud.gameOK[0] == (0x7dbu << 21));
     assert(clubs.gameOK[0] == ((0x3fu << 21) | (1u << 28)));
     assert(!shroud.gameOK[1] && !clubs.gameOK[1] && !canScoutShroud(shroud));
     shroud.result_ary[23].battleData = 1 << 5;

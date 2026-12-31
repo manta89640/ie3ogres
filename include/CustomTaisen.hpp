@@ -3,7 +3,7 @@
 namespace CustomTaisen {
 
 enum ShroudSlot {
-    AnotherValley = 22, LegacyShroud = 23, UltimaHand = 24, DeathBloom = 25,
+    Kanpeki = 21, AnotherValley = 22, LegacyShroud = 23, UltimaHand = 24, DeathBloom = 25,
     Constellations = 27, Shroud = 28, GhostValley = 29, Villains = 30, Kagami = 31
 };
 enum EnglishSlot { Eastleigh = 21, City = 26, PrimeLegend = 27, England = 28 };
@@ -28,7 +28,7 @@ inline void unlockAfterWin(st_save_match_result &route, int from, int to)
 inline void openShroud(st_save_match_result &route)
 {
     route.gameOK[0] |= (1u << AnotherValley) | (1u << Constellations) | (1u << UltimaHand) | (1u << DeathBloom) |
-                       (1u << Shroud) | (1u << Kagami) | (1u << Villains) | (1u << GhostValley);
+                       (1u << Shroud) | (1u << Kagami) | (1u << Villains) | (1u << GhostValley) | (1u << Kanpeki);
     unlockAfterWin(route, AnotherValley, Constellations);
     unlockAfterWin(route, Constellations, Shroud);
     u16 &prize = route.result_ary[UltimaHand].battleData;

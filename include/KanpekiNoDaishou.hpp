@@ -5,6 +5,7 @@ namespace KanpekiNoDaishou {
 enum {
     SkillId = 83,
     LearnedSlots = 6,
+    StaminaCostPercent = 130,
     Dribble = 1,
     SupportBlock = 12,
     SpecialDribble = 25,
@@ -16,19 +17,18 @@ enum {
     HissatsuCost = 0x1F
 };
 
-inline int multiplier(Unit *unit)
+inline bool hasSkill(Unit *unit)
 {
-    if (!unit || unit->findSpCmdSlot(SkillId) >= LearnedSlots) {
-        return 100;
-    }
-    return gLogicThink.getCommandInfo(SkillId)->skillBonus;
+    return unit && unit->findSpCmdSlot(SkillId) < LearnedSlots;
 }
 
 inline int commandPower(Unit *unit, int powerType, int power)
 {
     if ((powerType >= Dribble && powerType <= SupportBlock) ||
         (powerType >= SpecialDribble && powerType <= ShotBlock) || powerType == CounterShot) {
-        return power * multiplier(unit) / 100;
+        if (hasSkill(unit)) {
+            return power * gLogicThink.getCommandInfo(SkillId)->skillBonus / 100;
+        }
     }
     return power;
 }
@@ -40,8 +40,8 @@ inline int staminaCost(Unit *unit, int costType, int cost)
     case DuelCost:
     case CommandCost:
     case HissatsuCost:
-        if (cost > 0) {
-            return (cost * multiplier(unit) + 50) / 100;
+        if (cost > 0 && hasSkill(unit)) {
+            return (cost * StaminaCostPercent + 50) / 100;
         }
         break;
     }

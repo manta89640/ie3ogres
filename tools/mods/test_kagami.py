@@ -57,8 +57,8 @@ def test_squad():
 
 def test_fixture():
     board = list(NODE.iter_unpack((LOGIC/'PracticeGame10F.dat').read_bytes()))
-    assert board[28][10] == board[30][9] == 31
-    assert board[31][8:11] == (717, 28, 30)
+    assert board[24][10] == board[30][9] == 31
+    assert board[31][8:11] == (717, 24, 30)
     assert board[30][10] == 29
     results = list(struct.iter_unpack('<9H', (LOGIC/'PracticeDataF.dat').read_bytes()))
     assert results[214][:2] == (717, 31)

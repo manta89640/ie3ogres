@@ -5,6 +5,7 @@ import struct
 from great_valley import (DATA, ROOT, WEAR as VALLEY_WEAR, MANUALS, RAION_MANUAL, RETIRED_MANUALS,
                           GameData, items, table)
 from great_valley_recruits import SHROUD, SHROUD_LEVEL, install_recruits
+from kanpeki_no_daishou import SKILL as KANPEKI, SKILL_BOOK
 
 LOGIC = DATA / 'logic'
 TEAM = 669
@@ -49,7 +50,7 @@ MATCHES = {
 }
 # The board tests visibility with a 32-bit shift. Reuse the retired England slot.
 PATH = ((0, 14, 44), (22, 60, 44), (27, 106, 44), (28, 152, 44), (24, 198, 44),
-        (31, 198, 106), (30, 152, 106), (29, 106, 106), (25, 60, 106))
+        (31, 198, 106), (30, 152, 106), (29, 106, 106), (25, 60, 106), (21, 14, 106))
 ZODIAC_STORY_BONUS, ZODIAC_ROUTE_BONUS = 6, 511
 REMATCH_BONUS = 503
 EPSILON_MATCH = 64
@@ -210,10 +211,11 @@ def route(game, teams):
         else:
             match = 0
             kind = 2
-            item = {24: 860, 25: 861}[slot]
-            name = commands[CLEAR_MANUALS[item]]['name'].encode('cp932')
+            item = {21: SKILL_BOOK, 24: 860, 25: 861}[slot]
+            command = KANPEKI if item == SKILL_BOOK else CLEAR_MANUALS[item]
+            name = commands[command]['name'].encode('cp932')
             empty = 'なし'.encode('cp932')
-            prizes = (item, name, 0, empty) if slot == 24 else (0, empty, item, name)
+            prizes = (0, empty, item, name) if item == SKILL_BOOK else (item, name, 0, empty)
             label = struct.unpack('<H26s22s', struct.pack('<H24sH22s', *prizes))
         board[slot] = (kind, slot, x, y, 0, *label, match, previous, following, -1, -1, 0, 0)
         if match in (GHOST_MATCH, VILLAINS_MATCH, KAGAMI_MATCH):

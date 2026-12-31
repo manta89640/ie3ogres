@@ -32,8 +32,9 @@ def test_route():
     results = list(struct.iter_unpack('<9H', packed('logic/PracticeDataF.dat').read_bytes()))
     games = (BUILT / 'logic/games.dat').read_bytes()
     teams = {row['code']: row for row in GameData().load_teams()}
-    order = (0, 22, 27, 28, 24, 31, 30, 29, 25)
-    assert [route[i][8] for i in order[1:]] == [701, 718, 705, 0, 717, 716, 715, 0]
+    order = (0, 22, 27, 28, 24, 31, 30, 29, 25, 21)
+    assert [route[i][8] for i in order[1:]] == [701, 718, 705, 0, 717, 716, 715, 0, 0]
+    assert results[197][:2] == (0, 21) and results[201][:2] == (0, 25)
     assert {i for i, row in enumerate(route) if row[0] != 65535} == set(order)
     assert route[0][9:13] == (22, -1, -1, -1)
     assert all(row[0] not in (700, 702, 704) for row in results)
@@ -105,7 +106,7 @@ def test_rewards():
     packed_bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
     for match, bonus, drops, rates in (
         (705, REMATCH_BONUS, [937, 968, 866], [25, 25, 50]),
-        (716, 498, [934, 753, 873], [25]*3),
+        (716, 498, [934, 753, 0], [25, 25, 0]),
         (715, GHOST_BONUS, [864, 865, 938], [50, 50, 25]),
     ):
         assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == bonus] == [match]
@@ -120,8 +121,11 @@ def test_rewards():
         assert descriptions[start:].split(b'\0', 1)[0] == entry['text'].encode('cp932')
     assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == STORY_BONUS] == [712]
     drops = [table.decode_record(schema, packed_bonuses, i) for i in range(0, len(packed_bonuses), 24)]
+    chest_items = []
     for board in (BUILT / 'logic').glob('PracticeGame*F.dat'):
         for node in NODE.iter_unpack(board.read_bytes()):
+            if (node[0] & 255) == 2:
+                chest_items.extend((node[5], int.from_bytes(node[6][-2:], 'little')))
             if (node[0] & 255) not in (1, 3):
                 continue
             match = node[8]
@@ -130,6 +134,11 @@ def test_rewards():
             for item, base in zip(reward['dropItems'], reward['dropRates']):
                 if item:
                     assert 0 < base < 100, (board, match, item, base)
+    shops = list(struct.iter_unpack('<32H', packed('logic/shop.dat').read_bytes()))
+    for book in (861, 873):
+        assert chest_items.count(book) == 1
+        assert all(book not in row['dropItems'] for row in drops)
+        assert all(book not in shop for shop in shops)
     assert [i for i, row in enumerate(drops) if RAION_MANUAL in row['dropItems']] == [STORY_BONUS]
     assert drops[STORY_BONUS]['dropItems'] == [RAION_MANUAL, 0, 0]
     assert drops[STORY_BONUS]['dropRates'] == [100, 0, 0]
@@ -142,6 +151,14 @@ def test_rewards():
                for i in range(0, len(items), 44)]
     assert not set(manuals).intersection({(15, 473), (15, 486), (15, 487)})
     assert manuals.count((15, 468)) == 1
+    assert manuals.count((15, 83)) == 1
+    commands = (BUILT / 'logic/command.dat').read_bytes()
+    assert commands[83*36+6] == 115
+    skill_text, = struct.unpack_from('<H', commands, 83*36+26)
+    book_text = game.doc('item.str.json')['entries'][873]['slot']
+    text = '対決と技の威力15%増 GP消費30%増'.encode('cp932').ljust(32, b'\0')
+    assert descriptions[book_text*32:(book_text+1)*32] == text
+    assert (BUILT / 'logic/command.STR').read_bytes()[skill_text*32:(skill_text+1)*32] == text
     for item, move, icon in ((RAION_MANUAL, 468, 0xa3f),
                              (860, 474, 0xa3e), (861, 475, 0xa3d), (864, 496, 0xa3d),
                              (865, 467, 0xa3d), (866, 495, 0xa40)):
@@ -150,7 +167,7 @@ def test_rewards():
         assert record[:29].rstrip(b'\0').decode('cp932') == game.load_commands()[move]['name']
         assert order.count((item,)) == 1
     route = packed('logic/PracticeGame10F.dat').read_bytes()
-    for slot, prizes, links in ((24, (860, 0), (28, 31)), (25, (0, 861), (29, -1))):
+    for slot, prizes, links in ((24, (860, 0), (28, 31)), (25, (861, 0), (29, 21)), (21, (0, 873), (25, -1))):
         entry = NODE.unpack_from(route, slot * NODE.size)
         assert entry[:2] == (2, slot) and entry[9:11] == links
         assert struct.unpack_from('<H24xH', route, slot * NODE.size + 10) == prizes
