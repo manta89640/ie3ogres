@@ -13,16 +13,16 @@ SLOT = 136
 RECORD = 0x620
 
 # Width and depth are percentages of the pitch from the attacking goal.
-ROWS = ((50,), (25, 50, 75), (7, 93), (50,), (50,), (7, 50, 93))
+WIDTHS = (50, 25, 50, 75, 7, 93, 50, 50, 7, 50, 93)
 DEPTHS = {
-    0: (96, 82, 71, 66, 58, 50),
-    1: (96, 85, 76, 72, 66, 60),
-    2: (94, 66, 46, 37, 26, 14),
-    3: (99, 88, 78, 74, 66, 57),
-    10: (93, 60, 41, 32, 21, 10),
-    11: (99, 80, 70, 65, 57, 49),
-    12: (96, 72, 53, 45, 33, 19),
-    13: (99, 92, 81, 76, 68, 60),
+    0: (96, 82, 76, 66, 66, 58, 50),
+    1: (96, 85, 79, 71, 72, 66, 60),
+    2: (94, 66, 58, 41, 37, 26, 14),
+    3: (99, 88, 82, 73, 74, 66, 57),
+    10: (93, 60, 52, 36, 32, 21, 10),
+    11: (99, 80, 74, 65, 65, 57, 49),
+    12: (96, 72, 64, 48, 45, 33, 19),
+    13: (99, 92, 86, 76, 76, 68, 60),
 }
 
 
@@ -34,11 +34,13 @@ def formation_record(template):
         src = 64 + (source-1)*SLOT
         result[start:start+SLOT] = template[src:src+SLOT]
     for phase, depths in DEPTHS.items():
+        keeper, central, outer, wingback, holding, attacking, forward = depths
+        positions = (keeper, outer, central, outer, wingback, wingback,
+                     holding, attacking, forward, forward, forward)
         offset = 72 + phase*8
-        for row, y in zip(ROWS, depths, strict=True):
-            for x in row:
-                struct.pack_into('<ii', result, offset, round(x*4096/100), round(y*4096/100))
-                offset += SLOT
+        for x, y in zip(WIDTHS, positions, strict=True):
+            struct.pack_into('<ii', result, offset, round(x*4096/100), round(y*4096/100))
+            offset += SLOT
     return result
 
 
@@ -64,7 +66,7 @@ def install_pitch(logic):
 def install_menu(game):
     # Each fmtsm JSON row contains two consecutive 96-byte formation records.
     menus = game.doc('fmtsm.json')['entries']
-    coords = [80,160, 56,136, 80,136, 104,136, 32,118, 128,118,
+    coords = [80,160, 56,124, 80,136, 104,124, 32,112, 128,112,
               80,104, 80,84, 32,64, 80,64, 128,64]
     # D-pad neighbours in up, down, left, right order, including the bench.
     links = ((3,10,2,4), (5,1,4,3), (7,1,2,4), (6,1,3,12), (9,2,6,7), (11,4,7,12),
@@ -75,7 +77,7 @@ def install_menu(game):
     game.save_simple('fmtsm.json', menus)
 
     intros = game.doc('pintro.json')['entries']
-    lower = ((1,12,12), (2,4,6), (3,12,6), (4,20,6), (5,0,0), (6,24,0))
+    lower = ((1,12,12), (2,4,3), (3,12,6), (4,20,3), (5,0,0), (6,24,0))
     upper = ((7,12,15), (8,12,8), (9,0,0), (10,12,0), (11,24,0))
     intro = intros[FORMATION]
     intro['header'] = []

@@ -81,12 +81,14 @@ def check_formation():
     def check_shape(points):
         x, y = zip(*points)
         assert x[4] == x[8] < x[1] < x[0] == x[2] == x[6] == x[7] == x[9] < x[3] < x[5] == x[10]
-        assert y[0] > y[1] == y[2] == y[3] > y[4] == y[5] > y[6] > y[7] > y[8] == y[9] == y[10]
+        assert y[0] > y[2] > y[1] == y[3] > y[4] == y[5] > y[7]
+        assert y[1] > y[6] > y[7] > y[8] == y[9] == y[10]
 
     for phase in (0, 1, 2, 3, 10, 11, 12, 13):
         check_shape([struct.unpack_from('<ii', formation, 72+i*SLOT+phase*8) for i in range(11)])
     menu = (logic/'fmtsm.dat').read_bytes()[FORMATION*96:(FORMATION+1)*96]
     check_shape(list(struct.iter_unpack('BB', menu[:22])))
+    assert menu[3] * 2 == menu[5] + menu[9]
     assert set(menu[32:]) == set(range(1, 17))
     intro = (logic/'pintro.dat').read_bytes()[FORMATION*96:(FORMATION+1)*96]
     assert list(intro[:84:7]) == list(range(1, 12)) + [0]
