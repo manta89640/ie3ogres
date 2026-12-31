@@ -25,7 +25,11 @@ def check_players(game):
         assert actual == expected and player['defaultWearNo'] == WEAR, unit
         assert player['position'] == positions[n-1]
         assert player['element'] == '風林火山'.index('火林山風風林山風林火山林風山林火林林'[n-1])+1
-        total = 455 if n >= 12 else 410 if n in (2, 4, 6) else 435
+        total = 410 if n in (2, 4, 6) else 455 if 12 <= n <= 16 else 435
+        growth_tier = total
+        if n == 14:
+            total = 447
+            assert (player["shootLv1"], player["shootLv99"]) == (33, 79)
         assert sum(player[s+'Lv99'] for s in STATS) == total
         assert player['statTotalCap'] == total + 20
         gp, tp, *stats = profile[3:]
@@ -34,7 +38,7 @@ def check_players(game):
             assert 0 < player[key+'Lv1'] < player[key+'Lv99'] == maximum
             curve = curves[player[key+'Curve']]['curve']
             assert curve[0] == 0 and curve[98] == 100
-        growth[total].append([sum(stat_at(player, key, level, curves) for key in STATS) for level in range(1, 100)])
+        growth[growth_tier].append([sum(stat_at(player, key, level, curves) for key in STATS) for level in range(1, 100)])
         for command, level in zip(actual[::2], actual[1::2]):
             assert commands[command]['tpCost'] <= stat_at(player, 'tp', level, curves)
     for medium, high, top in zip(*(zip(*tier) for tier in growth.values())):

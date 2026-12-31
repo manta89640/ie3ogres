@@ -75,7 +75,7 @@ def test_team():
             assert clone == bench[0] and target['position'] == 1
             assert learned(original) == [421, 420, 65, 62]
         elif original == 2425:
-            assert clone in bench and 478 not in learned(clone) and 478 in learned(5)
+            assert clone in bench and 478 not in learned(clone) and learned(5) == [321, 153, 54, 364]
         else:
             assert clone in starters
     assert learned(3909) == [146, 70, 61, 492]

@@ -40,8 +40,8 @@ LEARN = (
 MANUALS = {857: 473, 858: 486, 859: 487}
 MANUAL_ICONS = {7: 0xa3d, 8: 0xa3e, 5: 0xa3f, 6: 0xa40, 9: 0xa41}
 ROSTER_SLOTS = tuple(range(1, 17))
-MID_HIGH, HIGH, TOP = 410, 435, 455
-START_PERCENT = {MID_HIGH: 30, HIGH: 34, TOP: 38}
+MID_HIGH, HIGH, DREAM, TOP = 410, 435, 447, 455
+START_PERCENT = {MID_HIGH: 30, HIGH: 34, DREAM: 38, TOP: 38}
 STATS = ('shoot', 'dribble', 'defense', 'pass', 'speed', 'guts', 'luck')
 # Position, element, tier, GP, (TP at Lv1, TP at Lv99), Kick, Body, Guard, Control, Speed, Guts, Stamina at Lv99.
 PROFILES = (
@@ -58,11 +58,11 @@ PROFILES = (
     ('FW', '山', HIGH, 132, (80, 121), 81, 65, 43, 67, 61, 68, 50),
     ('DF', '林', TOP, 145, (89, 135), 70, 67, 85, 64, 56, 63, 50),
     ('FW', '風', TOP, 144, (85, 129), 82, 74, 57, 63, 78, 55, 46),
-    ('FW', '山', TOP, 140, (88, 134), 87, 64, 44, 71, 67, 69, 53),
+    ('FW', '山', DREAM, 140, (88, 134), 79, 64, 44, 71, 67, 69, 53),
     ('DF', '林', TOP, 148, (84, 127), 62, 53, 84, 53, 76, 74, 53),
     ('FW', '火', TOP, 141, (91, 138), 91, 66, 40, 65, 63, 75, 55),
-    ('FW', '林', TOP, 150, (85, 128), 87, 72, 42, 71, 74, 60, 49),
-    ('GK', '林', TOP, 148, (86, 131), 48, 58, 90, 58, 55, 85, 61),
+    ('FW', '林', HIGH, 150, (85, 128), 80, 68, 42, 67, 69, 60, 49),
+    ('GK', '林', HIGH, 148, (86, 131), 48, 55, 82, 56, 55, 78, 61),
 )
 
 
@@ -245,6 +245,8 @@ def squad(game):
             player[key+'Lv1'] = (value * percent + 50) // 100
             player[key+'Lv99'] = value
             player[key+'Curve'] = 1
+        if tier == DREAM:
+            player['shootLv1'] = 33
         if n in (17,18):
             player['nickname'] = 'サーレム' if n == 17 else 'バルテミ'
         for j in range(4):
