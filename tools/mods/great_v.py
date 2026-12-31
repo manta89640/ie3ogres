@@ -13,7 +13,7 @@ SLOT = 136
 RECORD = 0x620
 
 # Width and depth are percentages of the pitch from the attacking goal.
-WIDTHS = (50, 25, 50, 75, 7, 93, 50, 50, 7, 50, 93)
+WIDTHS = (50, 25, 50, 75, 7, 93, 40, 60, 7, 50, 93)
 DEPTHS = {
     0: (96, 82, 76, 66, 66, 58, 50),
     1: (96, 85, 79, 71, 72, 66, 60),
@@ -66,8 +66,8 @@ def install_pitch(logic):
 def install_menu(game):
     # Each fmtsm JSON row contains two consecutive 96-byte formation records.
     menus = game.doc('fmtsm.json')['entries']
-    coords = [80,160, 56,124, 80,136, 104,124, 32,112, 128,112,
-              80,104, 80,84, 32,64, 80,64, 128,64]
+    coords = [80,160, 54,120, 80,130, 106,120, 32,110, 128,110,
+              68,92, 92,76, 32,48, 80,48, 128,48]
     # D-pad neighbours in up, down, left, right order, including the bench.
     links = ((3,10,2,4), (5,1,4,3), (7,1,2,4), (6,1,3,12), (9,2,6,7), (11,4,7,12),
              (8,3,5,6), (10,7,9,11), (2,5,11,10), (1,8,9,11), (4,6,10,12),
@@ -77,12 +77,13 @@ def install_menu(game):
     game.save_simple('fmtsm.json', menus)
 
     intros = game.doc('pintro.json')['entries']
-    lower = ((1,12,12), (2,4,3), (3,12,6), (4,20,3), (5,0,0), (6,24,0))
-    upper = ((7,12,15), (8,12,8), (9,0,0), (10,12,0), (11,24,0))
+    lower = ((1,12,11), (2,0,1), (3,16,2), (4,24,1), (7,8,0))
+    upper = ((5,0,15), (6,24,15), (8,16,10), (9,0,0), (10,12,0), (11,24,0))
     intro = intros[FORMATION]
     intro['header'] = []
     for i, pos in enumerate(lower):
         intro['header'].extend([*pos, 4, 3, 4*(i+1), i+1])
+    intro['header'].extend([0] * (42 - len(intro['header'])))
     for i, pos in enumerate(upper):
         intro[f'slot{i}'] = [*pos, 4, 253, 4*(i+1), i+1]
     game.save_simple('pintro.json', intros)

@@ -1,6 +1,7 @@
 """Check the installed Great Valley data and packed files after make mod."""
 import struct
 import zlib
+from itertools import combinations
 
 from great_valley import (DATA, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SPRITE_SET, STATS, TEAM, UNITS, WEAR, YOROI,
                           GameData, ieutil, sprite_palette, table)
@@ -80,19 +81,37 @@ def check_formation():
 
     def check_shape(points):
         x, y = zip(*points)
-        assert x[4] == x[8] < x[1] < x[0] == x[2] == x[6] == x[7] == x[9] < x[3] < x[5] == x[10]
+        assert x[4] == x[8] < x[1] < x[6] < x[0] == x[2] == x[9] < x[7] < x[3] < x[5] == x[10]
+        assert x[6] + x[7] == 2*x[0]
         assert y[0] > y[2] > y[1] == y[3] > y[4] == y[5] > y[7]
         assert y[1] > y[6] > y[7] > y[8] == y[9] == y[10]
 
     for phase in (0, 1, 2, 3, 10, 11, 12, 13):
         check_shape([struct.unpack_from('<ii', formation, 72+i*SLOT+phase*8) for i in range(11)])
+
+    def check_spacing(points, width, height):
+        for (x, y), (other_x, other_y) in combinations(points, 2):
+            assert abs(x - other_x) >= width or abs(y - other_y) >= height, (x, y, other_x, other_y)
+
     menu = (logic/'fmtsm.dat').read_bytes()[FORMATION*96:(FORMATION+1)*96]
-    check_shape(list(struct.iter_unpack('BB', menu[:22])))
+    icons = list(struct.iter_unpack('BB', menu[:22]))
+    check_shape(icons)
+    check_spacing(icons, 20, 28)
     assert menu[3] * 2 == menu[5] + menu[9]
     assert set(menu[32:]) == set(range(1, 17))
     intro = (logic/'pintro.dat').read_bytes()[FORMATION*96:(FORMATION+1)*96]
-    assert list(intro[:84:7]) == list(range(1, 12)) + [0]
-    check_shape([(intro[i+1], intro[i+2] + (24 if i < 42 else 0)) for i in range(0, 77, 7)])
+    assert sorted(intro[:84:7]) == list(range(12))
+    slots = {}
+    for start, rows in ((0, 20), (42, 24)):
+        positions = {}
+        for i in range(start, start + 42, 7):
+            role, x, y = intro[i:i+3]
+            if role:
+                assert x + 8 <= 32 and y + 9 <= rows
+                positions[role] = (x, y)
+        check_spacing(positions.values(), 8, 9)
+        slots.update(positions)
+    assert slots[7][0] < slots[1][0] < slots[8][0]
 
 
 def check_field_players(matches):
