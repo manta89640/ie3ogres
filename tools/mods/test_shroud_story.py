@@ -5,6 +5,7 @@ import zlib
 import shroud_story as arc
 from great_valley import DATA, ROOT, WEAR, MANUALS, YOROI
 from great_valley_story import call, expr, functions, ssd, story, text
+from gv_fields import finals_recruits
 from shroud_academy import DAYBREAK, SHROUD_LEVEL, TEAM
 from test_great_valley_recruits import archive
 from nitro import nsbtx
@@ -75,7 +76,8 @@ def test_exhibition():
     ftree = arc.script_tree(field)
     fblocks = {ftree[i]['args'][0]['int']: (ftree[i]['args'][1]['int'], ftree[b - 1], ftree[b]['block'])
                for i, _, b in functions(ftree) if ftree[i]['args'][0]['int'] >= 140}
-    assert set(fblocks) == {140, 141}
+    assert set(fblocks) == {140, 141, 142}
+    assert fblocks[142][0] == 4119 and fblocks[142][2] == finals_recruits()
     assert fblocks[140][0] == 4119 and call(0x3058, arc.LEO, 1, WEAR) in fblocks[140][2]
     assert fblocks[141][0] == 4116 and fblocks[141][2] == [call(0x2018, arc.ORPHEUS)]
 

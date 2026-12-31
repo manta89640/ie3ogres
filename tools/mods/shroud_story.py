@@ -937,12 +937,14 @@ def _walk(nodes):
 
 def patch_field(script):
     tree = script_tree(script)
-    # Strip any prior Shroud field hooks so patching is idempotent.
+    insert_at = len(tree)
     for i, _, b in reversed(list(functions(tree))):
-        if tree[i]['args'][0]['int'] >= 140:
+        index = tree[i]['args'][0]['int']
+        if index in (140, 141):
             del tree[i:b + 1]
-    next_id = max(tree[i]['args'][0]['int'] for i, _, _ in functions(tree)) + 1
-    assert next_id == 140
+        if index >= 140:
+            insert_at = i
+    assert max(tree[i]['args'][0]['int'] for i, _, _ in functions(tree) if i < insert_at) == 139
     x, y, z = LEO_WAIT_POS
     on_lodge = expr(0x7011, expr(0x4027), {'str': 'mr22i03'})
     is_wait = expr(0x7003, {'var': 'G5'}, SHROUD_WAIT)
@@ -957,11 +959,11 @@ def patch_field(script):
         {'block': [call(0x305C, LEO, 1, fixed(270.0))]},
     ]
     talk_block = [call(0x2018, ORPHEUS)]
-    tree.extend([
+    tree[insert_at:insert_at] = [
         call(0x3001, 140, 4119), call(0x6012, on_lodge, shroud_active), {'block': spawn_block},
         call(0x3001, 141, 4116), call(0x6012, on_lodge, shroud_active, expr(0x7003, expr(0x4015), LEO)),
         {'block': talk_block},
-    ])
+    ]
     return encode(tree)
 
 
