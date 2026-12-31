@@ -11,8 +11,8 @@ enum Player {
 };
 enum Move {
     AngelBall = 471, KillerFields = 344, GrandQuake = 188, SouthernCrossCut = 339, SigmaZone = 375,
-    BrainForce = 450, BunshinDeathZone = 463, ZealRocket = 449, FujinNoMai = 350, MaouTheHand = 428,
-    NoEscape = 377, GenjuuStorm = 491, AirRide = 356, GodBreak = 303
+    DemonCut = 121, BunshinDeathZone = 463, Gungnir = 307, FujinNoMai = 350, MaouTheHand = 428,
+    NoEscape = 377, HeavensTime = 210, AirRide = 356, GodBreak = 303
 };
 
 struct Training {
@@ -31,13 +31,13 @@ inline void teach(st_unit_save &unit, int team, int level)
         {Sanada, GrandQuake},
         {Urabe, SouthernCrossCut},
         {Akechi, SigmaZone},
-        {Shinma, BrainForce},
+        {Shinma, DemonCut},
         {Akutagawa, BunshinDeathZone},
-        {Denkou, ZealRocket},
+        {Denkou, Gungnir},
         {Kusanagi, FujinNoMai},
         {Kongou, MaouTheHand},
         {Fukikoshi, NoEscape},
-        {Genbu, GenjuuStorm},
+        {Genbu, HeavensTime},
         {Hiryuu, AirRide},
         {Kanu, GodBreak}
     };
