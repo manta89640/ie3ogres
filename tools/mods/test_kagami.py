@@ -28,6 +28,7 @@ def test_squad():
     lineup = [m for m in struct.iter_unpack('<HBBB3x', record[64:320]) if m[0]]
     assert lineup == [(unit, slot, slot, 0) for slot, unit in enumerate(ROSTER, 1)]
     assert len(set(ROSTER)) == 16 and ROSTER[7] == MIRROR
+    assert [players[ROSTER[i]]['nickname'] for i in (1, 3, 7)] == ['かげシトウ', 'かげユゲ', 'かげレオ']
     assert ROSTER[1:4] == (COPIES[3784], COPIES[2795], COPIES[2570])
     scouts = {unit for unit, group in struct.iter_unpack('<36xHB5x', (LOGIC/'usearch.dat').read_bytes())
               if group in (201, 251)}

@@ -15,9 +15,9 @@ GARRISON = 473
 # Original, mirror name, element, four moves, signature strength and mirror-world profile.
 REFLECTIONS = (
     (3901, 'ビショップ', 4, (507, 404, 76, 445), 'defense', '鏡の聖堂を守る司教。光の槍でシュートをつらぬく。'),
-    (3784, 'カゲシトウ', 3, (GARRISON, 495, 211, 480), 'speed', '炎の騎士となった紫頭。左から鏡の城を守る。'),
+    (3784, 'かげシトウ', 3, (GARRISON, 495, 211, 480), 'speed', '炎の騎士となった紫頭。左から鏡の城を守る。'),
     (2795, 'リュウオウ', 4, (GARRISON, 136, 482, 54), 'defense', '黄金の竜王。ふたりの騎士と鉄壁の守りを築く。'),
-    (2570, 'カゲユゲ', 2, (GARRISON, 479, 68, 355), 'pass', '氷の騎士となった弓家。右から攻撃のリズムを作る。'),
+    (2570, 'かげユゲ', 2, (GARRISON, 479, 68, 355), 'pass', '氷の騎士となった弓家。右から攻撃のリズムを作る。'),
     (2794, 'フロスト', 1, (471, 103, 367, 255), 'dribble', '青い炎をまとう不死鳥。氷の翼で左をかけぬける。'),
     (3630, 'オニキス', 2, (472, 345, 380, 72), 'dribble', '黒い宝石の道化師。華麗な足技で相手をあざむく。'),
     (3672, 'クイーン', 1, (481, 139, 326, 450), 'pass', '鏡の国の女王。先の先まで読んでパスを出す。'),
@@ -44,7 +44,7 @@ def squad(game):
         assert clone not in npc
         source = by_id[original]
         target = by_id[clone] if clone in by_id else next(free)
-        assert not target['unitNo'] or target['nickname'] == name
+        assert not target['unitNo'] or target['nickname'].replace('カゲ', 'かげ') == name
         reading = ''.join(chr(ord(c)-96) if 'ァ' <= c <= 'ヶ' else c for c in name)
         target.update(source, unitNo=clone, faceNo=clone, facePal2D=clone, defaultWearNo=WEAR,
                       nickname=name, fullname='鏡の世界の'+source['nickname'],

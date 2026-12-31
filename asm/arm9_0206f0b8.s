@@ -3131,8 +3131,8 @@ _ZN4Unit16getCommandSlotIdEi: ; 0x02071C18
 	bx lr
 	arm_func_end _ZN4Unit16getCommandSlotIdEi
 
-	arm_func_start FUN_02071c20
-FUN_02071c20: ; 0x02071C20
+	arm_func_start _ZN11CLogicThink16restoreSavedUnitEPK12st_unit_saveiP12st_unit_baseP13SUnitStatData
+_ZN11CLogicThink16restoreSavedUnitEPK12st_unit_saveiP12st_unit_baseP13SUnitStatData: ; 0x02071C20
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #8
 	movs r8, r1
@@ -3221,7 +3221,7 @@ _02071D20:
 _02071D68: .word gActiveUnitMan
 _02071D6C: .word 0x0000FFFF
 _02071D70: .word gLogicThink
-	arm_func_end FUN_02071c20
+	arm_func_end _ZN11CLogicThink16restoreSavedUnitEPK12st_unit_saveiP12st_unit_baseP13SUnitStatData
 
 	arm_func_start FUN_02071d74
 FUN_02071d74: ; 0x02071D74
@@ -4744,7 +4744,7 @@ _0207305C:
 	mla r3, r6, r11, r7
 	mov r0, r10
 	mov r2, r6
-	bl FUN_02071c20
+	bl _ZN11CLogicThink16restoreStoryUnitEPK12st_unit_saveiP12st_unit_baseP13SUnitStatData
 	add r6, r6, #1
 _02073084:
 	cmp r6, #0x64

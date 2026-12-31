@@ -2,6 +2,8 @@
 #include "CLogicThink.hpp"
 #include "filesystem.hpp"
 #include "GameData.hpp"
+#include "ShroudStory.hpp"
+#include "playscreen/CMainPlayScreenBase.hpp"
 // clang-format on
 
 BOOL CLogicThink::loadScoutIndex()
@@ -22,11 +24,25 @@ BOOL CLogicThink::loadScoutIndex()
 
     const st_save_match_result &route = gGameData.saveGameData.matchResultData[0];
     const int shroudWins = route.result_ary[23].battleData >> 5;
+    const int progress = *gPlayLoader.getGlobalVariablePtr(5);
     for (int i = 0; i < scoutCount; i++) {
         ScoutSearchEntry &entry = scoutIndex[i];
         if (entry.unitNo == 686 || entry.unitNo == 954) {
             entry.searchTier = shroudWins ? 203 : 201;
+        } else if (entry.unitNo == ShroudStory::Kagereo) {
+            entry.searchTier = ShroudStory::kagereoSearchTier(progress);
         }
     }
     return TRUE;
+}
+
+BOOL CLogicThink::restoreStoryUnit(const st_unit_save *save, int slot, st_unit_base *base, SUnitStatData *stats)
+{
+    const int progress = *gPlayLoader.getGlobalVariablePtr(5);
+    if (stats && ShroudStory::needsMoveUpdate(*save, progress)) {
+        st_unit_save updated;
+        ShroudStory::restoreMoves(updated, *save, *stats, progress);
+        return restoreSavedUnit(&updated, slot, base, stats);
+    }
+    return restoreSavedUnit(save, slot, base, stats);
 }

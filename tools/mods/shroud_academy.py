@@ -2,7 +2,8 @@
 import copy
 import struct
 
-from great_valley import DATA, ROOT, WEAR as VALLEY_WEAR, GameData, items, table
+from great_valley import (DATA, ROOT, WEAR as VALLEY_WEAR, MANUALS, RAION_MANUAL, RETIRED_MANUALS,
+                          GameData, items, table)
 from great_valley_recruits import SHROUD, SHROUD_LEVEL, install_recruits
 
 LOGIC = DATA / 'logic'
@@ -50,7 +51,7 @@ BONUS = 511
 REMATCH_BONUS = 503
 EPSILON_MATCH = 64
 OGRE_MATCH = 90
-DROPS = (859, 858, 857)
+STORY_BONUS = 496
 CLEAR_MANUALS = {860: 474, 861: 475}
 NODE = struct.Struct('<6H26s22s7h')
 
@@ -93,20 +94,22 @@ def squad(game):
 
 
 def rewards(game):
-    items(game, CLEAR_MANUALS | GHOST_MANUALS, {ENGLAND_KIT: ('イングランド', ENGLAND_WEAR)})
+    items(game, MANUALS | CLEAR_MANUALS | GHOST_MANUALS, {ENGLAND_KIT: ('イングランド', ENGLAND_WEAR)})
     path = LOGIC / 'itemsortlist.dat'
     order = [i for i, in struct.iter_unpack('<H', path.read_bytes())]
-    for item in (*DROPS, *CLEAR_MANUALS, *reversed(GHOST_MANUALS)):
+    order = [item for item in order if item not in RETIRED_MANUALS]
+    for item in (RAION_MANUAL, *CLEAR_MANUALS, *reversed(GHOST_MANUALS)):
         if item not in order:
             order.insert(order.index(856) + 1, item)
     if ENGLAND_KIT not in order:
         order.insert(order.index(SOUTHAMPTON_KIT) + 1, ENGLAND_KIT)
     path.write_bytes(struct.pack(f'<{len(order)}H', *order))
     bonuses = game.doc('clbonus.json')['entries']
-    assert bonuses[BONUS]['dropItems'] in ([0, 0, 0], list(DROPS))
-    bonuses[BONUS] = dict(bonuses[12], dropItems=list(DROPS), dropRates=[25]*3, extraDropRates=[0]*3)
-    assert bonuses[REMATCH_BONUS]['dropItems'] in ([0, 0, 0], list(DROPS))
-    bonuses[REMATCH_BONUS] = dict(bonuses[BONUS], dropRates=[50]*3)
+    for bonus in (BONUS, REMATCH_BONUS):
+        assert set(bonuses[bonus]['dropItems']) <= {0, *RETIRED_MANUALS}
+        bonuses[bonus] = dict(bonuses[12], dropItems=[0]*3, dropRates=[0]*3, extraDropRates=[0]*3)
+    assert bonuses[STORY_BONUS]['dropItems'] in ([0]*3, [RAION_MANUAL, 0, 0])
+    bonuses[STORY_BONUS] = dict(bonuses[0], dropItems=[RAION_MANUAL, 0, 0], dropRates=[100, 0, 0])
     assert bonuses[GHOST_BONUS]['dropItems'] in ([0, 0, 0], list(GHOST_MANUALS))
     bonuses[GHOST_BONUS] = dict(bonuses[69], dropItems=list(GHOST_MANUALS), dropRates=[50]*3, extraDropRates=[0]*3)
     drops = [SOUTHAMPTON_KIT, 995, ENGLAND_KIT]

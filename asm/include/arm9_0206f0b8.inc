@@ -98,6 +98,7 @@
 .public _Z19IsWirelessMatchModev
 .public _ZN4Unit9getUnitIdEv
 .public _ZN4Unit11getSaveDataEv
+.public _ZN11CLogicThink16restoreStoryUnitEPK12st_unit_saveiP12st_unit_baseP13SUnitStatData
 .public _Z12UnitSaveCopyP12st_unit_savePKS_
 .public _Z18UnitSaveSetTeamIdxP12st_unit_savei
 .public _ZN4Unit12hasLockFlagsEt

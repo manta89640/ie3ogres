@@ -4,6 +4,7 @@ import tempfile
 from pathlib import Path
 
 from great_valley import DATA, UNITS
+from mirror_leo import MIRROR, NICKNAME
 from gv_script import rewrite_script
 from story_archive import pack, read_archive, ssd, text
 from great_valley_story import call, encode, expr
@@ -51,6 +52,7 @@ JAPAN = {
     11: 'エースの座はゆずらねえぞ！',
     31: 'さっそく連携の練習をしよう！',
 }
+G_MART_RECRUITS = {**JAPAN, MIRROR: 'トン、トン！　今度はずっと|いっしょにプレーしようぜ！'}
 QUESTION = '名前で選手を探しますか？\\n「いいえ」で人脈システムへ。'
 
 
@@ -136,10 +138,10 @@ def route_prompt(script, messages, question, team):
     return encode(tree), messages + struct.pack('>I', size) + body
 
 
-def japan_scout(script, messages, unit):
+def g_mart_scout(script, messages, unit):
     script, messages = rewrite_script(script, messages, lines={
         4: 'グレイトヴァリーに|スカウトする？',
-        5: JAPAN[unit],
+        5: G_MART_RECRUITS[unit],
         6: 'また声をかけてくれよ。',
         10: 'はいはい　もしもし！|グレイトヴァリーですね！',
     })
@@ -212,6 +214,12 @@ def install_recruits():
         struct.pack_into('<18s', index, target+16, plain.encode('cp932'))
         index[target+38] = POSTGAME_TIER
         index[target+40] = index[offsets[G_MART_SCOUT]+40]
+    target = offsets.get(MIRROR)
+    if target is None:
+        target = next(p for p in range(0, len(index), 44) if index[p+36:p+38] == bytes(2))
+    reading = 'かげれお'.translate(SEARCH_KANA)
+    struct.pack_into('<16s18sBBH6B', index, target, NICKNAME.encode('cp932'), reading.encode('cp932'),
+                     0, 1, MIRROR, UNSEARCHABLE, 3, index[offsets[G_MART_SCOUT]+40], 0, 1, 2)
     tiers = bytearray(scout.read_bytes())
     struct.pack_into('<HH', tiers, 2 + 202*4, SHROUD_LEVEL, 100)
     board, levels = LOGIC / 'JinmyakuData.dat', LOGIC / 'JinmyakuLV.dat'
@@ -223,9 +231,9 @@ def install_recruits():
         archives[name] = dict(read_archive(*paths))
     events, messages = archives['eve'], archives['evet']
     source = SCOUT_EVENT + G_MART_SCOUT
-    for unit in JAPAN:
+    for unit in G_MART_RECRUITS:
         code = SCOUT_EVENT + unit
-        events[code], messages[code] = japan_scout(events[source], messages[source], unit)
+        events[code], messages[code] = g_mart_scout(events[source], messages[source], unit)
     events[MACHINE], messages[MACHINE] = name_search(events[MACHINE], messages[MACHINE])
     events[PRINCIPAL], messages[PRINCIPAL] = route_choice(events[PRINCIPAL], messages[PRINCIPAL])
     events[RAIMON_STUDENT], messages[RAIMON_STUDENT], events[PRINCIPAL] = gate_route(

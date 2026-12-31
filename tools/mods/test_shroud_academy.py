@@ -2,10 +2,10 @@
 import struct
 import zlib
 
-from great_valley import DATA, ROOT, GameData, ieutil, sprite_palette, table
+from great_valley import DATA, ROOT, RAION_MANUAL, GameData, ieutil, sprite_palette, table
 from great_valley_recruits import (PRINCIPAL, RAIMON_STUDENT, ROUTE_QUESTION, SCOUT_EVENT, SHROUD,
                                    SHROUD_ENCOUNTERS, SHROUD_NAMES, STUDENT_QUESTION, gate_route, route_choice)
-from shroud_academy import BONUS, CAPTAIN, GHOST_BONUS, KEEPER, MATCHES, NAME, NODE, REMATCH_BONUS, ROSTER, TEAM, WEAR
+from shroud_academy import STORY_BONUS, BONUS, CAPTAIN, GHOST_BONUS, KEEPER, MATCHES, NAME, NODE, REMATCH_BONUS, ROSTER, TEAM, WEAR
 from shroud_academy import ENGLAND, ENGLAND_AWAY, ENGLAND_SCOUTS, ENGLAND_WEAR, SHROUD_AWAY, england_names
 from england_kit import TILES
 from shroud_kit import GREAT_VALLEY_TILES, NAME_TILES, OUTLINES, source_label
@@ -73,8 +73,8 @@ def test_rewards():
     schema = table.parse_schema(bonuses['schema'])
     packed_bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
     for match, bonus, drops, rate in (
-        (702, BONUS, [859, 858, 857], 25),
-        (705, REMATCH_BONUS, [859, 858, 857], 50),
+        (702, BONUS, [0]*3, 0),
+        (705, REMATCH_BONUS, [0]*3, 0),
         (716, 498, [934, 753, 873], 25),
         (715, GHOST_BONUS, [864, 865, 866], 50),
     ):
@@ -88,7 +88,21 @@ def test_rewards():
     for entry in game.doc('item.str.json')['entries']:
         start = entry['slot'] * 32
         assert descriptions[start:].split(b'\0', 1)[0] == entry['text'].encode('cp932')
-    for item, move, icon in ((859, 487, 0xa3d), (858, 486, 0xa3f), (857, 473, 0xa40),
+    assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48+12)[0] == STORY_BONUS] == [712]
+    drops = [table.decode_record(schema, packed_bonuses, i) for i in range(0, len(packed_bonuses), 24)]
+    assert [i for i, row in enumerate(drops) if RAION_MANUAL in row['dropItems']] == [STORY_BONUS]
+    assert drops[STORY_BONUS]['dropItems'] == [RAION_MANUAL, 0, 0]
+    assert drops[STORY_BONUS]['dropRates'] == [100, 0, 0]
+    assert drops[STORY_BONUS]['extraDropRates'] == [0]*3
+    for item in (857, 858, 859):
+        assert (item,) not in order and not any(item in row['dropItems'] for row in drops)
+        assert not any(ieutil.decrypt_dat(items[item*44:(item+1)*44], 44)[:42])
+        assert not game.doc('item.str.json')['entries'][item]['text']
+    manuals = [struct.unpack_from('<BH', ieutil.decrypt_dat(items[i:i+44], 44), 29)
+               for i in range(0, len(items), 44)]
+    assert not set(manuals).intersection({(15, 473), (15, 486), (15, 487)})
+    assert manuals.count((15, 468)) == 1
+    for item, move, icon in ((RAION_MANUAL, 468, 0xa3f),
                              (860, 474, 0xa3e), (861, 475, 0xa3d), (864, 496, 0xa3d),
                              (865, 467, 0xa3d), (866, 495, 0xa40)):
         record = ieutil.decrypt_dat(items[item*44:(item+1)*44], 44)

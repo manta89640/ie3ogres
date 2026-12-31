@@ -91,7 +91,7 @@ def _apply_portrait_kit(node, unit):
 
 
 def rewrite_zodiac_event(script, messages, *, unit_map=None, lines=None, speakers=None,
-                         str_replace=None, hide_units=None, grant_raiga=False):
+                         str_replace=None, hide_units=None):
     """Rewrite actors, kits, portraits, strings, and dialogue idempotently."""
     unit_map = unit_map or {}
     lines = lines or {}
@@ -212,14 +212,10 @@ def rewrite_zodiac_event(script, messages, *, unit_map=None, lines=None, speaker
                     assert uid not in hide_set, f'Hidden unit {uid} still used in op_301A portrait; reassign via speakers'
         check_no_hidden_portraits(tree)
 
-    if grant_raiga:
-        grant = call(0x4059, LEO, RAIGA_CMD)
-        wins = [tree[b]['block'] for i, fn, b in functions(tree)
-                if fn == 4115 and b == i + 2 and expr(0x7003, {'var': 'G9'}, 1) in tree[i + 1]['args']]
-        win, = wins
-        if grant not in win:
-            idx = win.index(call(0x404B, STAR_SCROLL_ITEM))
-            win.insert(idx, grant)
+    for _, fn, b in functions(tree):
+        if fn == 4115:
+            body = tree[b]['block']
+            body[:] = [node for node in body if node != call(0x4059, LEO, RAIGA_CMD)]
 
     return encode(tree), bytes(out_msgs)
 
@@ -408,7 +404,6 @@ def eve_specs():
             hide_units=HIDE_DEFAULT,
             speakers={15: LEO, 16: SCOPIUS, 18: LEO, 21: LEO},
             str_replace={'日本代表の座をとりもどせ！再挑戦だ！！': 'ゾディアックスに雪辱しろ！再挑戦だ！！'},
-            grant_raiga=True,
             lines={
                 3: 'さあ、戦いの準備はできたか？',
                 4: '背番号５の空席を埋めるか、|それとも谷底の獅子が星を喰うか――|勝負だ、グレイトヴァリー！',
@@ -721,7 +716,6 @@ fade_in 1
             (LEO, 'うおおおおっ！！　「らいが」！！'),
         )
         + text.parse_text(f"""
-op_4059 {LEO}, {RAIGA_CMD}
 fade_out 1
 op_40e7 0
 op_3006 1

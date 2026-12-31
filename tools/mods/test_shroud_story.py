@@ -3,7 +3,7 @@ import struct
 import zlib
 
 import shroud_story as arc
-from great_valley import DATA, ROOT, WEAR, MANUALS, YOROI
+from great_valley import DATA, ROOT, STATS, WEAR, YOROI
 from great_valley_story import call, expr, functions, ssd, story, text
 from gv_fields import finals_recruits
 from shroud_academy import DAYBREAK, SHROUD_LEVEL, TEAM
@@ -67,7 +67,7 @@ def walk(nodes):
 def test_exhibition():
     games = (ROOT / 'build/files/data_iz/logic/games.dat').read_bytes()
     assert struct.unpack_from('<HBBHH4xH6xI', games, arc.EXHIBITION * 48) == (
-        TEAM, 1, SHROUD_LEVEL, DAYBREAK, WEAR, 0, arc.MATCH_SCRIPT)
+        TEAM, 1, SHROUD_LEVEL, DAYBREAK, WEAR, arc.STORY_BONUS, arc.MATCH_SCRIPT)
     assert struct.unpack_from('<H', games, 23 * 48)[0] == 54
 
     eve, evet = archive('eve'), archive('evet')
@@ -132,6 +132,9 @@ def test_exhibition():
 
     # Block 67 -> 68 -> 69: victory transitions outdoors (mr22b02) for aftermath, then back to mr22i03 for airport.
     assert guards[67] == call(0x6012, expr(0x7003, {'var': 'G8'}, arc.AFTER_MATCH), expr(0x7003, {'var': 'G9'}, 1))
+    unlocks = [call(0x4059, YOROI, 473), call(0x4059, arc.LEO, 486), call(0x4059, arc.LEO, 487)]
+    assert bodies[67][:3] == unlocks
+    assert not any(node.get('op') in (0x404B, 0x4059) for node in walk(defeat))
     assert call(0x2017, arc.OUTDOOR_AFTERMATH) in bodies[67]
     assert any(n.get('op') == 0x4090 and n['args'][0] == {'str': 'mr22b02'} for n in bodies[67])
 
@@ -256,7 +259,15 @@ def test_match():
 
     players = {p['unitNo']: p for p in arc.GameData().load_players()}
     assert players[arc.LEO]['faceNo'] != players[arc.MIRROR]['faceNo'] == arc.MIRROR
-    assert MANUALS[857] == 473 and all(players[YOROI][f'learn{i}Command'] != 473 for i in range(4))
+    for unit, expected in ((YOROI, [(482, 1), (466, 13), (488, 30), (473, 100)]),
+                           (arc.LEO, [(468, 1), (477, 19), (486, 100), (487, 100)])):
+        player = players[unit]
+        assert [(player[f'learn{i}Command'], player[f'learn{i}Level']) for i in range(4)] == expected
+    assert garrison[garrison.index(call(0x3003, 3, arc.WALL, 4097))-1] == call(0x4059, YOROI, 473)
+    for act, command in ((arc.TWIN, 486), (arc.INFERNO, 487)):
+        start = counter.index(call(0x3003, 3, act, 4097))
+        assert counter[start-1] == call(0x4059, arc.LEO, command)
+    assert not any(n.get('op') == 0x4059 and n['args'][0] == {'int': arc.MIRROR} for n in walk(tree))
     lines = list(dialogue(script, messages[arc.MATCH_SCRIPT]))
     assert any('サーレム、うしろだ！' in line for line in lines)
     assert any('わかってる！！' in line for line in lines)
@@ -273,7 +284,17 @@ def test_mirror():
     assert players[MIRROR]['facePal2D'] == MIRROR
     assert players[MIRROR]['faceNo2D'] == players[LEO]['faceNo2D']
     allowed = {'nickname', 'fullname', 'description', 'furiganaName', 'unitNo', 'faceNo', 'facePal2D'}
-    assert {k for k in players[LEO] if players[LEO][k] != players[MIRROR][k]} == allowed
+    from test_save import stat_at
+    leo, mirror = players[LEO], players[MIRROR]
+    allowed.update(stat + level for stat in STATS for level in ('Lv1', 'Lv99'))
+    assert {k for k in leo if not k.startswith('learn') and leo[k] != mirror[k]} == allowed
+    assert mirror['nickname'] == 'かげレオ' and mirror['element'] == 1
+    assert [(mirror[f'learn{i}Command'], mirror[f'learn{i}Level']) for i in range(4)] == [
+        (468, 1), (125, 12), (477, 19), (486, 45)]
+    curves = arc.GameData().doc('status_up.json')['entries']
+    for level in range(1, 100):
+        differences = [stat_at(mirror, stat, level, curves) - stat_at(leo, stat, level, curves) for stat in STATS]
+        assert sum(differences) == 0 and all(1 <= abs(delta) <= 2 for delta in differences)
     for folder, prefix, scale in [('face2d/fac', 'fac', 100), ('pic3d/ih', 'ih', 1)]:
         images = [Image.open(DATA / folder / f'{prefix}{number * scale:0{8 if scale == 100 else 4}}.png')
                   for number in (LEO, MIRROR)]

@@ -127,8 +127,8 @@ struct SWirelessTeamRoster {
 
 struct SUnitLearnCmd {
     u16 cmdId;
-    u8 flags;
     u8 level;
+    u8 grade;
 };
 
 struct SUnitStatData {
@@ -179,6 +179,8 @@ public:
     void setUnitLevel(Unit *unit, int level, BOOL showMessage);
     int getUnitParam(Unit *unit, int param, int reserved);
     BOOL recruitUnit(int teamIdx, u16 unitNo, int positionIdx, u8 joinFlags, int level, bool silent);
+    BOOL restoreSavedUnit(const st_unit_save *save, int slot, st_unit_base *base, SUnitStatData *stats);
+    BOOL restoreStoryUnit(const st_unit_save *save, int slot, st_unit_base *base, SUnitStatData *stats);
     BOOL loadScoutIndex(void);
     void FUN_0206f1e0(void);
     void FUN_0206f244(void);

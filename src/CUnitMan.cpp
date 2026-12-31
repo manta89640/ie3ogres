@@ -838,7 +838,7 @@ BOOL Unit::setExtraSpCmd(int slot, u16 cmdId, BOOL allowOverwrite)
             SCommandInfo *cmdInfo = gLogicThink.getCommandInfo(cmdId);
             if (cmdInfo != NULL) {
                 SCommandGrowthTable *tbl = gLogicThink.getCommandGrowthTable(cmdInfo->growthType);
-                initCnt = tbl->getInitialCount(statData.learnCmd[i].level);
+                initCnt = tbl->getInitialCount(statData.learnCmd[i].grade);
             }
         }
     }
@@ -865,7 +865,7 @@ BOOL Unit::learnSpCmd(u16 cmdId)
                     SCommandInfo *cmdInfo = gLogicThink.getCommandInfo(cmdId);
                     if (cmdInfo != NULL) {
                         SCommandGrowthTable *tbl = gLogicThink.getCommandGrowthTable(cmdInfo->growthType);
-                        initCnt = tbl->getInitialCount(statData.learnCmd[j].level);
+                        initCnt = tbl->getInitialCount(statData.learnCmd[j].grade);
                     }
                 }
             }

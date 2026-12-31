@@ -48,8 +48,7 @@ Each player is one row in four parallel tables: `unitno.json`, `unitbase.json`, 
   A stat at level L is `Lv1 + (Lv99 - Lv1) * status_up[curve][L-1] / 100`
   (`FUN_0204e01c`). Only curves 0..5 have data.
 
-  The `SUnitLearnCmd` names in `include/CLogicThink.hpp` are swapped: byte +2 is the level and
-  byte +3 is the grade.
+  In `SUnitLearnCmd`, byte +2 is the learn level and byte +3 is the initial grade.
 - **NPCs** live in `unitno_npc.json` + `unitbase_npc.dat` (0x50 bytes, no stats). Their unitNos never
   overlap the player table.
 - **Other references to a unitNo:** team rosters and captains, `unitchange`, `usearch.dat` (search

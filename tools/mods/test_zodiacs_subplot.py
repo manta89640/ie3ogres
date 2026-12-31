@@ -99,11 +99,11 @@ def test_zodiacs_events():
             assert wins[idx] == expected.replace('|', r'\n'), (code, idx, wins[idx])
             total_lines += 1
 
-    # Verify 32040500 victory block grants Raiga (477) to Leo and keeps Great Valley name.
+    # Raiga is learned at level 19.
     tree500 = text.tree_from_insts(ssd.parse(eve[32040500], False))
     win, = [tree500[b]['block'] for i, fn, b in functions(tree500)
             if fn == 4115 and b == i + 2 and expr(0x7003, {'var': 'G9'}, 1) in tree500[i + 1]['args']]
-    assert call(0x4059, mod.LEO, mod.RAIGA_CMD) in win
+    assert call(0x4059, mod.LEO, mod.RAIGA_CMD) not in win
     wins500 = _extract_windows(eve[32040500], evet[32040500])
     assert any('グレイトヴァリー' in w for w in wins500)
     assert any('らいが' in w for w in wins500)
@@ -136,9 +136,9 @@ def test_zodiacs_match_and_acts():
     assert len(ht_ids) == 1
     assert guards[ht_ids[0]] == call(0x6012, expr(0x7003, {'var': 'F1'}, 15))
 
-    # 2H Raiga awakening gated on Leo being on pitch, grants op_4059 LEO, 477, and scores!
+    # Keep the scripted goal even for an underlevelled Leo.
     raiga_ids = [fid for fid, body in bodies.items()
-                 if mod.ZODIAC_MATCH_MARKER in body and call(0x4059, mod.LEO, mod.RAIGA_CMD) in body]
+                 if mod.ZODIAC_MATCH_MARKER in body and call(0x3003, 3, mod.LEO_RAIGA, 4097) in body]
     assert len(raiga_ids) == 1
     raiga_fid = raiga_ids[0]
     assert guards[raiga_fid] == call(0x6012, expr(0x7003, {'var': 'F1'}, 20), expr(0x7003, expr(0x4041, mod.LEO), 1))
@@ -147,7 +147,7 @@ def test_zodiacs_match_and_acts():
         mod.LEO_RAIGA, 905103, mod.RAIGA_NET, mod.RAIGA_CELEBRATE,
     ]
     assert call(0x40C8, mod.LEO) in beat2
-    assert beat2.index(call(0x4059, mod.LEO, mod.RAIGA_CMD)) < beat2.index(call(0x3003, 3, mod.LEO_RAIGA, 4097))
+    assert call(0x4059, mod.LEO, mod.RAIGA_CMD) not in beat2
 
     # Check portrait clamping and zero Neo Japan residue in Match 8.
     for inst in ssd.parse(s, False):

@@ -2,8 +2,8 @@
 import struct
 
 from great_valley import DATA, ROOT, GameData
-from great_valley_recruits import (G_MART_SCOUT, JAPAN, MACHINE, POSTGAME_TIER,
-                                  RECRUITS, SCOUT_EVENT, UNSEARCHABLE, board_nodes, japan_scout,
+from great_valley_recruits import (G_MART_RECRUITS, G_MART_SCOUT, JAPAN, MACHINE, MIRROR, POSTGAME_TIER,
+                                  RECRUITS, SCOUT_EVENT, UNSEARCHABLE, board_nodes, g_mart_scout,
                                   name_search, story_board)
 from great_valley_story import call, functions, text
 from gv_ch1_4 import KUDOU
@@ -76,13 +76,18 @@ def test_recruits():
     assert POSTGAME_TIER == 200 + 11
     assert struct.unpack_from('<HH', tiers, 2 + (POSTGAME_TIER-1)*4) == (48, 200)
     source = SCOUT_EVENT + G_MART_SCOUT
-    players = {p['unitNo']: p for p in GameData().load_players() if p['unitNo'] in JAPAN}
-    for unit in JAPAN:
+    players = {p['unitNo']: p for p in GameData().load_players() if p['unitNo'] in G_MART_RECRUITS}
+    assert set(G_MART_RECRUITS) == set(JAPAN) | {MIRROR}
+    assert records[MIRROR][:34] == struct.pack('<16s18s', 'かげレオ'.encode('cp932'), 'かけれお'.encode('cp932'))
+    assert records[MIRROR][35] == players[MIRROR]['element']
+    assert records[MIRROR][39] == players[MIRROR]['position']
+    for unit in G_MART_RECRUITS:
         row = records[unit]
-        assert row[38] == POSTGAME_TIER and row[40] == records[G_MART_SCOUT][40]
+        assert row[38] == (UNSEARCHABLE if unit == MIRROR else POSTGAME_TIER)
+        assert row[40] == records[G_MART_SCOUT][40]
         assert row[42] == 1 and not row[43] & 12
         code = SCOUT_EVENT + unit
-        assert (events[code], messages[code]) == japan_scout(events[source], messages[source], unit)
+        assert (events[code], messages[code]) == g_mart_scout(events[source], messages[source], unit)
         scene = ssd.parse(events[code], False)
         assert any((3, 'mr02i01') in i.args for i in scene)
         assert any(i.op == 0x3058 and i.args == [(5, 65551), (1, 5)] for i in scene)

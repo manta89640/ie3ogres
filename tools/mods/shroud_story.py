@@ -3,10 +3,10 @@ import struct
 import tempfile
 from pathlib import Path
 
-from great_valley import GameData, TEAM as VALLEY_TEAM, UNITS, WEAR, YOROI, table
+from great_valley import GARRISON, RAIOU_INFERNO, TWIN_RAION, GameData, TEAM as VALLEY_TEAM, UNITS, WEAR, YOROI, table
 from great_valley_story import TEAM_SELECTION, set_starting_lineup, call, encode, expr, functions, ssd, story, text
 import mirror_leo
-from shroud_academy import CAPTAIN, DAYBREAK, KEEPER, SHROUD_LEVEL, TEAM, WEAR as SHROUD_KIT
+from shroud_academy import CAPTAIN, DAYBREAK, KEEPER, SHROUD_LEVEL, STORY_BONUS, TEAM, WEAR as SHROUD_KIT
 
 CHAPTER_8 = 31080000
 ORPHEUS = 32081150
@@ -41,7 +41,8 @@ def fixture():
     assert struct.unpack_from('<H', data, start)[0] in (0, TEAM)
     data[start:start + 46] = data[702 * 48:702 * 48 + 46]
     struct.pack_into('<HBBHH', data, start, TEAM, 1, SHROUD_LEVEL, DAYBREAK, WEAR)
-    struct.pack_into('<H', data, start + 12, 0)
+    assert all(i == start or struct.unpack_from('<H', data, i+12)[0] != STORY_BONUS for i in range(0, len(data), 48))
+    struct.pack_into('<H', data, start + 12, STORY_BONUS)
     struct.pack_into('<I', data, start + 20, MATCH_SCRIPT)
     size = table.record_size(schema)
     game.save_simple('games.json', [table.decode_record(schema, data, i) for i in range(0, len(data), size)])
@@ -173,10 +174,19 @@ def squad():
     game.save_teams(teams)
     players = game.load_players()
     leo = next(p for p in players if p['unitNo'] == LEO)
-    mirror = dict(leo, unitNo=MIRROR, faceNo=MIRROR, facePal2D=MIRROR, nickname='カゲレオ', fullname='鏡の世界のレオ',
+    mirror = dict(leo, unitNo=MIRROR, faceNo=MIRROR, facePal2D=MIRROR, nickname=mirror_leo.NICKNAME, fullname='鏡の世界のレオ',
                   furiganaName='かがみのせかいのれお', description='[鏡/かがみ]の[世界/せかい]から[来/き]た　もうひとりのレオ。\n[左足/ひだりあし]のドリブルで　[仲間/なかま]を[助/たす]ける。')
+    offsets = {'shoot': -2, 'dribble': 2, 'defense': -2, 'pass': 1, 'speed': 2, 'guts': -2, 'luck': 1}
+    assert sum(offsets.values()) == 0
+    for stat, delta in offsets.items():
+        for level in ('Lv1', 'Lv99'):
+            mirror[stat + level] += delta
+    for i, (command, level) in enumerate(((468, 1), (125, 12), (477, 19), (TWIN_RAION, 45))):
+        mirror[f'learn{i}Command'] = command
+        mirror[f'learn{i}Level'] = level
+        mirror[f'learn{i}Grade'] = 0
     slot = next((p for p in players if p['unitNo'] == MIRROR), players[-1])
-    assert slot['unitNo'] == 0 or slot['nickname'] == mirror['nickname']
+    assert slot['unitNo'] == 0 or slot['nickname'].replace('カゲ', 'かげ') == mirror_leo.NICKNAME
     slot.update(mirror)
     game.save_players(players)
     mirror_leo.install()
@@ -401,7 +411,7 @@ set &F3, 5
         (CAPTAIN, '……ふん。そっちにつく気か。|いいだろう。ふたりまとめて|刈り取ってやる。'),
         (LEO, '上等だっ！　おい、そこから左へ|一気に抜けられるか！？'),
         (MIRROR, '目ぇつぶってても抜けるっつーの！|じゃ、右はあんたに任せたぞ！'),
-        (YOROI, 'ほら、替えのウェアだ。|後半はレオがふたりだ！|頼んだぞ、カゲレオ！')) + text.parse_text(f"""
+        (YOROI, 'ほら、替えのウェアだ。|後半はレオがふたりだ！|頼んだぞ、かげレオ！')) + text.parse_text(f"""
 fade_out 0
 op_40cd {BIANCA}, 0
 set &F4, op_4072({BIANCA})
@@ -438,6 +448,7 @@ fade_out 1
 op_40e7 0
 op_3006 1
 call_external 3, {BLOOM}, 4097
+op_4059 {YOROI}, {GARRISON}
 call_external 3, {WALL}, 4097
 op_3006 0
 op_40e7 1
@@ -465,12 +476,13 @@ fade_in 1
            (LEO, 'おうっ！'),
            (MIRROR, 'おうっ！'),
            (YOROI, 'あ…しまった、ふたりとも反応した！'),
-           (LEO, 'そのまま来い、カゲレオ！'),
+           (LEO, 'そのまま来い、かげレオ！'),
            (MIRROR, 'へっ、合わせろ！|ツインらいおん！！')) + text.parse_text(f"""
 fade_out 1
 op_4060 {LEO}
 op_40e7 0
 op_3006 1
+op_4059 {LEO}, {TWIN_RAION}
 call_external 3, {TWIN}, 4097
 op_3006 0
 op_40e7 1
@@ -485,6 +497,7 @@ fade_in 1
 fade_out 1
 op_40e7 0
 op_3006 1
+op_4059 {LEO}, {RAIOU_INFERNO}
 call_external 3, {INFERNO}, 4097
 call_external 3, {INFERNO_KEEPER}, 4097
 call_external 3, {INFERNO_NET}, 4097
@@ -917,6 +930,9 @@ def patch_event(script, messages):
         call(0x3001, 65, 4131), ready_guard, {'block': rematch_prompt(dialogue)},
         call(0x3001, 66, 4115), defeat_guard, {'block': defeat_regroup(dialogue)},
         call(0x3001, 67, 4115), win_guard, {'block': [
+            call(0x4059, YOROI, GARRISON),
+            call(0x4059, LEO, TWIN_RAION),
+            call(0x4059, LEO, RAIOU_INFERNO),
             *restore_roster(),
             call(0x2017, OUTDOOR_AFTERMATH),
             call(0x4090, {'str': 'mr22b02'}, -1, fixed(0.0), fixed(0.0), fixed(0.0), fixed(0.0)),

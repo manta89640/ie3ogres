@@ -181,7 +181,7 @@
 .public _ZN4Unit12isLockFlag80Ev
 .public unk_020A0EF8
 .public FUN_02073a1c
-.public FUN_02071c20
+.public _ZN11CLogicThink16restoreSavedUnitEPK12st_unit_saveiP12st_unit_baseP13SUnitStatData
 .public _ZN8CUnitMan7getUnitEi
 .public unk_020A06BC
 .public _Z23UnitSaveRemoveLockFlagsP12st_unit_savet

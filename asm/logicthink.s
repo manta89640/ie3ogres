@@ -8765,7 +8765,7 @@ _02050ED8:
 	mov r2, r8
 	mov r3, r6
 	str r6, [sp]
-	bl FUN_02071c20
+	bl _ZN11CLogicThink16restoreSavedUnitEPK12st_unit_saveiP12st_unit_baseP13SUnitStatData
 	ldr r0, [r4]
 	mov r1, r8
 	bl _ZN8CUnitMan7getUnitEi
