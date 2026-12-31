@@ -48,7 +48,7 @@ MATCHES = {
     29: (GHOST_MATCH, 69, GHOST_TEAM, 99),
 }
 # The board tests visibility with a 32-bit shift. Reuse the retired England slot.
-PATH = ((0, 14, 44), (22, 60, 44), (27, 106, 44), (24, 152, 44), (28, 198, 44),
+PATH = ((0, 14, 44), (22, 60, 44), (27, 106, 44), (28, 152, 44), (24, 198, 44),
         (31, 198, 106), (30, 152, 106), (29, 106, 106), (25, 60, 106))
 ZODIAC_STORY_BONUS, ZODIAC_ROUTE_BONUS = 6, 511
 REMATCH_BONUS = 503

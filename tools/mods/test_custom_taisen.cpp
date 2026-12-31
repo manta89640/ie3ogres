@@ -23,20 +23,36 @@ int main()
     openShroud(shroud);
     assert(!shroud.gameOK[1]);
     shroud.result_ary[23].battleData = 0;
+    st_save_match_result old = {};
+    old.result_ary[Constellations].battleData = 1 << 5;
+    old.result_ary[UltimaHand].battleData = 2 << 13;
+    old.gameOK[1] = 1u << UltimaHand;
+    openShroud(old);
+    assert(old.gameOK[1] == (1u << Shroud));
+    assert(!old.result_ary[UltimaHand].battleData);
+    old.result_ary[UltimaHand].battleData = 0x7800;
+    openShroud(old);
+    assert(old.result_ary[UltimaHand].battleData == 0x7800);
+    old.result_ary[Shroud].battleData = 1 << 5;
+    openShroud(old);
+    assert(old.result_ary[UltimaHand].battleData == 0x7800);
+
     shroud.result_ary[28].battleData = 1 << 5;
     assert(canScoutShroud(shroud));
     openShroud(shroud);
-    assert(shroud.gameOK[1] == (1u << 31));
+    const unsigned chest = 1u << UltimaHand;
+    assert(shroud.gameOK[1] == (chest | (1u << 31)));
+    assert(shroud.result_ary[UltimaHand].battleData == (1 << 13));
     shroud.result_ary[31].battleData = 1 << 5;
     openShroud(shroud);
-    assert(shroud.gameOK[1] == (3u << 30));
+    assert(shroud.gameOK[1] == (chest | (3u << 30)));
     shroud.result_ary[30].battleData = 1 << 5;
     openShroud(shroud);
-    assert(shroud.gameOK[1] == (7u << 29));
+    assert(shroud.gameOK[1] == (chest | (7u << 29)));
 
     shroud.result_ary[22].battleData = 1 << 5;
     openShroud(shroud);
-    assert(shroud.gameOK[1] == ((7u << 29) | (1u << 27)));
+    assert(shroud.gameOK[1] == (chest | (7u << 29) | (1u << 27)));
 
     clubs.result_ary[26].battleData = (1 << 5) | (2 << 2);
     openEnglishClubs(clubs);

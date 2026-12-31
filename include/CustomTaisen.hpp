@@ -30,7 +30,18 @@ inline void openShroud(st_save_match_result &route)
     route.gameOK[0] |= (1u << AnotherValley) | (1u << Constellations) | (1u << UltimaHand) | (1u << DeathBloom) |
                        (1u << Shroud) | (1u << Kagami) | (1u << Villains) | (1u << GhostValley);
     unlockAfterWin(route, AnotherValley, Constellations);
-    unlockAfterWin(route, Shroud, Kagami);
+    unlockAfterWin(route, Constellations, Shroud);
+    u16 &prize = route.result_ary[UltimaHand].battleData;
+    if (won(route, Shroud)) {
+        route.gameOK[1] |= (1u << UltimaHand) | (1u << Kagami);
+        if ((prize >> 13) == 0) {
+            prize |= 1u << 13;
+        }
+    } else if (!(prize & 0x1000)) {
+        // Older saves could unlock the chest by beating Constellations alone.
+        prize &= 0x1fff;
+        route.gameOK[1] &= ~(1ULL << UltimaHand);
+    }
     unlockAfterWin(route, Kagami, Villains);
     unlockAfterWin(route, Villains, GhostValley);
 }

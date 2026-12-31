@@ -32,8 +32,8 @@ def test_route():
     results = list(struct.iter_unpack('<9H', packed('logic/PracticeDataF.dat').read_bytes()))
     games = (BUILT / 'logic/games.dat').read_bytes()
     teams = {row['code']: row for row in GameData().load_teams()}
-    order = (0, 22, 27, 24, 28, 31, 30, 29, 25)
-    assert [route[i][8] for i in order[1:]] == [701, 718, 0, 705, 717, 716, 715, 0]
+    order = (0, 22, 27, 28, 24, 31, 30, 29, 25)
+    assert [route[i][8] for i in order[1:]] == [701, 718, 705, 0, 717, 716, 715, 0]
     assert {i for i, row in enumerate(route) if row[0] != 65535} == set(order)
     assert route[0][9:13] == (22, -1, -1, -1)
     assert all(row[0] not in (700, 702, 704) for row in results)
@@ -150,7 +150,7 @@ def test_rewards():
         assert record[:29].rstrip(b'\0').decode('cp932') == game.load_commands()[move]['name']
         assert order.count((item,)) == 1
     route = packed('logic/PracticeGame10F.dat').read_bytes()
-    for slot, prizes, links in ((24, (860, 0), (27, 28)), (25, (0, 861), (29, -1))):
+    for slot, prizes, links in ((24, (860, 0), (28, 31)), (25, (0, 861), (29, -1))):
         entry = NODE.unpack_from(route, slot * NODE.size)
         assert entry[:2] == (2, slot) and entry[9:11] == links
         assert struct.unpack_from('<H24xH', route, slot * NODE.size + 10) == prizes
