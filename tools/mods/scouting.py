@@ -465,7 +465,7 @@ def combinations_with_trick(study, out):
             move = study.commands[j]
             if move['category'] != 7 or not move['partnerCount'] or not study.permitted(p, j):
                 continue
-            if j in (496, 510):
+            if j == 496:
                 if p['element'] not in (2, 4):
                     continue
             elif move['partner1Param'] != 23 or move['partner2Param'] not in (0, 23):

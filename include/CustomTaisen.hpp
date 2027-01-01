@@ -6,7 +6,7 @@ enum ExtremeSlot {
     Kanpeki = 21, AnotherValley = 22, CityGate = 23, UltimaHand = 24, DeathBloom = 25,
     Senbatsu = 26, Constellations = 27, Shroud = 28, GhostValley = 29, Villains = 30, Kagami = 31, LegacyShroud = 32
 };
-enum EnglishSlot { Eastleigh = 21, City = 26, NeoTempest = 27, England = 28 };
+enum EnglishSlot { Eastleigh = 21, City = 26, PrimeLegend = 27, England = 28 };
 
 inline bool won(const st_save_match_result &route, int slot)
 {
@@ -61,10 +61,11 @@ inline void openEnglishClubs(st_save_match_result &route)
 {
     route.gameOK[0] |= (0x3fu << Eastleigh) | (1u << England);
     unlockAfterWin(route, City, England);
-    u16 &prize = route.result_ary[NeoTempest].battleData;
+    // Prime Legend still depends on City's S rank alone.
+    u16 &prize = route.result_ary[PrimeLegend].battleData;
     if (((route.result_ary[City].battleData >> 2) & 7) == 3 && (prize >> 13) < 2) {
         prize = (prize & 0x1fff) | (2 << 13);
-        route.gameOK[1] |= 1u << NeoTempest;
+        route.gameOK[1] |= 1u << PrimeLegend;
     }
 }
 

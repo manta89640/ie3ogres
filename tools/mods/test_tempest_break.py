@@ -1,4 +1,4 @@
-"""Verify both Tempest shots and their partner rules in the linked ARM build."""
+"""Run Tempest Break's teaching, partner and shot checks in the linked ARM build."""
 import struct
 from itertools import product
 
@@ -44,14 +44,14 @@ def setup():
     return game, nearby
 
 
-def check_trios(game, nearby, team, command):
+def check_trios(game, nearby, team):
     slot = 5
-    actor = player(game, 0, team, 9, 460, [0] * slot + [command])
+    actor = player(game, 0, team, 9, 460, [0] * slot + [TEMPEST])
     first = player(game, 1, team, 8, 686, [])
     second = player(game, 2, team, 7, 3749, [])
     other = player(game, 3, 1 - team, 6, 3909, [])
     saved = actor + 0x100 + 28 + slot * 4
-    move = COMMANDS + 36 * command
+    move = COMMANDS + 36 * TEMPEST
     valid = 0
     for shooter, left, right in product((WIND, WOOD, FIRE, EARTH), repeat=3):
         for unit, element in ((actor, shooter), (first, left), (second, right)):
@@ -61,7 +61,7 @@ def check_trios(game, nearby, team, command):
         valid += expected
         game.write(saved, 'HH', 686, 3749)
         assert game.call(PARTNERS, game.logic, actor, slot, RESULT, 0) == expected
-        assert game.call(CAN_USE, GAME, actor, 0, command, 1, 0, 0, RESULT, 0) == expected
+        assert game.call(CAN_USE, GAME, actor, 0, TEMPEST, 1, 0, 0, RESULT, 0) == expected
         game.write(saved, 'HH', 0, 0)
         nearby[:] = [2, 1]
         assert game.call(PARTNERS, game.logic, actor, slot, RESULT, 1) == expected
@@ -71,7 +71,7 @@ def check_trios(game, nearby, team, command):
             assert set(pair) == {686 | team << 15, 3749 | team << 15}
             for role, number in enumerate(pair, 1):
                 partner = first if number & 0xfff == 686 else second
-                assert game.call(CHECK, game.logic, actor, command, partner, 1, role) == 0
+                assert game.call(CHECK, game.logic, actor, TEMPEST, partner, 1, role) == 0
         else:
             assert game.cpu.mem_read(RESULT, 4) == bytes(4)
     assert valid == 6
@@ -102,6 +102,5 @@ def check_trios(game, nearby, team, command):
 if __name__ == '__main__':
     game, nearby = setup()
     for team in (0, 1):
-        for command in (TEMPEST, 510):
-            check_trios(game, nearby, team, command)
-    print('Tempest Break and Neo Tempest teaching, 64 trios per side, saved and nearby partners, and Inferno passed')
+        check_trios(game, nearby, team)
+    print('Tempest Break teaching, 64 trios per side, saved and nearby partners, and Inferno passed')

@@ -320,7 +320,7 @@ def items(game, manuals=None, kits=None):
                 desc = info['description']
             elif cmd == 449:
                 desc = f"ＴＰ{info['tpCost']}\nシャドウかビヨンド必須".translate(FULL_WIDTH_DIGITS)
-            elif cmd in (496, 510):
+            elif cmd == 496:
                 desc = f"風　ＴＰ{info['tpCost']}\n火・林・山各１人".translate(FULL_WIDTH_DIGITS)
             else:
                 element = '　風林火山'[info['element']]

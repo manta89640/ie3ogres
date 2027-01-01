@@ -7,14 +7,8 @@ enum {
     Raion = 468,
     KaenIppitsu = 483,
     RaiouInferno = 487,
-    TempestBreak = 496,
-    NeoTempest = 510
+    TempestBreak = 496
 };
-
-static bool isTempestShot(int command)
-{
-    return command == TempestBreak || command == NeoTempest;
-}
 
 static bool fillsTempestRole(int shooter, int partner, int role)
 {
@@ -29,7 +23,7 @@ static bool fillsTempestRole(int shooter, int partner, int role)
 
 int CLogicThink::checkCommandPartner(Unit *user, int command, Unit *candidate, BOOL onField, int role)
 {
-    if (command != RaiouInferno && !isTempestShot(command)) {
+    if (command != RaiouInferno && command != TempestBreak) {
         return checkStandardPartner(user, command, candidate, onField, role);
     }
     if (!user || !candidate || user->getRawUnitId() == candidate->getRawUnitId() ||
@@ -39,7 +33,7 @@ int CLogicThink::checkCommandPartner(Unit *user, int command, Unit *candidate, B
     if (onField && !candidate->isOnField()) {
         return 2;
     }
-    if (isTempestShot(command)) {
+    if (command == TempestBreak) {
         return fillsTempestRole(user->getElement(), candidate->getElement(), role) ? 0 : 4;
     }
     const int requiredMove = role == 1 ? KaenIppitsu : Raion;
@@ -49,7 +43,7 @@ int CLogicThink::checkCommandPartner(Unit *user, int command, Unit *candidate, B
 BOOL CLogicThink::resolveSlotPartners(Unit *user, int slot, u16 partners[2], BOOL onField)
 {
     int command = user ? user->getSpCmd(slot) : 0;
-    if (!partners || (command != RaiouInferno && !isTempestShot(command))) {
+    if (!partners || (command != RaiouInferno && command != TempestBreak)) {
         return resolveStandardPartners(user, slot, partners, onField);
     }
 

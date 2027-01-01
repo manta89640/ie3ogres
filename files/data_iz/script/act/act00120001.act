@@ -8,7 +8,7 @@ function 1, 4097 {
         set &L3, 3
         set &L4, 492
         break 2
-        case 2, 496, 510
+        case 2, 496
         fade_out 1
         op_304a 120011
         load_se_bank 2, "3D_9690"

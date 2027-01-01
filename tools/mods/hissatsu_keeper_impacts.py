@@ -243,7 +243,7 @@ def special_impacts(basic_save=False):
 """
     cases = []
     for goal in GOALS:
-        cases.extend([f"        case 2, {goal.command_cases}", "        fade_out 1", f"        op_304a {goal.code+10}",
+        cases.extend([f"        case 2, {goal.command}", "        fade_out 1", f"        op_304a {goal.code+10}",
                       f'        load_se_bank 2, "{goal.bank}"'])
         cases.append(f"        set &L4, {goal.command}")
         cases.append("        break 2")
