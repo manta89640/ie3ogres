@@ -193,6 +193,76 @@ static void equipEnglandSquad(u16 team)
     }
 }
 
+struct ExtremeTraining {
+    u16 team;
+    u8 trainedMoves;
+    u8 masteredMoves;
+    u8 gGrade;
+};
+
+static void evolveExtremeMoves(Unit *unit, const ExtremeTraining &training)
+{
+    SCommandInfo *moves[6] = {};
+    for (int slot = 0; slot < 6; ++slot) {
+        SCommandInfo *move = gLogicThink.getCommandInfo(unit->getSpCmd(slot));
+        if (move && move->category >= 5 && move->category <= 8 && move->growthType) {
+            moves[slot] = move;
+        }
+    }
+
+    st_unit_save *save = unit->getSaveData();
+    for (int slot = 0; slot < 6; ++slot) {
+        SCommandInfo *move = moves[slot];
+        if (!move) continue;
+
+        int stronger = 0;
+        for (int other = 0; other < 6; ++other) {
+            if (moves[other] && moves[other]->skillBonus > move->skillBonus) ++stronger;
+        }
+        if (stronger >= training.trainedMoves) continue;
+
+        u8 grade = stronger < training.masteredMoves ? 3 : 2;
+        if (move->growthType < 100) grade = training.gGrade;
+        SCommandGrowthTable *growth = gLogicThink.getCommandGrowthTable(move->growthType);
+        if (!growth) continue;
+        u8 uses = growth->getInitialCount(grade);
+        if (uses != 255 && uses > save->spCmdCnt[slot]) {
+            UnitSaveSetSpCmdCnt(save, slot, uses);
+        }
+    }
+}
+
+static void trainExtremeSquad(u16 team, int level)
+{
+    if (level != 99 || gGameData.isWirelessMatch || gGameData.isMultiPlayer) return;
+
+    enum {
+        AnotherValley = 683, CityGate = 686, Constellations = 687, Shroud = 672,
+        Kagami = 682, Villains = 681, GhostValley = 680, InazumaSenbatsu = 684
+    };
+    static const ExtremeTraining route[] = {
+        {AnotherValley, 2, 0, 2},
+        {CityGate, 3, 0, 2},
+        {Constellations, 6, 0, 3},
+        {Shroud, 6, 1, 4},
+        {Kagami, 6, 2, 4},
+        {Villains, 6, 2, 5},
+        {GhostValley, 6, 3, 5},
+        {InazumaSenbatsu, 6, 6, 5}
+    };
+    for (unsigned i = 0; i < sizeof(route) / sizeof(route[0]); ++i) {
+        if (route[i].team != team) continue;
+        int count = gActiveUnitMan->getUnitCount();
+        for (int slot = 0; slot < count; ++slot) {
+            Unit *unit = gActiveUnitMan->getUnit(slot);
+            if (unit && unit->isActive() && unit->isAwaySide()) {
+                evolveExtremeMoves(unit, route[i]);
+            }
+        }
+        return;
+    }
+}
+
 void CMainPlayScreenBeginGame::initOpponentTeam(void)
 {
     int level = gLogicThink.getOpponentLevel();
@@ -202,6 +272,7 @@ void CMainPlayScreenBeginGame::initOpponentTeam(void)
     if (!IsWirelessBattle()) {
         gLogicThink.initAwayTeamUnits();
         u16 opponent = gLogicThink.getTeamInfo(1)->tir.teamNo;
+        trainExtremeSquad(opponent, level);
         equipEnglandSquad(opponent);
         EnglishClubRoute::applyPlayerBadge(opponent);
     } else {
