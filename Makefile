@@ -91,8 +91,9 @@ export NINJA_STATUS := [%p %f/%t]
 ifeq ($(shell $(GIT) symbolic-ref --quiet --short HEAD 2>/dev/null),custom-moves)
 all: mod
 
-mod: release
-	@echo "Modded ROM: $(BUILD)/ie3ogre.jp.nds (stock checksums skipped)"
+mod: setup_release
+	$(NINJA) -C $(BUILD) ie3ogre.jp.enhanced.nds
+	@echo "DS + DSi: $(BUILD)/ie3ogre.jp.enhanced.nds (DS-only: $(BUILD)/ie3ogre.jp.nds)"
 else
 all: release check
 

@@ -5,6 +5,7 @@
 #include <nitro.h>
 
 #include "CAllocator.hpp"
+#include "DSiCache.hpp"
 #include "archive.hpp"
 #include "StringUtil.hpp"
 // clang-format on
@@ -208,7 +209,7 @@ size_t CFileIO::readDirect(const char *path, void **dest, CAllocator *allocator,
         fileBuffer = finalBuffer;
     }
 
-    remainder = requestSize;
+    remainder = DSiCache::Read(&file, fileBuffer, requestSize) ? 0 : requestSize;
     pos = static_cast<char *>(fileBuffer);
     pRequest->data = finalBuffer;
     while (remainder > 0) {
@@ -433,7 +434,7 @@ size_t CFileIO::readRaw(FSFileID *fileID, void **dest, BOOL compressed, s32 offs
     FS_InitFile(&file);
     if (FS_OpenFileFast(&file, *fileID)) {
         FS_SeekFile(&file, offset, FS_SEEK_SET);
-        result = FS_ReadFile(&file, *dest, size);
+        result = DSiCache::Read(&file, *dest, size) ? size : FS_ReadFile(&file, *dest, size);
         FS_CloseFile(&file);
     }
 
@@ -599,7 +600,8 @@ void CFileIO::processRequests(void *arg)
             int read_size;
             int remaining_size = request->size;
             u8 *cur_buf = static_cast<u8 *>(pthis->buffers[pthis->bufIdx]);
-            while (remaining_size > 0) {
+            BOOL cached = request->state == STATE_READING && DSiCache::Read(&pthis->currentFile, cur_buf, remaining_size);
+            while (!cached && remaining_size > 0) {
                 read_size = remaining_size;
                 if (remaining_size >= CHUNK_SIZE) {
                     read_size = CHUNK_SIZE;
@@ -619,7 +621,7 @@ void CFileIO::processRequests(void *arg)
                 cur_buf += read_size;
             }
 
-            FS_WaitAsync(&pthis->currentFile);
+            if (!cached) FS_WaitAsync(&pthis->currentFile);
             if (!FS_IsSucceeded(&pthis->currentFile) && (request->state != STATE_CLOSED || request->state != STATE_CANCELLED)) {
                 expected_state = STATE_ERROR;
             }

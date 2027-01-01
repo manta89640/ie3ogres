@@ -22,6 +22,7 @@ ie3ogre_cpp += files(
     'CAllocator.cpp',
     'movieplayer.cpp',
     'CFileIO.cpp',
+    'DSiCache.cpp',
     'script/CSceneScriptData.cpp',
     'vram.cpp',
     'vramtexpool.cpp',

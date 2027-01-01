@@ -187,6 +187,12 @@ ie3ogre_nds = custom_target('ie3ogre.jp.nds',
     build_by_default: true
 )
 
+custom_target('ie3ogre.jp.enhanced.nds',
+    input: ie3ogre_nds,
+    output: 'ie3ogre.jp.enhanced.nds',
+    command: [find_program('python3', native: true), files('tools/mods/dsi_enhanced.py'), '@INPUT@', '@OUTPUT@'],
+)
+
 ############################################################
 ###                        TESTS                         ###
 ############################################################

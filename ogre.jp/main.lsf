@@ -67,6 +67,7 @@ Static main
 	Object main.nef.p/asm_init_arm9_init_02086c8c.s.o
 
 	Object main.nef.p/src_CFileIO.cpp.o
+	Object main.nef.p/src_DSiCache.cpp.o
 	Object main.nef.p/src_script_CSceneScriptData.cpp.o
 	Object main.nef.p/asm_scenedirection.s.o
 	Object main.nef.p/asm_arm9_0203df80.s.o

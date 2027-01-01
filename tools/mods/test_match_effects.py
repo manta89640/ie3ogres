@@ -84,7 +84,9 @@ def check_block(core, command, act, count):
     core.run(120)
     elapsed = [core.u32(clock + offset) - value for offset, value in zip((0, 4), start)]
     assert elapsed == [60 * step * 4 // 5] * 2, (command, "hissatsu clock", elapsed)
-    ready = ready_effects(core, effects)
+    # Castle Wall hides its first world effect until a later camera cut.
+    ready = ready_effects(core, effects, world_only=False)
+    visible = ready_effects(core, effects)
     assert expected <= ready, (command, "missing effects", expected - ready)
     free, largest = main_heap(core, allocator)
     print(f"{command} loaded {count} effects, {free} bytes free, largest block {largest}", flush=True)
@@ -97,10 +99,12 @@ def check_block(core, command, act, count):
         print(f"Fire Pillar pillar visible with {fire} flame pixels")
     for _ in range(80):
         core.run(10)
-        if not ready_effects(core, effects) & expected:
+        visible.update(ready_effects(core, effects))
+        if not ready_effects(core, effects, world_only=False) & expected:
             break
     else:
         raise AssertionError(f"{command} did not release its effects")
+    assert expected <= visible, (command, "hidden effects", expected - visible)
     core.run(120)
     pool = core.address("Vram::sTexPool")
     assert core.u32(pool + 16) == 22 * 1024, f"{command} did not restore field sprites"

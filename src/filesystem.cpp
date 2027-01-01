@@ -4,6 +4,7 @@
 #include <nitro.h>
 
 #include "CAllocator.hpp"
+#include "DSiCache.hpp"
 #include "thread.hpp"
 
 #include "init/arm9_init.hpp"
@@ -31,6 +32,8 @@ s32 FindFileIdxInternal(Archive::PackEntry_HOSC *files, u16 nFiles, const char *
 s32 ReadFileInChunks(FSFile *file, void *data, s32 len)
 {
 #define CHUNK_SIZE 0x4000
+
+    if (DSiCache::Read(file, data, len)) return len;
 
     s32 chunk_count = (len + (CHUNK_SIZE - 1)) / CHUNK_SIZE;
     s32 size = 0;
@@ -491,6 +494,7 @@ void Panic(void)
 void Init(void)
 {
     MATH_CRC32InitTable(&sCrc32Table);
+    DSiCache::Init();
 
     MI_CpuClear8(&sArchives, sizeof(sArchives));
 

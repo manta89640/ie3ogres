@@ -4,7 +4,9 @@
 
 This is a WIP matching decompilation of Inazuma Eleven 3 - Sekai e no Chousen: The Ogre!! for the Nintendo DS (forked from [CacaBueno64/ie3ogres](https://github.com/CacaBueno64/ie3ogres)).
 
-This repository builds the following ROM:
+On `custom-moves`, run `make` to build [one ROM for both DS and DSi](docs/fork/dsi-enhanced.md) at `build/ie3ogre.jp.enhanced.nds`. The DS-only mod build remains available at `build/ie3ogre.jp.nds`.
+
+The `main` branch targets the original Japanese release.
 
 - [**ie3ogre.jp.nds**](https://datomatic.no-intro.org/index.php?page=show_record&s=28&n=5421) `sha1: 9380f1d7ee75e7c6ef24f1b76c88ecdc85088957`
 
