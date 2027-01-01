@@ -142,7 +142,7 @@
 .public _ZN8Graphics18ConvertToFullWidthEPcS0_
 .public STD_CompareString
 .public FUN_ov16_020edeb4
-.public FUN_ov16_020eef64
+.public _Z17SetInventoryCountP12st_save_itemih
 .public FUN_ov16_020edf8c
 .public FUN_ov16_020edfe4
 .public unk_020A0700

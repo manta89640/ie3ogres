@@ -208,7 +208,7 @@
 .public _Z20UnitSaveSetPartnerNoP12st_unit_saveiit
 .public _Z16UnitSaveSetSpCmdP12st_unit_saveit
 .public _Z18UnitSaveSetLockFlgP12st_unit_savet
-.public FUN_ov16_020eef64
+.public _Z17SetInventoryCountP12st_save_itemih
 .public _ZN8CUnitManD1Ev
 .public _ZN14CScreenManagerD2Ev
 .public _ZN11MoviePlayer12FUN_0202e958Ev

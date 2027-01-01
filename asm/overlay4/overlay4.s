@@ -3463,7 +3463,7 @@ _020BF9AC:
 	ldrb r2, [r0, #0x558]
 	mov r0, r4
 	mov r1, r5
-	bl FUN_ov16_020eef64
+	bl _Z17SetInventoryCountP12st_save_itemih
 	add r5, r5, #1
 _020BF9C8:
 	cmp r5, #0x400

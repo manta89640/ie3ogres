@@ -39,59 +39,6 @@ FUN_ov131_0213ad10: ; 0x0213AD10
 _0213AD1C: .word gGameData
 	arm_func_end FUN_ov131_0213ad10
 
-	arm_func_start FUN_ov131_0213ad20
-FUN_ov131_0213ad20: ; 0x0213AD20
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	ldr r6, _0213ADD0 ; =gLogicThink
-	mov r5, r1
-	mov r0, r6
-	mov r4, r2
-	bl _ZN11CLogicThink11getItemDataEt
-	movs r7, r0
-	moveq r0, #0xd
-	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	ldrh r0, [r7, #0x20]
-	cmp r0, #0
-	moveq r0, #3
-	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	mov r0, r6
-	mov r1, r5
-	bl FUN_ov16_020edeb4
-	add r0, r4, r0
-	cmp r0, #0x63
-	ble _0213AD7C
-	mov r0, r6
-	mov r1, r5
-	bl FUN_ov16_020edeb4
-	rsb r4, r0, #0x63
-_0213AD7C:
-	ldr r0, _0213ADD0 ; =gLogicThink
-	bl _Z22StartShootSoundEffectAi
-	ldrh r1, [r7, #0x20]
-	mul r2, r1, r4
-	cmp r0, r2
-	movlo r0, #0xe
-	ldmlofd sp!, {r3, r4, r5, r6, r7, pc}
-	ldr r0, _0213ADD4 ; =0x020A0640
-	rsb r2, r2, #0
-	ldr r1, [r0, #0x4d4]
-	ldr r0, _0213ADD8 ; =0x020A0B00
-	add r1, r1, r2
-	bl FUN_02074538
-	ldr r0, _0213ADDC ; =0x020A0700
-	mov r1, r5
-	ldrb r2, [r0, r5]
-	add r2, r4, r2
-	and r2, r2, #0xff
-	bl FUN_ov16_020eef64
-	mov r0, #0
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0213ADD0: .word gLogicThink
-_0213ADD4: .word gGameData
-_0213ADD8: .word gTeamTacticsTable
-_0213ADDC: .word unk_020A0700
-	arm_func_end FUN_ov131_0213ad20
-
 	arm_func_start FUN_ov131_0213ade0
 FUN_ov131_0213ade0: ; 0x0213ADE0
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
@@ -222,8 +169,8 @@ _0213AF90: .word ov131_0214C864
 _0213AF94: .word gLogicThink
 	arm_func_end FUN_ov131_0213ae70
 
-	arm_func_start FUN_ov131_0213af98
-FUN_ov131_0213af98: ; 0x0213AF98
+	arm_func_start SellShopItem
+SellShopItem: ; 0x0213AF98
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	ldr r6, _0213B03C ; =gLogicThink
 	mov r8, r0
@@ -262,43 +209,14 @@ FUN_ov131_0213af98: ; 0x0213AF98
 	add r12, r0, r12, asr #5
 	mla r1, r4, r12, r1
 	ldr r0, _0213B048 ; =0x020A0B00
-	bl FUN_02074538
+	bl _Z12SetUserMoneyP12st_save_useri
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _0213B03C: .word gLogicThink
 _0213B040: .word gGameData
 _0213B044: .word 0x51EB851F
 _0213B048: .word gTeamTacticsTable
-	arm_func_end FUN_ov131_0213af98
-
-	arm_func_start FUN_ov131_0213b04c
-FUN_ov131_0213b04c: ; 0x0213B04C
-	stmfd sp!, {r3, r4, r5, r6, r7, lr}
-	ldr r5, _0213B0AC ; =gLogicThink
-	mov r7, r1
-	mov r0, r5
-	mov r6, r2
-	bl _ZN11CLogicThink11getItemDataEt
-	movs r4, r0
-	moveq r0, #0
-	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	mov r0, r5
-	bl _Z22StartShootSoundEffectAi
-	ldrh r1, [r4, #0x20]
-	mul r2, r1, r6
-	cmp r0, r2
-	movlo r0, #0
-	ldmlofd sp!, {r3, r4, r5, r6, r7, pc}
-	mov r0, r5
-	mov r1, r7
-	bl FUN_ov16_020edeb4
-	add r0, r6, r0
-	cmp r0, #0x63
-	movle r0, #1
-	movgt r0, #0
-	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
-_0213B0AC: .word gLogicThink
-	arm_func_end FUN_ov131_0213b04c
+	arm_func_end SellShopItem
 
 	arm_func_start FUN_ov131_0213b0b0
 FUN_ov131_0213b0b0: ; 0x0213B0B0
@@ -15177,7 +15095,7 @@ FUN_ov131_02148a3c: ; 0x02148A3C
 	ldr r2, [sp]
 	ldr r0, _02148ABC ; =0x020A0B00
 	add r1, r1, r2
-	bl FUN_02074538
+	bl _Z12SetUserMoneyP12st_save_useri
 	cmp r4, #0
 	strne r5, [r4]
 	mov r0, #1
@@ -17414,14 +17332,14 @@ FUN_ov131_0214a894: ; 0x0214A894
 	add r2, r2, #1
 	mov r1, r8
 	and r2, r2, #0xff
-	bl FUN_ov16_020eef64
+	bl _Z17SetInventoryCountP12st_save_itemih
 	ldrb r0, [r6, #0x149]
 	cmp r0, #0x63
 	bls _0214AA70
 	mov r0, r7
 	mov r1, r8
 	mov r2, #0x63
-	bl FUN_ov16_020eef64
+	bl _Z17SetInventoryCountP12st_save_itemih
 _0214AA70:
 	mov r0, r4
 	mov r1, r5

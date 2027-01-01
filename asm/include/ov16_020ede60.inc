@@ -6,7 +6,7 @@
 .public gUnitMan
 .public gGameData
 .public gTeamTacticsTable
-.public FUN_02074538
+.public _Z12SetUserMoneyP12st_save_useri
 .public FUN_020744f0
 .public _ZN4Unit11getSaveDataEv
 .public FUN_020748c8

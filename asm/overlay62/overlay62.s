@@ -306,7 +306,7 @@ _0211A2F0: .word ov62_02120FEC
 FUN_ov62_0211a2f4: ; 0x0211A2F4
 	stmfd sp!, {r4, lr}
 	mov r4, r0
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	ldr r1, [r4, #0x14]
 	cmp r1, #0
 	movne r2, #1
@@ -1964,7 +1964,7 @@ FUN_ov62_0211bb10: ; 0x0211BB10
 	sub sp, sp, #0x10
 	mov r8, r0
 	mov r4, #0
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldrnesh r4, [r0, #4]
 	ldr r7, [r8, #0xc8]
@@ -2104,8 +2104,8 @@ _0211BD14: .word gLogicThink
 _0211BD18: .word g3DPlaneCtrl
 	arm_func_end FUN_ov62_0211bba4
 
-	arm_func_start FUN_ov62_0211bd1c
-FUN_ov62_0211bd1c: ; 0x0211BD1C
+	arm_func_start DrawShopRowNames
+DrawShopRowNames: ; 0x0211BD1C
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0x44
 	mov r9, r1
@@ -2151,9 +2151,9 @@ _0211BDA8:
 	mov r0, #0xc
 	mul r1, r2, r0
 	ldr r2, [r10, #0x4fc]
-	ldr r0, _0211BE88 ; =gLogicThink
-	ldrh r1, [r2, r1]
-	bl _ZN11CLogicThink11getItemDataEt
+	ldrh r0, [r2, r1]
+	ldrb r1, [r10, #0x1c]
+	bl _ZN9ShopStock7rowNameEti
 	cmp r0, #0
 	beq _0211BE28
 	str r0, [r11, r6, lsl #2]
@@ -2201,8 +2201,7 @@ _0211BE38:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 _0211BE80: .word g3DPlaneCtrl
 _0211BE84: .word gFont12Manager
-_0211BE88: .word gLogicThink
-	arm_func_end FUN_ov62_0211bd1c
+	arm_func_end DrawShopRowNames
 
 	arm_func_start FUN_ov62_0211be8c
 FUN_ov62_0211be8c: ; 0x0211BE8C
@@ -2384,7 +2383,7 @@ _0211C100:
 	bl FUN_ov62_0211cb90
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov62_0211bd1c
+	bl DrawShopRowNames
 	mov r0, r5
 	mov r1, r4
 	mov r2, r6
@@ -2426,7 +2425,7 @@ _0211C1AC:
 	beq _0211C20C
 	mov r0, r7
 	mov r1, r6
-	bl FUN_ov62_0211bd1c
+	bl DrawShopRowNames
 	ldr r0, [r6, #8]
 	mov r8, #0
 	cmp r0, #0
@@ -2502,7 +2501,7 @@ _0211C2AC:
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
 	mov r0, r6
 	mov r1, r5
-	bl FUN_ov62_0211bd1c
+	bl DrawShopRowNames
 	ldr r0, [r5, #8]
 	mov r7, #0
 	cmp r0, #0
@@ -2926,8 +2925,8 @@ FUN_ov62_0211c800: ; 0x0211C800
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_ov62_0211c800
 
-	arm_func_start FUN_ov62_0211c844
-FUN_ov62_0211c844: ; 0x0211C844
+	arm_func_start GetSelectedShopRow
+GetSelectedShopRow: ; 0x0211C844
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, #0
 	mov r2, r4
@@ -2951,7 +2950,7 @@ _0211C888:
 	mov r0, #0xc
 	mla r0, r2, r0, r1
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov62_0211c844
+	arm_func_end GetSelectedShopRow
 
 	arm_func_start FUN_ov62_0211c898
 FUN_ov62_0211c898: ; 0x0211C898
@@ -2961,7 +2960,7 @@ FUN_ov62_0211c898: ; 0x0211C898
 	cmp r0, #1
 	mov r0, r4
 	bne _0211C8F4
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	addne r0, r4, #0x500
 	ldrneh r1, [r0, #0x10]
@@ -3319,7 +3318,7 @@ _0211CD64:
 	mov r2, r7
 	bl FUN_ov62_0211bb10
 	mov r0, r8
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	movs r4, r0
 	ldrnesb r0, [r4, #8]
 	cmpne r0, #0
@@ -3495,7 +3494,7 @@ _0211D00C:
 	add r1, r8, #0x500
 	mov r2, #0x33
 	strh r2, [r1, #0x10]
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	beq _0211D08C
 	ldrh r1, [r0]
@@ -3629,7 +3628,7 @@ _0211D20C:
 	add r0, r8, #0x500
 	strh r4, [r0, #0x10]
 	mov r0, r8
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	beq _0211D294
 	ldrh r1, [r0]
@@ -3774,7 +3773,7 @@ _0211D44C:
 	cmp r8, #7
 	blt _0211D430
 	mov r0, r7
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldrnesb r1, [r0, #8]
 	cmpne r1, #0
@@ -3989,7 +3988,7 @@ _0211D744:
 _0211D750:
 	mov r0, r5
 	mov r1, #0x20
-	bl FUN_ov62_0211e368
+	bl AdjustShopQuantity
 	cmp r0, #0
 	beq _0211D784
 	ldr r0, _0211D848 ; =gAudioPlayer
@@ -4002,7 +4001,7 @@ _0211D750:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211D784:
 	mov r0, r5
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldrb r0, [r5, #0x1c]
@@ -4015,7 +4014,7 @@ _0211D784:
 _0211D7B0:
 	mov r0, r5
 	mov r1, #0x10
-	bl FUN_ov62_0211e368
+	bl AdjustShopQuantity
 	cmp r0, #0
 	beq _0211D7E4
 	ldr r0, _0211D848 ; =gAudioPlayer
@@ -4028,7 +4027,7 @@ _0211D7B0:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0211D7E4:
 	mov r0, r5
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	ldrb r0, [r5, #0x1c]
@@ -4107,7 +4106,7 @@ _0211D8CC:
 	mov r1, #8
 	bl _ZN11AudioPlayer10playEffectEi
 	mov r0, r8
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldrnesb r1, [r0, #8]
 	cmpne r1, #0
@@ -4156,7 +4155,7 @@ _0211D988:
 	mov r1, #8
 	bl _ZN11AudioPlayer10playEffectEi
 	mov r0, r8
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldrnesb r1, [r0, #8]
 	cmpne r1, #0
@@ -4204,7 +4203,7 @@ _0211DA40:
 	mov r1, #8
 	bl _ZN11AudioPlayer10playEffectEi
 	mov r0, r8
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldrnesb r1, [r0, #8]
 	cmpne r1, #0
@@ -4255,7 +4254,7 @@ _0211DB04:
 	mov r1, #8
 	bl _ZN11AudioPlayer10playEffectEi
 	mov r0, r8
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldrnesb r1, [r0, #8]
 	cmpne r1, #0
@@ -4409,7 +4408,7 @@ _0211DD20:
 	movge r4, r0
 _0211DD74:
 	mov r0, r8
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldrnesb r1, [r0, #8]
 	cmpne r1, #0
@@ -4827,13 +4826,13 @@ FUN_ov62_0211e320: ; 0x0211E320
 _0211E364: .word ov62_021210AC
 	arm_func_end FUN_ov62_0211e320
 
-	arm_func_start FUN_ov62_0211e368
-FUN_ov62_0211e368: ; 0x0211E368
+	arm_func_start AdjustShopQuantity
+AdjustShopQuantity: ; 0x0211E368
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r9, r0
 	mov r8, r1
 	mov r4, #1
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	movs r5, r0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -4897,10 +4896,9 @@ _0211E454:
 	mov r0, r6
 	bl _Z22StartShootSoundEffectAi
 	mov r7, r0
-	ldrh r1, [r5]
-	mov r0, r6
-	bl FUN_ov16_020edeb4
-	rsb r6, r0, #0x63
+	ldrh r0, [r5]
+	bl _ZN9ShopStock9remainingEt
+	mov r6, r0
 	ldrh r1, [r5, #6]
 	mov r0, r7
 	bl _s32_div_f
@@ -4935,9 +4933,12 @@ _0211E4C4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211E4F0:
 	cmp r6, #0
-	ldreq r0, _0211E53C ; =0x021210C4
-	streq r0, [r9, #0x504]
-	beq _0211E52C
+	bne _shopCheckFunds
+	ldrh r0, [r5]
+	bl _ZN9ShopStock12limitMessageEt
+	str r0, [r9, #0x504]
+	b _0211E52C
+_shopCheckFunds:
 	cmp r0, r6
 	movlt r6, r0
 	cmp r6, #0
@@ -4954,12 +4955,11 @@ _0211E52C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _0211E534: .word 0x000F423F
 _0211E538: .word gLogicThink
-_0211E53C: .word ov62_021210C4
 _0211E540: .word ov62_021210F4
-	arm_func_end FUN_ov62_0211e368
+	arm_func_end AdjustShopQuantity
 
-	arm_func_start FUN_ov62_0211e544
-FUN_ov62_0211e544: ; 0x0211E544
+	arm_func_start HandleShopInput
+HandleShopInput: ; 0x0211E544
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
 	sub sp, sp, #8
 	mov r9, r0
@@ -5059,13 +5059,13 @@ _0211E67C:
 	addge sp, sp, #8
 	ldmgefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r9
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	movs r4, r0
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r9
 	mov r1, r5
-	bl FUN_ov62_0211e368
+	bl AdjustShopQuantity
 	cmp r0, #0
 	bne _0211E700
 	ldr r0, _0211EF14 ; =gAudioPlayer
@@ -5124,7 +5124,7 @@ _0211E79C:
 	tst r7, #0x40
 	beq _0211E81C
 	mov r0, r9
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldrnesb r1, [r0, #8]
 	cmpne r1, #0
@@ -5158,7 +5158,7 @@ _0211E81C:
 	tst r7, #0x80
 	beq _0211E89C
 	mov r0, r9
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldrnesb r1, [r0, #8]
 	cmpne r1, #0
@@ -5193,7 +5193,7 @@ _0211E89C:
 	beq _0211E914
 	mov r0, r9
 	mov r1, #0x20
-	bl FUN_ov62_0211e368
+	bl AdjustShopQuantity
 	cmp r0, #0
 	beq _0211E8DC
 	ldr r0, _0211EF14 ; =gAudioPlayer
@@ -5207,7 +5207,7 @@ _0211E89C:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211E8DC:
 	mov r0, r9
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -5226,7 +5226,7 @@ _0211E914:
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	mov r0, r9
 	mov r1, #0x10
-	bl FUN_ov62_0211e368
+	bl AdjustShopQuantity
 	cmp r0, #0
 	beq _0211E958
 	ldr r0, _0211EF14 ; =gAudioPlayer
@@ -5240,7 +5240,7 @@ _0211E914:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0211E958:
 	mov r0, r9
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	addeq sp, sp, #8
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -5267,7 +5267,7 @@ _0211E990:
 	ldr r1, _0211EF18 ; =0x000040A6
 	bl _ZN11AudioPlayer10playEffectEi
 	mov r0, r9
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	ldrb r1, [r9, #0x1c]
 	mov r4, r0
 	cmp r1, #0
@@ -5282,20 +5282,14 @@ _0211E990:
 	ldrh r1, [r4]
 	ldrsb r2, [r4, #8]
 	ldr r0, [r7]
-	bl FUN_ov131_0213af98
+	bl SellShopItem
 	b _0211EA74
 _0211EA08:
-	ldr r7, _0211EF1C ; =0x02099F44
-	ldrh r1, [r4]
-	ldrsb r2, [r4, #8]
-	ldr r0, [r7]
-	bl FUN_ov131_0213b04c
+	ldrh r0, [r4]
+	ldrsb r1, [r4, #8]
+	bl _ZN9ShopStock8purchaseEti
 	cmp r0, #0
 	beq _0211EA74
-	ldrh r1, [r4]
-	ldrsb r2, [r4, #8]
-	ldr r0, [r7]
-	bl FUN_ov131_0213ad20
 	ldrh r1, [r4]
 	ldr r0, _0211EF20 ; =gLogicThink
 	bl _ZN11CLogicThink11getItemDataEt
@@ -5641,7 +5635,7 @@ _0211EF18: .word 0x000040A6
 _0211EF1C: .word gUtilLogic
 _0211EF20: .word gLogicThink
 _0211EF24: .word ov62_02120C48
-	arm_func_end FUN_ov62_0211e544
+	arm_func_end HandleShopInput
 
 	arm_func_start FUN_ov62_0211ef28
 FUN_ov62_0211ef28: ; 0x0211EF28
@@ -6915,7 +6909,7 @@ _02120100:
 	mov r1, #8
 	bl _ZN11AudioPlayer10playEffectEi
 	mov r0, r6
-	bl FUN_ov62_0211c844
+	bl GetSelectedShopRow
 	cmp r0, #0
 	ldrnesb r1, [r0, #8]
 	cmpne r1, #0
@@ -7853,7 +7847,7 @@ ov62_02120EBC:
 ov62_02120EE8:
 	.word FUN_ov62_02120aa4
 	.word FUN_ov62_02120a90
-	.word FUN_ov62_0211e544
+	.word HandleShopInput
 	.word FUN_ov62_0211ef28
 	.word FUN_ov62_0211f044
 	.word _ZN12CommonScreen8isPausedEv
@@ -7945,8 +7939,8 @@ ov62_021210AC:
 	.byte 0x2F, 0x64, 0x61, 0x74
 	.byte 0x61, 0x5F, 0x69, 0x7A, 0x2F, 0x70, 0x69, 0x63, 0x33, 0x64, 0x2F, 0x69, 0x6F, 0x2E, 0x70, 0x6B
 	.byte 0x62, 0x00, 0x00, 0x00
-	.global ov62_021210C4
-ov62_021210C4:
+	.global gShopInventoryFull
+gShopInventoryFull:
 	.byte 0x82, 0xB1, 0x82, 0xEA, 0x5B, 0x88, 0xC8, 0x8F, 0xE3, 0x2F, 0x82, 0xA2
 	.byte 0x82, 0xB6, 0x82, 0xE5, 0x82, 0xA4, 0x5D, 0x5B, 0x8F, 0x8A, 0x8E, 0x9D, 0x2F, 0x82, 0xB5, 0x82
 	.byte 0xE5, 0x82, 0xB6, 0x5D, 0x82, 0xC5, 0x82, 0xAB, 0x82, 0xDC, 0x82, 0xB9, 0x82, 0xF1, 0x81, 0x42

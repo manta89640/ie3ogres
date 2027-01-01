@@ -68,7 +68,7 @@
 .public _ZN11STeamRoster9getUnitNoEi
 .public _ZN8Graphics16FadeScreensBlackEl
 .public FUN_ov16_020ede60
-.public FUN_02074538
+.public _Z12SetUserMoneyP12st_save_useri
 .public FUN_020744f0
 .public FUN_ov1_020db304
 .public _ZN11AudioPlayer10stopStreamEil

@@ -24,7 +24,7 @@ _020EDE7C:
 	movge r2, #0x63
 	ldr r0, _020EDEB0 ; =0x020A0700
 	and r2, r2, #0xff
-	bl FUN_ov16_020eef64
+	bl _Z17SetInventoryCountP12st_save_itemih
 	mov r0, #0
 	ldmfd sp!, {r3, pc}
 _020EDEB0: .word unk_020A0700
@@ -109,12 +109,12 @@ FUN_ov16_020edf8c: ; 0x020EDF8C
 	ldr r2, _020EDFA4 ; =0x020A0640
 	ldr r0, _020EDFA8 ; =0x020A0B00
 	ldr r2, [r2, #0x4d4]
-	ldr r12, _020EDFAC ; =FUN_02074538
+	ldr r12, _020EDFAC ; =_Z12SetUserMoneyP12st_save_useri
 	add r1, r2, r1
 	bx r12
 _020EDFA4: .word gGameData
 _020EDFA8: .word gTeamTacticsTable
-_020EDFAC: .word FUN_02074538
+_020EDFAC: .word _Z12SetUserMoneyP12st_save_useri
 	arm_func_end FUN_ov16_020edf8c
 
 	arm_func_start FUN_ov16_020edfb0
@@ -298,7 +298,7 @@ FUN_ov16_020ee16c: ; 0x020EE16C
 	mov r1, r7
 	add r2, r2, r3
 	and r2, r2, #0xff
-	bl FUN_ov16_020eef64
+	bl _Z17SetInventoryCountP12st_save_itemih
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020EE1E0: .word unk_020A0700
@@ -1325,8 +1325,8 @@ FUN_ov16_020eef40: ; 0x020EEF40
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_ov16_020eef40
 
-	arm_func_start FUN_ov16_020eef64
-FUN_ov16_020eef64: ; 0x020EEF64
+	arm_func_start _Z17SetInventoryCountP12st_save_itemih
+_Z17SetInventoryCountP12st_save_itemih: ; 0x020EEF64
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	movs r6, r1
 	mov r7, r0
@@ -1342,7 +1342,7 @@ FUN_ov16_020eef64: ; 0x020EEF64
 	bl FUN_02074440
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020EEF9C: .word gLogicThink
-	arm_func_end FUN_ov16_020eef64
+	arm_func_end _Z17SetInventoryCountP12st_save_itemih
 
 	arm_func_start FUN_ov16_020eefa0
 FUN_ov16_020eefa0: ; 0x020EEFA0

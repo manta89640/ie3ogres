@@ -6,8 +6,8 @@
 .public _ZN11CLogicThink11getItemDataEt
 .public FUN_ov16_020edeb4
 .public _Z22StartShootSoundEffectAi
-.public FUN_02074538
-.public FUN_ov16_020eef64
+.public _Z12SetUserMoneyP12st_save_useri
+.public _Z17SetInventoryCountP12st_save_itemih
 .public gLogicThink
 .public unk_020A0700
 .public FUN_ov16_020edec4

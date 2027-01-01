@@ -538,7 +538,7 @@
 .public _ZN6Thread5YieldEv
 .public gRecordManager
 .public FUN_02063248
-.public FUN_ov16_020eef64
+.public _Z17SetInventoryCountP12st_save_itemih
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public _ZN11CLogicThink20countTeamRosterUnitsEi
 .public FUN_0204c420

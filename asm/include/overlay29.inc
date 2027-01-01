@@ -45,7 +45,7 @@
 .public FUN_ov16_020f57b0
 .public FUN_ov16_020f52c4
 .public _ZN11CLogicThink12FUN_0204ec3cEv
-.public FUN_ov16_020eef64
+.public _Z17SetInventoryCountP12st_save_itemih
 .public FUN_ov16_0210e9d8
 .public FUN_ov16_0210e0d8
 .public _ZN12C3DPlaneCtrl7releaseEv

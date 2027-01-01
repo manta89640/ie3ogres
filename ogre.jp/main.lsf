@@ -696,6 +696,7 @@ Overlay overlay62
 {
 	After overlay16
 	Object main.nef.p/asm_overlay62_overlay62.s.o
+	Object main.nef.p/src_mainmenuscreen_ShopStock.cpp.o
 }
 Overlay overlay63
 {

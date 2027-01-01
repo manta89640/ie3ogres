@@ -32598,7 +32598,7 @@ _020D8B7C:
 	bhs _020D8BAC
 	add r2, r2, #1
 	and r2, r2, #0xff
-	bl FUN_ov16_020eef64
+	bl _Z17SetInventoryCountP12st_save_itemih
 _020D8BAC:
 	mov r0, r6, lsl #1
 	strh r5, [r4, r0]

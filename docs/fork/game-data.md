@@ -111,6 +111,18 @@ Partner unit params:
 `cmd_cond` (64 x 12) holds the use conditions: op, target/count, unit param, ?, u16 values[4].
 `command_price.json` is not about commands: it is the item price table (1024 items: type, buy, sell).
 
+## Limited shop manuals
+
+[ShopStock](../../src/mainmenuscreen/ShopStock.cpp) records one successful purchase per save for
+Full Metal Punch, Zeal Rocket, Stop and Delay, Zeal Shadow, The Trident and Deck Lance.
+Their item IDs are 867, 868, 870, 871, 872 and 875 respectively. Each uses one bit in that order,
+starting with bit 0 of `saveGameData.itemData.itemSlot[878]`. Keep item 878 blank and out of
+the shop and inventory sort tables. The existing save format stores seven bits at this position.
+
+The buy list marks a sold-out title with ×. Selling or using the manual leaves its flag set.
+Saves from before the change retain all copies and can make one purchase of each under the new rules.
+Run `.venv/bin/python tools/mods/test_shop_stock.py` after building to check the linked shop code.
+
 ## Teams (`team.json`, built into team.pkb/pkh)
 
 The pack is fixed-size records (0x160 bytes), looked up by code = `teamNo` (`loadTeamData` 0x0207039C).

@@ -6436,8 +6436,8 @@ _02074530: .word gLogicThink
 _02074534: .word 0x000F423F
 	arm_func_end FUN_020744f0
 
-	arm_func_start FUN_02074538 ; same as above but with st_save_user::money_
-FUN_02074538: ; 0x02074538
+	arm_func_start _Z12SetUserMoneyP12st_save_useri ; same as above but with st_save_user::money_
+_Z12SetUserMoneyP12st_save_useri: ; 0x02074538
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	ldr r0, _02074578 ; =gLogicThink
@@ -6457,7 +6457,7 @@ _02074564:
 	ldmfd sp!, {r3, r4, r5, pc}
 _02074578: .word gLogicThink
 _0207457C: .word 0x000F423F
-	arm_func_end FUN_02074538
+	arm_func_end _Z12SetUserMoneyP12st_save_useri
 
 	arm_func_start FUN_02074580 ; nextRuleIdx
 FUN_02074580: ; 0x02074580

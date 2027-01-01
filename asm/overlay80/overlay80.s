@@ -1670,7 +1670,7 @@ _0211B5AC:
 	ldr r1, [r6, #0x4d4]
 	mov r0, r7
 	add r1, r1, r2
-	bl FUN_02074538
+	bl _Z12SetUserMoneyP12st_save_useri
 	ldr r2, [r5, #0x7c]
 	ldr r1, [r6, #0x4d8]
 	mov r0, r7
@@ -6588,7 +6588,7 @@ _0211FA80:
 	ldr r1, [r5, #0x4d4]
 	mov r0, r7
 	add r1, r1, r2
-	bl FUN_02074538
+	bl _Z12SetUserMoneyP12st_save_useri
 	ldr r2, [r6, #0x50]
 	ldr r1, [r5, #0x4d8]
 	mov r0, r7

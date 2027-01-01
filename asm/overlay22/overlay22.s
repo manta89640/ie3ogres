@@ -5559,7 +5559,7 @@ _0211ED54:
 	ldrb r2, [r0, r8]
 	add r2, r2, #1
 	and r2, r2, #0xff
-	bl FUN_ov16_020eef64
+	bl _Z17SetInventoryCountP12st_save_itemih
 	b _0211EE00
 _0211EDC0:
 	str r5, [r9, #0x52c]

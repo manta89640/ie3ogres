@@ -601,21 +601,21 @@ _0211A71C:
 	ldr r4, _0211A7F8 ; =0x020A0700
 	ldrb r2, [r10, #0x1d0]
 	mov r0, r4
-	bl FUN_ov16_020eef64
+	bl _Z17SetInventoryCountP12st_save_itemih
 	mov r0, r5
 	ldr r1, _0211A7FC ; =0x02123774
 	bl _ZN7CConfig8getParamEPKc
 	mov r1, r0
 	mov r0, r4
 	ldrb r2, [r10, #0x1d1]
-	bl FUN_ov16_020eef64
+	bl _Z17SetInventoryCountP12st_save_itemih
 	mov r0, r5
 	ldr r1, _0211A800 ; =0x02123780
 	bl _ZN7CConfig8getParamEPKc
 	ldrb r2, [r10, #0x1d2]
 	mov r1, r0
 	mov r0, r4
-	bl FUN_ov16_020eef64
+	bl _Z17SetInventoryCountP12st_save_itemih
 	ldr r0, _0211A804 ; =gSprButtonCtrl
 	ldr r0, [r0]
 	bl FUN_ov16_0210e9d8 ; may be ov17 ; ov16(Mica)
