@@ -111,6 +111,35 @@ Partner unit params:
 `cmd_cond` (64 x 12) holds the use conditions: op, target/count, unit param, ?, u16 values[4].
 `command_price.json` is not about commands: it is the item price table (1024 items: type, buy, sell).
 
+### Combination power on custom-moves
+
+The match engine resolves the initiating player's saved or nearby partners once per
+power calculation. Each stat used by the action is blended separately and rounded down
+before applying the normal row in `unitcalc.json`. This includes equipment and active
+stat modifiers. A missing or duplicate partner leaves the original single-player
+calculation in place without a combination bonus.
+
+| Players | Initiator | First partner | Second partner | Power bonus |
+|---|---:|---:|---:|---:|
+| 1 | 100% | | | 0% |
+| 2 | 60% | 40% | | 3% |
+| 3 | 50% | 25% | 25% | 5% |
+
+Dribbles, tackles, shots, saves, shot blocks and counters retain their own stat weights.
+The initiating player supplies mastery, affinity, matchup and personal skills. On a shot
+chain, the chosen move's original group supplies the blended stats while the final
+shooter retains the usual mastery, element and personal skill checks. A solo chain
+still uses the finisher's stats.
+
+The percentage bonus applies once after Kanpeki and before Link Shooter. Link Shooter
+still adds 20% once to a qualifying shot, even if several participants have it.
+Distance and chain steps follow. TP costs and partner eligibility are unchanged.
+Nearby encounter support is calculated separately.
+
+`tools/mods/scouting.py` uses the listed participants in chain scenarios and Trick's
+own stats when he is a named helper. Unspecified partners are modeled with the
+initiator's stats. Stock comparisons keep the original rules.
+
 ### Tempest Break
 
 Tempest Break (496) requires one Fire, one Wood and one Earth player on the field.

@@ -20,6 +20,7 @@ struct Unit;
 class CThinkManager;
 struct SThinkActionData;
 struct SCommandInfo;
+struct STacticsCmdInfo;
 struct STeamRoster;
 
 struct BallState;
@@ -303,12 +304,12 @@ public:
     void applyUnitStunAndReleaseBall(u16 unitNo, int stunTime, BOOL setFlag);
     void setUnitFreezeTimer(Unit *unit, int freezeTime);
     BOOL calcActionDestination(Unit *unit, const SThinkActionData *actionData, FieldPos *outPos);
-    int calcEncountSupportBonus(Unit *unit, int statType);
+    int calcEncountSupportBonus(Unit *unit, const s16 *weights);
     int calcUnitBasePowerForType(Unit *unit, int powerType);
-    int calcUnitTotalPower(Unit *unit, int powerType, int arg3);
+    int calcUnitTotalPower(Unit *unit, Unit *opp);
     int getUnitEffectiveElement(Unit *unit);
     int calcElementMatchupBonus(Unit *unit, Unit *opponent, int powerType);
-    int calcCommandPowerFinal(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags);
+    int calcCommandPowerFinal(Unit *unit, Unit *opponent, int powerType, int context, int percent, const SCommandInfo *move);
     int calcUnitKickStat(Unit *unit);
     int calcUnitSprintSpeedBonus(Unit *unit);
     u16 calcUnitTurnStepAngle(Unit *unit, u16 targetAngle);
@@ -871,7 +872,8 @@ public:
     int calcCpuCommandRate(Unit *unit, int cmdCount);
 
 private:
-    int calcMatchPower(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags);
+    int calcMatchPower(Unit *unit, Unit *leader, const SCommandInfo *move, int type, int mode,
+                       int context, Unit *opponent, const STacticsCmdInfo *tactics);
 
     int feverMaxFrames;
     int feverStageFrames;

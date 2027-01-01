@@ -94,13 +94,22 @@ def base_power(weights, stats, move_power):
     return base * (100 + weights[1]) // 100
 
 
-def final_power(base, roll, matchup, affinity, percent, kanpeki, link):
+def combination_stats(leader, *helpers):
+    if not helpers:
+        return leader
+    weights = (60, 40) if len(helpers) == 1 else (50, 25, 25)
+    return [sum(w * v for w, v in zip(weights, values, strict=True)) // 100
+            for values in zip(leader, *helpers, strict=True)]
+
+
+def final_power(base, roll, matchup, affinity, percent, kanpeki, link, partners=0):
     power = base + base * roll // 100
     power += power * matchup // 100
     power += power * affinity // 100
     power = power * percent // 100
     if kanpeki:
         power = power * 115 // 100
+    power += power * (0, 3, 5)[partners] // 100
     if link:
         power += power // 5
     return power
@@ -164,7 +173,7 @@ class Study:
             choices = [m for m in choices if self.eligible(m, role) and self.permitted(p, m['id']) and m['power']]
             best = {}
             for m in sorted(choices, key=lambda m: (abs(m['tpCost']), -self.peak[m['id']], m['partnerCount'])):
-                group = (m['element'] == element, bool(m['partnerCount']))
+                group = (m['element'] == element, m['partnerCount'])
                 if self.peak[m['id']] > best.get(group, 0):
                     best[group] = self.peak[m['id']]
                     self.options.setdefault(key, []).append(m['id'])
@@ -220,7 +229,8 @@ class Study:
                     same = self.params[6] if element == m['element'] else 0
                     link = kind == 9 and m['partnerCount'] and (84 in skills or j == 487)
                     base = base_power(w, stats, self.peak[j])
-                    power = final_power(base, w[2] // 2, 0, same, percent, 83 in skills, link)
+                    power = final_power(base, w[2] // 2, 0, same, percent, 83 in skills, link,
+                                        0 if self.stock else m['partnerCount'])
                     extra = additions if j in known else (j,) + additions
                     key = power, -cost, -m['partnerCount'], -len(extra), -j
                     if not best or key > best[0]:
@@ -288,7 +298,8 @@ class Study:
             for roll in range(w[2]):
                 raw = base + base * roll // 100
                 raw += raw * w[4] * mode // 100
-                power = final_power(raw, 0, matchup, affinity, multiplier, 83 in skills, link)
+                power = final_power(raw, 0, matchup, affinity, multiplier, 83 in skills, link,
+                                    0 if self.stock else m['partnerCount'])
                 power += int(power * distance / 100)
                 distribution[power] += chance / w[2]
         return distribution
@@ -439,13 +450,17 @@ def matchups(study, groups, out):
     write_rows(out, rows)
 
 
+def shot_stats(study, player):
+    return allocate(study.stats[player], study.budget[player]+20, study.weights[9][6:13])
+
+
 def combinations_with_trick(study, out):
     rows = []
     for i in (*FOCUS, 3322, 3369, 2476, 10):
         if i == 460:
             continue
         p = study.players[i]
-        stats = allocate(study.stats[i], study.budget[i]+20, study.weights[9][6:13])
+        stats = shot_stats(study, i)
         for j in dict.fromkeys((*study.moves[i], *study.manuals)):
             move = study.commands[j]
             if move['category'] != 7 or not move['partnerCount'] or not study.permitted(p, j):
@@ -463,9 +478,12 @@ def combinations_with_trick(study, out):
             tp = p['tpLv99']+20
             if cost > tp:
                 continue
-            base = base_power(study.weights[9], stats, study.peak[j])
+            helpers = [shot_stats(study, 460)]
+            if move['partnerCount'] == 2:
+                helpers.append(stats)
+            base = base_power(study.weights[9], combination_stats(stats, *helpers), study.peak[j])
             power = final_power(base, 10, 0, 10 if move['element'] == p['element'] else 0,
-                                study.percent(9, skills), 83 in skills, True)
+                                study.percent(9, skills), 83 in skills, True, move['partnerCount'])
             rows.append(dict(player=study.name(i), id=i, move=move['name'], move_id=j, power=power,
                              cost=cost, uses=tp//cost, extra_partner=move['partnerCount']-1,
                              added=' / '.join(study.commands[k]['name'] for k in extras)))
@@ -496,7 +514,9 @@ def scenarios(study, out):
             assert all(study.commands[move]['power'] > study.commands[j]['power'] for i, j in steps)
             actor = steps[-1][0] if steps else opener
             p = study.players[actor]
-            stats = allocate(study.stats[actor], study.budget[actor]+20, study.weights[9][6:13])
+            stats = shot_stats(study, actor)
+            if partners:
+                stats = combination_stats(shot_stats(study, opener), *(shot_stats(study, i) for i in partners))
             mastery = move in study.moves[actor]
             strength = study.peak[move] if mastery else study.commands[move]['power']
             base = base_power(study.weights[9], stats, strength)
@@ -505,7 +525,7 @@ def scenarios(study, out):
             skills = study.moves[actor]
             for team in (False, True):
                 coefficient = study.percent(9, skills + ((53, 70) if team else ()))
-                power = final_power(base, 10, 0, 10 if same else 0, coefficient, 83 in skills, link)
+                power = final_power(base, 10, 0, 10 if same else 0, coefficient, 83 in skills, link, len(partners))
                 before = power
                 for chainer, _ in steps:
                     contribution = power // 10

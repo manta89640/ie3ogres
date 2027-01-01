@@ -29,53 +29,34 @@ void _Z10IsSameTeamii(void);
 void _Z14GetUnitTeamIdxP4Unit(void);
 void _Z16AreUnitsSameTeamP4UnitS0_(void);
 void _Z16GetUnitPitchSideP4Unit(void);
-void _Z18FindActiveUnitByNoti(void);
 void _Z18GetOpponentTeamIdxP4Unit(void);
 void _Z18IsAngleWithinRangettt(void);
-void _Z19GetUnitPositionTypeP4Unit(void);
-void _Z19IsWirelessMatchModev(void);
-void _Z20GetWeatherPowerBonusii(void);
 void _Z23GetOpponentTeamIdxByIdxi(void);
 void _Z25GetPitchConditionSpeedModi(void);
 void _Z7GetUniti(void);
-void _ZN11CLogicThink11getTeamInfoEi(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
-void _ZN11CLogicThink19getTeamRosterUnitNoEii(void);
-void _ZN11CLogicThink20isWirelessBattleHostEv(void);
-void _ZN11CLogicThink22isWirelessBattleClientEv(void);
-void _ZN4Unit10getElementEv(void);
 void _ZN4Unit10getTeamIdxEv(void);
 void _ZN4Unit10isAwaySideEv(void);
-void _ZN4Unit11getSaveDataEv(void);
 void _ZN4Unit12getCurrentStEv(void);
-void _ZN4Unit12getCurrentTpEv(void);
 void _ZN4Unit12setCurrentTpEs(void);
 void _ZN4Unit13isFieldFlag10Ev(void);
 void _ZN4Unit13isFieldFlag20Ev(void);
-void _ZN4Unit8getLevelEv(void);
 void _ZN4Unit8getMaxStEv(void);
 void _ZN4Unit8getMaxTpEv(void);
-void _ZN4Unit8getSpCmdEi(void);
 void _ZN6Random5RandAEm(void);
 void _ZN6Random5RandBEm(void);
 void _ZN7CConfig8getParamEPKc(void);
-void _ZN9CUtilGame14calcApproxDistEll(void);
 void _ZN9CUtilGame14getAngleToBallEll(void);
 void _ZN9CUtilGame14isEventPlayingEv(void);
-void _ZN9CUtilGame16getThinkTeamUnitEii(void);
 void _ZN9CUtilGame16isUnitStaminaLowEP4Unit(void);
 void _ZN9CUtilGame16resetShootResultEv(void);
 void _ZN9CUtilGame17calcFieldDistanceEPvS0_(void);
 void _ZN9CUtilGame17getMatchCalcParamEi(void);
 void _ZN9CUtilGame17isBallChaseActionEPK16SThinkActionData(void);
-void _ZN9CUtilGame17isTeamFeverActiveEi(void);
-void _ZN9CUtilGame17isUnitFilteredOutEP4UnitmS1_(void);
-void _ZN9CUtilGame18calcUnitTotalPowerEP4Unitii(void);
 void _ZN9CUtilGame18getThinkUnitBySlotEi(void);
 void _ZN9CUtilGame18isAwayClearAllowedEv(void);
 void _ZN9CUtilGame19getReplayBallPacketEii(void);
 void _ZN9CUtilGame19getReplayUnitPacketEiii(void);
-void _ZN9CUtilGame19hasElementAdvantageEii(void);
 void _ZN9CUtilGame19isTeamKeeperEnabledEi(void);
 void _ZN9CUtilGame19isUnitInPenaltyAreaEP4Unit(void);
 void _ZN9CUtilGame19snapshotEventPacketEPhh(void);
@@ -83,14 +64,12 @@ void _ZN9CUtilGame20calcUnitMaxMoveSpeedEP4Uniti(void);
 void _ZN9CUtilGame20getActiveEventPacketEi(void);
 void _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit(void);
 void _ZN9CUtilGame20isUnitFacingNearBallEP4Unitt(void);
-void _ZN9CUtilGame21calcCommandPowerFinalEP4UnitPK12SCommandInfoiiiS1_i(void);
 void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 void _ZN9CUtilGame21isMatchStoppedOrEventEv(void);
 void _ZN9CUtilGame21isReplayPacketSkippedEPKh(void);
 void _ZN9CUtilGame21isUnitStaminaCriticalEP4Unit(void);
 void _ZN9CUtilGame22getUnitThinkActionDataEP4Unit(void);
 void _ZN9CUtilGame23calcElementMatchupBonusEP4UnitS1_i(void);
-void _ZN9CUtilGame23calcEncountSupportBonusEP4Uniti(void);
 void _ZN9CUtilGame23findNearestUnitMatchingEllmiiii(void);
 void _ZN9CUtilGame23getCurrentEncountRecordEv(void);
 void _ZN9CUtilGame23getTacticsPowerModifierEP4Uniti(void);
@@ -99,7 +78,6 @@ void _ZN9CUtilGame24calcUnitBasePowerForTypeEP4Uniti(void);
 void _ZN9CUtilGame24copyUnitPresenceToReplayEPvP4Unit(void);
 void _ZN9CUtilGame26getTeamFormationPowerBonusEi(void);
 void _s32_div_f(void);
-void memcpy(void);
 }
 
 BOOL CUtilGame::hasElementAdvantage(int atkElem, int defElem)
@@ -119,13 +97,13 @@ BOOL CUtilGame::hasElementAdvantage(int atkElem, int defElem)
 }
 
 #ifdef NONMATCHING
-int CUtilGame::calcEncountSupportBonus(Unit *unit, int statType)
+int CUtilGame::calcEncountSupportBonus(Unit *unit, const s16 *weights)
 {
-    (void)unit; (void)statType;
+    (void)unit; (void)weights;
     return 0;
 }
 #else
-asm int CUtilGame::calcEncountSupportBonus(Unit *unit, int statType)
+asm int CUtilGame::calcEncountSupportBonus(Unit *unit, const s16 *weights)
 {
     stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #8
@@ -284,494 +262,212 @@ static bool hasLinkShooter(Unit *unit)
     return unit && unit->findSpCmdSlot(LinkShooter::Skill) < 6;
 }
 
+struct CommandParticipants {
+    Unit *leader;
+    Unit *first;
+    Unit *second;
+
+    CommandParticipants(Unit *actor, Unit *user, const SCommandInfo *move)
+        : leader(actor), first(NULL), second(NULL)
+    {
+        if (!user || !move || move->category < 5 || move->category > 8 ||
+            !move->partnerCount || move->partnerCount > 2) {
+            return;
+        }
+        u16 ids[2] = {0, 0};
+        int command = move - gLogicThink.getCommandInfo(0);
+        if (!gLogicThink.resolveCommandPartners(user, command, ids)) {
+            return;
+        }
+        Unit *partners[2] = {NULL, NULL};
+        for (int i = 0; i < move->partnerCount; ++i) {
+            Unit *partner = ids[i] ? FindActiveUnitByNo(ids[i], FALSE) : NULL;
+            if (!partner || partner == user || partner == partners[0] || partner->getTeamIdx() != user->getTeamIdx()) {
+                return;
+            }
+            partners[i] = partner;
+        }
+        leader = user;
+        first = partners[0];
+        second = partners[1];
+    }
+
+    int stat(CUtilGame &game, int type, const s16 *weights) const
+    {
+        int value = game.getUnitEffectiveStat(type, leader);
+        if (type == 3) {
+            value = Heijoushin::effectiveGuard(leader, value, weights[Heijoushin::ScenarioCategory],
+                                               weights[Heijoushin::RequiredFlags]);
+        }
+        if (!first) {
+            return value;
+        }
+        int helper = game.getUnitEffectiveStat(type, first);
+        if (!second) {
+            return (3 * value + 2 * helper) / 5;
+        }
+        return (2 * value + helper + game.getUnitEffectiveStat(type, second)) / 4;
+    }
+
+    int statPower(CUtilGame &game, const s16 *weights) const
+    {
+        int total = 0;
+        for (int type = 1; type <= 7; ++type) {
+            if (weights[5 + type]) {
+                total += weights[5 + type] * stat(game, type, weights);
+            }
+        }
+        return total;
+    }
+
+    int bonus(int power, const SCommandInfo *move) const
+    {
+        if (!first) {
+            return power;
+        }
+        power += power * (second ? 5 : 3) / 100;
+        if (move->category == 7) {
+            power = LinkShooter::combinationPower(power, move->partnerCount, hasLinkShooter(leader),
+                                                   hasLinkShooter(first), hasLinkShooter(second));
+        }
+        return power;
+    }
+};
+
 int CUtilGame::shootCommandPower(Unit *shooter, Unit *leader, const SCommandInfo *move, int type,
                                  int mode, int context, Unit *opponent)
 {
-    int power = calcMatchPower(shooter, move, type, mode, context, opponent, 0);
-    power = KanpekiNoDaishou::commandPower(shooter, type, power);
-    if (!leader || !move || move->category != 7 || !move->partnerCount) {
-        return power;
-    }
-    u16 partners[2] = {0, 0};
-    int command = move - gLogicThink.getCommandInfo(0);
-    if (!gLogicThink.resolveCommandPartners(leader, command, partners)) {
-        return power;
-    }
-    Unit *first = partners[0] ? FindActiveUnitByNo(partners[0], FALSE) : NULL;
-    Unit *second = partners[1] ? FindActiveUnitByNo(partners[1], FALSE) : NULL;
-    return LinkShooter::combinationPower(power, move->partnerCount, hasLinkShooter(leader),
-                                         hasLinkShooter(first), hasLinkShooter(second));
+    return calcMatchPower(shooter, leader, move, type, mode, context, opponent, NULL);
 }
 
 int CUtilGame::applyShootChainEffect(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
 {
-    if (flags) {
-        return calcMatchPower(unit, cmdInfo, powerType, mode, context, opponent, flags);
-    }
-    return shootCommandPower(unit, unit, cmdInfo, powerType, mode, context, opponent);
+    return calcMatchPower(unit, unit, cmdInfo, powerType, mode, context, opponent, (const STacticsCmdInfo *)flags);
 }
 
-#ifdef NONMATCHING
-int CUtilGame::calcMatchPower(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
+static void applyKeyPlayerWeights(CUtilGame &game, Unit *unit, int team, s16 *weights)
 {
-    (void)unit; (void)cmdInfo; (void)powerType; (void)mode; (void)context; (void)opponent; (void)flags;
-    return 0;
+    bool host = gLogicThink.isWirelessBattleHost();
+    bool client = gLogicThink.isWirelessBattleClient();
+    int mask = (host ? 0x4000 : 0) | (client ? 0x8000 : 0);
+    if (!mask) {
+        mask = 0x2000;
+    }
+    for (int slot = 1; slot <= 11; ++slot) {
+        Unit *key = FindActiveUnitByNo(gLogicThink.getTeamRosterUnitNo(team, slot), FALSE);
+        if (!key || !(key->getSaveData()->lockFlg & mask)) {
+            continue;
+        }
+        int stat, weight;
+        switch (GetUnitPositionType(key)) {
+        case 1: stat = 2; weight = 5; break;
+        case 2: case 5: stat = 3; weight = 7; break;
+        case 3: case 6: case 7: stat = 4; weight = 9; break;
+        case 4: case 8: stat = 1; weight = 6; break;
+        default: return;
+        }
+        int value = game.getUnitEffectiveStat(stat, unit);
+        weights[weight] += value > 120 ? 13 : value / 10;
+        return;
+    }
 }
-#else
-asm int CUtilGame::calcMatchPower(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
+
+static int masteredCommandPower(Unit *unit, const SCommandInfo *move)
 {
-    stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x38
-    mov r10, r0
-    ldr r0, [sp, #0x6c]
-    movs r9, r1
-    str r0, [sp, #0x6c]
-    str r3, [sp, #0xc]
-    mov r8, r2
-    addeq sp, sp, #0x38
-    moveq r0, #0
-    ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-    ldr r1, =gLogicThink
-    add r0, sp, #0x18
-    ldr r3, [r1, #0x7e0]
-    ldr r1, [sp, #0xc]
-    mov r2, #0x20
-    add r7, r3, r1, lsl #5
-    mov r1, r7
-    bl memcpy
-    mov r1, #0
-    ldr r0, =gLogicThink
-    str r1, [sp, #0x10]
-    bl _ZN11CLogicThink20isWirelessBattleHostEv
-    mov r5, r0
-    ldr r0, =gLogicThink
-    bl _ZN11CLogicThink22isWirelessBattleClientEv
-    mov r6, r0
-    mov r0, r9
-    bl _ZN4Unit10getTeamIdxEv
-    mov r11, r0
-    mov r4, #1
-asce_L0:
-    ldr r0, =gLogicThink
-    mov r1, r11
-    mov r2, r4
-    bl _ZN11CLogicThink19getTeamRosterUnitNoEii
-    mov r1, #0
-    bl _Z18FindActiveUnitByNoti
-    str r0, [sp, #0x14]
-    cmp r0, #0
-    beq asce_L13
-    bl _ZN4Unit11getSaveDataEv
-    ldrh r0, [r0, #0x5a]
-    cmp r5, #0
-    beq asce_L1
-    tst r0, #0x4000
-    bne asce_L3
-asce_L1:
-    cmp r5, #0
-    cmpeq r6, #0
-    bne asce_L2
-    tst r0, #0x2000
-    bne asce_L3
-asce_L2:
-    cmp r6, #0
-    beq asce_L13
-    tst r0, #0x8000
-    beq asce_L13
-asce_L3:
-    ldr r0, [sp, #0x14]
-    bl _Z19GetUnitPositionTypeP4Unit
-    cmp r0, #8
-    addls pc, pc, r0, lsl #2
-    b asce_L14
-asce_L4:
-    b asce_L14
-    b asce_L5
-    b asce_L7
-    b asce_L9
-    b asce_L11
-    b asce_L7
-    b asce_L9
-    b asce_L9
-    b asce_L11
-asce_L5:
-    mov r4, #2
-    mov r0, r10
-    mov r1, r4
-    mov r2, r9
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    cmp r0, #0x78
-    movgt r3, #0xd
-    bgt asce_L6
-    mov r0, r10
-    mov r1, r4
-    mov r2, r9
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldr r2, =0x66666667
-    mov r1, r0, lsr #0x1f
-    smull r0, r3, r2, r0
-    add r3, r1, r3, asr #2
-asce_L6:
-    ldrsh r1, [sp, #0x22]
-    mov r0, r3, lsl #0x10
-    add r0, r1, r0, asr #16
-    strh r0, [sp, #0x22]
-    b asce_L14
-asce_L7:
-    mov r4, #3
-    mov r0, r10
-    mov r1, r4
-    mov r2, r9
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    cmp r0, #0x78
-    movgt r3, #0xd
-    bgt asce_L8
-    mov r0, r10
-    mov r1, r4
-    mov r2, r9
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldr r2, =0x66666667
-    mov r1, r0, lsr #0x1f
-    smull r0, r3, r2, r0
-    add r3, r1, r3, asr #2
-asce_L8:
-    ldrsh r1, [sp, #0x26]
-    mov r0, r3, lsl #0x10
-    add r0, r1, r0, asr #16
-    strh r0, [sp, #0x26]
-    b asce_L14
-asce_L9:
-    mov r4, #4
-    mov r0, r10
-    mov r1, r4
-    mov r2, r9
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    cmp r0, #0x78
-    movgt r3, #0xd
-    bgt asce_L10
-    mov r0, r10
-    mov r1, r4
-    mov r2, r9
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldr r2, =0x66666667
-    mov r1, r0, lsr #0x1f
-    smull r0, r3, r2, r0
-    add r3, r1, r3, asr #2
-asce_L10:
-    ldrsh r1, [sp, #0x2a]
-    mov r0, r3, lsl #0x10
-    add r0, r1, r0, asr #16
-    strh r0, [sp, #0x2a]
-    b asce_L14
-asce_L11:
-    mov r4, #1
-    mov r0, r10
-    mov r1, r4
-    mov r2, r9
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    cmp r0, #0x78
-    movgt r3, #0xd
-    bgt asce_L12
-    mov r0, r10
-    mov r1, r4
-    mov r2, r9
-    bl _ZN9CUtilGame20getUnitEffectiveStatEiP4Unit
-    ldr r2, =0x66666667
-    mov r1, r0, lsr #0x1f
-    smull r0, r3, r2, r0
-    add r3, r1, r3, asr #2
-asce_L12:
-    ldrsh r1, [sp, #0x24]
-    mov r0, r3, lsl #0x10
-    add r0, r1, r0, asr #16
-    strh r0, [sp, #0x24]
-    b asce_L14
-asce_L13:
-    add r4, r4, #1
-    cmp r4, #0xb
-    ble asce_L0
-asce_L14:
-    cmp r8, #0
-    beq asce_L18
-    ldrb r0, [r8]
-    add r0, r0, #0xfb
-    and r0, r0, #0xff
-    cmp r0, #3
-    movls r0, #1
-    movhi r0, #0
-    cmp r0, #0
-    ldrnesb r5, [r8, #6]
-    cmpne r5, #0
-    ldrnesh r0, [r7, #0xa]
-    cmpne r0, #0
-    beq asce_L18
-    ldr r6, =gLogicThink
-    mov r4, #0
-asce_L15:
-    mov r0, r9
-    mov r1, r4
-    bl _ZN4Unit8getSpCmdEi
-    mov r1, r0
-    mov r0, r6
-    bl _ZN11CLogicThink14getCommandInfoEi
-    cmp r8, r0
-    bne asce_L16
-    mov r0, r9
-    bl _ZN4Unit11getSaveDataEv
-    add r1, r0, r4
-    ldrb r2, [r1, #0x44]
-    mov r0, r6
-    mov r1, r8
-    bl _Z20GetWeatherPowerBonusii
-    add r5, r5, r0
-    b asce_L17
-asce_L16:
-    add r4, r4, #1
-    cmp r4, #6
-    blt asce_L15
-asce_L17:
-    ldrsh r1, [sp, #0x22]
-    ldr r0, [sp, #0x10]
-    mla r0, r5, r1, r0
-    str r0, [sp, #0x10]
-asce_L18:
-    ldrsh r0, [r7, #0xa]
-    cmp r0, #0
-    ldrne r0, [sp, #0x6c]
-    cmpne r0, #0
-    ldrnesb r2, [r0, #3]
-    cmpne r2, #0
-    ldrnesh r1, [sp, #0x22]
-    ldrne r0, [sp, #0x10]
-    mlane r0, r2, r1, r0
-    strne r0, [sp, #0x10]
-    add r2, sp, #0x18
-    mov r0, r10
-    mov r1, r9
-    bl _ZN9CUtilGame24calcUnitBasePowerForTypeEP4Uniti
-    ldr r1, [sp, #0x10]
-    add r1, r1, r0
-    mov r0, #0x29
-    mul r2, r1, r0
-    mov r0, r2, asr #0xb
-    add r0, r2, r0, lsr #20
-    ldrsh r1, [r7, #2]
-    mov r2, r0, asr #0xc
-    add r0, r1, #0x64
-    mul r3, r2, r0
-    ldr r1, =0x51EB851F
-    ldrh r0, [r7, #4]
-    smull r2, r4, r1, r3
-    mov r1, r3, lsr #0x1f
-    cmp r0, #0
-    add r4, r1, r4, asr #5
-    beq asce_L23
-    ldrb r1, [sp, #0x64]
-    cmp r1, #0
-    beq asce_L19
-    cmp r1, #1
-    beq asce_L20
-    cmp r1, #2
-    beq asce_L21
-    b asce_L23
-asce_L19:
-    bl _ZN6Random5RandBEm
-    b asce_L22
-asce_L20:
-    mov r0, r0, asr #1
-    b asce_L22
-asce_L21:
-    bl _ZN6Random5RandAEm
-asce_L22:
-    mul r1, r4, r0
-    ldr r0, =0x51EB851F
-    umull r0, r2, r1, r0
-    add r4, r4, r2, lsr #5
-asce_L23:
-    mov r0, r9
-    bl _Z14GetUnitTeamIdxP4Unit
-    mov r1, r0
-    mov r0, r10
-    bl _ZN9CUtilGame17isTeamFeverActiveEi
-    cmp r0, #0
-    ldrneh r0, [r7, #6]
-    ldrne r1, =0x51EB851F
-    cmpne r0, #0
-    mulne r2, r4, r0
-    smullne r0, r3, r1, r2
-    movne r0, r2, lsr #0x1f
-    addne r3, r0, r3, asr #5
-    ldrsh r1, [r7, #8]
-    addne r4, r4, r3
-    cmp r1, #0
-    ldrne r0, [sp, #0x60]
-    cmpne r0, #0
-    beq asce_L24
-    mul r0, r1, r0
-    mul r1, r4, r0
-    ldr r2, =0x51EB851F
-    mov r0, r1, lsr #0x1f
-    smull r1, r3, r2, r1
-    add r3, r0, r3, asr #5
-    add r4, r4, r3
-asce_L24:
-    ldrh r0, [r7, #0x1a]
-    mov r5, r4
-    tst r0, #1
-    beq asce_L25
-    add r2, sp, #0x18
-    mov r0, r10
-    mov r1, r9
-    bl _ZN9CUtilGame23calcEncountSupportBonusEP4Uniti
-    mul r1, r4, r0
-    ldr r2, =0x51EB851F
-    mov r0, r1, lsr #0x1f
-    smull r1, r3, r2, r1
-    add r3, r0, r3, asr #5
-    add r4, r4, r3
-asce_L25:
-    ldr r2, [sp, #0x68]
-    mov r0, r10
-    mov r1, r9
-    bl _ZN9CUtilGame18calcUnitTotalPowerEP4Unitii
-    mul r1, r4, r0
-    ldr r6, =0x51EB851F
-    mov r0, r1, lsr #0x1f
-    smull r1, r2, r6, r1
-    add r2, r0, r2, asr #5
-    cmp r8, #0
-    ldrneb r0, [r8, #8]
-    add r4, r4, r2
-    cmpne r0, #0
-    beq asce_L26
-    mov r0, r9
-    bl _ZN4Unit10getElementEv
-    ldrb r1, [r8, #8]
-    cmp r1, r0
-    bne asce_L26
-    mov r0, r10
-    mov r1, #6
-    bl _ZN9CUtilGame17getMatchCalcParamEi
-    mul r1, r4, r0
-    smull r0, r2, r6, r1
-    mov r0, r1, lsr #0x1f
-    add r2, r0, r2, asr #5
-    add r4, r4, r2
-asce_L26:
-    bl _Z19IsWirelessMatchModev
-    cmp r0, #0
-    beq asce_L27
-    ldrh r0, [r7, #0x1a]
-    tst r0, #4
-    beq asce_L27
-    ldr r0, =gLogicThink
-    mov r1, r11
-    bl _ZN11CLogicThink11getTeamInfoEi
-    cmp r0, #0
-    beq asce_L27
-    ldrb r0, [r0, #0x42]
-    ldr r1, =0x51EB851F
-    cmp r0, #2
-    addeq r2, r5, r5, lsl #2
-    smulleq r0, r3, r1, r2
-    moveq r0, r2, lsr #0x1f
-    addeq r3, r0, r3, asr #5
-    addeq r4, r4, r3
-asce_L27:
-    ldr r0, [sp, #0x6c]
-    ldr r5, =0x51EB851F
-    cmp r0, #0
-    bne asce_L28
-    ldrb r1, [sp, #0x64]
-    ldr r2, [sp, #0x68]
-    mov r0, #0x64
-    str r1, [sp]
-    str r0, [sp, #4]
-    ldr r3, [sp, #0xc]
-    mov r0, r10
-    mov r1, r9
-    str r8, [sp, #8]
-    bl _ZN9CUtilGame21calcCommandPowerFinalEP4UnitPK12SCommandInfoiiiS1_i
-    mul r1, r4, r0
-    smull r0, r4, r5, r1
-    mov r0, r1, lsr #0x1f
-    add r4, r0, r4, asr #5
-asce_L28:
-    mov r0, r9
-    bl _Z14GetUnitTeamIdxP4Unit
-    mov r1, r0
-    mov r0, r10
-    bl _ZN9CUtilGame17isTeamFeverActiveEi
-    cmp r0, #0
-    bne asce_L29
-    mov r0, r10
-    mov r1, r9
-    bl _ZN9CUtilGame16isUnitStaminaLowEP4Unit
-    cmp r0, #0
-    movne r0, #0x5a
-    mulne r1, r4, r0
-    smullne r0, r4, r5, r1
-    movne r0, r1, lsr #0x1f
-    addne r4, r0, r4, asr #5
-    mov r0, r10
-    mov r1, r9
-    bl _ZN9CUtilGame21isUnitStaminaCriticalEP4Unit
-    cmp r0, #0
-    movne r0, #0x5a
-    mulne r1, r4, r0
-    smullne r0, r4, r5, r1
-    movne r0, r1, lsr #0x1f
-    addne r4, r0, r4, asr #5
-asce_L29:
-    ldrsh r0, [r7]
-    cmp r0, #0
-    cmpgt r4, r0
-    bgt asce_L30
-    cmp r0, #0
-    cmplt r4, r0
-    bge asce_L31
-asce_L30:
-    mov r4, r0
-asce_L31:
-    mov r0, r4
-    add sp, sp, #0x38
-    ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
+    if (!move || move->category < 5 || move->category > 8 || !move->skillBonus) {
+        return 0;
+    }
+    int power = (s8)move->skillBonus;
+    for (int slot = 0; slot < 6; ++slot) {
+        if (gLogicThink.getCommandInfo(unit->getSpCmd(slot)) == move) {
+            power += gLogicThink.getCommandGrowthBonus(move, unit->getSaveData()->spCmdCnt[slot]);
+            break;
+        }
+    }
+    return power;
 }
-#endif
+
+int CUtilGame::calcMatchPower(Unit *unit, Unit *leader, const SCommandInfo *move, int type, int mode,
+                             int context, Unit *opponent, const STacticsCmdInfo *tactics)
+{
+    if (!unit) {
+        return 0;
+    }
+    const s16 *row = gLogicThink.powerWeights[type];
+    s16 weights[16];
+    for (int i = 0; i < 16; ++i) {
+        weights[i] = row[i];
+    }
+    int team = unit->getTeamIdx();
+    applyKeyPlayerWeights(*this, unit, team, weights);
+    CommandParticipants participants(unit, tactics ? NULL : leader, move);
+    int total = participants.statPower(*this, weights);
+    if (row[5]) {
+        int strength = masteredCommandPower(unit, move);
+        if (tactics) {
+            strength += tactics->power;
+        }
+        total += weights[5] * strength;
+    }
+
+    int power = total * 41 / 4096;
+    power = power * (100 + row[1]) / 100;
+    int range = (u16)row[2];
+    if (range) {
+        int roll = 0;
+        switch ((u8)context) {
+        case 0: roll = Random::RandB(range); break;
+        case 1: roll = range / 2; break;
+        case 2: roll = Random::RandA(range); break;
+        }
+        power += power * roll / 100;
+    }
+    if (isTeamFeverActive(GetUnitTeamIdx(unit))) {
+        power += power * (u16)row[3] / 100;
+    }
+    power += power * row[4] * mode / 100;
+    int beforeSupport = power;
+    if (row[13] & 1) {
+        power += power * calcEncountSupportBonus(unit, weights) / 100;
+    }
+    power += power * calcUnitTotalPower(unit, opponent) / 100;
+    if (move && move->element && move->element == unit->getElement()) {
+        power += power * getMatchCalcParam(6) / 100;
+    }
+    if (IsWirelessMatchMode() && (row[13] & 4)) {
+        st_team_info *info = gLogicThink.getTeamInfo(team);
+        if (info && info->operations == 2) {
+            power += beforeSupport * 5 / 100;
+        }
+    }
+    if (!tactics) {
+        power = power * calcCommandPowerFinal(unit, opponent, type, (u8)context, 100, move) / 100;
+    }
+    if (!isTeamFeverActive(GetUnitTeamIdx(unit))) {
+        if (isUnitStaminaLow(unit)) {
+            power = power * 90 / 100;
+        }
+        if (isUnitStaminaCritical(unit)) {
+            power = power * 90 / 100;
+        }
+    }
+    if ((row[0] > 0 && power > row[0]) || (row[0] < 0 && power < row[0])) {
+        power = row[0];
+    }
+    if (tactics) {
+        return power;
+    }
+    return participants.bonus(KanpekiNoDaishou::commandPower(unit, type, power), move);
+}
 
 int CUtilGame::calcUnitBasePowerForType(Unit *unit, int powerType)
 {
-    const s16 *weights = (const s16 *)powerType;
-    int total = 0;
-    if (weights[6] != 0) {
-        total += weights[6] * getUnitEffectiveStat(1, unit);
-    }
-    if (weights[7] != 0) {
-        total += weights[7] * getUnitEffectiveStat(2, unit);
-    }
-    if (weights[8] != 0) {
-        int guard = getUnitEffectiveStat(3, unit);
-        total += weights[8] * Heijoushin::effectiveGuard(unit, guard, weights[Heijoushin::ScenarioCategory],
-                                                        weights[Heijoushin::RequiredFlags]);
-    }
-    if (weights[9] != 0) {
-        total += weights[9] * getUnitEffectiveStat(4, unit);
-    }
-    if (weights[10] != 0) {
-        total += weights[10] * getUnitEffectiveStat(5, unit);
-    }
-    if (weights[11] != 0) {
-        total += weights[11] * getUnitEffectiveStat(6, unit);
-    }
-    if (weights[12] != 0) {
-        total += weights[12] * getUnitEffectiveStat(7, unit);
-    }
-    return total;
+    CommandParticipants support(unit, NULL, NULL);
+    return support.statPower(*this, (const s16 *)powerType);
 }
 
-int CUtilGame::calcUnitTotalPower(Unit *unit, int powerType, int arg3)
+int CUtilGame::calcUnitTotalPower(Unit *unit, Unit *opp)
 {
-    Unit *opp = (Unit *)powerType;
     int bonus = 0;
     if (unit == NULL || opp == NULL) {
         return 0;
@@ -847,13 +543,13 @@ int CUtilGame::calcElementMatchupBonus(Unit *unit, Unit *opponent, int powerType
 }
 
 #ifdef NONMATCHING
-int CUtilGame::calcCommandPowerFinal(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
+int CUtilGame::calcCommandPowerFinal(Unit *unit, Unit *opponent, int powerType, int context, int percent, const SCommandInfo *move)
 {
-    (void)unit; (void)cmdInfo; (void)powerType; (void)mode; (void)context; (void)opponent; (void)flags;
+    (void)unit; (void)opponent; (void)powerType; (void)context; (void)percent; (void)move;
     return 0;
 }
 #else
-asm int CUtilGame::calcCommandPowerFinal(Unit *unit, const SCommandInfo *cmdInfo, int powerType, int mode, int context, Unit *opponent, int flags)
+asm int CUtilGame::calcCommandPowerFinal(Unit *unit, Unit *opponent, int powerType, int context, int percent, const SCommandInfo *move)
 {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0xc

@@ -145,7 +145,7 @@
 .public _ZN4Unit11getSaveDataEv
 .public _Z19GetUnitPositionTypeP4Unit
 .public _ZN4Unit8getSpCmdEi
-.public _Z20GetWeatherPowerBonusii
+.public _ZN11CLogicThink21getCommandGrowthBonusEPK12SCommandInfoh
 .public _ZN6Random5RandAEm
 .public _ZN4Unit10getElementEv
 .public _ZN11CLogicThink11getTeamInfoEi

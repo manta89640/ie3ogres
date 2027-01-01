@@ -3643,8 +3643,8 @@ _020722A0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_0207224c
 
-	arm_func_start _Z20GetWeatherPowerBonusii
-_Z20GetWeatherPowerBonusii: ; 0x020722B4
+	arm_func_start _ZN11CLogicThink21getCommandGrowthBonusEPK12SCommandInfoh
+_ZN11CLogicThink21getCommandGrowthBonusEPK12SCommandInfoh: ; 0x020722B4
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -3661,7 +3661,7 @@ _Z20GetWeatherPowerBonusii: ; 0x020722B4
 	mov r1, r4
 	bl FUN_0204b20c
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end _Z20GetWeatherPowerBonusii
+	arm_func_end _ZN11CLogicThink21getCommandGrowthBonusEPK12SCommandInfoh
 
 	arm_func_start FUN_020722f4
 FUN_020722f4: ; 0x020722F4

@@ -2,6 +2,8 @@
 
 Japanese DS Ogre and Great Valley • custom-moves • 1 January 2027
 
+> **Historical rankings.** These results predate [weighted combination power](game-data.md#combination-power-on-custom-moves). Current mod results depend on the partners’ stats and the 3% or 5% bonus. The stock results are unaffected.
+
 **Start with Suma, Trick, Yoroi and Bartemi.** Suma wins the most important solo contest, Trick makes teammates' shots stronger, Yoroi protects two different kinds of space, and Bartemi has a complete keeper build without spending the one Kanpeki book. Add Robotex if you can put him and Suma on the forward line. Add Salem when you need three attacks from one TP bar. Yoshimine is my first choice to cover the space around Yoroi.
 
 The original-game spine I would recruit is **Takeshi, Suda or Card, Hide Nakata and Baddap**, with Sutefuda as the dedicated finisher. For the original game I used the unmodified roster under the fork's training limits. This answers how good the original players are in the same competition. A tournament allowing stock stat redistribution would need a separate ranking.

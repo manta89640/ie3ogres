@@ -59,7 +59,7 @@ struct STacticsCmdInfo {
     u8 contextType;
     u8 zoneType;
     u8 tacticsType;
-    u8 tacticsPad;
+    s8 power;
     u16 tpCost;
     u8 body[0x08];
     u16 descStrIdx;
@@ -227,6 +227,7 @@ public:
     BOOL loadTeamData(u16 teamNo, STeamData *outData);
     /* 0x020715b4 */ void readUnitNo(void);
     SCommandGrowthTable *getCommandGrowthTable(u8 growthType);
+    int getCommandGrowthBonus(const SCommandInfo *move, u8 useCount);
     u8 getCommandGrowthGrade(SCommandInfo *cmdInfo, u8 useCount);
     STeamRoster *getTeamRoster(int teamIdx);
     /* 0x0207249c */ st_team_info *getTeamInfo(int teamIdx);
@@ -288,7 +289,9 @@ public:
     BattleRuleInfo battleRuleInfo;
     u8 headerDataB[0x484];
     SThinkActionData *actionTable;
-    u8 tablePointers[0x18];
+    u8 tablePointers[0x0C];
+    const s16 (*powerWeights)[16];
+    u8 growthTables[8];
     ScoutSearchEntry *scoutIndex;
     u8 thinkBuffer[0x59];
     u8 matchReadyFlag;
