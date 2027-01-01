@@ -4,6 +4,27 @@ Run `make` and use **`build/ie3ogre.jp.enhanced.nds`** on either console. The or
 
 For loaders that only accept DS headers, use `build/ie3ogre.jp.nds`. Both builds use the same save format and game ID. If a loader names saves after the ROM, back up the save and copy it under the new basename before launching. Transfer cartridge saves between modes, never emulator states.
 
+## DSPico on DSi LL
+
+Stock [Pico Loader v1.7.1](https://github.com/LNH-team/pico-loader/tree/v1.7.1) boots the DS build. In DSi mode its ARM9 patcher expects an extra SDK card reader, `CARDi_ReadCardWithHashInternalAsync`. Great Valley has DS executables and two data-only DSi sections, so the stock loader stops with “Failed to apply arm9 patches.”
+
+The [experimental compatibility patch](../../tools/mods/pico-loader-v1.7.1.patch) modifies the LNH team's loader. It recognizes BOEJ by the cache layout, keeps the DSi clock and memory setup, and uses the existing DS code paths for both processors, including the ARM7 work RAM clear. The loader leaves the graphics and directory out of executable searches.
+
+Build from the project root with the loader's BlocksDS v1.20.0 environment. The test needs Unicorn and pyelftools. The stock ELF is a control for the original failure.
+
+```sh
+git clone --branch v1.7.1 --depth 1 --recursive https://github.com/LNH-team/pico-loader.git build/pico-loader
+make -C build/pico-loader loader9 PICO_PLATFORM=DSPICO
+cp build/pico-loader/build/picoLoader9_DSPICO.elf build/pico-stock.elf
+git -C build/pico-loader apply "$PWD/tools/mods/pico-loader-v1.7.1.patch"
+make -C build/pico-loader loader9 PICO_PLATFORM=DSPICO
+.venv/bin/python tools/mods/test_pico_loader.py build/pico-loader/build/picoLoader9_DSPICO.elf --stock build/pico-stock.elf
+```
+
+For **DSPico only**, back up `_pico/picoLoader9.bin`, the DS ROM and the current save. Install `build/pico-loader/picoLoader9_DSPICO.bin` as `_pico/picoLoader9.bin` and put the enhanced ROM under the existing game filename. Keep the original v1.7.1 ARM7 loader. To roll back, restore the original loader and DS ROM, keeping the latest save.
+
+The ARM test runs both patchers in isolation, including the DS fallback and altered headers. It checks that both cache sections survive. The melonDS test below boots the game directly. A launch through the modified loader on hardware is still required to verify the complete path.
+
 ## What changes in DSi mode
 
 The same ARM9 and ARM7 programs run in both modes. A DSi-mode boot provides the faster ARM9 clock. The existing two-refresh update schedule, player data and gameplay rules stay the same. The DS heap and overlay layout stay within the original memory budget.

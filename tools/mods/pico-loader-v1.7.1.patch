@@ -1,0 +1,81 @@
+diff --git a/arm9/source/Arm7Patcher.cpp b/arm9/source/Arm7Patcher.cpp
+index 07c4320..5884a1a 100644
+--- a/arm9/source/Arm7Patcher.cpp
++++ b/arm9/source/Arm7Patcher.cpp
+@@ -37,2 +37,4 @@ void* Arm7Patcher::ApplyPatches(const LoaderPlatform* loaderPlatform, u32 cheats
+     auto twlRomHeader = (const nds_header_twl_t*)TWL_SHARED_MEMORY->twlRomHeader;
++    const bool cacheOnly = twlRomHeader->HasGreatValleyCache();
++    const bool hasTwlCode = runInDSiMode && !cacheOnly;
+     ModuleParamsLocator moduleParamsLocator;
+@@ -47,3 +49,3 @@ void* Arm7Patcher::ApplyPatches(const LoaderPlatform* loaderPlatform, u32 cheats
+     std::unique_ptr<IAutoloadAdjuster> arm7iAutoload;
+-    if (runInDSiMode)
++    if (hasTwlCode)
+     {
+@@ -62,4 +64,4 @@ void* Arm7Patcher::ApplyPatches(const LoaderPlatform* loaderPlatform, u32 cheats
+         std::move(arm7Autoload),
+-        (romHeader->SupportsDsiMode()) ? (void*)twlRomHeader->arm7iLoadAddress : nullptr,
+-        (romHeader->SupportsDsiMode()) ? twlRomHeader->arm7iSize : 0,
++        romHeader->SupportsDsiMode() && !cacheOnly ? (void*)twlRomHeader->arm7iLoadAddress : nullptr,
++        romHeader->SupportsDsiMode() && !cacheOnly ? twlRomHeader->arm7iSize : 0,
+         std::move(arm7iAutoload),
+@@ -108,3 +110,3 @@ void* Arm7Patcher::ApplyPatches(const LoaderPlatform* loaderPlatform, u32 cheats
+
+-        if (romHeader->unitCode == 0) // seems only present on NITRO, not on HYBRID or LIMITED
++        if (romHeader->unitCode == 0 || cacheOnly)
+         {
+diff --git a/arm9/source/Arm9Patcher.cpp b/arm9/source/Arm9Patcher.cpp
+index aa4e341..fd4e21d 100644
+--- a/arm9/source/Arm9Patcher.cpp
++++ b/arm9/source/Arm9Patcher.cpp
+@@ -54,4 +54,6 @@ Arm9Patcher::PatchResult Arm9Patcher::ApplyPatches(const LoaderPlatform* loaderP
+     auto twlRomHeader = (const nds_header_twl_t*)TWL_SHARED_MEMORY->twlRomHeader;
++    const bool cacheOnly = twlRomHeader->HasGreatValleyCache();
++    const bool hasTwlCode = runInDSiMode && !cacheOnly;
+     u32 arm9Size = romHeader->arm9Size;
+-    u32 arm9iSize = romHeader->SupportsDsiMode() ? twlRomHeader->arm9iSize : 0;
++    u32 arm9iSize = romHeader->SupportsDsiMode() && !cacheOnly ? twlRomHeader->arm9iSize : 0;
+     u32 compressedEnd = 0;
+@@ -119,3 +121,3 @@ Arm9Patcher::PatchResult Arm9Patcher::ApplyPatches(const LoaderPlatform* loaderP
+
+-            if (runInDSiMode)
++            if (hasTwlCode)
+             {
+@@ -158,3 +160,3 @@ Arm9Patcher::PatchResult Arm9Patcher::ApplyPatches(const LoaderPlatform* loaderP
+         std::move(arm9Autoload),
+-        romHeader->SupportsDsiMode() ? (void*)twlRomHeader->arm9iLoadAddress : nullptr,
++        romHeader->SupportsDsiMode() && !cacheOnly ? (void*)twlRomHeader->arm9iLoadAddress : nullptr,
+         arm9iSize,
+@@ -207,3 +209,3 @@ Arm9Patcher::PatchResult Arm9Patcher::ApplyPatches(const LoaderPlatform* loaderP
+
+-                if (runInDSiMode)
++                if (hasTwlCode)
+                 {
+@@ -220,3 +222,3 @@ Arm9Patcher::PatchResult Arm9Patcher::ApplyPatches(const LoaderPlatform* loaderP
+         patchCollection.AddPatch(new CardiReadRomIdCorePatch());
+-        osResetSystemPatch = new OSResetSystemPatch(loaderInfo, runInDSiMode);
++        osResetSystemPatch = new OSResetSystemPatch(loaderInfo, hasTwlCode);
+         patchCollection.AddPatch(osResetSystemPatch);
+diff --git a/common/ndsHeader.h b/common/ndsHeader.h
+index cf9a6f1..29e80a6 100644
+--- a/common/ndsHeader.h
++++ b/common/ndsHeader.h
+@@ -2,2 +2,3 @@
+ #include <nds/ndstypes.h>
++#include "gameCode.h"
+
+@@ -139,2 +140,14 @@ struct nds_header_twl_t : public nds_header_ntr_t
+
++    // Great Valley uses both DSi sections for graphics, with the DS executables unchanged.
++    constexpr bool HasGreatValleyCache() const
++    {
++        return gameCode == GAMECODE("BOEJ") && unitCode == 2 && twlFlags == 1 &&
++            arm9iModuleParamsAddress == 0 && arm7iModuleParamsAddress == 0 &&
++            arm9iLoadAddress == 0x02400000 && arm7iLoadAddress == 0x02600000 &&
++            arm9iSize > 0 && arm9iSize <= 0x200000 && arm7iSize == 0x200 &&
++            arm9iRomOffset == (u32(twlRegionStart) << 19) + 0x4000 &&
++            arm7iRomOffset == arm9iRomOffset + arm9iSize &&
++            totalTwlRomSize == arm7iRomOffset + arm7iSize;
++    }
++
+     /// @brief Returns if this is a DSiWare application. Note that this does not imply that the app runs in DSi mode.
