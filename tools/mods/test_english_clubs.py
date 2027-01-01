@@ -6,6 +6,7 @@ from english_clubs import CLUBS, FIRST_TEAM, FIRST_WEAR, NODE, TITLE
 from english_kits import LABELS, PORTRAITS, club_label, glyph, indexed, source_label
 from great_valley import DATA, ROOT, GameData, colors, ieutil, table
 from great_valley_recruits import SCOUT_EVENT
+from shroud_academy import ENGLAND, ENGLAND_AWAY
 from story_archive import read_archive
 from test_great_valley_recruits import archive, packed
 from test_great_valley_uniforms import indices, portrait_palettes, texture
@@ -155,7 +156,8 @@ def test_scouts():
     players = {p['unitNo']: p for p in game.load_players()}
     teams = {t['code']: t for t in game.load_teams()}
     excluded = {m['unitNo'] for code, t in teams.items()
-                if code != ZODIAC_STORY_TEAM and (code < 100 or 338 <= code < 352 or 668 <= code <= 672)
+                if code not in (ZODIAC_STORY_TEAM, ENGLAND, ENGLAND_AWAY)
+                and (code < 100 or 338 <= code < 352 or 668 <= code <= 672)
                 for m in t['members']}
     header = (BUILT / 'logic/team.pkh').read_bytes()
     keys = struct.unpack_from(f"<{struct.unpack_from('<H', header, 22)[0]}I", header, 48)
@@ -176,6 +178,10 @@ def test_scouts():
     zodiacs = {m['unitNo'] for m in teams[ZODIAC_STORY_TEAM]['members']}
     assert seen & zodiacs == {AQUA, CANCER, CAPRICORN, GEMINI, LIBRA}
     assert len(seen) == len({players[u]['faceNo'] for u in seen}) == 96
+    for code in (ENGLAND, ENGLAND_AWAY):
+        starters = {m['unitNo'] for m in teams[code]['members'][:11]}
+        assert [len(starters.intersection(roster[:11])) for _, _, roster in CLUBS] == [0, 0, 0, 1, 2, 2]
+        assert seen & {m['unitNo'] for m in teams[code]['members']} == {2925, 3899, 2559, 3649, 2671}
 
 
 def test_liverpool_dakuten():

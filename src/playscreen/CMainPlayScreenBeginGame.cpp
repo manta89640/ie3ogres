@@ -174,22 +174,22 @@ static void equipEnglandSquad(u16 team)
         CrownHead = 494, TempestBreak = 496
     };
     enum {
-        Shako = 3690, Nevets = 3668, Ambie = 1059, Nightoil = 3862, Antoine = 2912,
-        Irvin = 546, Picker = 860, Baron = 2913, Fairfoot = 3689
+        Shako = 3690, Nevets = 3668, Locksley = 3899, Nightoil = 3862, Antoine = 2912,
+        Cobb = 3649, Severn = 2671, Baron = 2913, Fairfoot = 3689
     };
     equipEnglandMove(Shako, Galatyn);
     equipEnglandMove(Nevets, CastleWall);
-    equipEnglandMove(Ambie, CastleWall);
+    equipEnglandMove(Locksley, CastleWall);
     equipEnglandMove(Nightoil, Raion);
-    equipEnglandMove(Antoine, AbbeyRoad, Nightoil, Irvin);
-    equipEnglandMove(Irvin, PaladinStrike);
-    equipEnglandMove(Picker, KaenIppitsu);
-    equipEnglandMove(Baron, KouteiPenguinR, Picker);
+    equipEnglandMove(Antoine, AbbeyRoad, Nightoil, Cobb);
+    equipEnglandMove(Cobb, PaladinStrike);
+    equipEnglandMove(Severn, KaenIppitsu);
+    equipEnglandMove(Baron, KouteiPenguinR, Severn);
     equipEnglandMove(Fairfoot, Excalibur);
     if (team == EnglandRematch) {
         equipEnglandMove(Baron, DarkLegacy);
-        equipEnglandMove(Picker, CrownHead);
-        equipEnglandMove(Fairfoot, TempestBreak, Baron, Picker);
+        equipEnglandMove(Severn, CrownHead);
+        equipEnglandMove(Fairfoot, TempestBreak, Baron, Severn);
     }
 }
 

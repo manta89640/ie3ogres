@@ -347,7 +347,8 @@ def test_england():
             ROSTER if team == SHROUD_AWAY else ENGLAND_SCOUTS)
         assert all(m['levelOffset'] == 0 for m in squad['members'])
     assert teams[ENGLAND]['name'] == 'イングランド'
-    assert {2912, 2913, 3668, 3689, 3690, 3862, 2776} <= set(ENGLAND_SCOUTS[:11])
+    assert {2912, 2913, 3668, 3689, 3690, 3862} <= set(ENGLAND_SCOUTS[:11])
+    assert 2776 in ENGLAND_SCOUTS[11:]
     assert not {2908, 2909, 2538, 2744, 3823}.intersection(ENGLAND_SCOUTS)
     assert tuple(m['unitNo'] for m in teams[ENGLAND]['members'][:16]) == ENGLAND_SCOUTS
     wear = game.doc('wearset.json')['entries']

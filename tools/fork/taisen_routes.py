@@ -11,7 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/editor'))
+sys.path.insert(0, str(ROOT / 'tools/mods'))
 from gamedata import LOGIC, GameData, ieutil, table
+from shroud_academy import ENGLAND, ENGLAND_NAMES
 
 GUIDE = ROOT / 'docs/ie3-taisen.html'
 NODE = struct.Struct('<BB5H26s22sH4h4x')
@@ -312,7 +314,8 @@ def build():
                     if not member['unitNo'] or not member['rosterSlot']:
                         continue
                     player = players[member['unitNo']]
-                    roster.append(dict(id=player['unitNo'], name=player['fullname'], nick=player['nickname'],
+                    match_name = ENGLAND_NAMES[player['unitNo']] if team == ENGLAND else player['fullname']
+                    roster.append(dict(id=player['unitNo'], name=match_name, nick=player['nickname'],
                                        shirt=member['uniformNo'], captain=player['unitNo'] == squad['captainUnitNo']))
                 picture = LOGIC.parent / f'pic2d/field/wldn_f/wldn_f{field:08}.png'
                 if picture.exists():
