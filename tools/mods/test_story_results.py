@@ -2,7 +2,7 @@
 import struct
 from collections import Counter
 
-from great_valley_story import PARTICIPANTS, call, expr, functions, ssd, text
+from great_valley_story import EVENTS, call, expr, functions, ssd, text
 from great_valley import ROOT
 from test_great_valley_recruits import archive
 
@@ -56,7 +56,7 @@ def check_match(data, match):
         callbacks = [tree[b]['block'] for _, fn, b in functions(tree) if fn == event]
         assert callbacks and all(reaches_defeat(body, bodies, defeat, set()) for body in callbacks), (match, event)
     loss = expr(0x7002, expr(0x406C))
-    if match in PARTICIPANTS:
+    if match in EVENTS:
         assert full_time[-2] == call(0x6008, loss), match
     else:
         flags = {'var': 'F1'}

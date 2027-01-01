@@ -42,3 +42,23 @@ For each reload, the test transfers just the 64 KiB cartridge save into a cold b
 Run `.venv/bin/python tools/mods/test_story_chapters.py` after `make`. To test selected destinations, append their numbers, for example `2 7 11`. The test needs the same local melonDS wrapper and Git history as the recruitment replay. It uses a temporary ROM with the Great Valley opening setup from `a658a47eb` and the current ending and destination scripts. Loading the starting map matters. Skipping it entirely in an early fixture closed the sound archive during map teardown, leaving the next scene waiting for audio.
 
 Each ending starts independently with a prepared squad and event counter. These checks do not cover a continuous campaign, every intervening objective, all match outcomes, saves from older builds or physical hardware.
+
+## Story matches with a custom lineup
+
+On 2027-01-01, seven matches stopped requiring Japan starters. The regular score, full-time and Game Over callbacks decide the result. The script no longer puts Japan players on the field, teaches their moves on victory or requires a specific player to take a shot. Postgame scouting still grants those players their story moves.
+
+| Match | Scripted action | Team reward |
+| --- | --- | --- |
+| Big Waves | Box Lock Defense and a Megalodon goal. Their keeper uses Great Barrier Reef after halftime. | Dancing Ball Escape (899) |
+| Desert Lion | Opening tackle and team fatigue in the heat | |
+| Fire Dragon | Perfect Zone Press and a Chaos Break goal | Route of Sky (881) |
+| Knights of Queen | Absolute Knights and Excalibur, then Invincible Lance and Paladin Strike after halftime | Dual Typhoon (883) |
+| Team K | Emperor Penguin X goal | |
+| The Empire | Opening steal and first opposing duel | |
+| Team Garshield | Opening duel against the designated opponent | |
+
+The three counters play and grant their items during the match. An older save that has already passed one of these games will not replay it automatically. The keeper receives the ball inside the pitch after England shoots. Giving the keeper possession on the goal line caused an own goal in melonDS.
+
+The match selection and timing live in `tools/mods/gv_match_events.py`. Its source window numbers refer to the original scripts. The chapter dialogue tables index the shorter scenes after the conversion. To check a change to the selection, start from the original match and text pair, run `free_lineup` and apply the match spec from `gv_campaign.all_specs()` through `gv_script.rewrite_script`. The campaign installer also accepts previously converted scripts.
+
+Staged melonDS runs with the Great Valley eleven verified the three inventory changes and the return to play. The replays advanced the game clock to reach halftime in Australia and England. They did not play a continuous tournament or cover every possible lineup.

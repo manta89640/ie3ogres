@@ -10,8 +10,6 @@ from great_valley import FORMATION, TEAM, WEAR, UNITS, YOROI, ROSTER_SLOTS, Game
 from actscript import ssd, text
 
 EVENTS = {6:32022000, 7:32031200, 9:32041600, 10:32052400, 11:32061700, 12:32061800, 15:32100800}
-PARTICIPANTS = {6:(2404,3001), 7:(3001,10), 9:(2338,2,3005,3002,3001,1,3,3006,10,30),
-                10:(1,30,3005), 11:(30,), 12:(2381,10,3004,3001), 15:(1,)}
 # The two selection teams share match script 3. The final uses the keeper and a forward.
 FIELD_ROLES = {3: {1:1, 3002:3, 2338:10, 2381:1, 3005:8, 30:9, 10:11}, 17: {1:1, 10:11}}
 SKIPPABLE_MOVIES = {7:(23,), 9:(26,27), 12:(40,)}
@@ -135,7 +133,7 @@ def story_game_over(tree):
     defeat, = (fn for fn, body in bodies.items() if body[-2:] == [call(0x307C), call(0x4016, 1)])
     full_time, = (body for body in bodies.values() if body and body[-1] == {'block': [call(defeat)]}
                   and body[0].get('op') == 0x3070)
-    # The optional kickoff scene sets bit 4096 only when the original cast starts.
+    # Stock losses only trigger Game Over when kickoff sets bit 4096.
     lost = expr(0x7002, expr(0x406C))
     condition = full_time[-2]
     if condition == call(0x6008, lost):
@@ -145,39 +143,18 @@ def story_game_over(tree):
     full_time[-2] = call(0x6008, lost)
 
 
-def gate_scenes(tree, match):
-    story_game_over(tree)
-    participants = PARTICIPANTS[match]
-    active = [expr(0x7003,expr(0x4041,unit),1) for unit in participants]
-    while len(active)>1:
-        active = [expr(0x700F,*active[i:i+2]) if i+1<len(active) else active[i] for i in range(0,len(active),2)]
-    hooks = list(functions(tree))
-    first = next(i for i,fn,b in hooks if fn==4099)
-    for i,fn,b in reversed(hooks):
-        if i < first or fn > 0x10ff:
-            continue
-        body = tree[b]['block']
-        if match == 11 and fn == 4099 and any(n.get('op')==0x600a for n in body):
-            start = next(j for j,n in enumerate(body) if n.get('op')==0x600a)
-            end = next(j for j,n in enumerate(body) if n.get('op')==0x3004)
-            del body[start:end]
-        if match == 11 and fn == 4100:
-            body[:] = [n for n in body if n.get('op') not in (0x403F,0x412D,0x4120)]
-        if fn == 4100:
-            continue
-        if b==i+1:
-            tree.insert(b,call(0x6012,active[0]))
-        elif active[0] not in tree[i+1]['args']:
-            tree[i+1]['args'].append(active[0])
+def victory_rewards(tree, movies=()):
+    from great_valley_recruits import STORY_MOVES
 
-
-def add_rewards(tree, rewards):
     wins = []
     for i,fn,b in functions(tree):
         if fn==4115 and b==i+2 and expr(0x7003,{'var':'G9'},1) in tree[i+1]['args']:
             wins.append(tree[b]['block'])
     win, = wins
-    win[:0] = [reward for reward in rewards if reward not in win]
+    # Japan's story moves are granted when scouting those players after the tournament.
+    legacy = [call(0x4059, unit, move) for unit, moves in STORY_MOVES.items() for move in moves]
+    win[:] = [node for node in win if node not in legacy]
+    win[:0] = [reward for reward in movies if reward not in win]
 
 
 def encode(tree):
@@ -189,12 +166,14 @@ def encode(tree):
 
 
 def update_scripts(source):
+    from gv_match_events import restore_match
+
     rewards = {}
     for name in ('mch','eve'):
         records = dict(story.read_archive(source/(name+'.pkb'),source/(name+'.pkh')))
         changed = 0
         for key,data in records.items():
-            if name=='mch' and key-34010000 not in PARTICIPANTS and key-34010000 not in FIELD_ROLES:
+            if name=='mch' and key-34010000 not in EVENTS and key-34010000 not in FIELD_ROLES:
                 continue
             if name=='eve' and not (key in rewards or key in (TEAM_SELECTION,32011800,32011850)
                     or '強制コマンド'.encode('cp932') in data or DEFAULT in data):
@@ -216,11 +195,11 @@ def update_scripts(source):
                     grants = [call(0x4059,i.args[0][1],i.args[1][1]) for i in ins if i.op==0x4059]
                     movies = [call(0x40B8, movie) for movie in SKIPPABLE_MOVIES.get(match, ())]
                     rewards[EVENTS[match]]=grants + movies
-                    gate_scenes(tree,match)
+                    restore_match(tree, match)
                 elif key==TEAM_SELECTION:
                     set_starting_lineup(tree)
                 elif key in rewards:
-                    add_rewards(tree,rewards[key])
+                    victory_rewards(tree, [n for n in rewards[key] if n['op'] == 0x40B8])
                 records[key]=encode(tree)
             changed += records[key]!=data
         with tempfile.TemporaryDirectory() as temp:

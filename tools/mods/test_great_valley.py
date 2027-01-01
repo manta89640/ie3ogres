@@ -8,7 +8,7 @@ from great_valley import (BARUTEMI, DATA, JACKET, LEARN, MANUALS, PROFILES, ROOT
                           sprite_palette, table)
 from gv_tryouts import OORU
 from gv_jacket import JACKET_CODE, WALK, jacket_sprite
-from great_valley_story import (EVENTS, KINGDOM, PARTICIPANTS, TEAM_SELECTION, call, encode, expr, free_lineup,
+from great_valley_story import (EVENTS, KINGDOM, TEAM_SELECTION, call, encode, expr, free_lineup,
                                 functions, set_starting_lineup, story, ssd, text, use_field_players)
 from great_v import DOT_PRISON, FORMATION, ITEM, NAME, RECORD, SLOT, WILD_PARK, formation_record
 from record_great_valley import jobs
@@ -59,7 +59,6 @@ def check_players(game):
     assert team['fmtNormal'] == 50
     assert tuple(m['rosterSlot'] for m in team['members'][:16]) == ROSTER_SLOTS
     assert [m['uniformNo'] for m in team['members'][:18]] == list(range(1, 19))
-    return players
 
 
 def check_items(game):
@@ -182,7 +181,7 @@ def check_field_players(matches):
         assert encode(tree) == data
 
 
-def check_scripts(players):
+def check_scripts():
     def archive(name):
         return dict(story.read_archive(DATA/'script'/(name+'.pkb'), DATA/'script'/(name+'.pkh')))
 
@@ -221,30 +220,46 @@ def check_scripts(players):
     for item in (ITEM, 968):
         assert selection.count(ssd.Inst(0x404B, 1, [(1, item)])) == 1
     assert not any(i.op == 0x404B for i in ssd.parse(events[KINGDOM], False))
-    grants = 0
+    tactics = {6: [(2, 2), (1, 19)], 9: [(2, 5), (1, 1)], 10: [(2, 4), (2, 6), (1, 3)]}
+    shots = {6: [905202, 905302], 9: [900401], 10: [905203, 905205], 11: [905209]}
     for match, code in EVENTS.items():
         scene = ssd.parse(matches[34010000 + match], False)
-        assert not any(i.op == 0x40CD and i.args[-1][1] == 1 for i in scene)
-        assert not any(i.op in (0x403E, 0x403F) for i in scene)
+        assert not any(i.op in (0x403E, 0x403F, 0x4059, 0x406F, 0x40CD, 0x40D7) for i in scene)
         tree = text.tree_from_insts(scene)
-        assert match != 9 or 30 in PARTICIPANTS[match]
-        for i, fn, body in functions(tree):
-            if fn == 4099:
-                assert i + 2 == body
-                tests = text.insts_from_tree([tree[i+1]])
-                assert {a.args[0][1] for a in tests if a.op == 0x4041} == set(PARTICIPANTS[match])
+        kickoff, = (tree[b]['block'] for i, fn, b in functions(tree) if fn == 0x1003 and b == i + 1)
+        timers = [(tree[i+1], tree[b]['block']) for i, fn, b in functions(tree) if fn == 0x1026]
+        assert kickoff.count(call(0x4067, 0)) == int(match != 15)
+        assert len(timers) == {6: 3, 7: 2, 9: 2, 10: 2, 11: 1, 12: 1, 15: 0}[match]
+        for j, (guard, body) in enumerate(timers):
+            assert guard == call(0x6012, expr(0x7003, {'var': 'F3'}, j))
+            assert call(0x7001, {'ptr': 'F3'}, j + 1) in body
+        scheduled = [n for _, body in timers for n in body if n.get('op') == 0x4067]
+        assert scheduled == {6: [call(0x4067, 0)], 7: [call(0x4067, 20)], 9: [call(0x4067, 0)]}.get(match, [])
+        if match in (6, 10):
+            restart, = (tree[b]['block'] for i, fn, b in functions(tree) if fn == 0x1005 and b == i + 1)
+            assert restart == [call(0x7001, {'ptr': 'F3'}, len(timers) - 1), call(0x4067, 0)]
+        field_ops = {0x3101, 0x310D, 0x310E, 0x4060, 0x40AD, 0x40F7, 0x4103, 0x4104, 0x4116}
+        for inst in scene:
+            if inst.op in field_ops and inst.args[0][0] == ssd.T_INT:
+                assert inst.args[0][1] <= 0, (match, inst)
+        actions = [n for _, body in timers for n in body]
+        expected = tactics.get(match, [])
+        starts = [j for j, n in enumerate(actions) if n.get('op') == 0x309E]
+        for start, (side, number) in zip(starts, expected, strict=True):
+            assert actions[start]['args'] == call(0x309E, side, number)['args']
+            assert actions[start]['wait'] == int(match != 6)
+            assert actions[start+1:start+3] == [call(0x3003, 3, expr(0x40EF, number), 4097), call(0x309F)]
+        assert [n for n in actions if n.get('op') == 0x404B] == [
+            call(0x404B, 880 + number) for side, number in expected if side == 1]
+        for shot in shots.get(match, []):
+            assert actions.count(call(0x3003, 3, shot, 4097)) == 1
+        assert [i.args[0][1] for i in scene if i.op == 0x404E] == ([2] if match in (6, 9, 11) else [])
         tree = text.tree_from_insts(ssd.parse(events[code], False))
         win, = (tree[body]['block'] for i, fn, body in functions(tree) if fn == 4115 and body == i+2
                 and expr(0x7003, {'var':'G9'}, 1) in tree[i+1]['args'])
         for movie in {7:(23,), 9:(26,27), 12:(40,)}.get(match, ()):
             assert win.count(call(0x40B8, movie)) == 1
-        for instruction in scene:
-            if instruction.op == 0x4059:
-                unit, command = (arg[1] for arg in instruction.args)
-                assert call(0x4059, unit, command) in win
-                assert any(players[unit][f'learn{i}Command'] == command for i in range(4))
-                grants += 1
-    assert grants == 13
+        assert not any(n.get('op') == 0x4059 for n in win)
 
 
 def check_sprite_crests(body, code, keeper):
@@ -393,7 +408,8 @@ def check_build(game):
 
 if __name__ == '__main__':
     game = GameData()
-    check_scripts(check_players(game))
+    check_players(game)
+    check_scripts()
     check_items(game)
     check_formation()
     check_sprites(game)

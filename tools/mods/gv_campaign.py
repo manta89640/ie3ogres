@@ -1,4 +1,6 @@
 """Install the Great Valley Chapters 1-10 story spine and build-up across eve/evet and mch/mcht."""
+from functools import partial
+
 from gv_buildup_ch1_3 import ch1_3_buildup_eve_specs
 from gv_buildup_ch4_5 import ch4_5_buildup_eve_specs
 from gv_buildup_ch6_7 import ch6_7_buildup_eve_specs
@@ -7,7 +9,8 @@ from gv_ch1_4 import ch1_4_eve_specs, ch1_4_mch_specs
 from gv_ch5_7 import ch5_7_eve_specs, ch5_7_mch_specs
 from gv_ch8_9 import ch8_9_eve_specs, ch8_9_mch_specs
 from gv_ch10 import ch10_eve_specs, ch10_mch_specs
-from great_valley_story import PARTICIPANTS, call, functions, story_game_over
+from great_valley_story import EVENTS, call, functions, victory_rewards
+from gv_match_events import restore_match
 import gv_fields
 import gv_tryouts
 from gv_cast import SCENE_CAST, join_scrimmage_runs
@@ -90,8 +93,9 @@ def all_specs():
         overlap = set(mch) & set(part)
         assert not overlap, f'Duplicate match specs in {fn.__name__}: {sorted(overlap)}'
         mch.update(part)
-    for match in PARTICIPANTS:
-        mch[34010000 + match]['prepare_scene'] = story_game_over
+    for match, event in EVENTS.items():
+        eve[event]['prepare_scene'] = victory_rewards
+        mch[34010000 + match]['prepare_scene'] = partial(restore_match, match=match)
     for event in (32071250, 32091650):
         eve[event]['prepare_scene'] = retry_deciding_half
     gv_tryouts.cast_visitors(eve)
