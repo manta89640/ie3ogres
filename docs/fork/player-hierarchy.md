@@ -77,7 +77,7 @@ Stop and Delay now reaches 74 for 44 TP. Twin Raion reaches 82 for 50 with one p
 
 Zeal Beyond costs 62 base and 74 with Big Moves. Suma retains first place at full training, with 10 TP remaining after two shots. Zeal Shadow moves from 61 to 64 base. Meiji can still shoot twice for 152 of 155 with Big Moves. Among 2,337 independent repeat-shot builds, Zeal Shadow drops from 128 selections to 56 and Death Bloom rises from one to 70. These counts describe build choices, not available copies.
 
-**Shop limits.** Each save can buy Stop and Delay, Zeal Rocket, Zeal Shadow, The Trident, Deck Lance and Full Metal Punch once each. Teaching or selling one leaves it sold out. Brain Force remains repeatable. For the scouts-only squad I would use Stop and Delay on Nanriku, leave Leo with his two native dribbles, and give Trick Zeal Rocket for an independent long shot.
+**Shop limits.** Each save can buy Stop and Delay, Zeal Rocket, Zeal Shadow, The Trident, Deck Lance, Full Metal Punch and Brain Force once each. Teaching or selling one leaves it sold out. For the scouts-only squad I would give Brain Force to Robotex so he can combine with Trick. I would use Stop and Delay on Nanriku, leave Leo with his two native dribbles, and give Trick Zeal Rocket for an independent long shot.
 
 ## 3. What the three new skills actually buy
 

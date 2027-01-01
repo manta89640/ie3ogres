@@ -114,13 +114,14 @@ Partner unit params:
 ## Limited shop manuals
 
 [ShopStock](../../src/mainmenuscreen/ShopStock.cpp) records one successful purchase per save for
-Full Metal Punch, Zeal Rocket, Stop and Delay, Zeal Shadow, The Trident and Deck Lance.
-Their item IDs are 867, 868, 870, 871, 872 and 875 respectively. Each uses one bit in that order,
+Full Metal Punch, Zeal Rocket, Stop and Delay, Zeal Shadow, The Trident, Deck Lance and Brain Force.
+Their item IDs are 867, 868, 870, 871, 872, 875 and 869 respectively. Each uses one bit in that order,
 starting with bit 0 of `saveGameData.itemData.itemSlot[878]`. Keep item 878 blank and out of
 the shop and inventory sort tables. The existing save format stores seven bits at this position.
 
 The buy list marks a sold-out title with ×. Selling or using the manual leaves its flag set.
-Saves from before the change retain all copies and can make one purchase of each under the new rules.
+Older saves keep existing copies and purchase flags. Brain Force uses the last available bit, so
+saves from the six-manual version can buy it once without resetting the other six.
 Run `.venv/bin/python tools/mods/test_shop_stock.py` after building to check the linked shop code.
 
 ## Teams (`team.json`, built into team.pkb/pkh)

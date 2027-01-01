@@ -10,7 +10,7 @@ extern const char gShopInventoryFull[];
 namespace ShopStock {
 
 enum Manual {
-    FullMetalPunch = 867, ZealRocket = 868, StopAndDelay = 870,
+    FullMetalPunch = 867, ZealRocket = 868, BrainForce = 869, StopAndDelay = 870,
     ZealShadow = 871, TheTrident = 872, DeckLance = 875
 };
 
@@ -26,6 +26,7 @@ static int purchaseFlag(u16 itemId)
     case ZealShadow: return 8;
     case TheTrident: return 16;
     case DeckLance: return 32;
+    case BrainForce: return 64;
     default: return 0;
     }
 }
