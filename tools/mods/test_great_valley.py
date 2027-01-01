@@ -1,4 +1,5 @@
 """Check the installed Great Valley data and packed files after make mod."""
+import mmap
 import struct
 import zlib
 from itertools import combinations
@@ -379,8 +380,14 @@ def check_build(game):
     built = ROOT/'build/files/data_iz'
     header = (built/'logic/team.pkh').read_bytes()
     count, = struct.unpack_from('<H', header, 22)
-    start = struct.unpack_from(f'<{count}I', header, 48).index(TEAM) * 352
+    codes = struct.unpack_from(f'<{count}I', header, 48)
     teams = (built/'logic/team.pkb').read_bytes()
+    for code in (1, TEAM):
+        start = codes.index(code) * 352
+        assert teams[start:start+32].rstrip(b'\0').decode('cp932') == 'グレイトヴァリー', code
+    with (ROOT/'build/ie3ogre.jp.nds').open('rb') as rom, mmap.mmap(rom.fileno(), 0, access=mmap.ACCESS_READ) as image:
+        assert image.find('イナズマジャパン'.encode('cp932')) == -1
+    start = codes.index(TEAM) * 352
     assert struct.unpack_from('<HH', teams, start+32) == (TEAM, 50)
     for i, unit in enumerate(UNITS):
         member = struct.unpack_from('<HBB', teams, start+64+i*8)

@@ -340,7 +340,7 @@ def chapter1_candidate(name='えんどう', level=10, money=1000, lineup=CH1_LIN
     """Fields for a save resuming into the chapter 1 script (eve31010000) with globals cleared, whose auto
     trigger runs the chapter-1 init; team and roster are written directly."""
     import json
-    team = json.load(open(REPO + '/files/data_iz/logic/team.json'))['entries'][1]   # teamNo 1 = イナズマジャパン
+    team = json.load(open(REPO + '/files/data_iz/logic/team.json'))['entries'][1]
     ub = {e['unitNo']: e for e in json.load(open(REPO + '/files/data_iz/logic/unitbase.json'))['entries']}
     f = {}
     set_string(f, 'head.username', name); set_string(f, 'data.saveGameData.userData.userName', name)

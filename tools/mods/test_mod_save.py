@@ -42,6 +42,8 @@ def check_save():
         expected[f'data.UnitData.unit_save[0].spCmd_[{slot}]'] = command
     saved = iesave.parse(iesave.build(fields | expected))
     assert saved['_problems'] == {0: [], 1: []}
+    for path in ('head.teamname', team+'tir.nameWC'):
+        assert iesave.get_string(saved, path) == 'グレイトヴァリー', path
     for key, value in expected.items():
         assert saved[key] == value, (key, saved[key], value)
 
