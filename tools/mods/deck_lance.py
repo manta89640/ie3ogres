@@ -29,7 +29,7 @@ NORMAL = [-CUT[1], CUT[0], 0]
 
 
 def fist(joints, f):
-    return kit.world_point(joints, ARM, f, [-1.25, 0, 0])
+    return kit.world_point(joints, ARM, f, [-1.15, -0.54, 0])
 
 
 def time(f):
@@ -47,6 +47,28 @@ def aim_arm(joints, f, side, direction, bend):
     joints["arm2" + side]["r"][f] = kit.yaw(-sign * bend)
 
 
+def hold_sword(joints, f, blade):
+    weight = ramp(f, GRAB - 9, GRAB)
+    if not weight:
+        return
+    upper = kit.IDENTITY
+    for name in ARM[2:]:
+        upper = mul3(upper, joints[name]["r"][f])
+    elbow = joints["arm2R"]["r"]
+    wrist = joints["arm3R"]["r"]
+    forearm = scale3(mul3(elbow[f], upper)[:3], -1)
+    axis = unit(blade)
+    swing = ramp(time(f), 103, 110) - ramp(time(f), 147, 161)
+    reach = lerp3(forearm, [0.32, -0.95, 0.85], swing)
+    back = unit(cross(reach, axis))
+    palm = unit(cross(back, axis))
+    glove = kit.basis(palm, back, axis)
+    bend = 32 * kit.dot(forearm, axis)
+    lower = mul3(kit.yaw(bend), glove)
+    elbow[f] = kit.blend_rotation(elbow[f], mul3(lower, kit.transpose(upper)), weight)
+    wrist[f] = kit.blend_rotation(wrist[f], kit.yaw(-bend), weight)
+
+
 class DeckLance(Move):
     slot, act = SLOT, ACT
     cast = (("L1", 0, "_df_s0"),)
@@ -60,8 +82,8 @@ class DeckLance(Move):
             (0, [-0.12, -1, 0.35, 36]), (14, [0.43, 0.43, 1, 102]),
             (25, [-0.35, 0.02, 1, 41]), (40, [-1, -0.24, 0.6, 17]),
             (66, [-0.26, -0.69, 0.8, 67]), (74, [-1, 0.04, 0.6, 10]),
-            (84, [-1, 0.09, 0.57, 18]), (95, [-1, 0.91, 0.43, 74]),
-            (104, [-1, 0.94, 0.28, 76]), (106, [-0.91, 0.88, 0.64, 53]),
+            (84, [-1, 0.09, 0.57, 18]), (95, [-1, 0.85, 0.43, 58]),
+            (104, [-1, 0.88, 0.28, 60]), (106, [-0.91, 0.88, 0.64, 53]),
             (110, [0.12, 0.1, 1, 8]),
             (115, [1, -0.55, 0.48, 21]), (128, [1, -0.71, 0.51, 33]),
             (146, [0.81, -0.63, 0.84, 40]), (154, [0.51, -0.25, 1, 70]),
@@ -80,7 +102,7 @@ class DeckLance(Move):
         self.blade = kit.pose_track([
             (0, [-0.53, 1, 0.12]), (74, [-0.53, 1, 0.12]), (86, [-0.75, 1, 0.3]),
             (95, [-1, 0.81, -0.85]), (104, [-1, 0.74, -0.97]), (106, [-1, 0.65, -0.29]),
-            (110, [0, 0, 1]), (116, [1, -0.32, 0.12]), (130, [1, -0.28, -0.13]),
+            (110, [0, 0, 1]), (111, [0.38, -0.20, 0.92]), (116, [1, -0.32, 0.12]), (130, [1, -0.28, -0.13]),
             (146, [1, -0.27, 0.04]), (155, [1, 0.14, 0.36]), (162, [-0.19, 1, 0.34]),
             (167, [-1, 0.27, 0.13]), (170, [-1, -0.31, -0.12]),
             (174, [-1, -0.23, -0.16]), (195, [-1, -0.26, -0.17]),
@@ -94,7 +116,7 @@ class DeckLance(Move):
             (8, [7.8, 33, 116, -16]), (14, [8.8, 13, 100, -9]),
         ], self.FRAMES - MISS))
         self.blade.extend(kit.pose_track([
-            (0, self.blade[HIT]), (2, [0.91, -0.32, 0.74]), (4, [1, -0.27, -0.24]),
+            (0, self.blade[HIT]), (2, [0.91, -0.26, 0.74]), (4, [1, -0.18, -0.24]),
             (7, [0.19, 0.23, -1]), (9, [-0.12, 0.42, -1]), (14, [0.09, 0.16, -1]),
         ], self.FRAMES - MISS))
         self.keeper = self.player(0, 0)
@@ -124,6 +146,7 @@ class DeckLance(Move):
                                         -yaw * 0.89 - 24 * watch + 128 * follow + 28 * lunge, -tilt * 0.68])
             x, y, z, bend = self.right[f]
             aim_arm(j, f, "R", [x, y, z], bend)
+            hold_sword(j, f, self.blade[f])
             reach = [1, -0.52 + 0.47 * kit.pulse(t, 38, 24, 30), 0.14 - ramp(t, 107, 117)]
             reach = lerp3(reach, [0.85, 0.33, 1], brace)
             reach = lerp3(reach, [-0.54, -0.02, 1], finish)
@@ -153,7 +176,7 @@ class DeckLance(Move):
         return add3(grip, scale3(rot[3:6], length))
 
     def miss_ball(self, dt):
-        return add3(self.contact, [14 + 0.18 * dt, 13.4 - 0.13 * dt - 0.032 * dt**2, -3.8 * dt])
+        return add3(self.contact, [14 + 0.18 * dt, 13.4 - 0.13 * dt - 0.032 * dt**2, 3 - 3.8 * dt])
 
     def animate(self, folder, prefix, slot, clips, joints):
         if prefix == "bal":
@@ -298,7 +321,10 @@ def saber_mesh():
     mesh = []
 
     def vertex(x, y, z, light=1):
-        return ([x * 0.014, (1930 - y) * 0.0115, z * 0.8],
+        height = (1930 - y) * 0.0115
+        if y > 1650:
+            height += 0.72 * min(1, (y - 1650) / 140) - 1.44 * ramp(y, 1850, 2025)
+        return ([x * 0.014, height, z * 0.8],
                 ((362 + x) / 724, y / 2172), (light,) * 3)
 
     def bridge(a, b):
@@ -329,12 +355,28 @@ def saber_mesh():
             mesh.append([vertex(side * x, y, front * z) for x, y, z in
                          [(204, 1606, 0), (176, 1444, 0), (256, 1560, 0), (224, 1530, 0.44)]])
     previous = []
-    for y, radius in [(1790, 51), (1850, 46), (2025, 45), (2076, 68), (2155, 4)]:
+    for y, radius in [(1790, 51), (1850, 30), (2025, 30), (2076, 68), (2155, 4)]:
         ring = [vertex(radius * cos(i * tau / 8), y, radius * sin(i * tau / 8) * 0.019,
                        0.77 + 0.23 * cos(i * tau / 8)) for i in range(9)]
         if previous:
             bridge(previous, ring)
         previous = ring
+    return mesh
+
+
+def curled_glove():
+    # The keeper mesh ends at a flat edge. Continue it around the leather grip.
+    mesh = []
+    profile = [(-0.58, 0.54, 0.72), (-0.87, 0.12, 0.98), (-0.64, -0.55, 0.92),
+               (0.04, -0.76, 0.83), (0.57, -0.48, 0.66), (0.55, 0.35, 0.52)]
+    for low, high in [(-0.93, -0.34), (-0.34, 0.28), (0.28, 0.91)]:
+        previous = []
+        for height, radius, shade in [(low, 0.79, 0.63), (low + 0.19, 1, 1), (high, 0.88, 0.92)]:
+            row = [([x * radius, y * radius, height], (0.01, 0.01), scale3([1, 0.96, 0.90], light * shade))
+                   for x, y, light in profile]
+            if previous:
+                mesh.extend([a, b, d, c] for a, b, c, d in zip(previous, previous[1:], row, row[1:]))
+            previous = row
     return mesh
 
 
@@ -394,12 +436,18 @@ def forge(move):
     spark = fx.part("spark", "blaze")
     line = fx.part("shine", "point")
     nimbus = fx.part("nimbus", "glow")
+    fingers = fx.part("fingers", "saber", curled_glove(), opaque=True)
     for f in range(FORGE, move.FRAMES):
         grip, rot = move.weapon(f)
         u = ramp(f, FORGE, READY)
         size = [u, 0.84 + 0.16 * u, u]
         blade.show(f, grip, rot, size)
         spine.show(f, grip, rot, size)
+        if f >= GRAB:
+            hand = kit.IDENTITY
+            for name in ARM:
+                hand = mul3(hand, move.keeper[name]["r"][f])
+            fingers.show(f, grip, hand, [1, 1, 1])
         if GRAB < f < GRAB + 12:
             p = move.edge(f, 3)
             strength = kit.pulse(f, GRAB + 3, 3, 9)

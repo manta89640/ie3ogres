@@ -11,7 +11,7 @@ from effects import nsbma
 from field_moves import foot, rig
 from gamedata import GameData
 from twin_raion_art import _bank_entries
-from hissatsu_kit import DATA, add3, apply3, dot, scale3, sub3, transpose, world_point
+from hissatsu_kit import DATA, add3, apply3, dot, scale3, sub3, transpose, unit, world_point
 from test_custom_move_staging import ball_folder, clips, joints
 
 
@@ -51,7 +51,9 @@ def test_assembly():
     cards = [card for batch in zip(*parts, strict=True) for card in batch]
     assert len(cards) == 54
     start = lance.DeckLance.CUTS[1][1]
-    blade = joints(effect(4) / "03.nsbca")[1]
+    weapon = joints(effect(4) / "03.nsbca")
+    blade, fingers = weapon[1], weapon[6]
+    assert all(scale[0] == 0 for scale in fingers["s"][:lance.GRAB - start])
     for f in range(lance.STACK_END, lance.FORGE):
         assert blade["s"][f - start][0] == 0
         positions = [scale3(card["t"][f], 32) for card in cards]
@@ -60,9 +62,19 @@ def test_assembly():
     assert all(card["s"][lance.READY][2] == 0 for card in cards)
     for size in range(3):
         pose = keeper_pose(size)
-        for f in range(lance.GRAB, lance.MISS):
+        for f in range(lance.GRAB, lance.DeckLance.FRAMES):
             grip = scale3(blade["t"][f - start], 32)
             assert dist(grip, lance.fist(pose, f)) < 0.05
+            axis = blade["r"][f - start][3:6]
+            wrist = world_point(pose, lance.ARM, f)
+            elbow = world_point(pose, lance.ARM[1:], f)
+            thumb = world_point(pose, lance.ARM, f, [0, 0, 1])
+            assert fingers["s"][f - start] == [1, 1, 1]
+            assert dist(grip, scale3(fingers["t"][f - start], 32)) < 0.01
+            assert dot(axis, fingers["r"][f - start][6:]) > 0.998
+            assert dot(axis, sub3(thumb, wrist)) > 0.998
+            assert abs(dot(axis, unit(sub3(wrist, elbow)))) < 0.55
+            assert abs(dot(axis, sub3(grip, wrist))) < 0.02
 
 
 def test_stances():
@@ -162,7 +174,7 @@ def check_blade_clearance(blade, f, center):
     delta = sub3(center, scale3(blade["t"][frame], 32))
     x, y, z = apply3(delta, transpose(blade["r"][frame]))
     # Bound the cutting edge and the wider guard separately in blade space.
-    for width, bottom, top, depth in [(1.74, 3, 22, 0.55), (4.57, -2.6, 5.6, 1.04)]:
+    for width, bottom, top, depth in [(1.74, 3, 22, 0.55), (4.57, -3.32, 5.6, 1.04)]:
         closest = [min(abs(x), width), min(max(y, bottom), top), min(abs(z), depth)]
         assert dist([abs(x), y, abs(z)], closest) > 3.1
 
