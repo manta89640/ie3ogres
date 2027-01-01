@@ -154,13 +154,29 @@ def check_materials(game):
             assert struct.unpack('<III', game.cpu.mem_read(materials + offset + 4, 12)) == expected
 
 
+def check_render_errors(game):
+    display = 0x04000060
+    stats = game.symbols['gRenderStats']
+    game.cpu.mem_map(0x04000000, 0x1000)
+    intercept(game, {game.symbols[name]: lambda *args: None for name in (
+        'G3X_ClearFifo', 'G3X_Reset', 'G3X_ResetMtxStack', 'MI_WaitDma', 'NNS_G3dGeFlushBuffer'
+    )})
+    for method in ('_ZN9C3DDevice5resetEv', '_ZN9C3DDevice11finishFrameEv'):
+        for flags in (0, 0x1000, 0x2000, 0x3000):
+            game.write(stats + 4, 'II', 5, 7)
+            game.write(display, 'H', flags | 0x19)
+            game.call(method, OBJECT)
+            counts = struct.unpack('<II', game.cpu.mem_read(stats + 4, 8))
+            assert counts == (5 + bool(flags & 0x1000), 7 + bool(flags & 0x2000)), (method, flags, counts)
+
+
 if __name__ == '__main__':
     for act, generated in [(109690, tempest_break.script()), (109780, raiou_inferno.act_script())]:
         assert (ROOT / f'files/data_iz/script/act/act00{act}.act').read_text() == generated
     with (BUILD / 'main.nef').open('rb') as file:
         symbols = {s.name: s['st_value'] for s in ELFFile(file).get_section_by_name('.symtab').iter_symbols()
                    if s['st_value']}
-    for check in (check_actions, check_visibility, check_draw, check_materials):
+    for check in (check_actions, check_visibility, check_draw, check_materials, check_render_errors):
         game = Training()
         game.symbols.update(symbols)
         check(game)

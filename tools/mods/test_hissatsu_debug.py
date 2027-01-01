@@ -76,6 +76,29 @@ def set_shirt_numbers(core, numbers, players):
         core.mv[unit + 0x96] = number
 
 
+def open_debug_menu(core):
+    def touch(x, y):
+        for _ in range(4):
+            core.frame(0, (x, y))
+        core.run(12)
+
+    # Boot past logos & opening to Main Menu
+    core.run(180)
+    touch(124, 106)
+    core.run(811)
+    core.run(3, START)
+    core.run(130)
+    touch(100, 100)
+    core.run(90)
+
+    off = find_debug_config(core)
+
+    # Open Hissatsu Debug Menu (L + R + SELECT)
+    core.run(5, L | R | SEL)
+    core.run(70)
+    return off
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("out", type=Path, help="output .mp4 path (or .png for single snapshot if --frames 0)")
@@ -107,25 +130,7 @@ def main():
 
     core = Core(str(args.rom), loglevel=4)
 
-    def touch(x, y):
-        for _ in range(4):
-            core.frame(0, (x, y))
-        core.run(12)
-
-    # Boot past logos & opening to Main Menu
-    core.run(180)
-    touch(124, 106)
-    core.run(811)
-    core.run(3, START)
-    core.run(130)
-    touch(100, 100)
-    core.run(90)
-
-    off = find_debug_config(core)
-
-    # Open Hissatsu Debug Menu (L + R + SELECT)
-    core.run(5, L | R | SEL)
-    core.run(70)
+    off = open_debug_menu(core)
 
     # Poke requested config + autoPlay=1
     struct.pack_into("<iiiiii", core.mv, off + 8,

@@ -115,9 +115,25 @@ void C3DDevice::setFogTable(u32 *fog_table)
     }
 }
 
+static void recordRenderErrors()
+{
+    const u16 status = reg_G3X_DISP3DCNT;
+    if (status & REG_G3X_DISP3DCNT_RO_MASK) {
+        ++gRenderStats.lineUnderflows;
+    }
+    if (status & REG_G3X_DISP3DCNT_GO_MASK) {
+        ++gRenderStats.listOverflows;
+    }
+    if (status & (REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_GO_MASK)) {
+        reg_G3X_DISP3DCNT = status;
+    }
+}
+
 void C3DDevice::reset()
 {
     G3X_ClearFifo();
+    // G3X_Reset clears both flags, including errors raised after finishFrame.
+    recordRenderErrors();
     G3X_Reset();
     G3X_ResetMtxStack();
 }
@@ -126,14 +142,7 @@ void C3DDevice::finishFrame()
 {
     ++gRenderStats.frames;
     MI_WaitDma(GX_GetDefaultDMA());
-    if (G3X_IsLineBufferUnderflow()) {
-        ++gRenderStats.lineUnderflows;
-        G3X_ResetLineBufferUnderflow();
-    }
-    if (G3X_IsListRamOverflow()) {
-        ++gRenderStats.listOverflows;
-        G3X_ResetListRamOverflow();
-    }
+    recordRenderErrors();
     s32 overflow = 0;
     s32 res = G3X_IsMtxStackOverflow(&overflow);
     if (res == 0 && overflow) {

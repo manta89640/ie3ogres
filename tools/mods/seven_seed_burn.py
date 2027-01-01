@@ -832,10 +832,10 @@ def fire_eruption_effect(eyes):
     Leaves the keeper's straining silhouette and the goal frame clearly visible around the fire blast."""
     # 1) Twin counter-rotating deflection fire cones centered RIGHT ON THE BALL-CATCH POINT, flaring backward (-Z)
     # around the keeper's arms like an intense fire shock-cone deflecting off the gloves!
-    cone_p = Part("cone_p", "ssb_wall_p", flame_vortex_mesh(r_bot=2.8, r_top=14.5, height=22.0, segs=10, u_rep=2.0),
-                  10, scroll_u=2.2, repeat=(True, False))
-    cone_r = Part("cone_r", "ssb_wall_r", flame_vortex_mesh(r_bot=2.2, r_top=11.5, height=18.0, segs=10, u_rep=2.0),
-                  11, scroll_u=-2.6, repeat=(True, False))
+    cone_p = Part("cone_p", "ssb_wall_p", flame_vortex_mesh(r_bot=2.8, r_top=12.5, height=20.0, segs=8, u_rep=2.0),
+                  10, scroll_u=2.2, cull="back", repeat=(True, False))
+    cone_r = Part("cone_r", "ssb_wall_r", flame_vortex_mesh(r_bot=2.2, r_top=9.5, height=16.0, segs=8, u_rep=2.0),
+                  11, scroll_u=-2.6, cull="back", repeat=(True, False))
 
     # 2) 6 Roaring curling 3D fire jets streaming radially outward & backward directly from the ball-catch point!
     jet_specs = [
@@ -848,8 +848,8 @@ def fire_eruption_effect(eyes):
         ("jet_p2", "ssb_wall_p", -18,   0, -18, 23.0, -2.7),  # high-right licking plume
     ]
     jets = [
-        Part(nm, tx, fire_jet_mesh(r_bot=1.8, r_top=7.5, length=L, segs=8, u_rep=1.5), 12 + idx,
-             scroll_u=su, repeat=(True, False))
+        Part(nm, tx, fire_jet_mesh(r_bot=1.8, r_top=6.0, length=L, segs=5, u_rep=1.5), 12 + idx,
+             scroll_u=su, cull="back", repeat=(True, False))
         for idx, (nm, tx, _, _, _, L, su) in enumerate(jet_specs)
     ]
 
@@ -884,10 +884,10 @@ def fire_eruption_effect(eyes):
             dt = fail_dt(mf)
             age = (T_SPLIT - T_IMPACT) + dt
             origin = hand_target(mf) if dt < FAIL_BREAK_DT else hand_target(F_FAIL_0 + k(FAIL_BREAK_DT) - 1)
-            shatter_fade = 1.0 - smooth(span(dt, FAIL_BREAK_DT, FAIL_BREAK_DT + 0.26))
+            shatter_fade = 1.0 - smooth(span(dt, FAIL_BREAK_DT, FAIL_BREAK_DT + 0.07))
             if shatter_fade > 0.01:
                 grow = ease_out(span(age, 0.0, 0.26), 1.8)
-                blow = 1.0 + 0.55 * smooth(span(dt, FAIL_BREAK_DT, FAIL_BREAK_DT + 0.45))
+                blow = 1.0 + 0.08 * smooth(span(dt, FAIL_BREAK_DT, FAIL_BREAK_DT + 0.07))
                 # Cones anchored right on the ball-glove contact point, flaring backward (-Z)!
                 rot_cp = author.mul3(author.euler([0, age * 160, 0]), author.euler([-90.0, 0.0, 0.0]))
                 rot_cr = author.mul3(author.euler([0, -age * 200, 0]), author.euler([-90.0, 0.0, 0.0]))
@@ -940,7 +940,7 @@ def fire_eruption_effect(eyes):
             pulse_l = 1.0 + 0.14 * math.sin(age * 22.0 + idx * 0.9)
             rot_j = author.euler([px + whip * 0.4, py + whip * 0.5, rz + whip])
             sx = lerp(0.35, 1.0, ug) * extinguish_scale
-            sy = lerp(0.22, 1.08, ug) * pulse_l * extinguish_scale
+            sy = lerp(0.22, 0.97, ug) * pulse_l * extinguish_scale
             jt.show(ef, cone_origin, rot_j, [sx, sy, sx], 28 * fade)
 
         # 3) Rolling boiling crimson-violet fireball clouds streaming directly outward from the ball!
@@ -958,13 +958,13 @@ def fire_eruption_effect(eyes):
             blw.billboard(ef, bp, eye, bsz * lerp(0.45, 1.25, ub), 27 * fade * a_cyc, (85 if idx % 2 else -85) * age + idx * 41)
 
         # 4) Crisp brief impact flash right at the ball + Red & Purple shockwave rings!
-        core_fade = (1.0 - smooth(span(age, 0.08, 0.40))) * fade
+        core_fade = (1.0 - smooth(span(age, 0.06, 0.24))) * fade
         if core_fade > 0.01:
-            core.billboard(ef, origin, eye, lerp(10.0, 26.0, ease_out(span(age, 0.0, 0.16), 2.0)), 30 * core_fade)
+            core.billboard(ef, origin, eye, lerp(10.0, 22.0, ease_out(span(age, 0.0, 0.16), 2.0)), 30 * core_fade)
 
-        for w_part, delay, reach in ((wave_r, 0.00, 56.0), (wave_p, 0.10, 52.0)):
-            if delay <= age <= delay + 0.48:
-                uw = span(age, delay, delay + 0.48)
+        for w_part, delay, reach in ((wave_r, 0.00, 30.0), (wave_p, 0.14, 28.0)):
+            if delay <= age <= delay + 0.20:
+                uw = span(age, delay, delay + 0.20)
                 w_part.billboard(ef, origin, eye, lerp(5.0, reach, ease_out(uw, 2.0)), 29 * (1.0 - uw) ** 1.3, uw * 60.0)
 
     return [cone_p, cone_r] + jets + billows + [core, wave_r, wave_p, brk_r, brk_p]
@@ -1039,7 +1039,7 @@ def smoke_and_embers_effect(eyes):
         smoke_start = T_ERUPT_END - 0.04
         if smoke_start <= t <= T_END:
             vis_s = smooth(span(t, smoke_start, smoke_start + 0.14))
-            extinguish_boost = 1.0 + 0.35 * pulse(t, T_ERUPT_END + 0.10, 0.12, 0.42)
+            extinguish_boost = 1.0 + 0.16 * pulse(t, T_ERUPT_END + 0.10, 0.12, 0.42)
             bpos, _, _ = ball_world_at_frame(mf)
             keeper_z = GK_Z - 10.5
             for i, smk in enumerate(smokes):

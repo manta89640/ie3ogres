@@ -503,7 +503,7 @@ def travel(t):
 def strike_effect(eyes):
     parts = [Part("core", "crest_glow", square(1.0, GOLD_TINT), 10), Part("rays_a", "crest_rays", square(1.0, GOLD_TINT), 11),
              Part("rays_b", "crest_rays", square(1.0, (1.0, 0.92, 0.66)), 12)]
-    rings = [(T_CONTACT, 70, 0.3)] + [(p, 48, 0.24) for p in PULSES] + [(T_RELEASE, 96, 0.3)]
+    rings = [(T_CONTACT, 48, 0.21)] + [(p, 42, 0.16) for p in PULSES]
     parts += [Part(f"ring{i}", "crest_ring", square(1.0, (1.0, 0.9, 0.6)), 13 + i) for i in range(len(rings))]
     sparks = [Part(f"spark{i}", "crest_spark", square(), 18) for i in range(8)]
     dusts = [Part(f"dust{i}", "crest_dust", square(), 19 + i % 2) for i in range(8)]
@@ -514,16 +514,16 @@ def strike_effect(eyes):
         t = f / KF
         eye, b = eyes[f], ball_path(t)
         throb = sum(pulse(t, p, 0.04, 0.14) for p in PULSES)
-        if T_CONTACT <= t <= T_RELEASE + 0.3:
+        if T_CONTACT <= t <= T_RELEASE + 0.12:
             pop = 18 * (1 - smooth(span(t, T_CONTACT, T_CONTACT + 0.12)))
             squeeze = smooth(span(t, T_RELEASE - 0.22, T_RELEASE))
             burst = smooth(span(t, T_RELEASE, T_RELEASE + 0.05))
-            fade = 1 - span(t, T_RELEASE + 0.05, T_RELEASE + 0.3)
-            size = lerp(20 + pop + 12 * throb, 8, squeeze) + 46 * burst + 14 * span(t, T_RELEASE + 0.05, T_RELEASE + 0.3)
+            fade = 1 - span(t, T_RELEASE, T_RELEASE + 0.12)
+            size = lerp(20 + pop + 12 * throb, 8, squeeze) + 15 * burst
             core.billboard(f, b, eye, size, (24 + 7 * max(throb, 1 - span(t, T_CONTACT, T_CONTACT + 0.12), burst)) * fade)
-            ray = lerp(48 + 20 * (1 - span(t, T_CONTACT, T_CONTACT + 0.12)) + 14 * throb, 16, squeeze) + 56 * burst
+            ray = lerp(34 + 10 * (1 - span(t, T_CONTACT, T_CONTACT + 0.12)) + 10 * throb, 16, squeeze) + 8 * burst
             rays_a.billboard(f, b, eye, ray, (22 + 8 * throb + 6 * burst) * fade, 60 * (t - T_CONTACT))
-            rays_b.billboard(f, b, eye, ray * 0.68, (18 + 10 * throb) * fade, 20 - 100 * (t - T_CONTACT))
+            rays_b.billboard(f, b, eye, ray * 0.42, (18 + 10 * throb) * fade, 20 - 100 * (t - T_CONTACT))
         for part, (start, reach, length) in zip(parts[3:], rings):
             if start <= t <= start + length:
                 u = span(t, start, start + length)
@@ -569,7 +569,7 @@ def crest_effect(eyes):
     shield = Part("shield", "crest_shield", shield_mesh(), 30)
     halo = Part("halo", "crest_glow", square(16.0, GOLD_TINT), 31)
     aura = Part("aura", "crest_glow", square(1.0, GOLD_TINT), 32)
-    rings = [Part(f"form{i}", "crest_ring", square(), 33 + i) for i in range(2)]
+    ring = Part("form0", "crest_ring", square(), 33)
     glints = [Part(f"glint{i}", "crest_spark", square(), 35) for i in range(2)]
     shed = [Part(f"shed{i}", "crest_spark", square(1.0, GOLD_TINT), 36) for i in range(16)]
     grow_keys = [(T_RELEASE, 0.0), (T_RELEASE + 0.04, 0.85), (T_RELEASE + 0.08, 1.28), (T_RELEASE + 0.16, 0.94),
@@ -589,11 +589,9 @@ def crest_effect(eyes):
         if size > 0:
             shield.show(f, position, rotation, size, 30)
             halo.show(f, sub3(position, kit.scale3(direction, 1.2)), rotation, size * (1 + 0.06 * math.sin(t * 13)), 15)
-        for i, part in enumerate(rings):
-            start = T_RELEASE + 0.05 * i
-            if start <= t <= start + 0.2:
-                u = span(t, start, start + 0.2)
-                part.show(f, position, rotation, [lerp(4, 36 + 10 * i, ease_out(u, 2))] * 2 + [1.0], 31 * (1 - u))
+        if t <= T_RELEASE + 0.2:
+            u = span(t, T_RELEASE, T_RELEASE + 0.2)
+            ring.show(f, position, rotation, [lerp(4, 32, ease_out(u, 2))] * 2 + [1.0], 31 * (1 - u))
         for i, part in enumerate(glints):
             twinkle = max(0.0, math.sin(t * 12 + i * 2.4)) ** 6
             corner = add3(position, kit.apply3([(-1 if i else 1) * 3.6 * size, 4.1 * size, 0.5], rotation))
@@ -610,7 +608,7 @@ def crest_effect(eyes):
             drift = kit.scale3(kit.unit(sub3(rim, spawn_position)), 7.0 * ease_out(age, 2))
             twinkle = max(0.25, math.sin(t * 30 + i * 1.7)) ** 2
             part.billboard(f, add3(rim, drift), eye, (1.8 + 2.4 * (1 - age)) * twinkle, 31 * (1 - age) ** 0.7, 300 * t + i * 40)
-    return [shield, halo, aura] + rings + glints + shed
+    return [shield, halo, aura, ring] + glints + shed
 
 
 TRAIL_MESH_LENGTH = 240.0
@@ -629,7 +627,7 @@ def trail_width_profile(u, w0, w_mid, w1, rise=0.14, tail=0.72):
     return w_mid
 
 
-def beam_column_polygons(w0, w_mid, w1, length, v_rep, planes=3, angle_offset=0.0, segs=12,
+def beam_column_polygons(w0, w_mid, w1, length, v_rep, planes=2, angle_offset=0.0, segs=12,
                          w_amp=0.5, w_freq=2.4, col_head=WHITE_GOLD, col_tail=WARM_GOLD):
     """Volumetric multi-plane energy column along -Z with dense near-ball segmentation."""
     us = [(i / segs) ** 1.5 for i in range(segs + 1)]
@@ -657,7 +655,7 @@ def beam_column_polygons(w0, w_mid, w1, length, v_rep, planes=3, angle_offset=0.
 
 
 def helix_stream_polygons(specs, length, segs=12):
-    """Thick crossed-plane 3D spiraling energy ribbons along -Z."""
+    """Spiraling ribbons along -Z."""
     us = [(i / segs) ** 1.5 for i in range(segs + 1)]
     polys = []
     for (ang0, r0, r_mid, r1, turns, w_amp, w_freq, w0, w_mid, w1, v_rep, col_head, col_tail) in specs:
@@ -674,14 +672,12 @@ def helix_stream_polygons(specs, length, segs=12):
             v0, v1 = us[i] * v_rep, us[i + 1] * v_rep
             tangent = kit.unit(sub3(p1, p0))
             ref = [0.0, 1.0, 0.0] if abs(tangent[1]) < 0.9 else [1.0, 0.0, 0.0]
-            n1 = kit.unit(kit.cross(tangent, ref))
-            n2 = kit.unit(kit.cross(tangent, n1))
+            n = kit.unit(kit.cross(tangent, ref))
             h0, h1 = ws[i] * 0.5, ws[i + 1] * 0.5
             c0, c1 = cols[i], cols[i + 1]
-            for n in (n1, n2):
-                a0, b0 = add3(p0, kit.scale3(n, -h0)), add3(p0, kit.scale3(n, h0))
-                a1, b1 = add3(p1, kit.scale3(n, -h1)), add3(p1, kit.scale3(n, h1))
-                polys.append([(a0, (0.0, v0), c0), (b0, (1.0, v0), c0), (b1, (1.0, v1), c1), (a1, (0.0, v1), c1)])
+            a0, b0 = add3(p0, kit.scale3(n, -h0)), add3(p0, kit.scale3(n, h0))
+            a1, b1 = add3(p1, kit.scale3(n, -h1)), add3(p1, kit.scale3(n, h1))
+            polys.append([(a0, (0.0, v0), c0), (b0, (1.0, v0), c0), (b1, (1.0, v1), c1), (a1, (0.0, v1), c1)])
     return polys
 
 
@@ -706,13 +702,13 @@ def round_trail_nose(polygons):
 
 def trail_effect(eyes):
     outer_beam = Part("outer_beam", "crest_mantle",
-                      beam_column_polygons(7.2, 14.4, 6.4, TRAIL_MESH_LENGTH, v_rep=5.0, planes=3,
+                      beam_column_polygons(7.2, 14.4, 6.4, TRAIL_MESH_LENGTH, v_rep=5.0,
                                            angle_offset=math.pi / 6, segs=12, w_amp=0.55, w_freq=2.2,
                                            col_head=(1.0, 0.95, 0.72), col_tail=(1.0, 0.82, 0.42)),
                       40, scroll_v=-3.2, repeat=(False, True))
     surge_specs = [
         (math.radians(a), 2.6, 5.1, 2.2, 0.65, 1.0, 3.2, 3.2, 5.4, 2.1, 5.5, (1.0, 0.95, 0.70), (1.0, 0.84, 0.44))
-        for a in (45, 135, 225, 315)
+        for a in (45, 225)
     ]
     surge_flares = Part("surge_flares", "crest_vapour", helix_stream_polygons(surge_specs, TRAIL_MESH_LENGTH, segs=10),
                         41, scroll_v=-5.4, repeat=(False, True))
@@ -720,16 +716,16 @@ def trail_effect(eyes):
         (math.radians(a), 2.2, 4.6, 2.7, -2.1, 0.65, 2.8, 3.8, 6.4, 3.2, 5.0, (1.0, 0.92, 0.60), (1.0, 0.80, 0.38))
         for a in (90, 270)
     ]
-    helix_b = Part("helix_b", "crest_vapour", helix_stream_polygons(helix_b_specs, TRAIL_MESH_LENGTH, segs=12),
+    helix_b = Part("helix_b", "crest_vapour", helix_stream_polygons(helix_b_specs, TRAIL_MESH_LENGTH, segs=9),
                    42, scroll_v=-2.9, repeat=(False, True))
     helix_a_specs = [
         (math.radians(a), 1.9, 4.2, 2.4, 2.4, 0.55, 2.6, 4.0, 6.8, 3.5, 5.0, WHITE_GOLD, (1.0, 0.90, 0.56))
         for a in (0, 180)
     ]
-    helix_a = Part("helix_a", "crest_vapour", helix_stream_polygons(helix_a_specs, TRAIL_MESH_LENGTH, segs=12),
+    helix_a = Part("helix_a", "crest_vapour", helix_stream_polygons(helix_a_specs, TRAIL_MESH_LENGTH, segs=9),
                    43, scroll_v=-3.9, repeat=(False, True))
     core_beam = Part("core_beam", "crest_beam",
-                     beam_column_polygons(5.2, 10.2, 4.2, TRAIL_MESH_LENGTH, v_rep=5.0, planes=3,
+                     beam_column_polygons(5.2, 10.2, 4.2, TRAIL_MESH_LENGTH, v_rep=5.0,
                                           angle_offset=0.0, segs=12, w_amp=0.35, w_freq=2.6,
                                           col_head=(1.0, 1.0, 0.96), col_tail=(1.0, 0.96, 0.80)),
                      44, scroll_v=-4.5, repeat=(False, True))
@@ -761,11 +757,11 @@ def trail_effect(eyes):
             len_s = min(1.0, dist / (TRAIL_MESH_LENGTH + TRAIL_NOSE_LENGTH))
             head = sub3(b, kit.scale3(axis_dir, TRAIL_NOSE_LENGTH * len_s))
             dt = t - T_RELEASE
-            rad_s = lerp(0.46, 1.0, ease_out(span(t, T_RELEASE, T_RELEASE + 0.24), 1.8)) + 0.04 * math.sin(t * 32)
+            rad_s = lerp(0.40, 0.94, smooth(span(t, T_RELEASE, T_RELEASE + 0.50))) + 0.04 * math.sin(t * 32)
             vis = smooth(span(t, T_RELEASE, T_RELEASE + 0.06))
 
             r_outer = author.mul3(author.euler([0, 0, -52.0 * dt]), rot_base)
-            outer_beam.show(f, head, r_outer, [rad_s, rad_s, len_s], 17 * vis)
+            outer_beam.show(f, head, r_outer, [rad_s, rad_s, len_s], 20 * vis)
 
             r_surge = author.mul3(author.euler([0, 0, 44.0 * dt]), rot_base)
             surge_flares.show(f, head, r_surge, [rad_s * 1.02, rad_s * 1.02, len_s * 0.98], 15 * vis)
