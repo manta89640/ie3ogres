@@ -5290,7 +5290,7 @@
       ],
       "members": [
         {
-          "unitNo": 485,
+          "unitNo": 3863,
           "rosterSlot": 1,
           "uniformNo": 1,
           "levelOffset": 0,
@@ -5314,7 +5314,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3798,
+          "unitNo": 485,
           "rosterSlot": 4,
           "uniformNo": 4,
           "levelOffset": 0,
@@ -5346,7 +5346,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3865,
+          "unitNo": 3798,
           "rosterSlot": 8,
           "uniformNo": 8,
           "levelOffset": 0,
@@ -183445,7 +183445,7 @@
       ],
       "members": [
         {
-          "unitNo": 3741,
+          "unitNo": 3863,
           "rosterSlot": 1,
           "uniformNo": 1,
           "levelOffset": 0,
@@ -183453,7 +183453,7 @@
           "reserved": 0
         },
         {
-          "unitNo": 3865,
+          "unitNo": 3741,
           "rosterSlot": 2,
           "uniformNo": 2,
           "levelOffset": 0,

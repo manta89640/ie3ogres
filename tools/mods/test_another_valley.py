@@ -2,6 +2,7 @@
 import struct
 
 from another_valley import INAZUMA_JAPAN, KIT, MEIJI, NAME, ROSTER, TEAM, UNIFORM, WEAR, YOSHIMINE
+from gv_tryouts import OORU
 from great_valley import GameData, TEAM as GREAT_VALLEY, UNITS, ieutil
 from shroud_academy import ANOTHER_BONUS, ANOTHER_MATCH, NODE, TEAM_K, TEAM_K_MATCH
 from shroud_kit import source_label
@@ -26,8 +27,9 @@ def test_squad():
     assert struct.unpack_from('<HH2xH6xH', record, 32) == (TEAM, formation, WEAR, MEIJI)
     lineup = [m for m in struct.iter_unpack('<HBBB3x', record[64:320]) if m[0]]
     assert lineup == [(unit, slot, slot, 0) for slot, unit in enumerate(ROSTER, 1)]
-    assert ROSTER[0] == YOSHIMINE
-    keeper = next(p for p in game.load_players() if p['unitNo'] == YOSHIMINE)
+    assert ROSTER[:2] == (OORU, YOSHIMINE)
+    keeper = next(p for p in game.load_players() if p['unitNo'] == OORU)
+    assert keeper['position'] == 1
     catch = game.load_commands()[keeper['learn0Command']]
     assert keeper['learn0Level'] <= 30 and catch['category'] == 8 and catch['partnerCount'] == 0
 

@@ -148,7 +148,7 @@ FIELD_CHAT_SPECS = {
         },
     ),
     32018360: dict(
-        unit_map={3003: DAIKAKU},
+        unit_map={3003: DAIKAKU}, trial_uniforms=True,
         lines={0: 'あと１枚しか　撮れないや。|代表が決まるまで　とっとこうっと！'},
     ),
     32048150: dict(
@@ -456,10 +456,10 @@ def _field_overrides(cond, rules):
     return overrides
 
 
-def _remap_field_nodes(nodes, umap, travel):
+def _remap_field_nodes(nodes, umap, jacket_units):
     for node in nodes:
         if 'block' in node:
-            _remap_field_nodes(node['block'], umap, travel)
+            _remap_field_nodes(node['block'], umap, jacket_units)
             continue
         op = node.get('op')
         args = node.get('args', [])
@@ -474,7 +474,7 @@ def _remap_field_nodes(nodes, umap, travel):
                         args[2:3] = [{'int': UNIT_KITS.get(new_u, WEAR)}]
                 elif op == 0x3058 and uid in UNIT_KITS and len(args) >= 3:
                     args[2] = {'int': UNIT_KITS[uid]}
-                if travel and op == 0x3058 and len(args) >= 3 and args[0].get('int') in UNITS:
+                if op == 0x3058 and len(args) >= 3 and args[0].get('int') in jacket_units:
                     args[2] = {'int': JACKET}
             if op in (0x306E, 0x306F) and len(args) >= 4 and args[3].get('int', 0) >= 1:
                 target = args[2].get('int')
@@ -545,7 +545,10 @@ def patch_field_script(script, code):
         cond = tree[i + 1] if b == i + 2 else None
         active_map = {**umap, **_field_overrides(cond, rules)} if cond and rules else umap
         if fn == 4119 or (code == 31050000 and fn == 0x203C):
-            _remap_field_nodes(tree[b]['block'], active_map, code >= 31020000)
+            jacket_units = UNITS if code >= 31020000 else ()
+            if code == 31010000 and 11800 in _cond_maps_and_g5(cond)[1]:
+                jacket_units = CLUB_KITS.keys()
+            _remap_field_nodes(tree[b]['block'], active_map, jacket_units)
         elif fn == 4116:
             if cond is not None:
                 _remap_4015(cond, active_map)
@@ -887,7 +890,8 @@ PARTY_EVENTS = (
 
 def install():
     """Patch field scripts, playable Yoroi party events, and overworld chatter."""
-    apply_updates({code: dict(spec, travel=code >= 32020000) for code, spec in FIELD_CHAT_SPECS.items()})
+    apply_updates({code: dict(spec, travel=32018300 <= code <= 32018370 or code >= 32020000)
+                   for code, spec in FIELD_CHAT_SPECS.items()})
 
     pair = [story.SCRIPTS / ('eve' + ext) for ext in ('.pkb', '.pkh')]
     records = dict(story.read_archive(*pair))

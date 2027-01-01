@@ -12,7 +12,10 @@ from gv_script import (
     DREAM, KARYU, LEO, MEIJI, NANRIKU, NARITA, ROBOTEX, SANZOU, SHITOU, SUMA, TAJIN, YOSHIMINE, YUGE,
     find_actor_helpers, rewrite_script,
 )
-from gv_tryouts import CLUB_KITS, CLUBS, DAIKAKU, TRIAL_MOVIES, TRIAL_NAMES, TRIAL_SIDES, VISITORS
+from gv_tryouts import (
+    CLUB_KITS, CLUBS, DAIKAKU, HEADPHONES, ISA, OORU, TRIAL_MOVIES, TRIAL_NAMES, TRIAL_SIDES, VISITORS,
+)
+from another_valley import TEAM as ANOTHER_TEAM
 from shroud_kit import source_label
 from test_great_valley_recruits import archive
 
@@ -209,6 +212,15 @@ def _check_selection_match(eve, evet, mch):
                 assert cleanup[cleanup.index(check) + 1]['block'] == [call(0x403F, unit)]
 
     match = text.tree_from_insts(ssd.parse(mch[34010003], False))
+    keeper_portraits = []
+    for _, fn, b in functions(match):
+        if fn not in (0x1026, 0x1010):
+            continue
+        for n in text.insts_from_tree([match[b]]):
+            assert (1, YOROI) not in n.args, n
+            if n.op == 0x301A and n.args[4:] == [(1, WEAR + 1)]:
+                keeper_portraits.append(n.args[1][0])
+    assert keeper_portraits == [1, ssd.T_EXPR] * 3
     halves = [match[b]['block'] for _, fn, b in functions(match) if fn == 0x1026]
     assert [body[-1] for body in halves] == [call(0x7001, {'ptr': 'F4'}, phase) for phase in (10, 30)]
     assert [n.args[0][1] for n in text.insts_from_tree(match) if n.op == 0x40B8] == [17, 19]
@@ -222,6 +234,9 @@ def _check_tryouts(eve, evet):
     for unit, club in CLUBS.items():
         assert unit in {m['unitNo'] for m in teams[club]['members']}
         assert teams[club]['wearNo'] == CLUB_KITS[unit]
+    assert CLUBS[ISA] == ANOTHER_TEAM
+    assert TRIAL_SIDES[16][0] == OORU and TRIAL_SIDES[16][3] == YOROI
+    assert TRIAL_SIDES[17][0] == KARYU and TRIAL_SIDES[17][4] == YOSHIMINE
     players = []
     for team, name in TRIAL_NAMES.items():
         assert teams[team]['wearNo'] == WEAR and teams[team]['name'] == name
@@ -254,8 +269,21 @@ def _check_tryouts(eve, evet):
         scene = ssd.parse(eve[code], False)
         spawns = [n for n in scene if n.op == 0x3058 and n.args[0][0] == 1 and n.args[0][1] in visitors]
         assert {n.args[0][1] for n in spawns} == visitors
-        assert all(n.args[2] == (1, CLUB_KITS[n.args[0][1]]) for n in spawns)
+        for unit in visitors:
+            outfits = [n.args[2][1] for n in spawns if n.args[0][1] == unit]
+            if code == 32010700:
+                assert set(outfits) == {CLUB_KITS[unit]}
+            elif code == 32011700:
+                assert outfits == [WEAR, JACKET] + ([JACKET] if unit == DAIKAKU else [])
+            else:
+                assert set(outfits) == {JACKET}
     assert visitors <= {n.args[1][1] for n in scene if n.op == 0x301A}
+    reveal = ssd.parse(eve[32010900], False)
+    assert [n.args[2][1] for n in reveal if n.op == 0x3058 and n.args[0] == (1, HEADPHONES)] == [
+        CLUB_KITS[HEADPHONES], WEAR, WEAR, JACKET,
+    ]
+    for code in range(32018300, 32018371, 10):
+        assert [n.args[4] for n in ssd.parse(eve[code], False) if n.op == 0x301A] == [(1, JACKET)]
     for code in (31200000, 32111000, 32111100, 32111200, 32111300):
         for n in ssd.parse(eve[code], False):
             if n.op in (0x301A, 0x301B, 0x3058):
@@ -316,6 +344,14 @@ def test_campaign():
             check_no_empty_while(tree)
 
             def outfits(unit):
+                if code == 34010003 and unit == OORU:
+                    return ((1, WEAR + 1),)
+                if unit in CLUB_KITS and 32010900 <= code <= 32011800:
+                    if code == 32010900:
+                        return ((1, CLUB_KITS[unit]), (1, WEAR), (1, JACKET))
+                    if code == 32011700:
+                        return ((1, WEAR), (1, JACKET))
+                    return ((1, JACKET),)
                 if unit in GV_UNITS and 32010900 <= code < 33000000:
                     return ((1, WEAR), (1, JACKET))
                 return ((1, UNIT_KITS[unit]),)
@@ -434,6 +470,9 @@ def test_campaign():
                         assert u not in FIELD_IJ_IDS, (code, 'leftover IJ field spawn', u)
                         if u in UNIT_KITS and len(inst.args) >= 3:
                             kit = JACKET if u in GV_UNITS and code >= 31020000 else UNIT_KITS[u]
+                            if code == 31010000 and u == DAIKAKU:
+                                _, flags = gv_fields._cond_maps_and_g5(tree[i + 1])
+                                kit = JACKET if 11800 in flags else CLUB_KITS[u]
                             assert inst.args[2] == (1, kit), (code, u, inst)
             elif fn == 4116:
                 cond = tree[i + 1] if b == i + 2 else None

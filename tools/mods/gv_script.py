@@ -17,6 +17,7 @@ GV_UNITS = frozenset(UNITS)
 GV_STARTERS = frozenset(UNITS[:11])
 GV_RECRUITS = frozenset(UNITS[11:16])
 UNIT_KITS = {**{u: WEAR for u in UNITS}, GEMINI: ZODIAC_WEAR, **CLUB_KITS}
+CHALLENGERS_KITS = (481, 483)
 GV_HT_MARKER = call(0x3070, {'str': 'GV_HT'})
 
 CANONICAL_STARTERS = {
@@ -80,20 +81,10 @@ def encode_message(line):
     return struct.pack('>I', len(body) + 4) + body
 
 
-def story_outfit(unit, previous, travel):
-    if unit not in GV_UNITS:
-        return UNIT_KITS.get(unit)
-    if previous in (JAPAN_JACKET, JACKET):
-        return JACKET
-    if travel and previous in (None, 0):
-        return JACKET
-    return WEAR
-
-
-def _set_portrait(node, unit, travel):
+def _set_portrait(node, unit, outfit):
     args = node['args']
     args[1] = {'int': unit}
-    kit = story_outfit(unit, args[4].get('int') if len(args) >= 5 else None, travel)
+    kit = outfit(unit, args[4].get('int') if len(args) >= 5 else None)
     if kit is not None:
         args[2] = {'int': 0}
         if len(args) >= 5:
@@ -113,7 +104,7 @@ def _is_voice_clip(node):
 
 def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None,
                    hide_units=None, mute_voices=True, stop_at_marker=None, halftime_gv=None,
-                   str_replace=None, stage_roles=None, prepare_scene=None, travel=False):
+                   str_replace=None, stage_roles=None, prepare_scene=None, travel=False, trial_uniforms=False):
     """Rewrite actors, portraits, voice clips and dialogue windows idempotently."""
     unit_map = unit_map or {}
     lines = lines or {}
@@ -139,6 +130,18 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
     entrances = {unit: 0 for unit in stage_roles}
     active_roles = {unit: roles[0] for unit, roles in stage_roles.items()}
 
+    def outfit(unit, previous):
+        if unit in CLUB_KITS and trial_uniforms:
+            if previous in CHALLENGERS_KITS or previous == WEAR:
+                return WEAR
+            if previous in (None, 0, JAPAN_JACKET, JACKET):
+                return JACKET
+        if unit not in GV_UNITS:
+            return UNIT_KITS.get(unit)
+        if previous in (JAPAN_JACKET, JACKET) or (travel and previous in (None, 0)):
+            return JACKET
+        return WEAR
+
     def rewrite_actor(op, args, slot):
         if len(args) < slot + 2 or args[slot + 1].get('int') not in ACTOR_INSTANCES:
             return True
@@ -158,7 +161,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
         args[slot] = {'int': role}
         if op == 0x3058 and role in UNIT_KITS and (staged or role in CLUB_KITS or len(args) >= 3):
             previous = args[2].get('int') if len(args) >= 3 else None
-            args[2:3] = [{'int': story_outfit(role, previous, travel)}]
+            args[2:3] = [{'int': outfit(role, previous)}]
         return True
 
     out_msgs = bytearray()
@@ -228,7 +231,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                     if uid in unit_map:
                         new_u = unit_map[uid]
                         args[1] = {'int': new_u}
-                        kit = story_outfit(new_u, args[5].get('int') if len(args) >= 6 else None, travel)
+                        kit = outfit(new_u, args[5].get('int') if len(args) >= 6 else None)
                         if kit is not None:
                             args[2] = {'int': 0}
                             if len(args) >= 6:
@@ -236,7 +239,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                 elif op == 0x301A and len(args) >= 4:
                     uid = args[1].get('int')
                     if uid in unit_map:
-                        _set_portrait(node, unit_map[uid], travel)
+                        _set_portrait(node, unit_map[uid], outfit)
                     elif isinstance(args[1].get('expr'), dict):
                         ex = args[1]['expr']
                         if ex.get('op') == 0x7009 and len(ex.get('args', [])) == 2 and ex['args'][1] == {'int': 32768}:
@@ -245,7 +248,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                                 new_u = unit_map[inner]
                                 ex['args'][0] = {'int': new_u}
                                 previous = args[4].get('int') if len(args) >= 5 else None
-                                kit = story_outfit(new_u, previous, travel)
+                                kit = outfit(new_u, previous)
                                 if kit is not None:
                                     args[2] = {'int': 0}
                                     if len(args) >= 5:
@@ -263,7 +266,7 @@ def rewrite_script(script, messages, *, unit_map=None, lines=None, speakers=None
                 state['widx'] += 1
                 if not state['stopped'] and widx in speakers and state['last_portrait'] is not None:
                     assert not state['portrait_used'], f'Window {widx} shares op_301A with previous window'
-                    _set_portrait(state['last_portrait'], speakers[widx], travel)
+                    _set_portrait(state['last_portrait'], speakers[widx], outfit)
                 state['portrait_used'] = True
                 if not state['stopped'] and widx in lines:
                     node['args'] = [{'str': add_line(lines[widx])}]

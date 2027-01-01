@@ -1,16 +1,16 @@
-"""The six visiting forwards in the FFI selection trials."""
+"""The six visiting players in the FFI selection trials."""
 import struct
 
-from great_valley import GameData, ROSTER_SLOTS, TEAM, UNITS, WEAR, table
+from great_valley import GameData, ROSTER_SLOTS, TEAM, UNITS, WEAR, YOROI, table
 from great_valley_story import call, expr, functions, text
 
-ISA, KAIZU, HEADPHONES, DAIKAKU, TRIAL, SHURIKEN = 3819, 3865, 3852, 3829, 3924, 3876
-VISITORS = {11: ISA, 31: KAIZU, 9: HEADPHONES, 3003: DAIKAKU, 169: TRIAL, 1098: SHURIKEN}
-CLUBS = {ISA: 71, KAIZU: 294, HEADPHONES: 217, DAIKAKU: 316, TRIAL: 235, SHURIKEN: 268}
-CLUB_KITS = {ISA: 369, KAIZU: 179, HEADPHONES: 243, DAIKAKU: 63, TRIAL: 273, SHURIKEN: 89}
+ISA, OORU, HEADPHONES, DAIKAKU, TRIAL, SHURIKEN = 3819, 3863, 3852, 3829, 3924, 3876
+VISITORS = {11: ISA, 31: OORU, 9: HEADPHONES, 3003: DAIKAKU, 169: TRIAL, 1098: SHURIKEN}
+CLUBS = {ISA: 683, OORU: 294, HEADPHONES: 217, DAIKAKU: 316, TRIAL: 235, SHURIKEN: 268}
+CLUB_KITS = {ISA: 610, OORU: 179, HEADPHONES: 243, DAIKAKU: 63, TRIAL: 273, SHURIKEN: 89}
 TRIAL_NAMES = {16: 'チャレンジャーズＡ', 17: 'チャレンジャーズＢ'}
 TRIAL_SIDES = {
-    16: (485, 3909, 2570, 3798, 3713, TRIAL, HEADPHONES, KAIZU, ISA, 3802, 3769),
+    16: (OORU, 3909, 2570, 485, 3713, TRIAL, HEADPHONES, 3798, ISA, 3802, 3769),
     17: (3754, 358, DAIKAKU, 3898, 3741, SHURIKEN, 504, 3784, 3749, 3844, 460),
 }
 TRIAL_MOVIES = {
@@ -101,6 +101,9 @@ def selection_match(tree):
 
 
 def match_actions(tree, players):
+    # Only the on-pitch sequences give the captain's old role to the keeper.
+    players = {**players, 1: OORU, YOROI: OORU}
+
     def remap(node):
         if 'block' in node:
             for child in node['block']:
@@ -110,6 +113,15 @@ def match_actions(tree, players):
         for arg in args:
             if 'expr' in arg:
                 remap(arg['expr'])
+        if op == 0x301A:
+            speaker = args[1]
+            if speaker.get('expr', {}).get('op') == 0x7009:
+                speaker = speaker['expr']['args'][0]
+            unit = speaker.get('int')
+            if players.get(unit, unit) == OORU:
+                speaker['int'] = OORU
+                args[4:5] = [{'int': WEAR + 1}]
+            return
         if op == 0x7001 and args[0].get('ptr', '').startswith('L'):
             unit = args[1]
         elif op == 0x4041 or (op == 0x7009 and args[1] == {'int': 32768}):
@@ -159,6 +171,8 @@ def cast_visitors(eve):
         32020700, 32041300, 32041500,
     ):
         spec = eve[code]
+        if 32010900 <= code <= 32011800:
+            spec['trial_uniforms'] = True
         # Later scenes reuse some of the same actor slots for the Great Valley squad.
         cast = {k: v for k, v in VISITORS.items() if k not in spec.get('hide_units', ())}
         spec['unit_map'] = {**cast, **spec['unit_map']}

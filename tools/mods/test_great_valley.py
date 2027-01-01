@@ -6,6 +6,7 @@ from itertools import combinations
 from great_valley import (BARUTEMI, DATA, JACKET, LEARN, MANUALS, PROFILES, ROOT, ROSTER_SLOTS, SALEM,
                           SPRITE_SET, STATS, TEAM, TOWN_SET, UNITS, WEAR, YOROI, GameData, colors, ieutil,
                           sprite_palette, table)
+from gv_tryouts import OORU
 from gv_jacket import JACKET_CODE, WALK, jacket_sprite
 from great_valley_story import (EVENTS, KINGDOM, PARTICIPANTS, TEAM_SELECTION, call, encode, expr, free_lineup,
                                 functions, set_starting_lineup, story, ssd, text, use_field_players)
@@ -151,7 +152,7 @@ def check_formation():
 
 
 def check_field_players(matches):
-    selection = {YOROI:1, 2570:3, 3784:8, 3749:9, 460:11}
+    selection = {OORU:1, 2570:3, 3784:8, 3749:9, 460:11}
     for match, roles in ((3, selection), (17, {1:1, 10:11})):
         data = matches[34010000 + match]
         tree = text.tree_from_insts(ssd.parse(data, False))
