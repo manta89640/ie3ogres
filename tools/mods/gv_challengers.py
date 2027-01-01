@@ -9,11 +9,11 @@ from shroud_kit import nameplate, source_label
 DONORS = (592, 59, 32, 614, 581, 621, 14)
 SPANS = {
     'po_t': ((5,37), (5,18), (91,105), (47,77), (71,109), (51,64), (84,101)),
-    'po_n': ((8,32), (3,11), (75,89), (29,53), (61,89), (45,53), (75,85)),
+    'po_n': ((8,32), (3,11), (75,89), (29,48), (61,89), (45,53), (75,85)),
     'gmdn_s': ((2,33), (3,13), (91,106), (37,61), (67,98), (47,61), (87,103)),
     'mgu_td': ((22,43), (14,21), (81,90), (40,61), (67,88), (54,64), (78,86)),
     'po_s': ((105,123), (104,111), (156,164), (129,149), (156,177), (141,151), (149,156)),
-    'pkup_t': ((1,14), (1,7), (38,45), (15,24), (29,42), (20,26), (39,46)),
+    'pkup_t': ((1,14), (8,13), (38,45), (15,24), (29,42), (20,26), (39,46)),
     'banner': ((9,27), (7,13), (61,69), (27,42), (48,68), (34,44), (58,65)),
 }
 INK = dict(zip(LABELS, (15, 15, 14, 15, 15, 4)), banner=10)
@@ -27,13 +27,17 @@ def banner_path(team, side):
 def typeset(kind, team, image, side=None):
     tiles = []
     for i in (0, 1, 2, 3, 4, 5 if team == 16 else 6):
-        source = Image.open(banner_path(DONORS[i], 'r')) if side else source_label(kind, DONORS[i])
+        donor = 631 if kind == 'pkup_t' and i == 1 else DONORS[i]
+        source = Image.open(banner_path(donor, 'r')) if side else source_label(kind, donor)
         left, right = SPANS[kind][i]
         mask = source.crop((left, 0, right+1, image.height)).point(
             [255 if c == INK[kind] else 0 for c in range(256)], 'L')
         top = {'po_n': 11, 'pkup_t': 3, 'banner': 45}.get(kind, 0)
         if top:
             mask.paste(0, (0, 0, mask.width, top))
+        if kind == 'po_n' and i == 3:
+            # The following パ reaches under the last column of ャ.
+            mask.putpixel((mask.width - 1, 28), 0)
         tiles.append(mask)
     x, width = LIMITS[kind]
     gap = max(1, min(3, (width-sum(t.width for t in tiles))//5))

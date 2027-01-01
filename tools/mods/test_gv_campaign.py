@@ -225,6 +225,13 @@ def _check_tryouts(eve, evet):
     players = []
     for team, name in TRIAL_NAMES.items():
         assert teams[team]['wearNo'] == WEAR and teams[team]['name'] == name
+        label = source_label('po_n', team)
+        # Only the horizontal stroke of ー belongs between ジャ and ズ.
+        assert 15 in label.crop((61, 21, 71, 23)).tobytes()
+        assert 15 not in label.crop((61, 23, 71, 29)).tobytes()
+        pickup = source_label('pkup_t', team)
+        assert 4 not in pickup.crop((11, 4, 15, 5)).tobytes()
+        assert 4 in pickup.crop((11, 5, 15, 6)).tobytes()
         preview = source_label('po_s', team)
         scoreboard = source_label('mgu_tu', team)
         for y in range(23, 30):
