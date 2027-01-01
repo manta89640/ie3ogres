@@ -168,6 +168,10 @@ Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
                 }
             }
 
+            bool cpuOpponent = teamIdx == 1 && teamInfo && !gGameData.isWirelessMatch && !gGameData.isMultiPlayer;
+            if (cpuOpponent) {
+                InazumaSenbatsu::boostMatchStats(tempSave, teamInfo->tir.teamNo, level);
+            }
             gLogicThink.setUnitLevel(unit, level, FALSE);
             unit->fullHeal();
 
@@ -176,7 +180,7 @@ Unit *CUnitMan::addUnit(s16 slotIdx, int teamIdx, u16 unitNo, int level)
                 gLogicThink.applyUnitStatData((u16)slotIdx, &statData);
             }
 
-            if (teamIdx == 1 && teamInfo && !gGameData.isWirelessMatch && !gGameData.isMultiPlayer) {
+            if (cpuOpponent) {
                 InazumaSenbatsu::teach(tempSave, teamInfo->tir.teamNo);
                 ShroudAcademy::teach(tempSave, teamInfo->tir.teamNo, level);
             }

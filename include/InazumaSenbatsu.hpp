@@ -2,7 +2,7 @@
 
 namespace InazumaSenbatsu {
 
-enum { Team = 684 };
+enum { Team = 684, MatchLevel = 99, StatBonus = 10 };
 enum Move {
     BigMoves = 61, Konshin = 77, Kanpeki = 83, DemonCut = 121, GrandQuake = 188, Mountain = 392, DeathBloom = 475
 };
@@ -12,6 +12,21 @@ struct Training {
     u16 first;
     u16 second;
 };
+
+inline void boostMatchStats(st_unit_save &unit, int team, int level)
+{
+    if (team != Team || level != MatchLevel) return;
+
+    unit.stmax_adjust_ = StatBonus;
+    unit.tpmax_adjust_ = StatBonus;
+    unit.shoot_adjust_ = StatBonus;
+    unit.dribble_adjust_ = StatBonus;
+    unit.defense_adjust_ = StatBonus;
+    unit.pass_adjust_ = StatBonus;
+    unit.speed_adjust_ = StatBonus;
+    unit.guts_adjust_ = StatBonus;
+    unit.luck_adjust_ = StatBonus;
+}
 
 inline void teach(st_unit_save &unit, int team)
 {

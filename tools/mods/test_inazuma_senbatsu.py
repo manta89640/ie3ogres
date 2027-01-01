@@ -23,6 +23,7 @@ def test_match():
     assert board[26][8:11] == (719, 29, 25)
     games = (LOGIC/'games.dat').read_bytes()
     assert struct.unpack_from('<HBBHH4xH', games, 719*48) == (TEAM, 1, 99, 101, 0, 494)
+    assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48)[0] == TEAM] == [719]
     rewards = (LOGIC/'clbonus.dat').read_bytes()
     assert struct.unpack_from('<3H6B', rewards, 494*24+10) == (UNIFORM, 234, 271, 25, 25, 25, 0, 0, 0)
     items = (LOGIC/'item.dat').read_bytes()
@@ -70,7 +71,7 @@ def check_opponent_moves(cases):
     base = '_ZN11CLogicThink11getUnitBaseEtP12st_unit_base'
     level = '_ZN11CLogicThink12setUnitLevelEP4Unitii'
     crc = '_ZN11CLogicThink21isUnitSaveCrcDisabledEv'
-    skip = {base, level, crc, '_ZN4Unit8fullHealEv', '_ZN11CLogicThink15getUnitStatDataEtP13SUnitStatData'}
+    skip = {base, level, crc, '_ZN4Unit8fullHealEv', '_ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData'}
     with (BUILD/'main.nef').open('rb') as file:
         symbols = {s.name: s['st_value'] for s in ELFFile(file).get_section_by_name('.symtab').iter_symbols()
                    if s.name in skip | {add, 'gGameData'}}
@@ -81,6 +82,8 @@ def check_opponent_moves(cases):
             game.write(cpu.reg_read(UC_ARM_REG_R2)+0x4e, 'H', cpu.reg_read(UC_ARM_REG_R1))
         if address == symbols[level]:
             temp, = struct.unpack('<I', cpu.mem_read(UNIT+0x68, 4))
+            assert struct.unpack('<2h', cpu.mem_read(temp+24, 4)) == (bonus,)*2
+            assert cpu.mem_read(temp+0x4f, 7) == bytes([bonus])*7
             game.write(temp+56, '4H', *native)
         cpu.reg_write(UC_ARM_REG_R0, int(address in (symbols[base], symbols[crc])))
         cpu.reg_write(UC_ARM_REG_PC, cpu.reg_read(UC_ARM_REG_LR))
@@ -88,9 +91,16 @@ def check_opponent_moves(cases):
     for name in skip:
         address = symbols[name]
         cpu.hook_add(UC_HOOK_CODE, load_player, begin=address, end=address)
+
+    def stats():
+        return (*struct.unpack('<HH', cpu.mem_read(UNIT+0x6c, 4)), *game.values())
+
     for opponent, match_level, player, native, moves in cases:
+        game.load(player, level=match_level)
+        baseline = stats()
         for team, side, wireless, multiplayer in ((opponent, 1, 0, 0), (1, 1, 0, 0), (opponent, 0, 0, 0),
                                                   (opponent, 1, 1, 0), (opponent, 1, 0, 1)):
+            bonus = 10 if (team, match_level, side, wireless, multiplayer) == (TEAM, 99, 1, 0, 0) else 0
             cpu.mem_write(UNIT, bytes(152))
             cpu.mem_write(MANAGER, bytes(80))
             game.write(MANAGER+4, '5IH', UNIT, MANAGER+64, SAVE, SAVE+108, 0, 1)
@@ -100,14 +110,17 @@ def check_opponent_moves(cases):
             expected = moves if team == opponent and side and not wireless and not multiplayer else (0, 0)
             actual = struct.unpack('<6H', cpu.mem_read(SAVE+56, 12))
             assert actual == (*native, *expected), (player, team, match_level, side, wireless, multiplayer, actual)
+            for _ in range(2):
+                game.refresh(match_level)
+                assert stats() == tuple(value + bonus for value in baseline), (player, team, stats(), baseline)
 
 
 def test_bonus_moves():
-    check_opponent_moves((TEAM, 99, player, (10, 20, 30, 40), moves)
-                         for player, moves in zip(ROSTER, MOVES, strict=True))
+    check_opponent_moves((TEAM, level, player, (10, 20, 30, 40), moves)
+                         for player, moves in zip(ROSTER, MOVES, strict=True) for level in (99, 98))
 
 
 if __name__ == '__main__':
     test_bonus_moves()
     test_match()
-    print('Inazuma Senbatsu match, kits and bonus moves passed')
+    print('Inazuma Senbatsu match, kits, bonus moves and match-only stats passed')
