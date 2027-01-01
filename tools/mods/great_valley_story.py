@@ -130,7 +130,23 @@ def use_field_players(tree, match):
         body['block'][:0] = setup
 
 
+def story_game_over(tree):
+    bodies = {fn: tree[b]['block'] for _, fn, b in functions(tree)}
+    defeat, = (fn for fn, body in bodies.items() if body[-2:] == [call(0x307C), call(0x4016, 1)])
+    full_time, = (body for body in bodies.values() if body and body[-1] == {'block': [call(defeat)]}
+                  and body[0].get('op') == 0x3070)
+    # The optional kickoff scene sets bit 4096 only when the original cast starts.
+    lost = expr(0x7002, expr(0x406C))
+    condition = full_time[-2]
+    if condition == call(0x6008, lost):
+        return
+    masks = [expr(0x700F, {'var': name}, 4096) for name in ('F1', 'F5', 'F6')]
+    assert any(condition == call(0x6008, expr(0x700F, expr(0x7003, mask, 4096), lost)) for mask in masks)
+    full_time[-2] = call(0x6008, lost)
+
+
 def gate_scenes(tree, match):
+    story_game_over(tree)
     participants = PARTICIPANTS[match]
     active = [expr(0x7003,expr(0x4041,unit),1) for unit in participants]
     while len(active)>1:

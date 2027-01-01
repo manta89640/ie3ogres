@@ -7,6 +7,7 @@ from gv_ch1_4 import ch1_4_eve_specs, ch1_4_mch_specs
 from gv_ch5_7 import ch5_7_eve_specs, ch5_7_mch_specs
 from gv_ch8_9 import ch8_9_eve_specs, ch8_9_mch_specs
 from gv_ch10 import ch10_eve_specs, ch10_mch_specs
+from great_valley_story import PARTICIPANTS, call, functions, story_game_over
 import gv_fields
 import gv_tryouts
 from gv_cast import SCENE_CAST, join_scrimmage_runs
@@ -43,6 +44,19 @@ STAGE_ROLES = {
 }
 
 
+def retry_deciding_half(tree):
+    # A retry must resume the deciding half at its own result checkpoint.
+    launch, = (fn for _, fn, b in functions(tree) if any(n.get('op') == 0x4046 for n in tree[b]['block']))
+    first, = (tree[b]['block'] for _, _, b in functions(tree)
+              if tree[b]['block'] and tree[b]['block'][-1].get('op') == launch)
+    start = first[first.index(call(0x4058, 4)) + 1:]
+    assert start[-1]['args'][0]['int'] in (22, 24)
+    retry, = (node['block'] for _, fn, b in functions(tree) if fn == 4131 for node in tree[b]['block']
+              if node.get('block') and node['block'][-1].get('op') == launch)
+    last_actor = next(i for i, node in enumerate(retry) if node.get('op') == 0x3059)
+    retry[last_actor + 1:] = start
+
+
 def all_specs():
     eve = {}
     mch = {}
@@ -76,6 +90,10 @@ def all_specs():
         overlap = set(mch) & set(part)
         assert not overlap, f'Duplicate match specs in {fn.__name__}: {sorted(overlap)}'
         mch.update(part)
+    for match in PARTICIPANTS:
+        mch[34010000 + match]['prepare_scene'] = story_game_over
+    for event in (32071250, 32091650):
+        eve[event]['prepare_scene'] = retry_deciding_half
     gv_tryouts.cast_visitors(eve)
     gv_tryouts.prepare_trials(eve, mch)
     mch[34010018] = dict(
