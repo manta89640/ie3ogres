@@ -1,6 +1,6 @@
 # Inazuma Eleven 3 · Who earns a place?
 
-Japanese DS Ogre and Great Valley • custom-moves at 78c75724e • 31 December 2026
+Japanese DS Ogre and Great Valley • custom-moves • 1 January 2027
 
 **Start with Suma, Trick, Yoroi and Bartemi.** Suma wins the most important solo contest, Trick makes teammates' shots stronger, Yoroi protects two different kinds of space, and Bartemi has a complete keeper build without spending the one Kanpeki book. Add Robotex if you can put him and Suma on the forward line. Add Salem when you need three attacks from one TP bar. Yoshimine is my first choice to cover the space around Yoroi.
 
@@ -47,7 +47,7 @@ The 18 IDs are the 16 story players and Shroud's two recruits. Kage Reo (Mirror 
 
 | Tier | Player | Rank · supported · alone | Selection case |
 |---|---|---|---|
-| S | Suma 3909 · Fire FW | 1 · 2 · 1 | 91 Kick and 75 Guts, on-element Zeal Beyond, Big Moves and Shoot Force. Only two extra TP needed for the second 70-cost finish. Give him the final pass. |
+| S | Suma 3909 · Fire FW | 1 · 2 · 1 | 91 Kick and 75 Guts, on-element Zeal Beyond, Big Moves and Shoot Force. Ten extra TP secure the second 74-cost finish. Give him the final pass. |
 | S | Trick 460 · Fire FW | 8 · 4 · 249 | Tempest Break needs Wood and Earth. His own Wind shot misses affinity, yet Link Shooter lifts it to 306. Without partners his best shot is 173. His greatest contribution may be somebody else's combination. |
 | S | Yoroi 485 · Earth DF | 6 · 5 · 115 | First in both tackles and shot blocks. The Garrison needs two partners. Constructionman gives 181 tackle and 182 screen alone. Speed 50 calls for outside cover. |
 | S | Bartemi 954 · Wood GK | 2 · 2 · 2 | Keeper Plus, Kanpeki and a 51-cost Ultima leave both teaching slots free. 151 TP is two short of three Ultimas. Two elite stops are realistic. |
@@ -56,10 +56,10 @@ The 18 IDs are the 16 story players and Shroud's two recruits. Kage Reo (Mirror 
 | A+ | Karyu 3754 · Fire GK | 4 · 4 · 4 | Fire alternative to Bartemi. Gehenna reaches 123 mastered move power. Heijoushin improves his emergency basic save. Protect the two-cast breakpoint. |
 | A+ | Leo 3802 · Wind MF | 8 · 5 · 404 | Twin Raion plus Inferno costs 117, exactly his natural TP. His best supported dribble-to-shot sequence succeeds 31.4% against the panel. Needs Trick and another Raion user for Inferno. |
 | A | Robotex 3769 · Wind FW | 45 · 58 · 28 | Shoot Plus, 78 Speed, a solo carry, a shot block and a shot. Fewer than 1% of the pool have higher natural Speed. He frees a slot on Suma. Teach Tempest Break and Konshin for 368 twice. |
-| A | Meiji 3898 · Wood DF | 118 · 158 · 70 | The largest build-dependent promotion. Big Moves and 155 TP let him specialize. Native tackle ranks 498th. With Go to Hell and Konshin he reaches 313 twice, 18th for repeat tackles. |
+| A | Meiji 3898 · Wood DF | 43 · 73 · 30 | Wood affinity raises Waga Ashimoto e from 166 to 182, moving his native tackle from 498th to 266th. With Go to Hell and Konshin he reaches 313 twice, 18th for repeat tackles. |
 | A | Bianca 3749 · Earth MF | 34 · 52 · 11 | A solo dribble, a shot block and an on-element long shot. A 43-cost tackle plus a 40-cost carry leaves 57 of 140, short of Heaven Drive. Tackle then shoot leaves 28, exactly 20%, still above Revival's trigger. |
 | A− | Sanzou 3844 · Earth FW | 33 · 30 · 55 | A counter, a chain, a solo shot and Royal Crest. His 254 Royal Crest becomes 304 with Trick. Preserve his availability to chain by using another Earth partner for Tempest Break. |
-| B+ | Shitou 3784 · Wood DF | 47 · 22 · 477 | Kagome Kagome reaches 209 with help. Alone the best tackle is 118. Two 57-cost attempts fit his 125 TP. None of his native blocks screens a shot. |
+| B+ | Shitou 3784 · Wood DF | 48 · 22 · 477 | Kagome Kagome reaches 209 with help. Alone the best tackle is 118. Two 57-cost attempts fit his 125 TP. None of his native blocks screens a shot. |
 | B+ | Nanriku 504 · Wind MF | 244 · 172 · 557 | A fast attacking wing. Boost Glider needs two others and Emperor Penguin R needs Kaen Ippitsu. His debuff helps against female opponents. Missing a tackle hurts the central-midfield score. |
 | B | Tajin 3713 · Wood FW | 170 · 193 · 93 | Cancels both sides' matchup bonus. Excellent insurance into Power Element, costly when Wood would beat Wind. Covers long shots, counters and shot blocks. Shadow Ray and Konshin give 326 twice. |
 | B | Dream 3798 · Earth FW | 195 · 216 · 108 | Economical chain endpoint and a counter. 154 TP misses two 80-cost Jet Streams but covers two Death Breaks. With Konshin the latter loses only two power, 334 versus 336. |
@@ -67,9 +67,15 @@ The 18 IDs are the 16 story players and Shroud's two recruits. Kage Reo (Mirror 
 | C | Narita 358 · Wood MF | 444 · 460 · 342 | 76 Speed, three carries, no native tackle. His strongest carry is the off-element Dash Storm. Give him a defensive job through a manual or use him as a late runner. |
 | Specialist | Kage Reo 3948 · Wind MF | 314 · 283 · 332 | 74 Body and 73 Speed. Slightly better trained Twin Raion than Leo, 199 versus 196. No Inferno. His main selection value is supplying Raion for Leo without spending its manual. |
 
-**How much did the edits change a player?** Within the same position, Suma goes from 234th to first, Trick from 339th to eighth, Yoroi from 134th to sixth, Yoshimine from 633rd to seventh and Shitou from 577th to 47th. Narita falls from 82nd to 444th. Hotta and Yayoi occupied Bartemi's and Salem's original slots. Cross-position changes, especially Leo, require comparing the two jobs separately.
+**How much did the edits change a player?** Within the same position, Suma goes from 234th to first, Trick from 339th to eighth, Yoroi from 134th to sixth, Yoshimine from 633rd to seventh and Shitou from 577th to 48th. Narita falls from 82nd to 444th. Hotta and Yayoi occupied Bartemi's and Salem's original slots. Cross-position changes, especially Leo, require comparing the two jobs separately.
 
 **Sensitivity.** The 75% partner assumption matters. Suma's 64.81 stays flat. Baddap goes from 34.88 alone to 72.77 supported. Baddap takes first once partners are available in about 79% of the modeled sequences. If you can supply the combinations reliably and need someone to beat the last defender himself, play Baddap. If you can create that final pass, play Suma.
+
+### January balance changes
+
+Stop and Delay now reaches 74 for 44 TP. Twin Raion reaches 82 for 50 with one partner. With Big Moves, Leo can still afford Stop and Delay followed by Inferno for 132 of 137 TP. Twin Raion followed by Inferno costs 140. With Konshin instead, the latter costs 117.
+
+Zeal Beyond costs 62 base and 74 with Big Moves. Suma retains first place at full training, with 10 TP remaining after two shots. Zeal Shadow moves from 61 to 64 base. Meiji can still shoot twice for 152 of 155 with Big Moves. Among 2,337 independent repeat-shot builds, Zeal Shadow drops from 128 selections to 56 and Death Bloom rises from one to 70. These counts describe build choices, not available copies.
 
 ## 3. What the three new skills actually buy
 
@@ -136,7 +142,7 @@ These are alternative builds, with full training on the relevant action. The two
 | Meiji | Go to Hell + Konshin | Two solo 313 tackles. Alternative specialist ranks are seventh in dribbling with Killer Fields, sixth in saves with Maou the Hand and 17th in shots with Shadow Ray. Each requires its own build |
 | Trick | Big Moves + Konshin | 440 for 80 once. For two attacks use Konshin and Shoot Plus at forward, 403 for 67, or take the aura from Robotex |
 | Suma | Konshin + The Galaxy | Use Robotex for Shoot Plus, Suma for Shoot Force and Trick plus another eligible helper for the combination. The Galaxy reaches 543 for 76 twice. Zeal Beyond still gives 462 solo with the same auras |
-| Suma, independent of helpers | Konshin + Kanpeki | 485 for 70, or 531 with Robotex's forward boost. Best when you want both solo shots available without spending Trick |
+| Suma, independent of helpers | Konshin + Kanpeki | 485 for 74, or 531 with Robotex's forward boost. Best when you want both solo shots available without spending Trick |
 | Takeshi, alternative prize | Konshin + Kanpeki | 422 for 72 twice. Only seven more neutral power than fully built Bartemi. I would keep Bartemi and spend the prize elsewhere on a mixed team |
 
 **My first choice for the unique manual on an organized Great Valley side is Yoroi.** Give him Konshin and Kanpeki. He keeps two Garrison tackles at 355 for 62 against a 136 bar, and also strengthens his shot blocks. Suma already has a 543 route and a 462 fallback. If you play Suma as an isolated target, give him the book instead. Either choice requires watching GP. Sharing Shoot Force or a Plus flag twice does not make it stack.
@@ -145,7 +151,7 @@ These are alternative builds, with full training on the relevant action. The two
 
 ### Development breakpoints
 
-Before equipment and TP training, Karyu reaches two Gehenna uses at level 78 and Yoshimine reaches two Genjuu Storms at 67. Suma, Yoroi, Trick, Leo and Sanzou never reach two of their listed endgame shots or blocks on natural TP. They need +2, +8, +11, +17 and +7 respectively at 99. Salem learns Economy at 51. At 52 his 113 TP already buys two 45-cost Death Blooms. Bartemi learns Keeper Plus at 47 and has 115 TP at 52. Leo's two event slots and Yoroi's Garrison require story grants. Grinding alone will not supply them.
+Before equipment and TP training, Karyu reaches two Gehenna uses at level 78 and Yoshimine reaches two Genjuu Storms at 67. Suma, Yoroi, Trick, Leo and Sanzou never reach two of their listed endgame shots or blocks on natural TP. They need +10, +8, +11, +17 and +7 respectively at 99. Salem learns Economy at 51. At 52 his 113 TP already buys two 45-cost Death Blooms. Bartemi learns Keeper Plus at 47 and has 115 TP at 52. Leo's two event slots and Yoroi's Garrison require story grants. Grinding alone will not supply them.
 
 ## 5. How to audit the rankings
 

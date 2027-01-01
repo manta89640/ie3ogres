@@ -11,6 +11,8 @@ def test_move_growth():
     logic = ROOT / "build/files/data_iz/logic"
     packed = (logic / "command.dat").read_bytes()
     assert packed[6::0x24] == bytes(move["power"] for move in commands)
+    assert packed[8::0x24] == bytes(move["element"] for move in commands)
+    assert packed[4::0x24] == bytes(move["tpCost"] & 255 for move in commands)
     assert packed[0x14::0x24] == bytes(move["growthType"] for move in commands)
 
     curves = {}
@@ -45,6 +47,14 @@ def test_move_growth():
         steps = curves[move["growthType"]]
         assert len(steps) == 5 and move["power"] == base, slot
         assert steps[-1] == (uses, maximum - base), slot
+
+    for slot, element, cost, maximum in ((465, 1, 44, 74), (476, 2, 64, 124), (478, 2, 33, 46), (492, 3, 62, 128)):
+        move = custom[slot]
+        assert (move["element"], move["tpCost"]) == (element, cost)
+        assert move["power"] + curves[move["growthType"]][-1][1] == maximum
+        label = ("[風/かぜ]", "[林/はやし]", "[火/ひ]")[element - 1]
+        tp = str(cost).translate(str.maketrans("0123456789", "０１２３４５６７８９"))
+        assert move["description"].startswith(label + "　ＴＰ" + tp)
 
     expected = {
         101: (470,),

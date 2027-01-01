@@ -14512,8 +14512,8 @@
         0,
         0
       ],
-      "tpCost": 42,
-      "power": 78,
+      "tpCost": 44,
+      "power": 64,
       "conditionIdx": 0,
       "element": 1,
       "basicParam": 0,
@@ -14853,7 +14853,7 @@
         0,
         0
       ],
-      "tpCost": 61,
+      "tpCost": 64,
       "power": 108,
       "conditionIdx": 0,
       "element": 2,
@@ -14918,7 +14918,7 @@
       "tpCost": 33,
       "power": 36,
       "conditionIdx": 0,
-      "element": 3,
+      "element": 2,
       "basicParam": 0,
       "partnerCount": 0,
       "partner1Param": 0,
@@ -15349,7 +15349,7 @@
         0,
         0
       ],
-      "tpCost": 59,
+      "tpCost": 62,
       "power": 110,
       "conditionIdx": 0,
       "element": 3,

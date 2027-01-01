@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mod recipe for わがあしもとへ (Waga Ashimoto e): Fire (火) TP 33 Power 36 solo Block hissatsu.
+"""Mod recipe for わがあしもとへ (Waga Ashimoto e), a solo Wood (林) block with 33 TP and 36 power.
 
 Concept ("the butterfly effect" — flipping fate):
   00 (Normal Dribble Cold Open, 0.00 -> 1.16 s):
@@ -62,7 +62,7 @@ from nitro import author, effectmodel  # noqa: E402
 SLOT = 478
 ACT = 109880
 NAME = "わがあしもとへ"
-DESCRIPTION = "[火/ひ]\u3000ＴＰ３３\u3000[１人/ひとり]\nディフェンス[技/わざ]"
+DESCRIPTION = "[林/はやし]\u3000ＴＰ３３\u3000[１人/ひとり]\nディフェンス[技/わざ]"
 DEFAULT_PLAYER = 5      # くりまつ (Fire DF on starting Raimon / Inazuma Japan)
 DEFAULT_SLOT = 1        # Replaces すいせいシュート; keeps まぼろしドリブル & ディフェンスプラス
 SOUND_BANK = "3D_9880"
@@ -1561,7 +1561,7 @@ def add_hissatsu(player_spec=DEFAULT_PLAYER, slot_idx=DEFAULT_SLOT):
         "name": NAME,
         "description": DESCRIPTION,
         "category": 6,         # Block / Defense
-        "element": 3,          # 火 (Fire)
+        "element": 2,
         "tpCost": 33,
         "power": 36,
         "conditionIdx": 0,
