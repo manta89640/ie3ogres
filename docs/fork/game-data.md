@@ -140,13 +140,21 @@ Nearby encounter support is calculated separately.
 own stats when he is a named helper. Unspecified partners are modeled with the
 initiator's stats. Stock comparisons keep the original rules.
 
-### Tempest Break
+### Tempest Break and Neo Tempest
 
-Tempest Break (496) requires one Fire, one Wood and one Earth player on the field.
+Tempest Break (496) and Neo Tempest (510) require one Fire, one Wood and one Earth player on the field.
 Condition 43 admits those three shooter elements when learning or using the manual.
-The move stays Wind and costs 67 TP. For Fire, the two default partner roles are Wood
+Both Wind shots cost 67 TP and have 120 base power. For Fire, the two default partner roles are Wood
 and Earth. When Wood or Earth shoots, Fire fills that player's usual role.
 The resolver rechecks saved pairs in either order and can fill gaps from nearby teammates.
+
+Earn S rank against Manchester City on the English club route to unlock the Neo Tempest
+manual (841). It replaces Prime Legend in chest 27. Existing saves keep the chest's
+opened state and any Prime Legend manual already collected.
+
+In [Neo Tempest](../../tools/mods/neo_tempest.py) the partners circle the ball and kick
+it upward together. The shooter rolls into a diving header. The released ball uses
+Tempest Break's flight effects, keeper struggle and goal animations.
 
 ### Zeal Rocket
 

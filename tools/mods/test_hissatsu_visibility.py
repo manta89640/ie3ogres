@@ -95,10 +95,10 @@ def test_draw_gates():
         if actual == original:
             continue
         assert gate_timeline(original, hidden_clips(original)) == actual, code
-        if code >= 109570:
+        if code >= 109560:
             assert apply_visibility(original) == actual, code
         count += 1
-    assert count == 269, count
+    assert count == 270, count
     print(f'Validated draw transitions in {count} ACT scripts')
 
 

@@ -10,7 +10,7 @@ SOUTHAMPTON_HOME, SOUTHAMPTON_AWAY = 565, 567
 ARSENAL_MATCH = 710
 ENGLAND_MATCH, ENGLAND_LEVEL, ENGLAND_SLOT = 703, 60, 28
 CITY_SLOT, PRIZE_SLOT = 26, 27
-PRIME_LEGEND_MANUAL = 263
+NEO_TEMPEST_MANUAL, NEO_TEMPEST = 841, 510
 FIRST_TEAM, FIRST_MATCH, FIRST_WEAR = 673, 706, 577
 FIRST_ITEM, FIRST_BONUS = 928, 504
 OFFICIAL_MATCH, TEIKOKU, FFI_WORLD_STAGE, LITTLE_GIGANT = 1, 4, 34, 37
@@ -92,6 +92,15 @@ def fixtures(game):
 
 
 def board():
+    game = GameData()
+    items(game, manuals={NEO_TEMPEST_MANUAL: NEO_TEMPEST})
+    sort = LOGIC / 'itemsortlist.dat'
+    order = [item for item, in struct.iter_unpack('<H', sort.read_bytes())]
+    if NEO_TEMPEST_MANUAL not in order:
+        order.insert(order.index(864) + 1, NEO_TEMPEST_MANUAL)
+        sort.write_bytes(struct.pack(f'<{len(order)}H', *order))
+    prize_name = game.load_commands()[NEO_TEMPEST]['name']
+
     titles = LOGIC / 'BattleRouteTitle.dat'
     labels = titles.read_bytes()
     if labels[363] == 255:
@@ -119,7 +128,7 @@ def board():
     # Reuse England's result row, keeping the existing City and chest save slots.
     assert struct.unpack_from('<HH', data, 202*18) in ((ENGLAND_MATCH, 26), (ENGLAND_MATCH, ENGLAND_SLOT))
     struct.pack_into('<HH', data, 202*18, ENGLAND_MATCH, ENGLAND_SLOT)
-    prize = struct.pack('<H24sH22s', 0, 'なし'.encode('cp932'), PRIME_LEGEND_MANUAL, 'プライムレジェンド'.encode('cp932'))
+    prize = struct.pack('<H24sH22s', 0, 'なし'.encode('cp932'), NEO_TEMPEST_MANUAL, prize_name.encode('cp932'))
     nodes[PRIZE_SLOT] = (*node_position(2, PRIZE_SLOT, *POSITIONS[PRIZE_SLOT]), 0, *struct.unpack('<H26s22s', prize),
                          0, ENGLAND_SLOT, -1, -1, -1, 0, 0)
     if len(data) == 211*18:

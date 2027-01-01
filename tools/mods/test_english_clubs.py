@@ -46,10 +46,14 @@ def test_route():
         assert board[slot][9] == prev
         assert (board[prev][2] == board[slot][2]) != (board[prev][3] == board[slot][3])
     prize, label = struct.unpack('<H22s', board[27][6][-2:]+board[27][7])
-    assert board[27][5] == 0 and prize == 263
+    assert board[27][5] == 0 and prize == 841 and order.count((prize,)) == 1
     manual = ieutil.decrypt_dat(items[prize*44:prize*44+44], 44)
-    assert label.rstrip(b'\0') == manual[:29].rstrip(b'\0') == 'プライムレジェンド'.encode('cp932')
-    assert struct.unpack_from('<BH', manual, 29) == (15, 457)
+    assert label.rstrip(b'\0') == manual[:29].rstrip(b'\0') == 'ネオ・テンペスト'.encode('cp932')
+    assert struct.unpack_from('<BHHH', manual, 29) == (15, 510, 10000, 0xa3d)
+    shops = struct.iter_unpack('<32H', packed('logic/shop.dat').read_bytes())
+    assert all(prize not in row for row in shops)
+    prime = ieutil.decrypt_dat(items[263*44:264*44], 44)
+    assert struct.unpack_from('<BH', prime, 29) == (15, 457)
     for i, (name, level, _) in enumerate(CLUBS):
         match, slot, bonus, item = 706+i, 21+i, 504+i, 928+i
         row = board[slot]

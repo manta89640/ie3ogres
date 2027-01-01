@@ -52,7 +52,8 @@ def test_impact_sounds():
         cues = goals.NET_CUES if code >= 120000 else keeper.CUES
         for goal in goals.GOALS:
             bank, sounds = goals.impact_audio(goal, keeper=code < 120000)
-            setup = source.split(f"case 2, {goal.command}\n", 1)[1].split("break 2", 1)[0]
+            commands = "496, 510" if goal == goals.TEMPEST else str(goal.command)
+            setup = source.split(f"case 2, {commands}\n", 1)[1].split("break 2", 1)[0]
             assert f"op_304a {goal.code if code >= 120000 else goal.code+10}\n" in setup
             assert f'load_se_bank 2, "{bank}"' in setup
             assert f"set &L4, {goal.command}" in setup

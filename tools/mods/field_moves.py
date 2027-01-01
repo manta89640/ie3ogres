@@ -51,7 +51,7 @@ GLYPHS = {
 PUNCH_PLATE = ((172, 9, 26), (443, 17, 26), (167, 30, 36), (172, 17, 25), (170, 52, 77))
 
 
-def lettering(slot, name, *, chain=False):
+def lettering(slot, name, *, chain=False, banner_gap=2):
     banners = DATA / "pic3d/script/mbv_c"
     plates = DATA / "pic2d/cmd/mbd_c"
     banner = banners / f"mbv_c{slot}.png"
@@ -63,7 +63,7 @@ def lettering(slot, name, *, chain=False):
         source, x, y, a, b = GLYPHS[key]
         large.append(kit.cut_glyph(banners / f"mbv_c{source}.png", kit.BANNER_INK, x, y))
         small.append(kit.cut_glyph(plates / f"mbd_c{source:08d}.png", kit.PLATE_INK, a, b))
-    kit.banner_png(banner, banners / "mbv_c189.png", large, [1 if slot == 448 else 2] * len(large))
+    kit.banner_png(banner, banners / "mbv_c189.png", large, [banner_gap] * len(large))
     banner.with_suffix(".json").write_bytes((banners / "mbv_c189.json").read_bytes())
     kit.add_pack_entries(banners / "pack.json", [{"name": f"mbv_c{slot}.pac_", "file": banner.name}])
     if slot == 448:
@@ -126,7 +126,7 @@ def install():
                 partner1Value=1,
                 description=desc.replace("[１人/ひとり]", "[２人/ふたり]"),
             )
-        lettering(slot, name)
+        lettering(slot, name, banner_gap=1 if slot == 448 else 2)
         manuals[item] = slot
         prices["entries"][item] = {"itemType": 15, "buyPrice": slot, "sellPrice": 10000}
         row = list(SHOP.unpack_from(stock, shop * SHOP.size))
@@ -221,11 +221,13 @@ def save_script(act, text):
 class Move:
     frame_ticks = 2
     hide_stage = False
+    sky_cuts = ()
     bank = beyond.BANK
     cast = (("L1", 0, "_at_s0"),)
     speedlines = ()
     events = ()
     effect_offsets: ClassVar = {}
+    player_cuts: ClassVar = {}
     hide = 999
 
     def __init__(self, slot, starts):
@@ -273,15 +275,19 @@ class Move:
         )
         for size in range(3):
             clips, tracks = [], []
-            for i, (_, _, suffix) in enumerate(self.cast):
+            offset = 0
+            for i, (actor, _, suffix) in enumerate(self.cast):
                 rig_data = self.player(size, i)
                 if not tracks:
-                    tracks = list(rig_data.values())
-                else:
+                    tracks = [{c: [] for c in joint} for joint in rig_data.values()]
+                for n, a, b in self.CUTS:
+                    if actor in self.player_cuts and int(n) not in self.player_cuts[actor]:
+                        continue
+                    clips.append((n + suffix, offset, offset + b - a))
                     for track, extra in zip(tracks, rig_data.values(), strict=True):
                         for c in track:
-                            track[c] = track[c] + extra[c]
-                clips.extend((n, a + i * self.FRAMES, b + i * self.FRAMES) for n, a, b in self.clips(suffix))
+                            track[c].extend(extra[c][a:b + 1])
+                    offset += b - a + 1
             self.animate("model/char/pcm", "pcm", size, clips, tracks)
         nodes = kit.node_list("model/obj/ball_nsbmd/ball00000001.nsbmd")
         ball = {n["name"]: {"t": [n["t"]] * self.FRAMES, "r": [n["r"]] * self.FRAMES} for n in nodes}
@@ -407,14 +413,23 @@ class Move:
             events.append((exit_key, "move_sprite 1, -160, 157, 14 &"))
         for n, first, last in self.CUTS:
             add("timeline 0 {", "    at_frame 0 {")
+            if (int(n) in self.sky_cuts) != (int(n)-1 in self.sky_cuts):
+                sky = int(n) in self.sky_cuts
+                add(f"        op_3071 0.0, {2000 if sky else 0}.0, 0.0, 0.0 &",
+                    f"        op_3081 0, {int(not sky)} &")
+                for actor, index, _ in self.cast:
+                    add(f"        op_3083 {actor}, {index}, {int(not sky)} &")
             if self.hide_stage and first == 0:
                 add("        op_3071 0.0, 2000.0, 0.0, 0.0 &")
                 for actor, index, _ in self.cast:
                     add(f"        op_3083 {actor}, {index}, 0 &")
             for actor, index, suffix in self.cast:
-                if first >= self.hide:
+                active = self.player_cuts.get(actor)
+                if first >= self.hide or (active is not None and int(n) not in active):
                     add(f"        set_player_pos {actor}, {index}, 0.0, -500.0, 0.0 &")
                 else:
+                    if active is not None and first and int(n) - 1 not in active:
+                        add(f"        set_player_pos {actor}, {index}, 0.0, 0.0, 0.0 &")
                     add(f'        play_player_clip {actor}, {index}, "{n}{suffix}" &')
             add(
                 f'        play_ball_clip 0, "{n}_bl" &',

@@ -41,6 +41,11 @@ class Goal:
     sounds: tuple
     shot_frames: int
     keeper_end: int = 65
+    aliases: tuple = ()
+
+    @property
+    def command_cases(self):
+        return ", ".join(map(str, (self.command, *self.aliases)))
 
     @property
     def variant(self):
@@ -62,7 +67,7 @@ class Goal:
 
 
 ZEAL = Goal(492, 120010, 3, zeal_beyond.BANK, tuple(sound[0] for sound in zeal_beyond.SOUNDS), zeal_beyond.FRAMES)
-TEMPEST = Goal(496, 120011, 2, tempest_break.BANK, tuple(sound[0] for sound in tempest_break.SOUNDS), tempest_break.FRAMES)
+TEMPEST = Goal(496, 120011, 2, tempest_break.BANK, tuple(sound[0] for sound in tempest_break.SOUNDS), tempest_break.FRAMES, aliases=(510,))
 INFERNO = Goal(487, 120012, 4, inferno.SOUND_BANK, tuple(inferno.SOUND_INDEX), raiou.FRAMES)
 BLOOM = Goal(bloom.SLOT, 120013, 3, bloom.SOUND_BANK, tuple(bloom.SOUND_INDEX), bloom.k(bloom.A_END), keeper_end=79)
 SHADOW_SHOT = field_shots.ZealShadow()
@@ -1197,7 +1202,7 @@ def special_goals():
     cases = []
     for g in GOALS:
         bank, _ = impact_audio(g)
-        cases.extend([f"        case 2, {g.command}", "        fade_out 1", f"        op_304a {g.code}",
+        cases.extend([f"        case 2, {g.command_cases}", "        fade_out 1", f"        op_304a {g.code}",
                       f'        load_se_bank 2, "{bank}"', f"        set &L3, {g.net}"])
         cases.append(f"        set &L4, {g.command}")
         cases.append("        break 2")

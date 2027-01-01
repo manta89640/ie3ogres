@@ -77,6 +77,7 @@ REWARDS = {
     911: 'Super Technique!', 266: 'Ijigen the Hand', 912: 'Element Boost', 288: 'The End',
     916: 'No Element', 183: 'Thunder Beast', 914: 'Slack Off', 268: 'Tamashii the Hand',
     860: 'Ultima Hand', 861: 'Death Bloom', 873: 'The Price of Perfection', 263: 'Prime Legend',
+    841: 'Neo Tempest',
 }
 FIELDS = {
     3: 'Teikoku', 4: 'Zeus', 8: 'Nose', 9: 'Mikage Sennou', 10: 'Shuuyou Meito',

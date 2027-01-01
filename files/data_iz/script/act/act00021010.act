@@ -165,7 +165,7 @@ function 15, 4097 {
         load_se_bank 2, "3D_9730"
         set &L4, 492
         break 2
-        case 2, 496
+        case 2, 496, 510
         fade_out 1
         op_304a 120021
         load_se_bank 2, "3D_9690"
