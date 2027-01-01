@@ -104,6 +104,9 @@ def test_rewards():
     bonuses = game.doc('clbonus.json')
     schema = table.parse_schema(bonuses['schema'])
     packed_bonuses = (BUILT / 'logic/clbonus.dat').read_bytes()
+    for bonus, prestige, friendship, exp in ((498, 1500, 80, 700), (GHOST_BONUS, 1750, 55, 800),
+                                             (494, 2000, 55, 900)):
+        assert struct.unpack_from('<IIH', packed_bonuses, bonus*24) == (prestige, friendship, exp)
     for match, bonus, drops, rates in (
         (705, REMATCH_BONUS, [937, 988, 877], [25, 25, 50]),
         (716, 498, [934, 753, 733], [25]*3),

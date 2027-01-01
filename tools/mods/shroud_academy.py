@@ -71,6 +71,7 @@ PATH = ((0, 13, 44), (22, 50, 44), (23, 87, 44), (27, 124, 44), (28, 161, 44), (
         (31, 198, 106), (30, 161, 106), (29, 124, 106), (26, 87, 106), (25, 50, 106), (21, 13, 106))
 ZODIAC_STORY_BONUS, ZODIAC_ROUTE_BONUS = 6, 511
 REMATCH_BONUS = 503
+DARK_ANGEL_MATCH = 20
 EPSILON_MATCH = 64
 OGRE_MATCH = 90
 STORY_BONUS = 496
@@ -158,7 +159,8 @@ def rewards(game):
     bonuses[STORY_BONUS] = dict(bonuses[0], dropItems=[RAION_MANUAL, 0, 0], dropRates=[100, 0, 0])
     drops = [TEMPEST_BREAK, ROYAL_CREST, GHOST_KIT]
     assert bonuses[GHOST_BONUS]['dropItems'] in ([0]*3, list(GHOST_MANUALS), drops)
-    bonuses[GHOST_BONUS] = dict(bonuses[69], dropItems=drops, dropRates=[50, 50, 25], extraDropRates=[0]*3)
+    bonuses[GHOST_BONUS] = dict(bonuses[69], prestige=1750, exp=800, dropItems=drops,
+                                dropRates=[50, 50, 25], extraDropRates=[0]*3)
     drops = [SOUTHAMPTON_KIT, 995, ENGLAND_KIT]
     assert bonuses[ENGLAND_BONUS]['dropItems'] in ([0, 0, 0], drops)
     bonuses[ENGLAND_BONUS] = dict(bonuses[79], dropItems=drops, dropRates=[25, 20, 25])
@@ -222,6 +224,8 @@ def route(game, teams):
             struct.pack_into('<H', raw, start+12, CITY_BONUS)
         if team == SENBATSU_TEAM:
             struct.pack_into('<H', raw, start+12, SENBATSU_BONUS)
+            dark_angel_bgm, = struct.unpack_from('<H', raw, DARK_ANGEL_MATCH*48+18)
+            struct.pack_into('<H', raw, start+18, dark_angel_bgm)
         if team == ANOTHER_TEAM:
             struct.pack_into('<H', raw, start+12, ANOTHER_BONUS)
         if team == VILLAINS_TEAM:

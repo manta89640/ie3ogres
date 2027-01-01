@@ -216,7 +216,7 @@ def rewards(game):
     bonuses = game.doc('clbonus.json')['entries']
     for index in (STORY_BONUS, ROUTE_BONUS):
         assert bonuses[index]['dropItems'][0] in (0, UNIFORM)
-    bonuses[STORY_BONUS] = dict(bonuses[4], exp=220, bonusExp=120, dropItems=[UNIFORM, 11, 0],
+    bonuses[STORY_BONUS] = dict(bonuses[4], prestige=220, exp=120, dropItems=[UNIFORM, 11, 0],
                                 dropRates=[25, 40, 0], extraDropRates=[0, 15, 0])
     bonuses[ROUTE_BONUS] = dict(bonuses[77], dropItems=[UNIFORM, 981, 1001],
                                 dropRates=[25, 30, 20], extraDropRates=[0, 15, 15])

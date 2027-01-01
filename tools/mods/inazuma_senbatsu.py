@@ -99,7 +99,8 @@ def rewards(game):
     bonuses = game.doc('clbonus.json')['entries']
     drops = [UNIFORM, 234, 271]
     assert bonuses[SENBATSU_BONUS]['dropItems'] in ([0]*3, drops)
-    bonuses[SENBATSU_BONUS] = dict(bonuses[88], dropItems=drops, dropRates=[25]*3, extraDropRates=[0]*3)
+    bonuses[SENBATSU_BONUS] = dict(bonuses[88], prestige=2000, exp=900, dropItems=drops,
+                                   dropRates=[25]*3, extraDropRates=[0]*3)
     game.save_simple('clbonus.json', bonuses)
 
 

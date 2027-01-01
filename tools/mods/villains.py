@@ -97,7 +97,8 @@ def rewards(game):
     drops = [UNIFORM, DEATH_BREAK, SUPERNOVA]
     assert bonuses[VILLAINS_BONUS]['dropItems'] in ([0]*3, [UNIFORM, DEATH_BREAK, SKILL_BOOK],
                                                    [UNIFORM, DEATH_BREAK, 0], drops)
-    bonuses[VILLAINS_BONUS] = dict(bonuses[GENESIS_MATCH], dropItems=drops, dropRates=[25]*3, extraDropRates=[0]*3)
+    bonuses[VILLAINS_BONUS] = dict(bonuses[GENESIS_MATCH], prestige=1500, exp=700, dropItems=drops,
+                                   dropRates=[25]*3, extraDropRates=[0]*3)
     game.save_simple('clbonus.json', bonuses)
 
 

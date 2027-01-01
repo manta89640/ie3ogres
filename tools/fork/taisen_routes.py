@@ -92,7 +92,7 @@ BGM = {
     1: 'Official Match', 2: 'Raimon Alumni match', 4: 'Teikoku', 5: 'Zeus',
     11: 'Running Inazuma', 12: 'Dark Emperors', 16: 'Shin Teikoku', 17: 'Gemini Storm',
     18: 'Epsilon', 19: 'The Genesis', 32: 'Ultimate Technique', 33: 'FFI Asia',
-    34: 'FFI World Stage', 36: 'Team K / Garshield', 37: 'Little Gigant', 40: 'Ogre',
+    34: 'FFI World Stage', 36: 'Team K / Garshield', 37: 'Dark Angel / Little Gigant', 40: 'Ogre',
 }
 FORMATIONS = {
     1: 'Basic', 2: 'Death Zone', 3: 'Ghost Dance', 4: 'Wild Park', 5: 'Grid 442',
@@ -324,7 +324,7 @@ def build():
                 node.update(name=opponent, jp=jp, crest=code, match=match, team=team,
                             squad=teams[team]['name'], level=level, field=FIELDS.get(field, venue),
                             fieldId=field, venue=venue, exp=prize['exp'], prestige=prize['prestige'],
-                            bonusExp=prize['bonusExp'], bonus=bonus, drops=drops, kit=kit,
+                            friendship=prize['friendship'], bonus=bonus, drops=drops, kit=kit,
                             opponentKit=squad['wearNo'], formation=formation, shape=shapes[formation],
                             system=FORMATIONS.get(formation),
                             bgm=bgm, track=track, theme=BGM.get(bgm, track), song=music.get(track, ''),

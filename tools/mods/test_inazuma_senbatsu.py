@@ -24,6 +24,8 @@ def test_match():
     games = (LOGIC/'games.dat').read_bytes()
     assert struct.unpack_from('<HBBHH4xH', games, 719*48) == (TEAM, 1, 99, 101, 0, 494)
     assert [i for i in range(len(games)//48) if struct.unpack_from('<H', games, i*48)[0] == TEAM] == [719]
+    for match in (20, 26, 91, 430, 719):
+        assert struct.unpack_from('<H', games, match*48+18) == (37,)
     rewards = (LOGIC/'clbonus.dat').read_bytes()
     assert struct.unpack_from('<3H6B', rewards, 494*24+10) == (UNIFORM, 234, 271, 25, 25, 25, 0, 0, 0)
     items = (LOGIC/'item.dat').read_bytes()
