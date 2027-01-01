@@ -65,8 +65,7 @@
 .public gShoesInfoFile
 .public FUN_ov16_02117598
 .public FUN_ov16_02117744
-.public FUN_020554b0
-.public FUN_020552cc
+.public _ZN17C2DAdventureLogic15findSpriteActorEii
 .public FUN_ov16_0211689c
 .public FUN_ov16_0211685c
 .public FUN_ov16_02114bf8
@@ -78,7 +77,7 @@
 .public FUN_ov16_02117770
 .public FUN_ov16_021176c4
 .public FUN_02046358
-.public FUN_ov16_020f81a4
+.public _ZNK11CCameraCtrl14spriteDistanceERK7VecFx32
 .public FUN_ov16_020f7c44
 .public FX_Div
 .public FUN_ov16_02117818

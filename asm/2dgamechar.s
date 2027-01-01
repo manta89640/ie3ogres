@@ -1706,10 +1706,7 @@ _02057844:
 	ldr r4, _02057B80 ; =g2DAdventureLogic
 	ldrb r2, [r7, #8]
 	ldr r0, [r4]
-	bl FUN_020554b0
-	mov r1, r0
-	ldr r0, [r4]
-	bl FUN_020552cc
+	bl _ZN17C2DAdventureLogic15findSpriteActorEii
 	mov r8, r0
 	ldr r0, _02057B84 ; =g3DSpriteCtrl
 	ldrh r1, [r7, #4]
@@ -1888,7 +1885,7 @@ _02057A90:
 	add r1, r8, #0x84
 	ldr r9, [r0]
 	mov r0, r9
-	bl FUN_ov16_020f81a4
+	bl _ZNK11CCameraCtrl14spriteDistanceERK7VecFx32
 	mov r8, r0
 	mov r0, r9
 	bl FUN_ov16_020f7c44

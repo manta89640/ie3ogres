@@ -332,8 +332,8 @@ FUN_02054854: ; 0x02054854
 	ldmfd sp!, {r4, r5, r6, pc}
 	arm_func_end FUN_02054854
 
-	arm_func_start FUN_0205488c
-FUN_0205488c: ; 0x0205488C
+	arm_func_start _ZN17C2DAdventureLogic12makeActorKeyEii
+_ZN17C2DAdventureLogic12makeActorKeyEii: ; 0x0205488C
 	cmp r1, #0
 	ble _0205489C
 	cmp r2, #0
@@ -345,7 +345,7 @@ _020548A4:
 	and r0, r2, #0xff
 	orr r0, r0, r1, lsl #8
 	bx lr
-	arm_func_end FUN_0205488c
+	arm_func_end _ZN17C2DAdventureLogic12makeActorKeyEii
 
 	arm_func_start FUN_020548b0
 FUN_020548b0: ; 0x020548B0
@@ -356,8 +356,8 @@ FUN_020548b0: ; 0x020548B0
 	bx lr
 	arm_func_end FUN_020548b0
 
-	arm_func_start FUN_020548c4
-FUN_020548c4: ; 0x020548C4
+	arm_func_start _ZN17C2DAdventureLogic9findActorEiPi
+_ZN17C2DAdventureLogic9findActorEiPi: ; 0x020548C4
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r5, #0
 	mov r7, r1
@@ -389,7 +389,7 @@ _02054920:
 	blt _02054904
 	mov r0, #0
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_020548c4
+	arm_func_end _ZN17C2DAdventureLogic9findActorEiPi
 
 	arm_func_start FUN_02054938
 FUN_02054938: ; 0x02054938
@@ -992,7 +992,7 @@ _020550BC:
 	mov r0, r8
 	mov r1, r6
 	mov r2, r5
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	ldrne r1, [sp, #0x90]
 	addne sp, sp, #0x74
@@ -1090,7 +1090,7 @@ FUN_020551a0: ; 0x020551A0
 	mov r0, r6
 	mov r1, r8
 	mov r2, r7
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r4, #0
 	mov r1, #0x40
 	beq _02055260
@@ -1110,7 +1110,7 @@ FUN_02055274: ; 0x02055274
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r1, r0
 	mov r0, r4
 	bl FUN_02054d54
@@ -1138,10 +1138,10 @@ _020552AC:
 
 	arm_func_start FUN_020552cc
 FUN_020552cc: ; 0x020552CC
-	ldr r12, _020552D8 ; =FUN_020548c4
+	ldr r12, _020552D8 ; =_ZN17C2DAdventureLogic9findActorEiPi
 	mov r2, #0
 	bx r12
-_020552D8: .word FUN_020548c4
+_020552D8: .word _ZN17C2DAdventureLogic9findActorEiPi
 	arm_func_end FUN_020552cc
 
 	arm_func_start FUN_020552dc
@@ -1159,17 +1159,17 @@ _020552FC:
 	add r1, r0, r1, lsl #2
 	ldr r1, [r1, #0x28]
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_020552dc
 
 	arm_func_start FUN_02055310
 FUN_02055310: ; 0x02055310
 	ldr r1, [r0, #0x3c]
-	ldr r12, _02055320 ; =FUN_020548c4
+	ldr r12, _02055320 ; =_ZN17C2DAdventureLogic9findActorEiPi
 	mov r2, #0
 	bx r12
-_02055320: .word FUN_020548c4
+_02055320: .word _ZN17C2DAdventureLogic9findActorEiPi
 	arm_func_end FUN_02055310
 
 	arm_func_start FUN_02055324
@@ -1318,7 +1318,7 @@ FUN_020554b0: ; 0x020554B0
 	mov r0, r5
 	mov r1, r4
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	movne r0, r4
 	ldmnefd sp!, {r3, r4, r5, pc}
@@ -1344,7 +1344,7 @@ FUN_02055528: ; 0x02055528
 	mov r6, r0
 	mov r4, r3
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r1, r0
 	mov r0, r6
 	mov r2, r5
@@ -1360,7 +1360,7 @@ FUN_02055558: ; 0x02055558
 	mov r6, r2
 	mov r2, r5
 	mov r7, r0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r4, r0
 	mov r0, r7
 	mov r1, r4
@@ -1413,7 +1413,7 @@ FUN_020555e8: ; 0x020555E8
 	str r4, [r7]
 	str r4, [r7, #4]
 	str r4, [r7, #8]
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r4, r0
 	mov r0, r5
 	mov r1, r4
@@ -1490,7 +1490,7 @@ FUN_02055720: ; 0x02055720
 	mov r6, r2
 	mov r2, r4
 	mov r7, r0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r5, r0
 	mov r0, r7
 	mov r1, r5
@@ -1544,7 +1544,7 @@ FUN_020557d8: ; 0x020557D8
 	mov r5, r2
 	mov r2, #0
 	mov r6, r0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r4, r0
 	mov r0, r6
 	mov r1, r4
@@ -1566,7 +1566,7 @@ FUN_0205581c: ; 0x0205581C
 	mov r2, #0
 	mov r7, r0
 	mov r5, r3
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r4, r0
 	mov r0, r7
 	mov r1, r4
@@ -1588,7 +1588,7 @@ FUN_0205586c: ; 0x0205586C
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r1, r0
 	mov r0, r4
 	mov r2, #1
@@ -1604,7 +1604,7 @@ FUN_02055890: ; 0x02055890
 	mov r2, r5
 	mov r8, r0
 	mov r7, r1
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r4, r0
 	mov r0, r8
 	mov r1, r4
@@ -1650,7 +1650,7 @@ FUN_02055938: ; 0x02055938
 	mov r2, r5
 	mov r8, r0
 	mov r7, r1
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	movs r4, r0
 	moveq r0, r5
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -1678,7 +1678,7 @@ FUN_020559a0: ; 0x020559A0
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r1, r0
 	mov r0, r4
 	bl FUN_02054ab4
@@ -1720,7 +1720,7 @@ FUN_02055a28: ; 0x02055A28
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r1, r0
 	mov r0, r4
 	bl FUN_02054ad4
@@ -1732,7 +1732,7 @@ FUN_02055a48: ; 0x02055A48
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r1, r0
 	mov r0, r4
 	bl FUN_020549c8
@@ -1746,7 +1746,7 @@ FUN_02055a68: ; 0x02055A68
 	mov r2, r5
 	mov r7, r0
 	mov r6, r1
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r4, r0
 	mov r0, r7
 	mov r1, r4
@@ -1787,7 +1787,7 @@ FUN_02055af0: ; 0x02055AF0
 	ldmlefd sp!, {r4, r5, r6, pc}
 	mov r5, #0
 	mov r2, r5
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r4, r0
 	mov r0, r6
 	mov r1, r4
@@ -1821,7 +1821,7 @@ FUN_02055b6c: ; 0x02055B6C
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r1, r0
 	mov r0, r4
 	bl FUN_02054edc
@@ -1833,7 +1833,7 @@ FUN_02055b8c: ; 0x02055B8C
 	stmfd sp!, {r4, lr}
 	mov r4, r2
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	and r1, r4, #0x5e
@@ -1846,7 +1846,7 @@ FUN_02055bb0: ; 0x02055BB0
 	stmfd sp!, {r4, lr}
 	mov r4, r2
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	and r1, r4, #0x5e
@@ -1941,7 +1941,7 @@ FUN_02055cb0: ; 0x02055CB0
 	ldr r9, [sp, #0x2c]
 	ldr r8, [sp, #0x30]
 	mov r4, r0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	movs r6, r0
 	moveq r0, r7
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
@@ -1972,7 +1972,7 @@ FUN_02055d2c: ; 0x02055D2C
 	stmfd sp!, {r4, lr}
 	mov r4, r2
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	strneb r4, [r0, #0xa7]
 	ldmfd sp!, {r4, pc}
@@ -1983,7 +1983,7 @@ FUN_02055d48: ; 0x02055D48
 	stmfd sp!, {r4, lr}
 	mov r4, #0
 	mov r2, r4
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	ldrneb r4, [r0, #0xa7]
 	mov r0, r4
@@ -2015,7 +2015,7 @@ _02055D88:
 	mov r1, r0
 	ldr r0, [sp, #4]
 	mov r2, r5
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	addeq sp, sp, #0x54
 	moveq r0, r5
@@ -2084,7 +2084,7 @@ _02055E84:
 	mov r3, r0
 	mov r2, #0
 	str r4, [r3, #0x3c]
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	beq _02055EF4
 	ldr r1, [sp, #4]
@@ -2105,7 +2105,7 @@ _02055F04:
 	add r0, r0, r7, lsl #2
 	ldr r1, [r0, #0x28]
 	ldr r0, [sp, #4]
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	beq _02055F48
 	mul r3, r7, r8
@@ -2124,7 +2124,7 @@ _02055F48:
 	ldr r0, [sp, #4]
 	mov r2, #0
 	ldr r1, [r0, #0x3c]
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	beq _02055F9C
 	mov r1, #0xc
@@ -2332,7 +2332,7 @@ unk_020906C8:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.global unk_020906E8
 unk_020906E8:
-	.word FUN_0205488c
+	.word _ZN17C2DAdventureLogic12makeActorKeyEii
 	.word FUN_020548b0
 	.word FUN_02054f48
 	.word FUN_02054f4c

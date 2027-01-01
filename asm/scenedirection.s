@@ -429,7 +429,7 @@ _0203053C:
 	str r5, [r4, #0xc]
 	mov r0, r4
 	mov r1, r6
-	bl FUN_02032e30
+	bl setupScenePortraits
 	ldr r0, _02030580 ; 0x02099EF0
 	ldr r0, [r0]
 	cmp r0, #0
@@ -452,7 +452,7 @@ FUN_02030584: ; 0x02030584
 	mov r4, r0
 	bl FUN_02031a2c
 	mov r0, r4
-	bl FUN_02032f3c
+	bl releaseScenePortraits
 	mov r0, r4
 	bl FUN_020362e0
 	ldr r0, _0203062C ; =0x02099F44
@@ -3284,7 +3284,7 @@ _02032D30: .word 0x00007FFF
 FUN_02032d34: ; 0x02032D34
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r0
-	bl FUN_02032f3c
+	bl releaseScenePortraits
 	ldr r4, _02032E2C ; =g3DPlaneCtrl
 	ldrsh r1, [r5, #0x36]
 	ldr r0, [r4]
@@ -3349,10 +3349,9 @@ _02032D98:
 _02032E2C: .word g3DPlaneCtrl
 	arm_func_end FUN_02032d34
 
-	arm_func_start FUN_02032e30
-FUN_02032e30: ; 0x02032E30
+	arm_func_start setupScenePortraits
+setupScenePortraits: ; 0x02032E30
 	stmfd sp!, {r4, lr}
-	sub sp, sp, #0x10
 	mov r4, r0
 	ldr r2, [r4, #0x10]
 	mov lr, #0
@@ -3362,7 +3361,6 @@ FUN_02032e30: ; 0x02032E30
 	cmp r1, #0
 	strb lr, [r0, #0x30d]
 	strb lr, [r0, #0x30e]
-	addeq sp, sp, #0x10
 	str r2, [r4, #0x10]
 	strb r12, [r4, #0x3c]
 	strb r12, [r4, #0x3d]
@@ -3374,56 +3372,13 @@ FUN_02032e30: ; 0x02032E30
 	str lr, [r4, #0x58]
 	str lr, [r4, #0x5c]
 	ldmeqfd sp!, {r4, pc}
-	ldr r3, _02032F2C ; =gAllocator
-	ldr r1, _02032F30 ; =0x0208FD34
-	ldr r0, [r3]
-	cmp r0, #0
-	beq _02032EB8
-	str lr, [sp]
-	str lr, [sp, #4]
-	str lr, [sp, #8]
-	add r2, r4, #0x54
-	str r12, [sp, #0xc]
-	bl _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
-_02032EB8:
-	ldr r3, _02032F2C ; =gAllocator
-	ldr r1, _02032F34 ; =0x0208FD4C
-	ldr r0, [r3]
-	cmp r0, #0
-	beq _02032EEC
-	mov r2, #0
-	str r2, [sp]
-	str r2, [sp, #4]
-	str r2, [sp, #8]
-	mov r12, #1
-	add r2, r4, #0x58
-	str r12, [sp, #0xc]
-	bl _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
-_02032EEC:
-	ldr r3, _02032F2C ; =gAllocator
-	ldr r1, _02032F38 ; =0x0208FD64
-	ldr r0, [r3]
-	cmp r0, #0
-	addeq sp, sp, #0x10
-	ldmeqfd sp!, {r4, pc}
-	mov r2, #0
-	str r2, [sp]
-	str r2, [sp, #4]
-	str r2, [sp, #8]
-	mov r12, #1
-	add r2, r4, #0x5c
-	str r12, [sp, #0xc]
-	bl _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
-	add sp, sp, #0x10
+	add r0, r4, #0x54
+	bl _ZN20ScenePortraitHeaders4loadEv
 	ldmfd sp!, {r4, pc}
-_02032F2C: .word gAllocator
-_02032F30: .word unk_0208FD34
-_02032F34: .word unk_0208FD4C
-_02032F38: .word unk_0208FD64
-	arm_func_end FUN_02032e30
+	arm_func_end setupScenePortraits
 
-	arm_func_start FUN_02032f3c
-FUN_02032f3c: ; 0x02032F3C
+	arm_func_start releaseScenePortraits
+releaseScenePortraits: ; 0x02032F3C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r4, r0
 	mov r8, #0
@@ -3484,23 +3439,8 @@ _02032FC4:
 	ldr r0, [r5]
 	mov r2, r6
 	bl _ZN12C3DPlaneCtrl12clearFlagAllEit
-	mov r8, #0
-	ldr r5, _02033144 ; =gAllocator
-	b _02033054
-_02033030:
-	add r0, r4, r8, lsl #2
-	ldr r1, [r0, #0x54]
-	cmp r1, #0
-	beq _02033048
-	mov r0, r5
-	bl _ZN10CAllocator10deallocateEPv
-_02033048:
-	add r0, r4, r8, lsl #2
-	str r7, [r0, #0x54]
-	add r8, r8, #1
-_02033054:
-	cmp r8, #3
-	blt _02033030
+	add r0, r4, #0x54
+	bl _ZN20ScenePortraitHeaders7releaseEv
 	mov r8, #0
 	b _02033110
 _02033064:
@@ -3565,8 +3505,7 @@ _02033110:
 	bl MI_CpuFill8
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _02033140: .word g3DPlaneCtrl
-_02033144: .word gAllocator
-	arm_func_end FUN_02032f3c
+	arm_func_end releaseScenePortraits
 
 	arm_func_start FUN_02033148
 FUN_02033148: ; 0x02033148
@@ -16139,18 +16078,6 @@ unk_0208FD0C:
 	.global unk_0208FD14
 unk_0208FD14:
 	.asciz "/data_iz/pic3d/script/%s.pac_"
-	.balign 4, 0
-	.global unk_0208FD34
-unk_0208FD34:
-	.asciz "/data_iz/face2d/fac.pkh"
-	.balign 4, 0
-	.global unk_0208FD4C
-unk_0208FD4C:
-	.asciz "/data_iz/face2d/fab.pkh"
-	.balign 4, 0
-	.global unk_0208FD64
-unk_0208FD64:
-	.asciz "/data_iz/face2d/ppu.pkh"
 	.balign 4, 0
 	.global unk_0208FD7C
 unk_0208FD7C:

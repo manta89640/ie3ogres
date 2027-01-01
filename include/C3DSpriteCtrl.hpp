@@ -14,9 +14,9 @@ typedef struct {
     u8 alpha;
     u8 polygonID;
     u16 colorMask;
-    s16 unk10;
-    s16 unk12;
-    void *unk14;
+    s16 animation;
+    s16 frame;
+    void *textureBuffer;
     u8 unk18;
     u8 unk19;
     u8 unk1A;
@@ -64,6 +64,9 @@ public:
     void finalize(void);
     void acquire(void);
     void release(void);
+    void copyFramePixels(SpriteComponent *part, int oldAnimation, int oldFrame);
+    void advanceFramePixels(SpriteComponent *part, int oldAnimation, int oldFrame);
+    void prepareFramePixels(SpriteComponent *part);
 
     C3DSprFile sprFile;
     Sprite *list;

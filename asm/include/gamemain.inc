@@ -1,3 +1,4 @@
+.public _ZN4Vram20uploadVisibleSpritesEv
 .public FUN_0204665c
 .public _ZN11MoviePlayer5sleepEv
 .public _ZN11AudioPlayer12FUN_0202b768Ev

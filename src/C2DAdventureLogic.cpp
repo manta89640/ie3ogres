@@ -14,6 +14,11 @@ bool isOldStoryOutfit(u16 wear)
 }
 }
 
+FieldActor *C2DAdventureLogic::findSpriteActor(int unit, int variant)
+{
+    return findActor(makeActorKey(unit & 0xfff, variant), NULL);
+}
+
 BOOL C2DAdventureLogic::restoreStoryParty(stRPGSaveData *field)
 {
     if (*gPlayLoader.getGlobalVariablePtr(5) >= jacketHandover) {

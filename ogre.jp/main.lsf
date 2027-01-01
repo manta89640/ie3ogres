@@ -137,6 +137,7 @@ Static main
 
 	Object main.nef.p/asm_fontmanager_2.s.o
 	Object main.nef.p/src_C2DAdventureLogic.cpp.o
+	Object main.nef.p/src_ScenePortraitHeaders.cpp.o
 	Object main.nef.p/src_CUnitMan.cpp.o
 	Object main.nef.p/asm_init_arm9_init_020876f8.s.o
 	Object main.nef.p/src_thread.cpp.o
@@ -171,6 +172,7 @@ Overlay overlay0
 {
 	After main
 	Object main.nef.p/asm_overlay0_overlay0.s.o
+	Object main.nef.p/src_adventurescreen_FieldPortraits.cpp.o
 }
 Overlay overlay1
 {

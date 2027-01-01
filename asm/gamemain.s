@@ -778,6 +778,7 @@ _0202B080:
 	bl _ZN6Thread9WakeUpAllEv
 	bl FUN_0202ac70
 	bl FUN_0202ad64
+	bl _ZN4Vram20uploadVisibleSpritesEv
 	ldr r0, _0202B1B0 ; =g3DVramMan
 	mov r1, #1
 	ldr r0, [r0]

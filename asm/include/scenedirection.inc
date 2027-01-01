@@ -100,11 +100,9 @@
 .public _ZN12C3DPlaneCtrl15setColorMaskAllEit
 .public _ZN12C3DPlaneCtrl15setPosAnchorAllEihh
 .public _ZN12C3DPlaneCtrl7destroyEi
-.public _ZN7CFileIO10readDirectEPKcPPvP10CAllocatorlmih
+.public _ZN20ScenePortraitHeaders4loadEv
+.public _ZN20ScenePortraitHeaders7releaseEv
 .public gAllocator
-.public unk_0208FD34
-.public unk_0208FD4C
-.public unk_0208FD64
 .public _ZN12C3DPlaneCtrl12clearFlagAllEit
 .public _ZN10CAllocator10deallocateEPv
 .public _ZN12C3DPlaneCtrl7setFlagEitb

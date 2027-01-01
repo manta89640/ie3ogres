@@ -86,6 +86,10 @@ def replay(core, start, name, timed=False, recorded=None):
             write(part + 20, bytes(4))
     if name == 'fixed_scale':
         write(mode, struct.pack('<I', 1))
+    if name == 'eager':
+        field = core.address('Vram::sFieldSprites')
+        assert core.u8(field)
+        write(field, b'\0')
 
     def header_state():
         result = ''
@@ -157,8 +161,12 @@ def profile(core, start, timed=False, experiments=False):
     comparisons = ['skip_npc_copies', 'fixed_scale', 'preseed_cache']
     runs = ['idle', 'event', 'detour']
     if experiments:
+        optimized = 'gFieldFaceIndex' in core.link_map
+        if optimized:
+            comparisons.append('eager')
         runs.extend(comparisons)
-        runs.extend(SHORT_READS)
+        if not optimized:
+            runs.extend(SHORT_READS)
     for name in runs:
         sample, _ = replay(core, start, name, timed, recorded if name == 'preseed_cache' else None)
         summarize(sample, rows if name in comparisons else None)

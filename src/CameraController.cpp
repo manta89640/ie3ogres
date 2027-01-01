@@ -45,3 +45,28 @@ void CameraController::Update(CCameraCtrl *cameraCtrl, int delta)
     cameraCtrl->applyPerspective();
     cameraCtrl->updateView(delta);
 }
+
+fx32 CCameraCtrl::spriteDistance(const VecFx32 &position) const
+{
+    const CameraTransform &view = cameras[cameraIdx].final;
+    VecFx32 direction, offset, normal, correction;
+    VEC_Subtract(&view.target, &view.pos, &direction);
+    VEC_Subtract(&position, &view.pos, &offset);
+    VEC_CrossProduct(&direction, &offset, &normal);
+    VEC_CrossProduct(&direction, &normal, &correction);
+    if (!correction.x && !correction.y && !correction.z) {
+        return VEC_Distance(&view.pos, &view.target);
+    }
+
+    VEC_Normalize(&correction, &correction);
+    VEC_Subtract(&view.pos, &position, &offset);
+    fx32 distance = VEC_DotProduct(&correction, &offset);
+    if (distance <= 0) return VEC_Distance(&view.pos, &view.target);
+
+    correction.x = FX_Mul(correction.x, distance);
+    correction.y = FX_Mul(correction.y, distance);
+    correction.z = FX_Mul(correction.z, distance);
+    VecFx32 projected;
+    VEC_Add(&position, &correction, &projected);
+    return VEC_Distance(&view.pos, &projected);
+}

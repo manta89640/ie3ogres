@@ -17598,7 +17598,7 @@ FUN_ov0_020cc018: ; 0x020CC018
 	mov r1, r0
 	mov r0, r4
 	mov r2, r6
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	movs r5, r0
 	moveq r0, r6
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -17639,7 +17639,7 @@ FUN_ov0_020cc0b8: ; 0x020CC0B8
 	mov r1, r0
 	mov r0, r6
 	mov r2, r5
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	movs r4, r0
 	moveq r0, r5
 	ldmeqfd sp!, {r4, r5, r6, pc}
@@ -17703,7 +17703,7 @@ _020CC1C8:
 	mov r0, r4
 	mov r1, r7
 	mov r2, r6
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	movs r7, r0
 	addeq sp, sp, #0x2c
 	moveq r0, r6
@@ -17888,7 +17888,7 @@ FUN_ov0_020cc460: ; 0x020CC460
 	ldr r7, [sp, #0x38]
 	mov r8, r0
 	mov r4, #1
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	movs r6, r0
 	addeq sp, sp, #0xc
 	moveq r0, r5
@@ -18079,7 +18079,7 @@ FUN_ov0_020cc734: ; 0x020CC734
 	mov r2, r7
 	ldr r5, [sp, #0x30]
 	mov r6, r0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	movs r4, r0
 	addeq sp, sp, #0xc
 	moveq r0, r7
@@ -18216,7 +18216,7 @@ FUN_ov0_020cc92c: ; 0x020CC92C
 	mov r8, r2
 	mov r2, r6
 	mov r9, r0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	movs r4, r0
 	subeq r0, r6, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
@@ -18272,7 +18272,7 @@ FUN_ov0_020cc9ec: ; 0x020CC9EC
 	ldr r8, [sp, #0x28]
 	mov r10, r0
 	mov r11, r3
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	movs r4, r0
 	subeq r0, r7, #1
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -18329,12 +18329,12 @@ FUN_ov0_020ccac0: ; 0x020CCAC0
 	mov r6, r2
 	mov r7, r0
 	mov r2, r4
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r5, r0
 	mov r0, r7
 	mov r1, r6
 	mov r2, r4
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	mov r6, r0
 	mov r0, r7
 	mov r1, r5
@@ -18860,7 +18860,7 @@ _020CD134:
 	mov r1, r0
 	mov r0, r8
 	mov r2, r5
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	beq _020CD17C
 	add r7, r7, #1
@@ -18871,7 +18871,7 @@ _020CD17C:
 	ldr r1, [r8, #0x3c]
 	mov r0, r8
 	mov r2, #0
-	bl FUN_020548c4
+	bl _ZN17C2DAdventureLogic9findActorEiPi
 	cmp r0, #0
 	movne r1, #3
 	strneb r1, [r0, #0x2d]

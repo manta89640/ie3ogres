@@ -516,7 +516,7 @@
 .public FUN_0205449c
 .public FUN_02054dd8
 .public FUN_02054390
-.public FUN_020548c4
+.public _ZN17C2DAdventureLogic9findActorEiPi
 .public FUN_0205445c
 .public unk_0209A1A8
 .public FUN_02053cf4

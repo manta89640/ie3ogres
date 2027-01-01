@@ -4,7 +4,15 @@ ie3ogre_cpp += custom_target('kit_colours',
     command: [find_program('python3', native: true), files('../tools/mods/kit_colours.py'), '@INPUT@', '@OUTPUT@'],
 )
 
+ie3ogre_cpp += custom_target('field_portraits',
+    input: [fac_pack[1], fab_pack[1], '../files/data_iz/face2d/ppu.pkh'],
+    output: 'FieldPortraits.h',
+    command: [find_program('python3', native: true), files('../tools/mods/field_portraits.py'), '@INPUT@', '@OUTPUT@'],
+)
+
 ie3ogre_cpp += files(
+    'ScenePortraitHeaders.cpp',
+    'adventurescreen/FieldPortraits.cpp',
     'nitromain.cpp',
     'izmain.cpp',
     'gamemodes.cpp',

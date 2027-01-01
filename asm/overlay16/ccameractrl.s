@@ -29,8 +29,6 @@
 .public VEC_Distance
 .public VEC_Subtract
 .public VEC_Normalize
-.public FUN_02053214
-.public FUN_0205318c
 
 	.include "/macros/function.inc"
 
@@ -1348,79 +1346,6 @@ _020F8170:
 	add sp, sp, #0x18
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	arm_func_end FUN_ov16_020f7fc0
-
-	arm_func_start FUN_ov16_020f81a4
-FUN_ov16_020f81a4: ; 0x020F81A4
-	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
-	sub sp, sp, #0xc
-	mov r4, r0
-	mov r7, r1
-	bl FUN_ov16_020f7c14
-	mov r5, r0
-	mov r0, r4
-	bl FUN_ov16_020f7c24
-	mov r4, r0
-	add r3, sp, #0
-	mov r0, r5
-	mov r1, r4
-	mov r2, r7
-	bl FUN_02053214
-	mov r0, r5
-	mov r1, r4
-	mov r2, r7
-	bl FUN_0205318c
-	mov r6, r0
-	ldr r0, [sp]
-	cmp r0, #0
-	ldreq r0, [sp, #4]
-	cmpeq r0, #0
-	ldreq r0, [sp, #8]
-	cmpeq r0, #0
-	beq _020F8214
-	cmp r6, #0
-	bgt _020F8228
-_020F8214:
-	mov r0, r5
-	mov r1, r4
-	bl VEC_Distance
-	add sp, sp, #0xc
-	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-_020F8228:
-	add r4, sp, #0
-	mov r0, r4
-	mov r1, r4
-	bl VEC_Normalize
-	ldr r2, [sp]
-	ldr r1, [sp, #4]
-	smull r12, r3, r2, r6
-	adds r8, r12, #0x800
-	smull r2, r12, r1, r6
-	adc r1, r3, #0
-	mov r3, r8, lsr #0xc
-	orr r3, r3, r1, lsl #20
-	ldr r0, [sp, #8]
-	adds lr, r2, #0x800
-	smull r2, r1, r0, r6
-	adc r0, r12, #0
-	adds r2, r2, #0x800
-	mov r12, lr, lsr #0xc
-	orr r12, r12, r0, lsl #20
-	adc r0, r1, #0
-	mov r6, r2, lsr #0xc
-	orr r6, r6, r0, lsl #20
-	mov r0, r7
-	mov r1, r4
-	mov r2, r4
-	str r3, [sp]
-	str r12, [sp, #4]
-	str r6, [sp, #8]
-	bl VEC_Add
-	mov r0, r5
-	mov r1, r4
-	bl VEC_Distance
-	add sp, sp, #0xc
-	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov16_020f81a4
 
 	.section .init, 4
 	arm_func_start FUN_ov16_02117e20

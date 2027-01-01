@@ -61,6 +61,8 @@ public:
     void setRotation(VecFx32 rot, int mode, int arg3, fx32 speed);
     void setDistance(fx32 distance, int mode, int arg3, fx32 speed);
 
+    fx32 spriteDistance(const VecFx32 &position) const;
+
     Camera cameras[5];
     int cameraIdx;
     int backupIdx;

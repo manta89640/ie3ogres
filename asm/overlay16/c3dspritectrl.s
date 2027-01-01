@@ -1,3 +1,5 @@
+.public _ZN13C3DSpriteCtrl18advanceFramePixelsEP15SpriteComponentii
+.public _ZN13C3DSpriteCtrl18prepareFramePixelsEP15SpriteComponent
 .public _ZN4Vram18FlushSpriteTextureEPvm
 .public _ZN10C3DVramMan10getTexSizeE10GXTexSizeS10GXTexSizeT8GXTexFmt
 .public _ZN10C3DVramMan11getPlttSizeE8GXTexFmt
@@ -1373,8 +1375,8 @@ _02115E9C:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	arm_func_end FUN_ov16_02115d00
 
-	arm_func_start FUN_ov16_02115eb4
-FUN_ov16_02115eb4: ; 0x02115EB4
+	arm_func_start _ZN13C3DSpriteCtrl15copyFramePixelsEP15SpriteComponentii
+_ZN13C3DSpriteCtrl15copyFramePixelsEP15SpriteComponentii: ; 0x02115EB4
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0xc
 	mov r10, r1
@@ -1550,7 +1552,7 @@ _0211612C:
 	bl _ZN4Vram18FlushSpriteTextureEPvm
 	add sp, sp, #0xc
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	arm_func_end FUN_ov16_02115eb4
+	arm_func_end _ZN13C3DSpriteCtrl15copyFramePixelsEP15SpriteComponentii
 
 	arm_func_start FUN_ov16_02116140
 FUN_ov16_02116140: ; 0x02116140
@@ -1696,7 +1698,7 @@ _02116328:
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl FUN_ov16_02115eb4
+	bl _ZN13C3DSpriteCtrl18advanceFramePixelsEP15SpriteComponentii
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _02116348:
 	sub r0, r1, r5
@@ -1838,7 +1840,7 @@ FUN_ov16_021164d0: ; 0x021164D0
 	mov r2, r5
 	mov r3, r4
 	strb r12, [r6, #0x1b]
-	bl FUN_ov16_02115eb4
+	bl _ZN13C3DSpriteCtrl15copyFramePixelsEP15SpriteComponentii
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov16_021164d0
@@ -2044,6 +2046,9 @@ _021167A0:
 	cmp r0, #0
 	beq _021167D8
 _021167C0:
+	mov r0, r9
+	mov r1, r4
+	bl _ZN13C3DSpriteCtrl18prepareFramePixelsEP15SpriteComponent
 	mov r0, r9
 	mov r1, r6
 	mov r2, r4
@@ -2712,7 +2717,7 @@ _02116FE4:
 	strh r7, [r1, #0x12]
 	strb r4, [r1, #0x1a]
 	strb r4, [r1, #0x1b]
-	bl FUN_ov16_02115eb4
+	bl _ZN13C3DSpriteCtrl15copyFramePixelsEP15SpriteComponentii
 _0211701C:
 	sub r6, r6, #1
 	cmp r6, #1
