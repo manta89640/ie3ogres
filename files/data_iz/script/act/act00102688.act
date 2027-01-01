@@ -70,6 +70,7 @@ function 1, 4097 {
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "02_df_s0" &
+            set_player_visible L1, 0, 0 &
             play_ball_clip 0, "02_bl_1" &
             play_effect_clip 1, "02_ef_1", 2 &
             play_effect_clip 2, "02_ef_1", 2 &
@@ -79,6 +80,7 @@ function 1, 4097 {
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "03_df_s0_1" &
+            set_player_visible L1, 0, 1 &
             play_ball_clip 0, "03_bl_1" &
             play_effect_clip 1, "03_ef_1", 2 &
             play_effect_clip 2, "03_ef_1", 2 &

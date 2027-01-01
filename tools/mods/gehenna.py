@@ -416,6 +416,7 @@ def check_cues():
             raise ValueError(f"{name} falls outside the active clips at frame {frame}")
 
 
+@kit.gate_draws
 def script():
     check_cues()
     lines = ["function 1, 4097 {"]

@@ -217,7 +217,9 @@ function 1, 4097 {
             set_effect_mode 0, 4 &
             play_effect_clip 0, "00", 1 &
             set_effect_pos 1, 0.0, -400.0, 0.0 &
+            set_effect_mode 1, 0 &
             set_effect_pos 2, 0.0, -400.0, 0.0 &
+            set_effect_mode 2, 0 &
             set_effect_pos 3, 0.0, 0.0, 0.0 &
             play_effect_clip 3, "06_ef", 2 &
             set_effect_pos 4, 0.0, 0.0, 0.0 &

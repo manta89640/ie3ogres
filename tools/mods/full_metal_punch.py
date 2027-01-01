@@ -5,6 +5,7 @@ import struct
 from math import acos, cos, degrees, dist, sin, tau
 
 import hissatsu_kit as kit
+from hissatsu_visibility import apply_visibility
 import ultima_hand as keeper
 from field_moves import Move, blend_transition, body, pose, save_script, stock
 from field_sfx import METAL, METAL_BANK
@@ -981,6 +982,7 @@ class FullMetalPunch(Move):
         self.fittings(joints)
         fragments(self, joints)
         script = (DATA / "script/act/act00109920.act").read_text().replace("mbv_c474", "mbv_c448")
+        script = re.sub(r"^ +set_effect_mode [1-9], [01] &\n", "", script, flags=re.MULTILINE)
         script = script.replace("op_304a 109920", f"op_304a {self.act}")
         script = re.sub(r'^ +play_effect_clip 3, "(?!04_ef_1).*\n', "", script, flags=re.MULTILINE)
         script = re.sub(
@@ -1012,4 +1014,4 @@ class FullMetalPunch(Move):
             if cut == "03_cm":
                 events += f"\n            at_frame {contact} {{\n                op_3077 2 &\n            }}"
             script = script.replace(marker, marker + events)
-        save_script(self.act, script)
+        save_script(self.act, apply_visibility(script))

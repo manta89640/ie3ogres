@@ -61,7 +61,9 @@ function 1, 4097 {
                 play_player_clip L3, 0, "00_df_b1" &
                 play_ball_clip 0, "00_bl" &
                 play_effect_clip 1, "00_ef", 2 &
+                set_effect_mode 1, 0 &
                 play_effect_clip 2, "00_ef", 2 &
+                set_effect_mode 2, 0 &
                 op_3048 "00_cm" &
             }
             at_frame 20 {
@@ -72,10 +74,14 @@ function 1, 4097 {
             at_frame 0 {
                 play_player_clip L1, 0, "01_df_s0" &
                 play_player_clip L2, 0, "03_df_s0" &
+                set_player_visible L2, 0, 0 &
                 play_player_clip L3, 0, "03_df_s0" &
+                set_player_visible L3, 0, 0 &
                 play_ball_clip 0, "00_bl" &
                 play_effect_clip 1, "01_ef", 2 &
+                set_effect_mode 1, 1 &
                 play_effect_clip 2, "01_ef", 2 &
+                set_effect_mode 2, 1 &
                 op_3048 "01_cm" &
             }
         }
@@ -93,10 +99,12 @@ function 1, 4097 {
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "03_df_s0" &
+                set_player_visible L1, 0, 0 &
                 play_player_clip L2, 0, "03_df_s0" &
                 play_player_clip L3, 0, "03_df_s0" &
                 play_ball_clip 0, "03_bl" &
                 play_effect_clip 1, "03_ef", 2 &
+                set_effect_mode 1, 0 &
                 play_effect_clip 2, "03_ef", 2 &
                 op_3048 "03_cm" &
             }
@@ -104,13 +112,17 @@ function 1, 4097 {
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "04_df_s0" &
+                set_player_visible L1, 0, 1 &
                 play_player_clip L2, 0, "04_df_b0" &
+                set_player_visible L2, 0, 1 &
                 play_player_clip L3, 0, "04_df_b1" &
+                set_player_visible L3, 0, 1 &
                 op_3083 L1, 0, 0 &
                 op_3083 L2, 0, 0 &
                 op_3083 L3, 0, 0 &
                 play_ball_clip 0, "04_bl" &
                 play_effect_clip 1, "04_ef", 2 &
+                set_effect_mode 1, 1 &
                 play_effect_clip 2, "04_ef", 2 &
                 op_3071 0.0, 0.0, 100.0, 0.0 &
                 op_3048 "04_cm" &
@@ -137,7 +149,9 @@ function 1, 4097 {
                 play_player_clip L3, 0, "00_df_b1" &
                 play_ball_clip 0, "00_bl" &
                 play_effect_clip 1, "00_ef", 2 &
+                set_effect_mode 1, 0 &
                 play_effect_clip 2, "00_ef", 2 &
+                set_effect_mode 2, 0 &
                 op_3048 "00_cm" &
             }
             at_frame 20 {
@@ -148,10 +162,14 @@ function 1, 4097 {
             at_frame 0 {
                 play_player_clip L1, 0, "01_df_s0" &
                 play_player_clip L2, 0, "03_df_s0" &
+                set_player_visible L2, 0, 0 &
                 play_player_clip L3, 0, "03_df_s0" &
+                set_player_visible L3, 0, 0 &
                 play_ball_clip 0, "00_bl" &
                 play_effect_clip 1, "01_ef", 2 &
+                set_effect_mode 1, 1 &
                 play_effect_clip 2, "01_ef", 2 &
+                set_effect_mode 2, 1 &
                 op_3048 "01_cm" &
             }
         }
@@ -169,10 +187,12 @@ function 1, 4097 {
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "03_df_s0" &
+                set_player_visible L1, 0, 0 &
                 play_player_clip L2, 0, "03_df_s0" &
                 play_player_clip L3, 0, "03_df_s0" &
                 play_ball_clip 0, "03_bl" &
                 play_effect_clip 1, "03_ef", 2 &
+                set_effect_mode 1, 0 &
                 play_effect_clip 2, "03_ef", 2 &
                 op_3048 "03_cm" &
             }
@@ -180,13 +200,17 @@ function 1, 4097 {
         timeline 0 {
             at_frame 0 {
                 play_player_clip L1, 0, "04_df_s0_1" &
+                set_player_visible L1, 0, 1 &
                 play_player_clip L2, 0, "04_df_b0_1" &
+                set_player_visible L2, 0, 1 &
                 play_player_clip L3, 0, "04_df_b1_1" &
+                set_player_visible L3, 0, 1 &
                 op_3083 L1, 0, 0 &
                 op_3083 L2, 0, 0 &
                 op_3083 L3, 0, 0 &
                 play_ball_clip 0, "04_bl_1" &
                 play_effect_clip 1, "04_ef_1", 2 &
+                set_effect_mode 1, 1 &
                 play_effect_clip 2, "04_ef_1", 2 &
                 op_3071 0.0, 0.0, 50.0, 0.0 &
                 op_3048 "04_cm_1" &

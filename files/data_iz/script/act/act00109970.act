@@ -52,9 +52,12 @@ function 1, 4097 {
             play_effect_clip 1, "00_ef", 2 &
             play_effect_clip 2, "00_ef", 2 &
             play_effect_clip 3, "00_ef", 2 &
+            set_effect_mode 3, 0 &
             set_player_pos L2, 0, 0.0, -400.0, 0.0 &
+            set_player_visible L2, 0, 0 &
             op_3083 L2, 0, 0 &
             set_player_pos L3, 0, 0.0, -400.0, 0.0 &
+            set_player_visible L3, 0, 0 &
             op_3083 L3, 0, 0 &
             op_3048 "00_cm" &
         }
@@ -81,8 +84,10 @@ function 1, 4097 {
             play_effect_clip 2, "01_ef", 2 &
             play_effect_clip 3, "01_ef", 2 &
             set_player_pos L2, 0, 0.0, 0.0, 0.0 &
+            set_player_visible L2, 0, 1 &
             op_3083 L2, 0, 1 &
             set_player_pos L3, 0, 0.0, 0.0, 0.0 &
+            set_player_visible L3, 0, 1 &
             op_3083 L3, 0, 1 &
             op_3048 "01_cm" &
         }
@@ -101,8 +106,10 @@ function 1, 4097 {
             play_effect_clip 2, "02_ef", 2 &
             play_effect_clip 3, "02_ef", 2 &
             set_player_pos L1, 0, 0.0, -400.0, 0.0 &
+            set_player_visible L1, 0, 0 &
             op_3083 L1, 0, 0 &
             set_player_pos L2, 0, 0.0, -400.0, 0.0 &
+            set_player_visible L2, 0, 0 &
             op_3083 L2, 0, 0 &
             op_3048 "02_cm" &
         }
@@ -118,8 +125,10 @@ function 1, 4097 {
             play_effect_clip 2, "03_ef", 2 &
             play_effect_clip 3, "03_ef", 2 &
             set_player_pos L2, 0, 0.0, 0.0, 0.0 &
+            set_player_visible L2, 0, 1 &
             op_3083 L2, 0, 1 &
             set_player_pos L3, 0, 0.0, -400.0, 0.0 &
+            set_player_visible L3, 0, 0 &
             op_3083 L3, 0, 0 &
             op_3048 "03_cm" &
         }
@@ -136,9 +145,12 @@ function 1, 4097 {
             play_effect_clip 1, "04_ef", 2 &
             play_effect_clip 2, "04_ef", 2 &
             play_effect_clip 3, "04_ef", 2 &
+            set_effect_mode 3, 1 &
             set_player_pos L1, 0, 0.0, 0.0, 0.0 &
+            set_player_visible L1, 0, 1 &
             op_3083 L1, 0, 1 &
             set_player_pos L3, 0, 0.0, 0.0, 0.0 &
+            set_player_visible L3, 0, 1 &
             op_3083 L3, 0, 1 &
             op_3048 "04_cm" &
         }
@@ -172,10 +184,13 @@ function 1, 4097 {
             play_effect_clip 2, "05_ef", 2 &
             play_effect_clip 3, "05_ef", 2 &
             set_player_pos L1, 0, 0.0, -400.0, 0.0 &
+            set_player_visible L1, 0, 0 &
             op_3083 L1, 0, 0 &
             set_player_pos L2, 0, 0.0, -400.0, 0.0 &
+            set_player_visible L2, 0, 0 &
             op_3083 L2, 0, 0 &
             set_player_pos L3, 0, 0.0, -400.0, 0.0 &
+            set_player_visible L3, 0, 0 &
             op_3083 L3, 0, 0 &
             op_3048 "05_cm" &
         }

@@ -1158,6 +1158,7 @@ def _format_at_frames(events):
     )
 
 
+@kit.gate_draws
 def build_act_script():
     lines = [f"""function 1, 4097 {{
     set &L1, op_4009()

@@ -1252,6 +1252,7 @@ def _format_at_frames(events):
     )
 
 
+@kit.gate_draws
 def build_act_script(is_chain=False):
     cut_starts = {"00": 0.0, "01": T_CUT1, "02": T_CUT2, "03": T_CUT3}
     cues = CHAIN_CUES if is_chain else NORMAL_CUES

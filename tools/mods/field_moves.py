@@ -304,6 +304,7 @@ class Move:
         crush = pulse(f, self.hit, 1, 5)
         return [1 + 0.32 * crush, 1 + 0.32 * crush, 1 - 0.56 * crush + 1.6 * pulse(f, self.release + 3, 3, 14)]
 
+    @kit.gate_draws
     def script(self, *, chain=False):
         banner_y = 135 if chain else 162
         lines = ["function 1, 4097 {"]

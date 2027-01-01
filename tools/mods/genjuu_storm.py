@@ -360,6 +360,7 @@ SOUND_RATES = {name: rate for _, name, _, _, _, rate, _ in SCORE}
 CUES = [(frame, name) for frame, name, *_ in SCORE]
 
 
+@kit.gate_draws
 def script():
     lines = ["function 1, 4097 {"]
 

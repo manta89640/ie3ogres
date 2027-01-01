@@ -112,6 +112,7 @@ function 1, 4097 {
             play_ball_clip 0, "04_bl" &
             op_3077 3 &
             set_player_pos L1, 0, 0.0, -500.0, 0.0 &
+            set_player_visible L1, 0, 0 &
             move_sprite 0, -104, 166, 16 &
             set_effect_pos 1, 0.0, 0.0, 0.0 &
             play_effect_clip 1, "04_ef", 2 &

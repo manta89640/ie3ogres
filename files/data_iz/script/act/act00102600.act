@@ -44,6 +44,7 @@ function 1, 4097 {
             play_player_clip L2, 0, "00_df_s0" &
             play_ball_clip 0, "00_bl" &
             play_effect_clip 1, "00_ef", 2 &
+            set_effect_mode 1, 0 &
             op_3048 "00_cm" &
         }
         at_frame 10 {
@@ -56,6 +57,7 @@ function 1, 4097 {
             play_player_clip L2, 0, "01_df_s0" &
             play_ball_clip 0, "01_bl" &
             play_effect_clip 1, "01_ef", 2 &
+            set_effect_mode 1, 1 &
             op_3048 "01_cm" &
         }
     }

@@ -48,6 +48,7 @@ function 1, 4097 {
             play_player_clip L1, 0, "00_at_s0" &
             play_player_clip L2, 0, "00_at_b0" &
             play_player_clip L3, 0, "00_df_s1" &
+            set_player_visible L3, 0, 0 &
             play_ball_clip 0, "00_bl" &
             play_effect_clip 1, "00_ef", 2 &
             op_3048 "00_cm" &
@@ -84,6 +85,7 @@ function 1, 4097 {
             play_player_clip L1, 0, "03_at_s0" &
             play_player_clip L2, 0, "03_at_b0" &
             play_player_clip L3, 0, "03_df_s1" &
+            set_player_visible L3, 0, 1 &
             play_ball_clip 0, "01_bl" &
             play_effect_clip 1, "03_ef", 2 &
             op_3048 "03_cm" &

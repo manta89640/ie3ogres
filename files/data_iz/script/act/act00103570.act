@@ -104,6 +104,7 @@ function 1, 4097 {
                 play_player_clip L1, 0, "05_df_s0" &
                 play_ball_clip 0, "05_bl" &
                 play_effect_clip 1, "05_ef", 2 &
+                set_effect_mode 1, 0 &
                 op_3048 "05_cm" &
             }
             at_frame 70 {

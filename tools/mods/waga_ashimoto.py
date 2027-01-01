@@ -1383,6 +1383,7 @@ def _format_at_frames(events):
     return "".join(out)
 
 
+@kit.gate_draws
 def block_act_script():
     lines = [f"""function 1, 4097 {{
     set &L1, op_4011(1, 0)

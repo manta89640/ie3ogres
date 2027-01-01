@@ -90,6 +90,7 @@ function 1, 4097 {
                 play_ball_clip 0, "04_bl" &
                 play_effect_clip 1, "04_ef", 2 &
                 play_effect_clip 2, "04_ef", 2 &
+                set_effect_mode 2, 0 &
                 op_3048 "04_cm" &
             }
             at_frame 70 {
@@ -152,6 +153,7 @@ function 1, 4097 {
                 play_ball_clip 0, "04_bl_1" &
                 play_effect_clip 1, "04_ef_1", 2 &
                 play_effect_clip 2, "04_ef_1", 2 &
+                set_effect_mode 2, 0 &
                 op_3048 "04_cm_1" &
             }
             at_frame 70 {

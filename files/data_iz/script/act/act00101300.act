@@ -54,7 +54,9 @@ function 1, 4097 {
             play_player_clip L3, 0, "01_at_s0" &
             play_ball_clip 0, "00_bl" &
             play_effect_clip 1, "00_ef", 2 &
+            set_effect_mode 1, 0 &
             play_effect_clip 2, "00_ef", 2 &
+            set_effect_mode 2, 0 &
             play_effect_clip 3, "00_ef", 2 &
             op_3048 "00_cm" &
         }
@@ -81,6 +83,7 @@ function 1, 4097 {
             play_player_clip L3, 0, "01_at_s0" &
             play_ball_clip 0, "02_bl" &
             play_effect_clip 1, "02_ef", 2 &
+            set_effect_mode 1, 1 &
             play_effect_clip 2, "02_ef", 2 &
             play_effect_clip 3, "02_ef", 2 &
             op_3048 "02_cm" &
@@ -94,6 +97,7 @@ function 1, 4097 {
             play_ball_clip 0, "03_bl" &
             play_effect_clip 1, "03_ef", 2 &
             play_effect_clip 2, "03_ef", 2 &
+            set_effect_mode 2, 1 &
             play_effect_clip 3, "03_ef", 2 &
             op_3048 "03_cm" &
         }
@@ -108,6 +112,7 @@ function 1, 4097 {
             play_player_clip L3, 0, "04_df_s0" &
             play_ball_clip 0, "04_bl" &
             play_effect_clip 1, "04_ef", 2 &
+            set_effect_mode 1, 0 &
             play_effect_clip 2, "04_ef", 2 &
             free_effect 3
             op_3048 "04_cm" &
@@ -120,6 +125,7 @@ function 1, 4097 {
             play_player_clip L3, 0, "05_df_s0" &
             play_ball_clip 0, "05_bl" &
             play_effect_clip 1, "05_ef", 2 &
+            set_effect_mode 1, 1 &
             play_effect_clip 2, "05_ef", 2 &
             op_3048 "05_cm" &
         }

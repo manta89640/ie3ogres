@@ -857,6 +857,7 @@ CUES = {
 }
 
 
+@kit.gate_draws
 def script(shot):
     defender_id = "L1" if shot else "L2"
     last = 6 if shot else 5

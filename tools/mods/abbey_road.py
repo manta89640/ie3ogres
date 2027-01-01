@@ -1020,6 +1020,7 @@ def cut_events(nn, start, end):
     return "".join(lines)
 
 
+@kit.gate_draws
 def act_script():
     effect_setup = "".join(f"    load_effect {n}, {n}\n    set_effect_pos {n}, 0.0, 0.0, 0.0\n" for n in EFFECTS)
     lines = [f"""function 1, 4097 {{

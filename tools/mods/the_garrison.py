@@ -1249,6 +1249,7 @@ def _format_at_frames(events):
 
 # ---------------------------------------------------------------- act scripts (Block + Shoot Block)
 
+@kit.gate_draws
 def block_act_script():
     cuts = SHARED_CUTS + BLOCK_CUTS
     lines = [f"""function 1, 4097 {{
@@ -1375,6 +1376,7 @@ def block_act_script():
     return "\n".join(lines) + "\n"
 
 
+@kit.gate_draws
 def shoot_block_act_script(force_block_success=False):
     cuts = SHARED_CUTS + SB_CUTS
     if force_block_success:

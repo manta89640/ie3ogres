@@ -1325,6 +1325,7 @@ def _format_at_frames(events):
                    for tick, stmt in sorted(events, key=lambda x: x[0]))
 
 
+@kit.gate_draws
 def block_act_script():
     cut_starts = {"00": 0.0, "01": T_CUT1, "02": T_CUT2, "03": T_CUT3}
     lines = [f"""function 1, 4097 {{
@@ -1419,6 +1420,7 @@ def block_act_script():
     return "\n".join(lines) + "\n"
 
 
+@kit.gate_draws
 def shoot_block_act_script():
     cut_starts = {"00": 0.0, "01_1": T_CUT1, "02_1": T_CUT2}
     lines = [f"""function 1, 4097 {{

@@ -85,6 +85,7 @@ function 1, 4097 {
             op_3048 "02_cm" &
             op_3071 0.0, 0.0, 0.0, 0.0 &
             set_effect_pos 4, 0.0, -400.0, 0.0 &
+            set_effect_mode 4, 0 &
         }
     }
     timeline 0 {

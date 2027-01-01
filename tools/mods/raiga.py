@@ -2149,6 +2149,7 @@ def install_composite_cue_bank(bank, mixes, template_bank="3D_4420"):
 
 # ---------------------------------------------------------------- Solo Shoot Act Script
 
+@kit.gate_draws
 def act_script():
     last = CUTS[-1][0]
     effect_setup = "".join(f"    load_effect {n}, {n}\n    set_effect_pos {n}, 0.0, 0.0, 0.0\n" for n in EFFECTS)

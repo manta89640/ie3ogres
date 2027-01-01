@@ -171,10 +171,13 @@ function 1, 4097 {
     timeline 0 {
         at_frame 0 {
             set_player_pos L1, 0, 0.0, -500.0, 0.0 &
+            set_player_visible L1, 0, 0 &
             play_ball_clip 0, "03_bl" &
             set_effect_mode 0, 0 &
             set_effect_pos 1, 0.0, -500.0, 0.0 &
+            set_effect_mode 1, 0 &
             set_effect_pos 2, 0.0, -500.0, 0.0 &
+            set_effect_mode 2, 0 &
             set_effect_pos 3, 0.0, 0.0, 0.0 &
             play_effect_clip 3, "03_ef", 2 &
             op_3048 "03_cm" &

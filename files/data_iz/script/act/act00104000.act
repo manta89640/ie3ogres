@@ -65,6 +65,7 @@ function 1, 4097 {
             play_player_clip L1, 0, "02_at_s0" &
             play_ball_clip 0, "02_bl" &
             play_effect_clip 1, "02_ef", 2 &
+            set_effect_mode 1, 0 &
             play_effect_clip 2, "02_ef", 2 &
             op_3048 "02_cm" &
             op_3071 0.0, 0.0, 0.0, 0.0 &

@@ -90,6 +90,7 @@ function 1, 4097 {
             play_player_clip L2, 0, "03_df_b0" &
             play_ball_clip 0, "03_bl" &
             play_effect_clip 1, "03_ef", 2 &
+            set_effect_mode 1, 0 &
             play_effect_clip 2, "03_ef", 2 &
             op_3048 "03_cm" &
         }

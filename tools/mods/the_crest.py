@@ -962,6 +962,7 @@ def sound_cues(cut):
 
 # ---------------------------------------------------------------- act script
 
+@kit.gate_draws
 def act_script(block=False):
     banner_y = 135 if block else 162
     tag_setup = ('    load_sprite 1, "mbv_c004"\n    set_sprite_pos 1, 256, 157\n    show_sprite 1, 1\n' if block else "")

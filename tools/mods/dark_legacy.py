@@ -1648,6 +1648,7 @@ def sound_cues(cut):
 
 # ---------------------------------------------------------------- act script
 
+@kit.gate_draws
 def act_script():
     last = CUTS[-1][0]
     effect_setup = "".join(f"    load_effect {n}, {n}\n    set_effect_pos {n}, 0.0, 0.0, 0.0\n" for n in EFFECTS)

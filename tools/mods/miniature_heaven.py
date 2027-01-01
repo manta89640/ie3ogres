@@ -1119,6 +1119,7 @@ def sound_cues(cut_idx):
     return "".join(lines)
 
 
+@kit.gate_draws
 def act_script():
     """Canon Level-5 solo dribble act script (modeled on Heaven's Time 101190 / Angel Ball 101640)."""
     last = CUTS[-1][0]

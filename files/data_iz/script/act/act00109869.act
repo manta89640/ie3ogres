@@ -53,6 +53,7 @@ function 1, 4097 {
             play_ball_clip 0, "00_bl" &
             play_effect_clip 1, "00_ef", 2 &
             play_effect_clip 2, "00_ef", 2 &
+            set_effect_mode 2, 0 &
             op_3048 "00_cm" &
             op_3081 0, 0 &
         }
@@ -75,6 +76,7 @@ function 1, 4097 {
             play_ball_clip 0, "01_bl_1" &
             play_effect_clip 1, "01_ef_1", 2 &
             play_effect_clip 2, "01_ef_1", 2 &
+            set_effect_mode 2, 1 &
             op_3048 "01_cm_1" &
             op_3081 0, 1 &
         }

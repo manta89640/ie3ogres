@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "editor"))
 
+from hissatsu_visibility import gate_draws  # noqa: E402,F401
 from nitro import api, author  # noqa: E402
 
 DATA = ROOT / "files" / "data_iz"

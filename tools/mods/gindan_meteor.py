@@ -421,6 +421,7 @@ def sound_bank():
     audio.install_bank(folder, BANK, cues)
 
 
+@kit.gate_draws
 def script():
     out = [f"""function 1, 4097 {{
     set &L1, op_4009()

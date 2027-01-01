@@ -468,6 +468,7 @@ def sounds():
     wall_sfx.install_bank(BANK, SOUNDS, **sound_mix())
 
 
+@kit.gate_draws
 def script():
     lines = ["function 1, 4097 {"]
 

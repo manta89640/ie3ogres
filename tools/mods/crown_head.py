@@ -390,6 +390,7 @@ def sounds():
     audio.install_bank(directory, BANK, cues, tune_to_rate=True)
 
 
+@kit.gate_draws
 def script(block):
     y = 135 if block else 162
     lines = ["function 1, 4097 {"]

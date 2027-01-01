@@ -1473,6 +1473,7 @@ def _timeline_block(nn, cut_start, extra="", sound_lines=""):
     )
 
 
+@kit.gate_draws
 def act_script():
     effect_setup = "".join(f"    load_effect {n}, {n}\n    set_effect_pos {n}, 0.0, 0.0, 0.0\n" for n in EFFECTS)
 

@@ -68,6 +68,7 @@ function 1, 4097 {
                 play_player_clip L1, 0, "01_df_s0" &
                 play_ball_clip 0, "01_bl" &
                 play_effect_clip 1, "01_ef", 2 &
+                set_effect_mode 1, 0 &
                 play_effect_clip 2, "01_ef", 2 &
                 play_effect_clip 3, "01_ef", 2 &
                 op_3071 0.0, 0.0, 0.0, 0.0 &
@@ -119,6 +120,7 @@ function 1, 4097 {
                 play_player_clip L1, 0, "01_df_s0" &
                 play_ball_clip 0, "01_bl" &
                 play_effect_clip 1, "01_ef", 2 &
+                set_effect_mode 1, 0 &
                 play_effect_clip 2, "01_ef", 2 &
                 play_effect_clip 3, "01_ef", 2 &
                 op_3071 0.0, 0.0, 0.0, 0.0 &

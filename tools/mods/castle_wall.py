@@ -1488,6 +1488,7 @@ def _format_at_frames(events):
 
 # ---------------------------------------------------------------- Act Scripts (Block + Shoot Block)
 
+@kit.gate_draws
 def block_act_script():
     lines = [f"""function 1, 4097 {{
     set &L1, op_4011(1, 0)
@@ -1596,6 +1597,7 @@ def block_act_script():
     return "\n".join(lines) + "\n"
 
 
+@kit.gate_draws
 def shoot_block_act_script():
     sb_sequence = ["00_1", "01_1", "02", "03_1", "04_1"]
     lines = [f"""function 1, 4097 {{

@@ -409,6 +409,7 @@ def sound(source):
     install_bank(folder, BANK, cues, tune_to_rate=True, long_notes=True)
 
 
+@kit.gate_draws
 def script():
     lines = ["function 1, 4097 {"]
 

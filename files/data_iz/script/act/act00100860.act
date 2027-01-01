@@ -77,6 +77,7 @@ function 1, 4097 {
     timeline 0 {
         at_frame 0 {
             play_player_clip L1, 0, "02_at_s0" &
+            set_player_visible L1, 0, 0 &
             play_player_clip L2, 0, "02_at_b0" &
             play_player_clip L3, 0, "02_at_b1" &
             play_ball_clip 0, "02_bl" &
@@ -159,6 +160,7 @@ function 1, 4097 {
             play_player_clip L3, 0, "08_at_b1" &
             play_ball_clip 0, "08_bl" &
             play_effect_clip 1, "08_ef", 2 &
+            set_effect_mode 1, 0 &
             play_effect_clip 2, "08_ef", 2 &
             play_effect_clip 3, "08_ef", 2 &
             op_3048 "08_cm" &

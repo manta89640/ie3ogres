@@ -369,6 +369,7 @@ def sound():
     kit.install_derived_bank(BANK, "3D_007", paired_sound)
 
 
+@kit.gate_draws
 def script():
     lines = ["function 1, 4097 {"]
 

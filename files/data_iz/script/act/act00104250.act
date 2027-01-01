@@ -50,6 +50,7 @@ function 1, 4097 {
             play_effect_clip 1, "00_ef", 2 &
             play_effect_clip 2, "00_ef", 2 &
             play_effect_clip 3, "00_ef", 2 &
+            set_effect_mode 3, 0 &
             op_3048 "00_cm" &
         }
         at_frame 20 {
@@ -75,6 +76,7 @@ function 1, 4097 {
             play_effect_clip 1, "02_ef", 2 &
             play_effect_clip 2, "02_ef", 2 &
             play_effect_clip 3, "02_ef", 2 &
+            set_effect_mode 3, 1 &
             op_3071 0.0, 2000.0, 0.0, 0.0 &
             op_3083 L1, 0, 0 &
             op_3083 L2, 0, 0 &

@@ -73,6 +73,7 @@ function 1, 4097 {
             play_player_clip L2, 0, "w00_fly_s1" &
             play_ball_clip 0, "w00_fly" &
             play_effect_clip 1, "w00_fly" &
+            set_effect_mode 1, 0 &
             play_effect_clip 2, "w00_fly" &
             play_effect_clip 3, "w00_fly" &
             op_3048 "w00_fly" &
@@ -84,6 +85,7 @@ function 1, 4097 {
             play_player_clip L2, 0, "w00_jmp3_s1" &
             play_ball_clip 0, "w00_jmp3" &
             play_effect_clip 1, "w00_jmp3" &
+            set_effect_mode 1, 1 &
             play_effect_clip 2, "w00_jmp3" &
             play_effect_clip 3, "w00_jmp3" &
             op_3048 "w00_jmp3" &
