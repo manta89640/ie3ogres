@@ -6,6 +6,7 @@ This directory documents the complete Inazuma Eleven 3 hissatsu (special move) a
 
 | File | What's Inside |
 |---|---|
+| [performance.md](performance.md) | Hissatsu frame pacing, measured rendering costs, refactoring priorities and hardware checks. |
 | [opcodes.md](file:///Users/user/Projects/ie3ogres/docs/fork/hissatsu/opcodes.md) | Complete Act Script bytecode reference (flow, timelines, camera, stage, players, ball, effects, fades, sprites, sound, tactics, queries). |
 | [moves.md](file:///Users/user/Projects/ie3ogres/docs/fork/hissatsu/moves.md) | All 360+ hissatsu moves, 21 tactics, and basic actions mapped to `actCode`, cut count, duration, SE bank, and effect pacs. |
 | [effects-by-tag.md](file:///Users/user/Projects/ie3ogres/docs/fork/hissatsu/effects-by-tag.md) | **Start here when picking VFX/particles:** all 748 3D effect pacs organized by visual motif (Shared, Creatures, Fire, Lightning, Wind, Ice/Water, Earth, Cosmic, Light/Dark, Shockwaves, Trails/Speed Lines, Impacts, Auras, Slashes, Shields, Smoke/Debris). |
