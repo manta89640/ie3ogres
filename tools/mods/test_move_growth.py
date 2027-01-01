@@ -42,7 +42,13 @@ def test_move_growth():
                 grade = player[f"learn{i}Grade"]
                 assert grade <= len(curves[custom[slot]["growthType"]]), (player["unitNo"], slot, grade)
 
-    for slot, base, uses, maximum in ((449, 95, 80, 109), (476, 108, 90, 124), (492, 110, 100, 128)):
+    inferno = commands[487]
+    assert [m["id"] for m in commands if m["growthType"] == inferno["growthType"]] == [487]
+    assert curves[inferno["growthType"]] == [(0, 0), (15, 2), (35, 6), (55, 10), (80, 19)]
+    assert curves[2][-1] == (80, 14)
+    assert inferno["tpCost"] == 67
+
+    for slot, base, uses, maximum in ((449, 95, 80, 109), (476, 108, 90, 124), (487, 120, 80, 139), (492, 110, 100, 128)):
         move = custom[slot]
         steps = curves[move["growthType"]]
         assert len(steps) == 5 and move["power"] == base, slot

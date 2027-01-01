@@ -6,6 +6,7 @@ The lions flank a midair scissor volley and discharge into the departing shot.
 """
 
 import argparse
+import copy
 import math
 import sys
 from functools import lru_cache
@@ -47,6 +48,7 @@ from gamedata import GameData  # noqa: E402
 from nitro import author, effectmodel, motion, nsbca  # noqa: E402
 
 SLOT = 487
+INFERNO_GROWTH = 4
 ACT = 109780
 NAME = "らいおうインフェルノ"
 DESCRIPTION = "[火/ひ]\u3000ＴＰ６７\u3000３[人/にん]\nシュート[技/わざ]"
@@ -1780,12 +1782,19 @@ def add_hissatsu():
         "partner2Param": 14,
         "partner2Value": RAION_SLOT,
         "flags": 0,
-        "growthType": 2,
+        "growthType": INFERNO_GROWTH,
         "actCode": ACT,
         "actCodeAlt": 0,
     })
     commands[SLOT] = entry
-    return game.save_commands(commands)
+    curves = game.doc("lvup_command.json")["entries"]
+    assert all(m["growthType"] != INFERNO_GROWTH for m in commands if m["id"] != SLOT)
+    curve = copy.deepcopy(next(row for row in curves if row["growthType"] == 2))
+    curve["growthType"] = INFERNO_GROWTH
+    mastery = next(step for step in curve["grades"] if step["usesNeeded"] == 80)
+    mastery["powerBonus"] = 19
+    curves = [row for row in curves if row["growthType"] != INFERNO_GROWTH]
+    return game.save_simple("lvup_command.json", curves + [curve]) + game.save_commands(commands)
 
 
 def main():

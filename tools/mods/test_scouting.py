@@ -12,6 +12,7 @@ POWER = '_ZN9CUtilGame21applyShootChainEffectEP4UnitPK12SCommandInfoiiiS1_i'
 RESOLVE = '_ZN11CLogicThink22resolveCommandPartnersEP4UnitiPt'
 FIND = '_Z18FindActiveUnitByNoti'
 COST = '_ZN12SCommandInfo19calcEffectiveTpCostEP4Unit'
+GROWTH_BONUS = '_Z20GetWeatherPowerBonusii'
 COMMANDS, GAME, STATE = 0x02250000, 0x02260000, 0x02270000
 
 
@@ -40,12 +41,15 @@ def match():
             game.starts[section] = min(s['sh_addr'] for s in elf.iter_sections() if s.name == section)
             game.map_section(section)
         game.symbols.update({s.name: s['st_value'] for s in elf.get_section_by_name('.symtab').iter_symbols()
-                             if s.name in skip | {POWER, COST, 'gGameData'} and s['st_value']})
+                             if s.name in skip | {POWER, COST, GROWTH_BONUS, 'gGameData'} and s['st_value']})
     for offset, address, file in [(0x7d4, COMMANDS, 'command'), (0x7e0, COMMANDS+0x5000, 'unitcalc'),
                                   (0x7e4, COMMANDS+0x6000, 'calcbase'), (0x83c, COMMANDS+0x7000, 'lvup_command')]:
         game.write(game.logic+offset, 'I', address)
         cpu.mem_write(address, (LOGIC/(file+'.dat')).read_bytes())
-    game.write(game.logic+0x838, 'I', 9)
+    game.write(game.logic+0x838, 'I', (LOGIC/'lvup_command.dat').stat().st_size // 41)
+    for uses, bonus in ((0, 0), (15, 2), (35, 6), (55, 10), (79, 10), (80, 19), (255, 19)):
+        assert game.call(GROWTH_BONUS, game.logic, COMMANDS + 36*487, uses) == bonus
+    assert game.call(GROWTH_BONUS, game.logic, COMMANDS + 36*496, 80) == 14
     game.write(game.symbols['gGameData']+0x98, 'H', 0)
     game.write(UNIT+0x68, 'I', SAVE)
     game.write(UNIT+0x88, 'I', STATE)

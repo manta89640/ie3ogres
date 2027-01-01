@@ -32,7 +32,7 @@ Players can compete outside their listed position here. Training is refocused on
 
 | Job | Stock leader | Next two | What changes in Great Valley |
 |---|---|---|---|
-| Direct shot | Sutefuda 326 | Blue 313, Hide Nakata 308 | Suma 352 first, Trick 306 fifth, Leo 297 seventh, Salem 282 tenth |
+| Direct shot | Sutefuda 326 | Blue 313, Hide Nakata 308 | Suma 352 first, Trick 306 fifth, Leo 304 sixth, Salem 282 tenth |
 | Save | Takeshi 306 | Genda 279, Byakko 266 | Bartemi 288 second, Karyu 266 tied fourth |
 | Dribble | Baddap 253 | Drago 246, Hide Nakata 242 | No custom player takes over. Nanriku is 36th at 211 |
 | Tackle | Kururun 241 | Suzaku 238, Teres and Gokka 234 | Yoroi 258 first. Yoshimine 224 ranks 18th |
@@ -54,7 +54,7 @@ The 18 IDs are the 16 story players and Shroud's two recruits. Kage Reo (Mirror 
 | A+ | Salem 686 · Wood FW | 6 · 10 · 3 | A self-contained long shooter and chain option. 148 TP buys three Death Blooms at 45. With Big Moves they cost 54, leaving 40 for a 27-cost Rose Splash after two. |
 | A+ | Yoshimine 3741 · Wood DF | 7 · 15 · 5 | 84 Guard, 76 Speed and Speed Plus. Genjuu Storm is solo and reaches 224 despite Wind on Wood. It lacks the shot-block flag. Put him beside Yoroi. |
 | A+ | Karyu 3754 · Fire GK | 4 · 4 · 4 | Fire alternative to Bartemi. Gehenna reaches 123 mastered move power. Heijoushin improves his emergency basic save. Protect the two-cast breakpoint. |
-| A+ | Leo 3802 · Wind MF | 8 · 5 · 404 | Twin Raion plus Inferno costs 117, exactly his natural TP. His best supported dribble-to-shot sequence succeeds 31.4% against the panel. Needs Trick and another Raion user for Inferno. |
+| A+ | Leo 3802 · Wind MF | 8 · 5 · 404 | Twin Raion plus Inferno costs 117, exactly his natural TP. His best supported dribble-to-shot sequence succeeds 32.45% against the panel. Needs Trick and another Raion user for Inferno. |
 | A | Robotex 3769 · Wind FW | 45 · 58 · 28 | Shoot Plus, 78 Speed, a solo carry, a shot block and a shot. Fewer than 1% of the pool have higher natural Speed. He frees a slot on Suma. Teach Wind Crossfire and Konshin for 359 twice with a Fire partner. |
 | A | Meiji 3898 · Wood DF | 43 · 73 · 30 | Wood affinity raises Waga Ashimoto e from 166 to 182, moving his native tackle from 498th to 266th. With Go to Hell and Konshin he reaches 313 twice, 18th for repeat tackles. |
 | A | Bianca 3749 · Earth MF | 34 · 52 · 11 | A solo dribble, a shot block and an on-element long shot. A 43-cost tackle plus a 40-cost carry leaves 57 of 140, short of Heaven Drive. Tackle then shoot leaves 28, exactly 20%, still above Revival's trigger. |
@@ -77,6 +77,8 @@ Stop and Delay now reaches 74 for 44 TP. Twin Raion reaches 82 for 50 with one p
 
 Zeal Beyond costs 62 base and 74 with Big Moves. Suma retains first place at full training, with 10 TP remaining after two shots. Zeal Shadow moves from 61 to 64 base. Meiji can still shoot twice for 152 of 155 with Big Moves. Among 2,337 independent repeat-shot builds, Zeal Shadow drops from 128 selections to 56 and Death Bloom rises from one to 70. These counts describe build choices, not available copies.
 
+**Raiou Inferno.** Its final upgrade at 80 uses brings it from 130 to 139, ahead of Big Bang and Jet Stream at 136. The base stays at 120 and the cost at 67 TP. With Trick and Kage Reo, Leo reaches 438 once with Big Moves and Konshin or 384 twice with Konshin and Shoot Force. A chain finisher who lacks Inferno still inherits only its base power.
+
 **Tempest Break.** Fire, Wood and Earth each contribute one player, including the shooter. The shot stays Wind, so nobody in a legal trio gets the same-element bonus. Only Trick still picks it in the independent repeat-shot search, down from 296 players out of 2,337. That test excludes external skills. In the team test, teach Salem Tempest Break and Konshin, add Trick and Bianca as the Fire and Earth partners, and supply Shoot Plus and Shoot Force. Salem reaches 456 for 50 TP twice. He can still use Death Bloom alone.
 
 **Shop limits.** Each save can buy Stop and Delay, Zeal Rocket, Zeal Shadow, The Trident, Deck Lance, Full Metal Punch and Brain Force once each. Teaching or selling one leaves it sold out. For the scouts-only squad I would give Brain Force to Robotex so he can combine with Trick. I would use Stop and Delay on Nanriku, leave Leo with his two native dribbles, and give Trick Zeal Rocket.
@@ -96,7 +98,7 @@ The duel selects a move by its **raw signed table power**, before growth. It kee
 | Suma fires directly | 352 | Zeal Beyond gets 110 + 18 and Suma's Big Moves |
 | Suma → Trick | 275 | Trick inherits 110, then adds his enhanced increment. This comparison isolates personal effects |
 | Suma → Trick → Salem | 297 | Two increments still fail to recover the lost mastery and personal boost |
-| Leo with Trick and Kage Reo | 297 | Fire Inferno keeps its +14 growth, lacks affinity, receives the full combination bonus |
+| Leo with Trick and Kage Reo | 304 | Fire Inferno keeps its +19 growth, lacks affinity, receives the full combination bonus |
 | Same Inferno → Salem | 336 | Salem loses the growth but brings Kanpeki and a fresh chain step |
 | Sanzou with Yoroi and Bianca | 254 | Royal Crest without Link Shooter |
 | Same Royal Crest → Trick | 242 | Using Trick late costs power |
@@ -127,7 +129,7 @@ Both players use their native notebook specialist builds. Only the two independe
 | Suma | 100% | 100% | 100% | 80.25% |
 | Sutefuda | 99.25% | 100% | 100% | 47.25% |
 | Trick | 87.75% | 98% | 97% | 17.75% |
-| Leo | 5.5% | 21% | 92.75% | 0% |
+| Leo | 11% | 28.75% | 96.5% | 0% |
 | Salem | 16.25% | 38% | 33.5% | 0% |
 | Baddap | 40.75% | 68.25% | 64.25% | 0% |
 | Gouenji 10 | 31.25% | 58.25% | 52.5% | 0% |

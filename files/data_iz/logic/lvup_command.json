@@ -784,6 +784,91 @@
           "powerBonus": 0
         }
       ]
+    },
+    {
+      "growthType": 4,
+      "grades": [
+        {
+          "usesNeeded": 15,
+          "powerBonus": 2
+        },
+        {
+          "usesNeeded": 35,
+          "powerBonus": 6
+        },
+        {
+          "usesNeeded": 55,
+          "powerBonus": 10
+        },
+        {
+          "usesNeeded": 80,
+          "powerBonus": 19
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 255,
+          "powerBonus": 255
+        },
+        {
+          "usesNeeded": 0,
+          "powerBonus": 0
+        }
+      ]
     }
   ]
 }
