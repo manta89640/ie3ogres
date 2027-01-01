@@ -58,7 +58,7 @@ class GorgeousRay(Move):
     FRAMES = 92
     EFFECTS: ClassVar = {1: range(6), 2: range(5), 3: (4, 5), 4: range(6)}
     speedlines = (5,)
-    hit, release, banner, hide = HIT, RELEASE, 54, 76
+    hit, release, banner, hide = HIT, RELEASE, 0, 76
     bank = sfx.BANK
     sounds = tuple((name,) for name in sfx.SOUNDS)
     cues: ClassVar = [

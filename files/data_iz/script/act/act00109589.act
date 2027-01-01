@@ -60,7 +60,13 @@ function 1, 4097 {
             op_3048 "00_cm" &
         }
         at_frame 1 {
+            move_sprite 0, 128, 135, 16 &
+        }
+        at_frame 1 {
             play_se 2, 1 &
+        }
+        at_frame 16 {
+            move_sprite 1, 48, 157, 10 &
         }
         at_frame 52 {
             set_ball_pos 0, 0.0, -500.0, 0.0 &
@@ -124,12 +130,6 @@ function 1, 4097 {
         }
         at_frame 32 {
             play_se 2, 6 &
-        }
-        at_frame 56 {
-            move_sprite 0, 128, 135, 16 &
-        }
-        at_frame 72 {
-            move_sprite 1, 48, 157, 10 &
         }
         at_frame 76 {
             op_3077 3 &

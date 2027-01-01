@@ -38,13 +38,19 @@ def test_command():
         assert text.index('op_3048 "05_cm"') < text.index("op_3071 0.0, 0.0")
         assert text.count("set_ball_pos 0, 0.0, -500.0, 0.0") == 1
         check_bank(text, move.bank, move.sounds, samples)
+        slides = [[], []]
+        slide_pattern = r"at_frame (\d+) \{\s+move_sprite (\d), (-?\d+), \d+, (\d+) &"
         for cut, (_, start, end) in zip(text.split("timeline 0 {")[1:], move.CUTS, strict=True):
-            for tick, length in re.findall(r"at_frame (\d+) \{\s+move_sprite \d, .*?, \d+, (\d+) &", cut):
-                assert int(tick) + int(length) <= (end - start) * 4
+            for tick, sprite, x, length in re.findall(slide_pattern, cut):
+                assert int(tick) + int(length) <= (end - start) * move.frame_ticks
+                slides[int(sprite)].append((start * move.frame_ticks + int(tick), int(x)))
             for tick in re.findall(r"at_frame (\d+) \{\s+op_3077 3 &", cut):
-                assert int(tick) == (ray.HIT - start) * 4
+                assert int(tick) == (ray.HIT - start) * move.frame_ticks
             for tick in re.findall(r"at_frame (\d+) \{\s+set_ball_pos 0, 0\.0, -500\.0, 0\.0 &", cut):
                 assert int(tick) == (ray.ABSORB - start) * move.frame_ticks
+        exit_tick = (ray.RELEASE + 5) * move.frame_ticks
+        assert slides[0] == [(1, 128), (exit_tick, -104)]
+        assert slides[1] == ([(4 * move.frame_ticks, 48), (exit_tick, -160)] if chain else [])
     plate = read_png(DATA / f"pic2d/cmd/mbd_c/mbd_c{ray.SLOT:08}.png")[2]
     assert any(13 in row for row in plate)
     assert not any(any(row[88:]) for row in plate)
