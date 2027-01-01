@@ -318,6 +318,8 @@ def items(game, manuals=None, kits=None):
             struct.pack_into('<BHHH', record, 29, 15, cmd, 0 if skill else 10000, MANUAL_ICONS[info['category']])
             if skill:
                 desc = info['description']
+            elif cmd == 449:
+                desc = f"ＴＰ{info['tpCost']}\nシャドウかビヨンド必須".translate(FULL_WIDTH_DIGITS)
             else:
                 element = '　風林火山'[info['element']]
                 desc = f"{element}　ＴＰ{info['tpCost']}　{info['partnerCount'] + 1}人の秘伝書".translate(FULL_WIDTH_DIGITS)

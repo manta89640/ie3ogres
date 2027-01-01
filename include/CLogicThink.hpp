@@ -86,7 +86,8 @@ struct STeamMatchStats {
 struct SCommandInfo {
     u8 category;
     u8 tpCost;
-    u8 bodyA[0x04];
+    u8 reservedCostBytes[2];
+    s16 baseTpCost;
     u8 skillBonus;
     u8 useCondition;
     u8 element;
@@ -201,7 +202,7 @@ public:
     SItemData *getItemData(u16 itemId);
     BOOL canReceiveMatchDrop(u16 itemId, int quantity);
     int selectKeeperBaseCmd(Unit *unit, int randBit, int reserved);
-    int selectBestUnitCmd(Unit *unit, int category, int arg3, int maxRange, int arg5);
+    int selectBestUnitCmd(Unit *unit, int category, int index, int flags, int isFever);
     s8 getCommandActionOffset(int cmdId);
     SUnitActionPlan *updateUnitStamina(Unit *unit);
     u8 getUnitFormationPosType(Unit *unit);

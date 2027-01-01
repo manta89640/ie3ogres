@@ -20,8 +20,8 @@
 .public _ZN4Unit9getUnitIdEv
 .public gUtilGame
 .public gGameData
-.public _ZN4Unit18getSpCmdSlotUnusedEi
-.public _ZN9CUtilGame25getCurrentAntiShootRecordEv
+.public _ZN11CLogicThink20canUnitAffordCommandEP4UnitiPi
+.public _ZN11CLogicThink17selectBestUnitCmdEP4Unitiiii
 .public _ZN4Unit10getTeamIdxEv
 .public _ZN9CUtilGame17isTeamFeverActiveEi
 .public gLogicThink

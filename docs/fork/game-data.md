@@ -111,6 +111,14 @@ Partner unit params:
 `cmd_cond` (64 x 12) holds the use conditions: op, target/count, unit param, ?, u16 values[4].
 `command_price.json` is not about commands: it is the item price table (1024 items: type, buy, sell).
 
+### Zeal Rocket
+
+Zeal Rocket (449) requires someone in the shooter's current 16 to know Zeal Shadow (476)
+or Zeal Beyond (492). All six learned slots count, including those of substitutes and the
+shooter. The check applies to both sides in the command menu and automatic long-shot
+selection. Rocket remains a solo shot costing 55 base TP. The qualifying player spends
+no additional TP and takes no partner slot. Shadow and Beyond have no squad requirement.
+
 ## Limited shop manuals
 
 [ShopStock](../../src/mainmenuscreen/ShopStock.cpp) records one successful purchase per save for

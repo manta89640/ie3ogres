@@ -104,6 +104,8 @@ def install():
         desc = attr + "　ＴＰ" + tp + desc.split("ＴＰ")[1][2:]
         if slot == 448:
             desc = desc.replace("キャッチ", "パンチング")
+        if slot == 449:
+            desc = desc.split("\n")[0] + "\nシャドウかビヨンド必須"
         commands[slot] = dict(
             commands[base],
             id=slot,

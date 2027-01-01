@@ -70,7 +70,12 @@ def test_manuals():
         start = int.from_bytes(record[42:], "little") * 32
         manual = descriptions[start : start + 32].split(b"\0", 1)[0].decode("cp932")
         players = "１２３"[command["partnerCount"]]
-        assert manual == f"{'　風林火山'[element]}　ＴＰ{tp}　{players}人の秘伝書"
+        if slot == 449:
+            assert manual == f"ＴＰ{tp}\nシャドウかビヨンド必須"
+            assert command["description"].endswith("\nシャドウかビヨンド必須")
+            assert command["partnerCount"] == 0
+        else:
+            assert manual == f"{'　風林火山'[element]}　ＴＰ{tp}　{players}人の秘伝書"
         assert struct.unpack_from("<IHH", prices, item * 8) == (15, slot, 10000)
 
 
