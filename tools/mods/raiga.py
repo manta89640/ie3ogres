@@ -2197,14 +2197,6 @@ def act_script():
 
         if i == 0:
             events.append((10, "10", ["            move_sprite 0, 128, 162, 20"]))
-            tick_lj = max(0, round((T_LION_JUMP * KF - start) / SPEED))
-            events.append((tick_lj, str(tick_lj), ["            op_3077 1 &"]))
-        elif nn == "01":
-            tick_rr = max(0, round((T_ROAR_START * KF - start) / SPEED))
-            events.append((tick_rr, str(tick_rr), ["            op_3077 1 &"]))
-        elif nn == "02":
-            tick_sm = max(0, round((T_SMASH * KF - start) / SPEED))
-            events.append((tick_sm, str(tick_sm), ["            op_3077 1 &"]))
         elif nn == "03":
             tick_sp = max(0, round((T_LION_VANISH * KF - start) / SPEED))
             events.append((tick_sp, str(tick_sp), [
@@ -2214,9 +2206,7 @@ def act_script():
         elif i == len(CUTS) - 1:
             events.append((0, "0", ["            op_3077 3 &"]))
             events.append((18, "18", ["            set_effect_mode 0, 0 &"]))
-            events.append((22, "22", ["            op_3077 1 &"]))
             events.append((26, "26", ["            move_sprite 0, -104, 162, 20"]))
-            events.append((40, "40", ["            op_3077 1 &"]))
             events.append((9999, "L3", ["            fade_out 1"]))
 
         for cut_nn, seconds, sound in CUES:

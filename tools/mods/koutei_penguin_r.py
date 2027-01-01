@@ -1221,8 +1221,6 @@ def build_act_script():
             body.append("            op_3083 L2, 0, 0 &")
             body.append("            op_3081 0, 1 &")
             ev.append((12, "move_sprite 0, 128, 162, 18"))
-        elif nn == "02":
-            ev.append((round((k(T_KICK1) - start) / SPEED), "op_3077 1 &"))
         elif nn == "03":
             body.append("            op_3083 L1, 0, 0 &")
             body.append("            op_3083 L2, 0, 0 &")
@@ -1233,11 +1231,8 @@ def build_act_script():
             ev.append((imp_tick, "op_3077 3 &"))
         elif nn == "05":
             body.append("            set_effect_mode 0, 0 &")
-            sonic_tick = round((T_SONIC - T_CUT5) * KF / SPEED)
-            ev.append((sonic_tick, "op_3077 2 &"))
         elif nn == "06":
             body.append("            set_effect_mode 0, 4 &")
-            body.append("            op_3077 2 &")
             ev.append((16, "move_sprite 0, -104, 162, 16"))
         extras = _format_at_frames(ev)
         if nn == "06":

@@ -126,7 +126,7 @@ function 1, 4097 {
             play_se 2, 5 &
         }
         at_frame 108 {
-            op_3077 2 &
+            op_3077 3 &
         }
     }
     timeline 0 {

@@ -459,7 +459,7 @@ def script():
     fade_in 1 &""")
     events = [(CLAMP, "move_sprite 0, 128, 166, 15 &"), (FIRST, "op_3081 0, 0 &"),
               (LEAP, "op_3083 L1, 0, 0 &"), (HOP, "set_effect_mode 0, 4 &"),
-              (REVEAL, "set_effect_mode 0, 0 &"), (RELEASE, "op_3077 2 &"),
+              (REVEAL, "set_effect_mode 0, 0 &"), (RELEASE, "op_3077 3 &"),
               (194, "set_effect_mode 0, 4 &"), (243, "move_sprite 0, -120, 166, 12 &")]
 
     for n, start, end in CUTS:

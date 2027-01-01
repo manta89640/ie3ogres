@@ -153,7 +153,7 @@ function 1, 4097 {
             play_se 2, 11 &
         }
         at_frame 20 {
-            op_3077 2 &
+            op_3077 3 &
         }
         at_frame 22 {
             play_se 2, 12 &

@@ -175,7 +175,8 @@ def check_moves(core, include_stock):
     commands = json.loads((data / "logic/command.json").read_text())["entries"]
     packs = json.loads((data / "effect3d/eff/pack.json").read_text())["entries"]
     available = {entry["code"] for entry in packs}
-    select_block(core, 480)
+    tp_address = select_block(core, 480)
+    initial_tp = core.u16(tp_address)
     selection = core.save()
     allocator = core.address("gAllocator")
     effects = core.u32(core.address("g3DGameEffect"))
@@ -226,6 +227,9 @@ def check_moves(core, include_stock):
                     core.run(20)
                 else:
                     failures.append((command, act, "effects not released"))
+                spent = initial_tp - core.u16(tp_address)
+                if spent != record["tpCost"]:
+                    failures.append((command, act, "TP spent", spent, "expected", record["tpCost"]))
                 main_heap(core, allocator)
     print(f"Checked {len(results)} scripts. Smallest free blocks (largest, total, command, act): {sorted(results)[:3]}")
     assert not failures, failures

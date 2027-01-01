@@ -434,7 +434,7 @@ def script(block):
         if cut == 1 and block:
             events.append((round((REVEAL-first)/speed), "move_sprite 1, 48, 157, 10"))
         if cut == 1:
-            events.append((round((HIT-first)/speed), "op_3077 2 &"))
+            events.append((round((HIT-first)/speed), "op_3077 3 &"))
         if cut == 5:
             events.append((3, f"move_sprite 0, -104, {y}, 16"))
             if block:

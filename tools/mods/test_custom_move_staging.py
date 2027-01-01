@@ -75,6 +75,31 @@ def test_raiou_partners():
         ("L2", "02_at_b0"), ("L2", "03_at_b0"), ("L2", "04_at_b0")]
 
 
+def test_tp_drain():
+    store = Store()
+    gauge = {5: "1", 6: "1", 7: "3", 8: "2"}
+    codes = set(store.codes())
+    for move in GameData().load_commands():
+        act = move["actCode"]
+        if not 109000 <= act < 110000:
+            continue
+        variants = codes.intersection(range(act, act + 10))
+        variants.add(act)
+        if move["actCodeAlt"]:
+            variants.add(move["actCodeAlt"])
+        for code in sorted(variants):
+            script = store.source(code)
+            assert script.count("op_3078 ") == script.count("op_3079") == 1, code
+            paths = [script]
+            if move["category"] == 8 and "switch L2 {" in script:
+                shared, saved, missed = re.split(r"case 2, [01]\n", script)
+                paths = [shared + saved, shared + missed]
+            for path in paths:
+                drains = re.findall(r"op_3077 (\d+)", path)
+                assert drains == [gauge[move["category"]]], (code, drains)
+                assert path.index("op_3079") < path.index("op_3077"), code
+
+
 def test_field_shots():
     store = Store()
     commands = GameData().load_commands()
@@ -331,6 +356,7 @@ if __name__ == "__main__":
     test_link_shooter()
     test_tempest_partners()
     test_raiou_partners()
+    test_tp_drain()
     test_field_shots()
     test_barrel_chase()
     test_void_conversion()

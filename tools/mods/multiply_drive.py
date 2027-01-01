@@ -454,7 +454,7 @@ def script():
               (95, "set_effect_mode 0, 0 &"), (BREAK, "set_effect_mode 0, 4 &"),
               (139, "set_effect_mode 0, 0 &"), (JUMP, "op_3083 L1, 0, 0 &"),
               (0, "op_3081 0, 0 &"), (HIT, "set_effect_mode 0, 4 &"),
-              (RELEASE, "op_3077 2 &"), (RELEASE, "move_sprite 0, -120, 162, 12 &"),
+              (RELEASE, "op_3077 3 &"), (RELEASE, "move_sprite 0, -120, 162, 12 &"),
               (182, "set_effect_mode 0, 0 &"), (222, "set_effect_mode 0, 4 &")]
     events += [(f, f"play_se 2, {index} &") for index, (f, *_) in enumerate(CUES, 1)]
     for n, start, end in CUTS:
