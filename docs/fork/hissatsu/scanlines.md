@@ -32,4 +32,4 @@ Use the [viewer build](../hissatsu-debug.md) and its matching link map. The test
 .venv/bin/python tools/mods/test_hissatsu_scanlines.py --case 259 3 0 0 1 --case 162 3 2 0 1
 ```
 
-On hardware, play commands 466 and 469 to completion and check the row below DONE. Compare the same stadium, kits, players, side and outcome across builds. A nonzero LINE UNDER count confirms the graphics unit signalled underflow during that run. LIST OVER tracks polygon or vertex memory exhaustion separately. Both counters count observed flags, which can combine multiple events. A clean emulator run alone cannot establish a hardware fix.
+The playable ROM keeps diagnostics in memory. For hardware validation, compare commands 466 and 469 with the same stadium, kits, players, side and outcome. A debugger can read the differences in `gRenderStats.lineUnderflows` and `gRenderStats.listOverflows` across playback. The counters record observed flags, which can combine multiple events. A clean emulator run alone cannot establish a hardware fix.

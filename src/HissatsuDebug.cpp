@@ -16,7 +16,6 @@
 #include "CUnitMan.hpp"
 #include "CUtilGame.hpp"
 #include "GameData.hpp"
-#include "RenderStats.hpp"
 #include "archive.hpp"
 #include "gamemodes.hpp"
 #include "graphics.hpp"
@@ -202,9 +201,6 @@ static BOOL sFontUploaded = FALSE;
 static SFileData sFieldFiles[3];
 static BOOL sResourcesInited = FALSE;
 static char sStatusMsg[33] = "READY";
-static char sRenderReport[48];
-static u32 sStartLineUnderflows;
-static u32 sStartListOverflows;
 static char sStadiumName[16] = "mv03g01";
 static u16 sLastLoadedStadium = 0xFFFF;
 static u16 sRepeatKey = 0;
@@ -596,7 +592,7 @@ static void redrawUi(void)
         putTextRow(22, 3, "                                ");
     }
     putTextRow(1, 0, "");
-    putTextRow(18, 0, sRenderReport);
+    putTextRow(18, 0, "");
     putTextRow(23, 0, "");
 
     DC_FlushRange(gSubScreen2, sizeof(gSubScreen2));
@@ -965,7 +961,6 @@ static void setupMatchStateForAct(s32 actCode)
 
 static void startFieldLoad(void)
 {
-    sRenderReport[0] = '\0';
     SHissatsuDebugConfig &c = gHissatsuDebugConfig;
     s32 act = resolveActCode();
     if (act <= 0) {
@@ -1035,7 +1030,6 @@ BOOL handleGlobalKeys(u16 pressed, u16 held)
                 sFontUploaded = FALSE;
                 sResourcesInited = FALSE;
                 sLastLoadedStadium = 0xFFFF;
-                sRenderReport[0] = '\0';
                 gHissatsuDebugConfig.statusCode = 0;
                 sprintf(sStatusMsg, "READY");
                 SetNextMode(GAME_MODE_PLAY);
@@ -1136,9 +1130,6 @@ void onMenuInit(CScreenManager *manager)
     g3DDevice->setClearColor(0, 0x1F, 0);
     if (sState == STATE_PLAYING) {
         sprintf(sStatusMsg, "DONE %06d", (int)gHissatsuDebugConfig.lastActCode);
-        sprintf(sRenderReport, "LINE UNDER %lu  LIST OVER %lu",
-                gRenderStats.lineUnderflows - sStartLineUnderflows,
-                gRenderStats.listOverflows - sStartListOverflows);
     }
     sState = STATE_MENU;
     gHissatsuDebugConfig.statusCode = 0;
@@ -1215,8 +1206,6 @@ void onEvent3DUpdate(CScreenManager *manager)
         gPlayLoader.startQueuedScripts(manager);
         gPlayLoader.setNextScenes(SCENE_PLAY_INIT, SCENE_PLAY_INIT);
 
-        sStartLineUnderflows = gRenderStats.lineUnderflows;
-        sStartListOverflows = gRenderStats.listOverflows;
         sState = STATE_PLAYING;
         sDirty = TRUE;
         redrawUi();

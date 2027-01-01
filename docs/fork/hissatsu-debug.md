@@ -37,11 +37,6 @@ On the **Title Screen** or **Main Menu** (`GAME_MODE_TITLE`), press:
 | `B` or `START` (while playing) | Abort cutscene early and return to menu |
 | `SELECT` (in menu) | Exit back to Title Screen |
 
-After playback the row below DONE shows two counts for that run. **LINE UNDER** means
-the 3D renderer ran out of buffered scanlines. **LIST OVER** means polygon or vertex
-memory overflowed. For a hardware comparison and the emulator load test, see
-[Horizontal cutoffs during custom moves](hissatsu/scanlines.md).
-
 ## Menu Parameters
 
 - **`CMD`**: `command.json` index (`0..511`), showing category (`DRB`/`BLK`/`SHT`/`GK`), player count, and `SB`/`SC` flags.
