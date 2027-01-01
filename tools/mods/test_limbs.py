@@ -98,6 +98,24 @@ def test_koutei_rise():
         assert max(hips) - hips[0] > 15, (size, hips[0], max(hips))
 
 
+def test_seven_seed_hold():
+    path = DATA / f"model/pac/bal_pac/bal{seven.ACT}01.pac/02.nsbca"
+    ball = motion.decode(path.read_bytes())["anims"][0]["joints"][2]["t"]
+    for size in range(3):
+        joints, clips = load(seven.ACT, size)
+        hold = clips["05_df_s0"]
+        assert ball[hold.start][2] - ball[hold.stop - 1][2] > 2
+        for s, sign in (("L", 1), ("R", -1)):
+            chain = [f"arm{i}{s}" for i in (3, 2, 1)] + ["chest", "waist", "root"]
+            plant = ankle(joints, s, hold.start)
+            for f in hold:
+                palm = world_point(joints, chain, f, [1.1 * sign, 0, 0])
+                assert 2 < dist(palm, ball[f]) < 2.3
+                assert sign * (palm[0] - ball[f][0]) > 1.95
+                assert dist(plant, ankle(joints, s, f)) < 0.02
+                assert dist(ball[f], ball[f - 1]) < 0.3
+
+
 def test_seven_seed_breathing():
     for size in range(3):
         joints, clips = load(seven.ACT, size)
@@ -111,6 +129,7 @@ if __name__ == "__main__":
     test_goose_knees()
     test_abbey_road_hips()
     test_seven_seed_launch()
+    test_seven_seed_hold()
     test_tackle()
     test_twin_raion_drop()
     test_zeal_backswing()

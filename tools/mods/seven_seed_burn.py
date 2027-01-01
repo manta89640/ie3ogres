@@ -6,6 +6,7 @@ import math
 import struct
 import zlib
 
+from goose_cannon import arm_ik
 import hissatsu_kit as kit
 import seven_seed_burn_art as art
 from hissatsu_kit import DATA, add3, sub3, scale3, lerp, lerp3, smooth, span, ease_in, ease_out, pulse, shake_dual
@@ -137,8 +138,8 @@ def _keeper_pose_main(t):
     p_hit_shock = pulse(t, T_IMPACT + 0.12, 0.07, 0.30)
     p_strain = smooth(span(t, T_IMPACT, T_IMPACT + 0.10)) * (1.0 - smooth(span(t, T_IMPACT + 0.85, T_ERUPT_END - 0.10)))
     p_stop = smooth(span(t, T_IMPACT + 0.82, T_ERUPT_END - 0.04)) * (1.0 - smooth(span(t, T_ERUPT_END - 0.04, T_ERUPT_END + 0.16)))
-    p_end = ease_out(span(t, T_ERUPT_END - 0.04, T_ERUPT_END + 0.22), 1.9)
-    p_hero_fin = smooth(span(t, T_ERUPT_END + 0.10, T_END))
+    gather = smooth(span(t, T_ERUPT_END - 0.14, T_ERUPT_END + 0.48))
+    recover = smooth(span(t, T_ERUPT_END + 0.34, T_END - 0.10))
 
     breath = math.sin(t * 3.0)
     vib = (math.sin(t * 72.0) + 0.4 * math.cos(t * 102.0)) * p_strain
@@ -147,11 +148,7 @@ def _keeper_pose_main(t):
     sway = praying * math.sin((t - T_PRAY_CLASP) * 4.2)
     roaring = p_open * (1.0 - smooth(span(t, T_CONV_START, T_CONV_START + 0.20)))
     heave = roaring * math.sin((t - T_IGNITE) * 10.5)
-    holding = smooth(span(t, T_ERUPT_END + 0.08, T_ERUPT_END + 0.24))
-    pant = holding * math.sin((t - T_ERUPT_END) * 9.5)
-    weight = pulse(t, T_ERUPT_END + 0.20, 0.14, 0.26)
-
-    root_z_skid = -12.0 * p_skid + 2.0 * p_stop + 2.4 * p_end + 0.8 * p_hero_fin
+    root_z_skid = -12.0 * p_skid + 2.0 * smooth(span(t, T_IMPACT + 0.82, T_ERUPT_END - 0.04))
 
     wy = (
         lerp(9.10, 12.14, p_stand_up)
@@ -161,12 +158,10 @@ def _keeper_pose_main(t):
         - 0.45 * p_hit_shock
         - 0.25 * p_strain
         + 0.45 * p_stop
-        + 2.10 * p_end
-        + 0.45 * p_hero_fin
+        + 0.85 * gather + 1.1 * recover
         + 0.02 * breath * p_open
         - 0.12 * (praying + sway)
         + 0.16 * heave
-        - 0.75 * weight + 0.28 * pant
     )
     wz = (
         0.0
@@ -176,8 +171,7 @@ def _keeper_pose_main(t):
         - 1.4 * p_hit_shock
         - 0.6 * p_strain
         + 0.8 * p_stop
-        - 0.8 * p_end
-        + 0.5 * p_hero_fin
+        - 0.45 * gather
     )
 
     waist_x = (
@@ -189,10 +183,8 @@ def _keeper_pose_main(t):
         - 16.0 * p_hit_shock
         - 5.0 * p_strain
         + 4.0 * p_stop
-        - 4.0 * p_end
-        - 7.0 * p_hero_fin
+        + 3.0 * gather - 4.0 * recover
         + 1.6 * sway
-        + 7.0 * weight + 3.0 * pant
     )
     chest_x = (
         lerp(14.0, 8.0, p_pray)
@@ -203,10 +195,8 @@ def _keeper_pose_main(t):
         - 12.0 * p_hit_shock
         - 4.0 * p_strain
         + 4.0 * p_stop
-        - 4.0 * p_end
-        - 8.0 * p_hero_fin
+        + 6.0 * gather - 5.0 * recover
         - 3.4 * sway - 3.0 * heave
-        + 6.0 * weight - 7.5 * pant
     )
     head_x = (
         lerp(-18.0, 26.0, p_pray)
@@ -217,12 +207,10 @@ def _keeper_pose_main(t):
         - 10.0 * p_hit_shock
         + 6.0 * p_strain
         - 4.0 * p_stop
-        + 2.0 * p_end
-        - 8.0 * p_hero_fin
+        + 9.0 * gather - 11.0 * recover
         + 1.8 * sway + 2.4 * heave
-        + 5.0 * weight + 4.5 * pant
     )
-    waist_y = (12.0 * p_conv + 4.0 * p_stop) * (1.0 - p_end) + 10.0 * p_hero_fin
+    waist_y = 12.0 * p_conv + 4.0 * p_stop - 7.0 * gather
 
     a1_ready = [14.0, -28.0, -32.0]
     a2_ready = [6.0, -82.0, 0.0]
@@ -239,10 +227,6 @@ def _keeper_pose_main(t):
     a1_catch = [-14.0, -58.0, -10.0]
     a2_catch = [4.0, -54.0, 0.0]
     a3_catch = [0.0, -14.0, -8.0]
-
-    a1_hold = [30.0, -70.0, -56.0]
-    a2_hold = [0.0, -20.0, 0.0]
-    a3_hold = [0.0, -14.0, -6.0]
 
     a1L = lerp3(a1_ready, a1_pray, p_pray)
     a2L = lerp3(a2_ready, a2_pray, p_pray)
@@ -269,12 +253,7 @@ def _keeper_pose_main(t):
     ])
     a2L = add3(a2L, [0.0, -28.0 * p_hit_shock - 18.0 * p_strain + 6.0 * p_stop - 3.6 * vib, 0.0])
 
-    a1L = lerp3(a1L, a1_hold, p_end)
-    a2L = lerp3(a2L, a2_hold, p_end)
-    a3L = lerp3(a3L, a3_hold, p_end)
-
-    a1L = add3(a1L, [-16.0 * p_hero_fin, 8.0 * p_hero_fin + 3.0 * heave, 18.0 * p_hero_fin + 3.5 * heave - 9.0 * weight - 4.0 * pant])
-    a2L = add3(a2L, [0.0, -26.0 * p_hero_fin, 0.0])
+    a1L = add3(a1L, [0.0, 3.0 * heave, 3.5 * heave])
 
     a1R = [a1L[0], -a1L[1], -a1L[2]]
     a2R = [a2L[0], -a2L[1], -a2L[2]]
@@ -290,10 +269,10 @@ def _keeper_pose_main(t):
         flutter = math.sin(t * 14.0) * (1.8 + 0.14 * blast_wind)
 
     p_wide_step = ease_out(span(t, T_OPEN_START - 0.10, T_IGNITE + 0.06), 1.8)
-    stance_x = lerp(5.2, 1.9, p_step_in) + 3.7 * p_wide_step - 0.5 * p_conv - 1.4 * p_end
-    foot_yaw = lerp(22.0, 4.0, p_step_in) + 20.0 * p_wide_step - 2.0 * p_conv - 8.0 * p_end
-    footL = [stance_x, 1.45, lerp(0.6, 0.25, p_step_in) + 0.35 * p_wide_step + 0.9 * p_conv - 1.0 * p_end]
-    footR = [-stance_x, 1.45, lerp(-0.5, 0.25, p_step_in) - 0.55 * p_wide_step - 0.9 * p_conv + 1.0 * p_end]
+    stance_x = lerp(5.2, 1.9, p_step_in) + 3.7 * p_wide_step - 0.5 * p_conv
+    foot_yaw = lerp(22.0, 4.0, p_step_in) + 20.0 * p_wide_step - 2.0 * p_conv
+    footL = [stance_x, 1.45, lerp(0.6, 0.25, p_step_in) + 0.35 * p_wide_step + 0.9 * p_conv]
+    footR = [-stance_x, 1.45, lerp(-0.5, 0.25, p_step_in) - 0.55 * p_wide_step - 0.9 * p_conv]
 
     return {
         "root_z": GK_Z + root_z_skid,
@@ -367,6 +346,23 @@ def _keeper_pose_fail(dt):
     }
 
 
+def cradle_ball(joints, f):
+    t = f / KF - T_ERUPT_END
+    grip = smooth(span(t, -0.46, -0.04))
+    if not grip:
+        return
+    pull = smooth(span(t, -0.18, 0.48))
+    rise = smooth(span(t, 0.34, 0.96))
+    center = [0.58 * (1 - pull), 12.05 - 0.85 * pull + 0.68 * rise, GK_Z - 2.65 - 2.8 * pull]
+    for side, sign in (("L", 1), ("R", -1)):
+        arms = [joints["arm" + part + side]["r"] for part in "123"]
+        before = [track[f] for track in arms]
+        target = add3(center, [sign * 2.18, 0, -sign * 0.22 * (1 - pull)])
+        arm_ik(joints, side, f, target, [sign * 0.64, -1, -0.18])
+        for track, previous in zip(arms, before):
+            track[f] = kit.blend_rotation(previous, track[f], grip)
+
+
 def build_keeper_joints(body_nodes):
     joints = {
         node["name"]: {"t": [list(node["t"]) for _ in range(FRAMES)], "r": [list(node["r"]) for _ in range(FRAMES)]}
@@ -394,6 +390,9 @@ def build_keeper_joints(body_nodes):
         for jn in ("mant1", "mant2"):
             if jn in joints:
                 joints[jn]["r"][f] = author.euler(p["mant"])
+
+        if not is_fail_frame(f):
+            cradle_ball(joints, f)
 
         if p["use_ik"]:
             fy = p.get("foot_yaw", 0.0)
@@ -614,11 +613,9 @@ def camera_at_frame(f):
         return add3(add3(eye, ed1), ed2), add3(add3(look, ld1), ld2)
 
     u = smooth(span(t, T_ERUPT_END, T_END))
-    skid_final = -8.0
-    eye = [lerp(-24.0, -13.0, u), lerp(13.6, 15.4, u), GK_Z + skid_final + lerp(34.0, 26.5, u)]
-    look = [lerp(-0.4, 0.2, u), lerp(13.6, 14.6, u), GK_Z + skid_final + 3.0]
-    ed, ld = shake_dual(f, k(T_ERUPT_END), 2.4, 1.6, decay=1.8, length=5)
-    return add3(eye, ed), add3(look, ld)
+    eye = [lerp(-21, -11, u), lerp(14, 15, u), GK_Z + lerp(25, 19, u)]
+    look = [0, lerp(13.2, 13.8, u), GK_Z - 6]
+    return eye, look
 
 
 def camera_roll_at_frame(f):
@@ -638,7 +635,7 @@ def camera_roll_at_frame(f):
         return lerp(18.0, -14.0, smooth(span(t, T_CUT3, T_SPLIT)))
     if f < k(T_ERUPT_END):
         return lerp(-19.0, 8.0, smooth(span(t, T_SPLIT, T_ERUPT_END)))
-    return lerp(13.0, 4.0, smooth(span(t, T_ERUPT_END, T_END)))
+    return lerp(6.0, 0.0, smooth(span(t, T_ERUPT_END, T_END)))
 
 
 # ---------------------------------------------------------------- 3D effect meshes & authentic Red/Purple fire
