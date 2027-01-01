@@ -91,6 +91,8 @@ function 1, 4097 {
             set_player_pos L3, 0, 0.0, -700.0, 0.0 &
             op_3083 L1, 0, 0 &
             op_3083 L3, 0, 0 &
+            set_player_visible L1, 0, 0 &
+            set_player_visible L3, 0, 0 &
             op_3048 "01_cm" &
         }
         at_frame 0 {
@@ -216,6 +218,7 @@ function 1, 4097 {
             play_ball_clip 0, "05_bl" &
             play_effect_clip 3, "05_ef", 2 &
             set_player_pos L2, 0, 0.0, -700.0, 0.0 &
+            set_player_visible L2, 0, 0 &
             op_3083 L2, 0, 0 &
             op_3081 0, 1 &
             op_3048 "05_cm" &
