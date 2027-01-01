@@ -28,7 +28,7 @@ def kit_drops(items):
     found = set()
     for board in (10, 11):
         for node in NODE.iter_unpack((LOGIC / f'PracticeGame{board}F.dat').read_bytes()):
-            if node[0] != 1:
+            if node[0] & 255 != 1:
                 continue
             team, bonus = struct.unpack_from('<H10xH', games, node[8]*48)
             rewards = struct.unpack_from('<3H3B', bonuses, bonus*24+10)

@@ -1,6 +1,6 @@
 # Daybreak Stadium · 夜明けスタジアム
 
-Daybreak is Shroud Academy’s home stadium. The Shroud route matches (702 and 705) and the Chapter 8 challenge (712) use it automatically.
+Daybreak is Shroud Academy’s home stadium. The Extreme route match (705) and the Chapter 8 challenge (712) use it automatically.
 
 To play another single-player match here, hold **L + R** through the transition and release the buttons when the pitch appears. The shortcut applies to that load only. Scheduled grounds, saves and multiplayer stay unchanged.
 

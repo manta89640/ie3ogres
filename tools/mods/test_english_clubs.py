@@ -2,14 +2,14 @@
 import re
 import struct
 
-from english_clubs import CLUBS, CLUB_STUDENT, FIRST_TEAM, FIRST_WEAR, NODE, QUESTION, TITLE
+from english_clubs import CLUBS, FIRST_TEAM, FIRST_WEAR, NODE, TITLE
 from english_kits import LABELS, PORTRAITS, club_label, glyph, indexed, source_label
 from great_valley import DATA, ROOT, GameData, colors, ieutil, table
-from great_valley_recruits import PRINCIPAL, RAIMON_STUDENT, SCOUT_EVENT, STUDENT_QUESTION
-from story_archive import read_archive, ssd
+from great_valley_recruits import SCOUT_EVENT
+from story_archive import read_archive
 from test_great_valley_recruits import archive, packed
 from test_great_valley_uniforms import indices, portrait_palettes, texture
-from test_shroud_academy import BUILT, check_kit
+from test_shroud_academy import BUILT, check_kit, check_pages
 from zodiacs_subplot import AQUA, CANCER, CAPRICORN, GEMINI, LIBRA, ZODIAC_STORY_TEAM
 
 
@@ -33,13 +33,14 @@ def test_route():
     schema = table.parse_schema(GameData().doc('clbonus.json')['schema'])
     assert [level for _, level, _ in CLUBS] == [14, 22, 34, 37, 44, 49]
     assert CLUBS[5][0] == 'マンシティ'
-    assert board[27][:2] == (2, 27) and board[27][8:13] == (0, 28, -1, -1, -1)
+    assert board[27][:2] == (0x102, 27) and board[27][8:13] == (0, 28, -1, -1, -1)
     assert results[211][:2] == (0, 27)
-    assert board[28][:2] == (1, 28) and board[28][5] == 670
+    assert board[28][:2] == (0x101, 28) and board[28][5] == 670
     assert board[28][8:13] == (703, 26, 27, -1, -1)
     assert [r[1] for r in results if r[0] == 703] == [28]
     assert struct.unpack_from('<HBBHH4xH4xH', games, 703*48) == (670, 1, 60, 153, 0, 510, 34)
     path = (0, 21, 22, 23, 24, 25, 26, 28, 27)
+    check_pages(board, path, 5)
     for prev, slot in zip(path, path[1:]):
         assert board[slot][9] == prev
         assert (board[prev][2] == board[slot][2]) != (board[prev][3] == board[slot][3])
@@ -52,7 +53,7 @@ def test_route():
         match, slot, bonus, item = 706+i, 21+i, 504+i, 928+i
         row = board[slot]
         assert stock[slot][0] == 65535
-        assert row[:2] == (1, slot) and row[5] == FIRST_TEAM+i and row[8] == match
+        assert (row[0] & 255, row[1]) == (1, slot) and row[5] == FIRST_TEAM+i and row[8] == match
         assert row[6].rstrip(b'\0').decode('cp932') == name
         assert row[9:13] == (slot-1 if i else 0, 28 if slot == 26 else slot+1, -1, -1)
         assert [r[1] for r in results if r[0] == match] == [slot]
@@ -77,7 +78,7 @@ def test_custom_formations():
     for board in (10, 11):
         nodes = packed(f'logic/PracticeGame{board}F.dat').read_bytes()
         for row in NODE.iter_unpack(nodes):
-            if row[0] == 1:
+            if row[0] & 255 == 1:
                 assert row[1] < 32
                 code, = struct.unpack_from('<H', games, row[8]*48)
                 formations[code], = struct.unpack_from('<H', teams, codes.index(code)*352 + 34)
@@ -109,7 +110,7 @@ def test_custom_equipment():
     for board in (10, 11):
         previous = (0, 0)
         for node in NODE.iter_unpack((logic / f'PracticeGame{board}F.dat').read_bytes()):
-            if node[0] != 1:
+            if node[0] & 255 != 1:
                 continue
             team, = struct.unpack_from('<H', games, node[8]*48)
             boots, keeper, gloves = struct.unpack_from('<3H', teams[team], 48)
@@ -133,18 +134,6 @@ def test_custom_equipment():
 def test_scouts():
     game = GameData()
     events = archive('eve')
-    messages = archive('evet')
-    gate = ssd.parse(events[35020740], False)
-    for student, question, other, team in ((CLUB_STUDENT, QUESTION, STUDENT_QUESTION, FIRST_TEAM),
-                                           (RAIMON_STUDENT, STUDENT_QUESTION, QUESTION, 669)):
-        actor, instance = divmod(student - 36000000, 100)
-        assert any(op.op == 0x3058 and op.args[:2] == [(1, actor), (1, instance)] for op in gate)
-        assert question.encode('cp932') in messages[student] and other.encode('cp932') not in messages[student]
-        talk = ssd.parse(events[student], False)
-        assert sum(op.op == 0x3057 for op in talk) == 1
-        assert [op.args[1] for op in talk if op.op == 0x7001 and op.args[0] == (6, 65599)] == [(1, team)]
-        assert any(op.op == 0x3003 and op.args == [(1, 1), (1, PRINCIPAL), (1, 4131)] for op in talk)
-    assert any(op.op == 0x30F5 and op.args == [(1, 1)] for op in ssd.parse(events[PRINCIPAL], False))
     index = packed('logic/usearch.dat').read_bytes()
     tiers = {struct.unpack_from('<H', index, p+36)[0]: index[p+38] for p in range(0, len(index), 44)}
     players = {p['unitNo']: p for p in game.load_players()}

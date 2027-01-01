@@ -14,12 +14,8 @@ RECRUITS = UNITS[11:16]
 SCOUT_EVENT = 33000000
 SHROUD = UNITS[16:]
 SHROUD_LEVEL = 34
-RAIMON_STUDENT = 36156509
-STUDENT_QUESTION = 'シュラウド対戦ルートに挑戦する？'
 SHROUD_ENCOUNTERS = ((3611, 105), (3706, 219))
 SHROUD_NAMES = (('サーレム', 'さーれむ'), ('バルテミ', 'ばるてみ'))
-PRINCIPAL = 36110526
-ROUTE_QUESTION = 'シュラウドルートに挑むかい？\\n「いいえ」で通常ルートだよ。'
 MACHINE = 35130473
 CHAPTER_FOUR = 31040000
 UNSEARCHABLE = 255
@@ -79,62 +75,6 @@ def name_search(script, messages):
         call(0x301C, 5, 1, 0, 0, 0, 0), prompt, call(0x3057),
         call(0x6008, expr(0x4020)), {'block': search},
     ]}]
-    return encode(tree), messages + struct.pack('>I', size) + body
-
-
-def route_choice(script, messages):
-    if ROUTE_QUESTION.encode('cp932') in messages:
-        return script, messages
-    tree = text.tree_from_insts(ssd.parse(script, False))
-    blocks = [node['block'] for node in tree if 'block' in node]
-    talk, = (body for body in blocks if any(n.get('op') == 0x30F5 for n in body))
-    result, = (body for body in blocks if body[-2:] == [call(0x4097), call(0x201E)])
-    menu = talk[7]['block']
-    assert menu[2] == call(0x2041)
-    body = ROUTE_QUESTION.encode('cp932') + b'\0'
-    body += bytes(-len(body) % 4)
-    size = len(body) + 4
-    prompt = call(0x301D, {'str': f'@{len(messages)},{size}'})
-    prompt['wait'] = 0
-    clear = call(0x7001, {'ptr': 'G63'}, 0)
-    menu[1:1] = [clear, talk[3], prompt, call(0x3057), call(0x6008, expr(0x4020)),
-                 {'block': [call(0x7001, {'ptr': 'G63'}, 669)]}, call(0x301E)]
-    talk[-1]['block'].insert(0, clear)
-    result.insert(-1, clear)
-    return encode(tree), messages + struct.pack('>I', size) + body
-
-
-def gate_route(script, messages, principal):
-    if STUDENT_QUESTION.encode('cp932') in messages:
-        return script, messages, principal
-    board = text.tree_from_insts(ssd.parse(principal, False))
-    event, = (n for n in board if any(i.get('op') == 0x30F5 for i in n.get('block', [])))
-    talk = event['block']
-    menu = talk[7]['block']
-    start = menu.index(call(0x2041)) - 1
-    assert menu[start] == call(0x3005, 0)
-    launch = menu[-1]['block']
-    assert launch[3] == call(0x3013, 0, 0, 1000)
-    direct = [*talk[:3], *menu[start:-1], {'block': launch[3:]}, talk[-2],
-              {'block': [call(0x7001, {'ptr': 'G63'}, 0), call(0x3004, 0), call(0x201E)]}]
-    event['block'] = [call(0x6008, expr(0x7003, {'var': 'G63'}, 669)),
-                      {'block': direct}, call(0x600C, 1), {'block': talk}]
-    script, messages = route_prompt(script, messages, STUDENT_QUESTION, 669)
-    return script, messages, encode(board)
-
-
-def route_prompt(script, messages, question, team):
-    tree = text.tree_from_insts(ssd.parse(script, False))
-    original = tree[1]['block']
-    speaker = original[1]['block'][0]
-    body = question.encode('cp932') + b'\0'
-    body += bytes(-len(body) % 4)
-    size = len(body) + 4
-    prompt = call(0x301D, {'str': f'@{len(messages)},{size}'})
-    prompt['wait'] = 0
-    accept = [call(0x301E), call(0x7001, {'ptr': 'G63'}, team), call(0x3003, 1, PRINCIPAL, 4131)]
-    tree[1]['block'] = [speaker, prompt, call(0x3057), call(0x6008, expr(0x4020)),
-                        {'block': accept}, call(0x600C, 1), {'block': [call(0x301E), *original]}]
     return encode(tree), messages + struct.pack('>I', size) + body
 
 
@@ -235,9 +175,6 @@ def install_recruits():
         code = SCOUT_EVENT + unit
         events[code], messages[code] = g_mart_scout(events[source], messages[source], unit)
     events[MACHINE], messages[MACHINE] = name_search(events[MACHINE], messages[MACHINE])
-    events[PRINCIPAL], messages[PRINCIPAL] = route_choice(events[PRINCIPAL], messages[PRINCIPAL])
-    events[RAIMON_STUDENT], messages[RAIMON_STUDENT], events[PRINCIPAL] = gate_route(
-        events[RAIMON_STUDENT], messages[RAIMON_STUDENT], events[PRINCIPAL])
     with tempfile.TemporaryDirectory() as temp:
         for name, records in archives.items():
             paths = [DATA / 'script' / (name + ext) for ext in ('.pkb', '.pkh')]

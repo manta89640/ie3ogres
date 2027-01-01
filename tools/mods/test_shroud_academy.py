@@ -1,10 +1,9 @@
-"""Check the packed Shroud route, opponent, kit and gated name scouting."""
+"""Check the packed Extreme route, opponent, kit and gated name scouting."""
 import struct
 import zlib
 
 from great_valley import DATA, ROOT, RAION_MANUAL, GameData, ieutil, sprite_palette, table
-from great_valley_recruits import (PRINCIPAL, RAIMON_STUDENT, ROUTE_QUESTION, SCOUT_EVENT, SHROUD,
-                                   SHROUD_ENCOUNTERS, SHROUD_NAMES, STUDENT_QUESTION, gate_route, route_choice)
+from great_valley_recruits import SCOUT_EVENT, SHROUD, SHROUD_ENCOUNTERS, SHROUD_NAMES
 from shroud_academy import STORY_BONUS, CAPTAIN, GHOST_BONUS, KEEPER, MATCHES, NAME, NODE, REMATCH_BONUS, ROSTER, TEAM, WEAR
 from shroud_academy import ENGLAND, ENGLAND_AWAY, ENGLAND_SCOUTS, ENGLAND_WEAR, SHROUD_AWAY, england_names
 from england_kit import TILES
@@ -17,6 +16,17 @@ from test_southampton import sprites
 BUILT = ROOT / 'build/files/data_iz'
 
 
+def check_pages(board, path, split):
+    points = [(board[i][0] >> 8, *board[i][2:4]) for i in path]
+    assert [page for page, x, y in points] == [0]*split + [1]*(len(path)-split)
+    assert len(set(points)) == len(points)
+    for (page, x, y), (next_page, nx, ny) in zip(points, points[1:]):
+        if page != next_page:
+            assert x >= 180 and nx <= 32 and y == ny
+        else:
+            assert abs(nx-x) + abs(ny-y) >= 70
+
+
 def test_route():
     with (ROOT / 'build/ie3ogre.jp.nds').open('rb') as rom:
         rom.seek(0x40)
@@ -25,7 +35,7 @@ def test_route():
         assert b'PracticeGame10F.dat' in rom.read(size)
     titles = packed('logic/BattleRouteTitle.dat').read_bytes()
     assert titles[330] == 10 and titles[-33] == 255
-    assert titles[331:363].rstrip(b'\0').decode('cp932') == 'シュラウド対戦ルート'
+    assert titles[331:363].rstrip(b'\0').decode('cp932') == 'エクストリーム対戦ルート'
     route = list(NODE.iter_unpack(packed('logic/PracticeGame10F.dat').read_bytes()))
     stock = list(NODE.iter_unpack(packed('logic/PracticeGame0F.dat').read_bytes()))
     assert len(route) == len(stock) == 34
@@ -38,14 +48,14 @@ def test_route():
     assert {i for i, row in enumerate(route) if row[0] != 65535} == set(order)
     assert route[0][9:13] == (22, -1, -1, -1)
     assert all(row[0] not in (700, 702, 704) for row in results)
-    assert len({route[i][2:4] for i in order}) == len(order)
+    check_pages(route, order, 6)
     for a, b in zip(order, order[1:]):
         assert route[b][9] == a and (a == 0 or route[a][10] == b)
         assert (route[a][2] == route[b][2]) != (route[a][3] == route[b][3])
     for node, (match, _, team, level) in MATCHES.items():
         assert level == 99 and stock[node][0] == 65535
         row = route[node]
-        assert row[:2] == (1, node) and row[5] == (teams[team]['teamNameNoNext'] or team)
+        assert (row[0] & 255, row[1]) == (1, node) and row[5] == (teams[team]['teamNameNoNext'] or team)
         assert row[6].rstrip(b'\0').decode('cp932') == teams[team]['name']
         assert row[8] == match and row[11:13] == (-1, -1)
         assert [r[1] for r in results if r[0] == match] == [node]
@@ -177,7 +187,7 @@ def test_rewards():
     route = packed('logic/PracticeGame10F.dat').read_bytes()
     for slot, prizes, links in ((24, (860, 0), (28, 31)), (25, (861, 0), (26, 21)), (21, (0, 873), (25, -1))):
         entry = NODE.unpack_from(route, slot * NODE.size)
-        assert entry[:2] == (2, slot) and entry[9:11] == links
+        assert (entry[0] & 255, entry[1]) == (2, slot) and entry[9:11] == links
         assert struct.unpack_from('<H24xH', route, slot * NODE.size + 10) == prizes
 
 
@@ -378,18 +388,6 @@ def test_england():
 
 def test_scouts():
     events, messages = archive('eve'), archive('evet')
-    assert ROUTE_QUESTION.encode('cp932') in messages[PRINCIPAL]
-    scene = events[PRINCIPAL], messages[PRINCIPAL]
-    assert route_choice(*scene) == scene
-    student = events[RAIMON_STUDENT], messages[RAIMON_STUDENT]
-    assert gate_route(*student, scene[0]) == (*student, scene[0])
-    assert STUDENT_QUESTION.encode('cp932') in student[1]
-    assert any(i.op == 0x3058 and i.args[:2] == [(1, 1565), (1, 9)] for i in ssd.parse(events[35020740], False))
-    assert any(i.op == 0x3003 and i.args == [(1, 1), (1, PRINCIPAL), (1, 4131)]
-               for i in ssd.parse(student[0], False))
-    assert sum(i.op == 0x2024 for i in ssd.parse(scene[0], False)) >= 2
-    instructions = ssd.parse(scene[0], False)
-    assert any(i.op == 0x7001 and i.args[0][1] == 65599 and i.args[1][1] == TEAM for i in instructions)
     tiers = packed('logic/ScoutData.dat').read_bytes()
     assert struct.unpack_from('<HH', tiers, 2 + 202*4) == (34, 100)
     index = packed('logic/usearch.dat').read_bytes()

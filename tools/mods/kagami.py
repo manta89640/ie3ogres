@@ -1,4 +1,4 @@
-"""Build Kagereo's mirror-world squad and late Shroud route fixture."""
+"""Build Kagereo's mirror-world squad and late Extreme route fixture."""
 import copy
 import struct
 import tempfile

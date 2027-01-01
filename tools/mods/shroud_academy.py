@@ -1,4 +1,4 @@
-"""Install Shroud Academy and its level 99 route at the Raimon gate."""
+"""Install Shroud Academy and the level 99 Extreme route."""
 import copy
 import struct
 
@@ -9,6 +9,7 @@ from great_valley_recruits import SHROUD, SHROUD_LEVEL, install_recruits
 from kanpeki_no_daishou import SKILL as KANPEKI, SKILL_BOOK
 
 LOGIC = DATA / 'logic'
+EXTREME_TITLE = 'エクストリーム対戦ルート'
 TEAM = 669
 WEAR = 569
 NAME = 'シュラウドアカデミー'
@@ -67,8 +68,10 @@ MATCHES = {
     26: (SENBATSU_MATCH, FFI_PRACTICE, SENBATSU_TEAM, 99),
 }
 # The board tests visibility with a 32-bit shift. Slot 32 stays off the board.
-PATH = ((0, 13, 44), (22, 50, 44), (23, 87, 44), (27, 124, 44), (28, 161, 44), (24, 198, 44),
-        (31, 198, 106), (30, 161, 106), (29, 124, 106), (26, 87, 106), (25, 50, 106), (21, 13, 106))
+PATH = (
+    (0, 0, 30, 115), (22, 0, 30, 38), (23, 0, 107, 38), (27, 0, 107, 115), (28, 0, 184, 115), (24, 0, 184, 38),
+    (31, 1, 30, 38), (30, 1, 30, 115), (29, 1, 107, 115), (26, 1, 107, 38), (25, 1, 184, 38), (21, 1, 184, 115),
+)
 ZODIAC_STORY_BONUS, ZODIAC_ROUTE_BONUS = 6, 511
 REMATCH_BONUS = 503
 DARK_ANGEL_MATCH = 20
@@ -167,6 +170,10 @@ def rewards(game):
     game.save_simple('clbonus.json', bonuses)
 
 
+def node_position(kind, slot, page, x, y):
+    return kind | (page << 8), slot, x, y
+
+
 def route(game, teams):
     for code, source in REMATCH_SOURCES.items():
         original = teams[source]
@@ -191,12 +198,12 @@ def route(game, teams):
     nodes = list(NODE.iter_unpack(original))
     assert all(row[0] == 65535 for row in nodes[21:])
     board = [nodes[-1]] * len(nodes)
-    board[0] = (0, 0, *PATH[0][1:], 0, 0, nodes[0][6], b'0', 0, PATH[1][0], -1, -1, -1, 0, 0)
+    board[0] = (*node_position(0, *PATH[0]), 0, 0, nodes[0][6], b'0', 0, PATH[1][0], -1, -1, -1, 0, 0)
     titles = LOGIC / 'BattleRouteTitle.dat'
     labels = titles.read_bytes()
-    if labels[330] == 255:
-        labels = labels[:330] + struct.pack('<B32s', 10, 'シュラウド対戦ルート'.encode('cp932')) + labels[330:]
-        titles.write_bytes(labels)
+    assert labels[330] in (10, 255)
+    end = 330 if labels[330] == 255 else 363
+    titles.write_bytes(labels[:330] + struct.pack('<B32s', 10, EXTREME_TITLE.encode('cp932')) + labels[end:])
     results = LOGIC / 'PracticeDataF.dat'
     result = struct.Struct('<9H')
     data = list(result.iter_unpack(results.read_bytes()))
@@ -243,7 +250,7 @@ def route(game, teams):
             ogre_bgm, = struct.unpack_from('<H', raw, OGRE_MATCH*48+18)
             struct.pack_into('<H', raw, start+18, ogre_bgm)
     commands = game.load_commands()
-    for i, (slot, x, y) in enumerate(PATH[1:], 1):
+    for i, (slot, page, x, y) in enumerate(PATH[1:], 1):
         previous = PATH[i-1][0]
         following = PATH[i+1][0] if i+1 < len(PATH) else -1
         if slot in MATCHES:
@@ -260,7 +267,7 @@ def route(game, teams):
             empty = 'なし'.encode('cp932')
             prizes = (0, empty, item, name) if item == SKILL_BOOK else (item, name, 0, empty)
             label = struct.unpack('<H26s22s', struct.pack('<H24sH22s', *prizes))
-        board[slot] = (kind, slot, x, y, 0, *label, match, previous, following, -1, -1, 0, 0)
+        board[slot] = (*node_position(kind, slot, page, x, y), 0, *label, match, previous, following, -1, -1, 0, 0)
         if match in (GHOST_MATCH, VILLAINS_MATCH, KAGAMI_MATCH, SENBATSU_MATCH):
             # Keep English Clubs' result rows in place when extending the route.
             offset = next((i for i, row in enumerate(data) if row[0] == match), len(data))

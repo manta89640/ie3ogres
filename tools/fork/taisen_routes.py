@@ -19,9 +19,9 @@ ROUTES = {
     0: ('Principal Firewill', 50), 1: ('Exhibition', 2), 2: ('Mystery', 29),
     3: ('Daisuke', 45), 4: ('Detective Onigawara', 14), 5: ('Yuuka', 577),
     6: ('Dream', 41), 7: ('Souichirou', 574), 8: ('Hitomiko', 42), 9: ('Rushe', 664),
-    10: ('Shroud Academy', 672), 11: ('English Clubs', 678),
+    10: ('Extreme', 672), 11: ('English Clubs', 678),
 }
-HOSTS = {10: 'Raimon gate · Roaming student', 11: 'Raimon gate · Stationary student'}
+HOSTS = {10: 'Steel Tower · Man in black beside the ladder · Postgame only', 11: 'Raimon gate · Teacher on the right'}
 TEAMS = {
     26: 'Girls All-Stars', 18: 'Neo Japan', 614: 'Neo Japan Kai', 19: 'Big Waves',
     27: 'Desert Lion', 21: 'Fire Dragon', 568: 'Team Asia', 50: 'Knights of Queen',

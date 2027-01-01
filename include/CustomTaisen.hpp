@@ -2,7 +2,7 @@
 
 namespace CustomTaisen {
 
-enum ShroudSlot {
+enum ExtremeSlot {
     Kanpeki = 21, AnotherValley = 22, CityGate = 23, UltimaHand = 24, DeathBloom = 25,
     Senbatsu = 26, Constellations = 27, Shroud = 28, GhostValley = 29, Villains = 30, Kagami = 31, LegacyShroud = 32
 };
@@ -26,7 +26,7 @@ inline void unlockAfterWin(st_save_match_result &route, int from, int to)
     }
 }
 
-inline void openShroud(st_save_match_result &route)
+inline void openExtreme(st_save_match_result &route)
 {
     // Slot 23 held Shroud on early saves. A nonzero archive marks the one-time transfer.
     u16 &archive = route.result_ary[LegacyShroud].battleData;

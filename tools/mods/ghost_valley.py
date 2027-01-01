@@ -1,4 +1,4 @@
-"""Build Ghost Valley's Lv. 99 Shroud route match and DS palette variants."""
+"""Build Ghost Valley's Lv. 99 Extreme route match and DS palette variants."""
 import copy
 import struct
 import tempfile

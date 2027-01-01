@@ -21,7 +21,8 @@ extern u8 gPracticeRouteIndex;
 
 int GetPracticeTitleIndex()
 {
-    if (gPracticeRouteIndex == 0 && *gPlayLoader.getGlobalVariablePtr(63) == 669) {
+    if (gPracticeRouteIndex == 0 && *gPlayLoader.getGlobalVariablePtr(63) == 669 &&
+        *gPlayLoader.getGlobalVariablePtr(11) != 0) {
         return 10;
     }
     if (gPracticeRouteIndex == 1 && *gPlayLoader.getGlobalVariablePtr(63) == EnglishClubRoute::Eastleigh) {
@@ -41,7 +42,7 @@ void BuildPracticePath(char *outPath, const char *name, int index, BOOL withVers
         if (title == 10 || title == 11) {
             st_save_match_result &route = gGameData.saveGameData.matchResultData[index];
             if (title == 10) {
-                CustomTaisen::openShroud(route);
+                CustomTaisen::openExtreme(route);
             } else {
                 CustomTaisen::openEnglishClubs(route);
             }

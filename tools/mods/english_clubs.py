@@ -1,18 +1,11 @@
 """Install the English club challenge at the Raimon gate."""
 import copy
 import struct
-import tempfile
-from pathlib import Path
 
-from great_valley import DATA, GameData, items, table
-from great_valley_recruits import PRINCIPAL, route_prompt
-from great_valley_story import call, encode, expr
-from shroud_academy import ENGLAND, ENGLAND_BONUS, LOGIC, NODE, equip
-from story_archive import pack, read_archive, ssd, text
+from great_valley import GameData, items, table
+from shroud_academy import ENGLAND, ENGLAND_BONUS, LOGIC, NODE, equip, node_position
 
-CLUB_STUDENT = 36154006
 TITLE = 'イングランドクラブ対戦ルート'
-QUESTION = 'イングランドのクラブに挑戦する？'
 SOUTHAMPTON_HOME, SOUTHAMPTON_AWAY = 565, 567
 ARSENAL_MATCH = 710
 ENGLAND_MATCH, ENGLAND_LEVEL, ENGLAND_SLOT = 703, 60, 28
@@ -30,7 +23,10 @@ CLUBS = (
     ('アーセナル', 44, (3667, 3666, 705, 3674, 2559, 3756, 2671, 3921, 2569, 2728, 3910, 3663, 3894, 3895, 3691, 3800)),
     ('マンシティ', 49, (930, 3879, 3724, 3636, 3899, 3679, 3649, 3878, 3830, 2517, 3779, 3670, 2810, 2540, 2589, 3925)),
 )
-POSITIONS = ((60, 44), (106, 44), (152, 44), (198, 44), (198, 106), (152, 106), (106, 106))
+POSITIONS = {
+    0: (0, 30, 38), 21: (0, 30, 115), 22: (0, 107, 115), 23: (0, 184, 115), 24: (0, 184, 38),
+    25: (1, 30, 38), 26: (1, 107, 38), ENGLAND_SLOT: (1, 107, 115), PRIZE_SLOT: (1, 184, 115),
+}
 FORMATIONS = (8, 9, 10, 22, 14, 48)
 CLUB_GEAR = ((602, 652), (175, 647), (167, 657), (608, 658), (982, 1004), (977, 1006))
 TEMPLATES = (77, 76, 79, 81, 83, 86)
@@ -105,12 +101,12 @@ def board():
     stock = list(NODE.iter_unpack((LOGIC / 'PracticeGame1F.dat').read_bytes()))
     assert all(row[0] == 65535 for row in stock[21:ENGLAND_SLOT+1])
     nodes = [stock[-1]] * len(stock)
-    nodes[0] = (0, 0, *POSITIONS[0], 0, 0, stock[0][6], b'0', 0, 21, -1, -1, -1, 0, 0)
+    nodes[0] = (*node_position(0, 0, *POSITIONS[0]), 0, 0, stock[0][6], b'0', 0, 21, -1, -1, -1, 0, 0)
     results = LOGIC / 'PracticeDataF.dat'
     data = bytearray(results.read_bytes())
     for i, (name, _, _) in enumerate(CLUBS):
         slot, match = 21+i, FIRST_MATCH+i
-        nodes[slot] = (1, slot, *POSITIONS[i+1], 0, FIRST_TEAM+i, name.encode('cp932'), b'0', match,
+        nodes[slot] = (*node_position(1, slot, *POSITIONS[slot]), 0, FIRST_TEAM+i, name.encode('cp932'), b'0', match,
                        slot-1 if i else 0, ENGLAND_SLOT if slot == CITY_SLOT else slot+1, -1, -1, 0, 0)
         offset = (205+i)*18
         if offset == len(data):
@@ -118,13 +114,13 @@ def board():
         else:
             assert struct.unpack_from('<H', data, offset)[0] in (65535, match)
         struct.pack_into('<HH', data, offset, match, slot)
-    nodes[ENGLAND_SLOT] = (1, ENGLAND_SLOT, 60, 106, 0, ENGLAND, 'イングランド'.encode('cp932'), b'0',
+    nodes[ENGLAND_SLOT] = (*node_position(1, ENGLAND_SLOT, *POSITIONS[ENGLAND_SLOT]), 0, ENGLAND, 'イングランド'.encode('cp932'), b'0',
                            ENGLAND_MATCH, CITY_SLOT, PRIZE_SLOT, -1, -1, 0, 0)
     # Reuse England's result row, keeping the existing City and chest save slots.
     assert struct.unpack_from('<HH', data, 202*18) in ((ENGLAND_MATCH, 26), (ENGLAND_MATCH, ENGLAND_SLOT))
     struct.pack_into('<HH', data, 202*18, ENGLAND_MATCH, ENGLAND_SLOT)
     prize = struct.pack('<H24sH22s', 0, 'なし'.encode('cp932'), PRIME_LEGEND_MANUAL, 'プライムレジェンド'.encode('cp932'))
-    nodes[PRIZE_SLOT] = (2, PRIZE_SLOT, 14, 106, 0, *struct.unpack('<H26s22s', prize),
+    nodes[PRIZE_SLOT] = (*node_position(2, PRIZE_SLOT, *POSITIONS[PRIZE_SLOT]), 0, *struct.unpack('<H26s22s', prize),
                          0, ENGLAND_SLOT, -1, -1, -1, 0, 0)
     if len(data) == 211*18:
         data.extend(data[201*18:202*18])
@@ -134,38 +130,8 @@ def board():
     (LOGIC / 'PracticeGame11F.dat').write_bytes(b''.join(NODE.pack(*row) for row in nodes))
 
 
-def gate():
-    archives = {}
-    for name in ('eve', 'evet'):
-        paths = [DATA / 'script' / (name + ext) for ext in ('.pkb', '.pkh')]
-        archives[name] = dict(read_archive(*paths))
-    events, messages = archives.values()
-    if QUESTION.encode('cp932') in messages[CLUB_STUDENT]:
-        return
-    events[CLUB_STUDENT], messages[CLUB_STUDENT] = route_prompt(
-        events[CLUB_STUDENT], messages[CLUB_STUDENT], QUESTION, FIRST_TEAM)
-    principal = text.tree_from_insts(ssd.parse(events[PRINCIPAL], False))
-    shroud = call(0x6008, expr(0x7003, {'var': 'G63'}, 669))
-    event, = (n['block'] for n in principal if n.get('block', [])[:1] == [shroud])
-    direct = copy.deepcopy(event[1]['block'])
-    assert [n['op'] for n in direct[:3]] == [0x201B, 0x30F5, 0x30F6]
-    # Use unused result slots in bank 1 without marking its stock route opened.
-    direct[1]['args'] = [{'int': 1}]
-    del direct[2]
-    event[:0] = [call(0x6008, expr(0x7003, {'var': 'G63'}, FIRST_TEAM)), {'block': direct}, call(0x600C, 1)]
-    events[PRINCIPAL] = encode(principal)
-    with tempfile.TemporaryDirectory() as temp:
-        for name, records in archives.items():
-            paths = [Path(temp) / (name + ext) for ext in ('.pkb', '.pkh')]
-            pack(sorted(records.items()), *paths, compress=name == 'eve')
-            assert dict(read_archive(*paths)) == records
-            for path in paths:
-                (DATA / 'script' / path.name).write_bytes(path.read_bytes())
-
-
 if __name__ == '__main__':
     game = GameData()
     squads(game)
     fixtures(game)
     board()
-    gate()

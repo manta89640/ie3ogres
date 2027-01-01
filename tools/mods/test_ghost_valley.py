@@ -1,4 +1,4 @@
-"""Check Ghost Valley's packed team, Shroud route fixture, palettes and nameplates."""
+"""Check Ghost Valley's packed team, Extreme route fixture, palettes and nameplates."""
 import struct
 import zlib
 
@@ -49,7 +49,7 @@ def test_squad():
     games = (LOGIC/'games.dat').read_bytes()
     assert struct.unpack_from('<HBB2xH', games, MATCH*48) == (TEAM, 1, 99, WEAR)
     fixtures = [(path.name, row[1], row[5], row[8]) for path in LOGIC.glob('PracticeGame*F.dat')
-                for row in NODE.iter_unpack(path.read_bytes()) if row[0] == 1 and (row[5] == TEAM or row[8] == MATCH)]
+                for row in NODE.iter_unpack(path.read_bytes()) if row[0] & 255 == 1 and (row[5] == TEAM or row[8] == MATCH)]
     assert fixtures == [('PracticeGame10F.dat', 29, TEAM, MATCH)]
 
 
