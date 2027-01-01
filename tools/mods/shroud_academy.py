@@ -48,7 +48,7 @@ ZEUS_MATCH = 53
 GENESIS_MATCH = 66
 REMATCH_SOURCES = {CITY_REMATCH: CITY_TEAM, ZODIAC_REMATCH: ZODIAC_TEAM}
 ROUTE_GEAR = {
-    ANOTHER_TEAM: (170, 999),
+    ANOTHER_TEAM: (978, 999),
     CITY_REMATCH: (594, 644),
     ZODIAC_REMATCH: (616, 625),
     SHROUD_AWAY: (shroud_gear.BOOTS, shroud_gear.GLOVES),
@@ -120,7 +120,7 @@ def squad(game):
         base = teams[original]
         assert code not in teams or teams[code]['name'] == base['name']
         teams[code] = dict(base, code=code, teamNo=code, wearNo=base['wearNo'] + 2)
-    equip(teams[ENGLAND], 168, 995)
+    equip(teams[ENGLAND], 617, 995)
     teams[SHROUD_AWAY]['fmtNormal'] = GHOST_DANCE
     game.write('team.json', dict(game.doc('team.json'), entries=list(teams.values())))
     return teams

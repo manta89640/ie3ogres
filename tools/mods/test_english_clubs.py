@@ -98,11 +98,27 @@ def test_custom_equipment():
     items = (logic / 'item.dat').read_bytes()
     effects = (logic / 'i_detail.dat').read_bytes()
     games = (logic / 'games.dat').read_bytes()
+    shoes = (logic / 'shoesinfo.dat').read_bytes()
+    glove_palettes = (logic / 'gloveinfo.dat').read_bytes()
+    shoe_models = {}
+    for pack in ('pbs', 'pss'):
+        path = BUILT / 'model/char' / pack
+        shoe_models[pack] = dict(read_archive(path.with_suffix('.pkb'), path.with_suffix('.pkh')))
 
     def strength(item, category):
         record = ieutil.decrypt_dat(items[item*44:(item+1)*44], 44)
-        kind, effect = struct.unpack_from('<BH', record, 29)
+        kind, effect, unlock, visual = struct.unpack_from('<BH5xBH', record, 29)
         assert kind == category and effect & 0x4000
+        assert unlock == 0, f'Item {item} requires an unlock and can resolve to no equipment'
+        assert visual, item
+        if category == 22:
+            model, variant = struct.unpack_from('<BB', shoes, visual*8)
+            for body in range(3):
+                code = model*10000 + body*100 + variant
+                for pack, models in shoe_models.items():
+                    assert models.get(code), (item, pack, code)
+        else:
+            assert any(struct.unpack_from('<10H', glove_palettes, visual*20)), item
         offset = (effect & 0x3fff)*16
         return effects[offset+6] if category == 23 else max(effects[offset+4], effects[offset+8])
 
