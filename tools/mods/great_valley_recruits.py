@@ -3,7 +3,7 @@ import struct
 import tempfile
 from pathlib import Path
 
-from great_valley import DATA, UNITS
+from great_valley import DATA, UNITS, YOROI
 from mirror_leo import MIRROR, NICKNAME
 from gv_script import rewrite_script
 from story_archive import pack, read_archive, ssd, text
@@ -112,21 +112,28 @@ def board_nodes(data):
 
 
 def story_board(data, levels):
-    # Reuse a chapter-clear marker at Meiji's leaf, keeping all saved node indices.
     nodes = list(board_nodes(data))
+    _, root, _ = nodes[0]
+    assert root[6] == 0 and root[5] in (1, YOROI)
+    assert struct.unpack_from('<HH', levels, 2) == (root[5], 4)
+    data, levels = bytearray(data), bytearray(levels)
+    struct.pack_into('<H', data, 2 + 5*2, YOROI)
+    struct.pack_into('<H', levels, 2, YOROI)
+
+    # Reuse a chapter-clear marker at Meiji's leaf, keeping all saved node indices.
     marker = next(raw for _, row, raw in nodes if row[6] == 3 and row[0] >> 8 == 140)
     leaf, = (i for i, row, _ in nodes if row[3:5] == (384, 504))
     _, row, old = nodes[leaf]
     replacement = bytes([row[0] & 255]) + marker[1:6] + old[6:10] + marker[10:]
     if old == replacement:
         assert struct.unpack_from('<HH', levels, 2 + leaf*4) == (0, 8)
-        return data, levels
-    assert row[5:7] == (RECRUITS[0], 1)
-    assert struct.unpack_from('<HH', levels, 2 + leaf*4) == (RECRUITS[0], 32)
-    offset = 2 + sum(len(raw) for _, _, raw in nodes[:leaf])
-    levels = bytearray(levels)
-    struct.pack_into('<HH', levels, 2 + leaf*4, 0, 8)
-    return data[:offset] + replacement + data[offset+len(old):], bytes(levels)
+    else:
+        assert row[5:7] == (RECRUITS[0], 1)
+        assert struct.unpack_from('<HH', levels, 2 + leaf*4) == (RECRUITS[0], 32)
+        offset = 2 + sum(len(raw) for _, _, raw in nodes[:leaf])
+        data[offset:offset+len(old)] = replacement
+        struct.pack_into('<HH', levels, 2 + leaf*4, 0, 8)
+    return bytes(data), bytes(levels)
 
 
 def install_recruits():

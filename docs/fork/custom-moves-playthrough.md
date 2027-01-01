@@ -43,6 +43,12 @@ Run `.venv/bin/python tools/mods/test_story_chapters.py` after `make`. To test s
 
 Each ending starts independently with a prepared squad and event counter. These checks do not cover a continuous campaign, every intervening objective, all match outcomes, saves from older builds or physical hardware.
 
+## Chapter 3 scouting
+
+For 「カタールにくわしい人と　合宿所へ！」, use the 人脈システム at the lodge entrance or in the caravan. Move one node down from Yoroi (よろい) to Rakuda (ラクダ) and confirm the 65 Friendship Point request. Recruit him outside the sewing machine shop beside 虎ノ屋, then return to the lodge.
+
+The original board started with Endou, who joins Great Valley only after the credits. Both board tables now use Yoroi at node zero. All 179 node indices stay the same.
+
 ## Story matches with a custom lineup
 
 On 2027-01-01, seven matches stopped requiring Japan starters. The regular score, full-time and Game Over callbacks decide the result. The script no longer puts Japan players on the field, teaches their moves on victory or requires a specific player to take a shot. Postgame scouting still grants those players their story moves.

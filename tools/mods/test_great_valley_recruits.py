@@ -1,7 +1,7 @@
 """Check the finals announcement, returning saves and optional name scouting."""
 import struct
 
-from great_valley import DATA, ROOT, GameData
+from great_valley import DATA, ROOT, YOROI, GameData
 from great_valley_recruits import (G_MART_RECRUITS, G_MART_SCOUT, JAPAN, MACHINE, MIRROR, POSTGAME_TIER,
                                   RECRUITS, SCOUT_EVENT, UNSEARCHABLE, board_nodes, g_mart_scout,
                                   name_search, story_board)
@@ -68,6 +68,12 @@ def test_recruits():
     assert story_board(board, levels) == (board, levels)
     nodes = list(board_nodes(board))
     assert len(nodes) == 179 and nodes[148][1][6] == 3
+    assert nodes[0][1][5:7] == (YOROI, 0)
+    assert nodes[1][1][5:7] == (3691, 1)
+    assert struct.unpack_from('<4H', levels, 2) == (YOROI, 4, 3691, 8)
+    endou_board = board[:12] + struct.pack('<H', 1) + board[14:]
+    endou_levels = levels[:2] + struct.pack('<H', 1) + levels[4:]
+    assert story_board(endou_board, endou_levels) == (board, levels)
     assert not set(RECRUITS).intersection(row[5] for _, row, _ in nodes)
     assert not set(RECRUITS).intersection(u for u, _ in struct.iter_unpack('<HH', levels[2:]))
     events, messages = archive('eve'), archive('evet')
