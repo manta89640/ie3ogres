@@ -131,7 +131,7 @@ ie3ogre_cpp += files(
     'match/CUtilGamePk.cpp',
     'match/CUtilGameShoot.cpp',
     'match/CUtilGameMatchUtil.cpp',
-    'match/RaiouInferno.cpp',
+    'match/CommandPartners.cpp',
     'match/PlayerMovementSpeed.cpp',
     'match/PlayerMovementAccel.cpp',
     'match/MatchScriptEvents.cpp',

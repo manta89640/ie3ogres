@@ -111,6 +111,14 @@ Partner unit params:
 `cmd_cond` (64 x 12) holds the use conditions: op, target/count, unit param, ?, u16 values[4].
 `command_price.json` is not about commands: it is the item price table (1024 items: type, buy, sell).
 
+### Tempest Break
+
+Tempest Break (496) requires one Fire, one Wood and one Earth player on the field.
+Condition 43 admits those three shooter elements when learning or using the manual.
+The move stays Wind and costs 67 TP. For Fire, the two default partner roles are Wood
+and Earth. When Wood or Earth shoots, Fire fills that player's usual role.
+The resolver rechecks saved pairs in either order and can fill gaps from nearby teammates.
+
 ### Zeal Rocket
 
 Zeal Rocket (449) requires someone in the shooter's current 16 to know Zeal Shadow (476)

@@ -152,6 +152,8 @@ class Study:
             return p['gender'] == (2 if condition == 30 else 1)
         if condition in (31, 32):
             return p['element'] == (3 if condition == 31 else 1)
+        if condition == 43:
+            return p['element'] in (2, 3, 4)
         return condition in (50, 51) and p['unitNo'] == 15
 
     def book_moves(self, role, p):
@@ -446,8 +448,12 @@ def combinations_with_trick(study, out):
         stats = allocate(study.stats[i], study.budget[i]+20, study.weights[9][6:13])
         for j in dict.fromkeys((*study.moves[i], *study.manuals)):
             move = study.commands[j]
-            if (move['category'] != 7 or not move['partnerCount'] or not study.permitted(p, j)
-                    or move['partner1Param'] != 23 or move['partner2Param'] not in (0, 23)):
+            if move['category'] != 7 or not move['partnerCount'] or not study.permitted(p, j):
+                continue
+            if j == 496:
+                if p['element'] not in (2, 4):
+                    continue
+            elif move['partner1Param'] != 23 or move['partner2Param'] not in (0, 23):
                 continue
             extras = () if j in study.moves[i] else (j,)
             extras += tuple(k for k in (77, 61) if k not in study.moves[i])[:2-len(extras)]

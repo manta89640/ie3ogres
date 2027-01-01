@@ -14,7 +14,8 @@ from nitro import author
 SLOT, ACT, BANK = 496, 109690, "3D_9690"
 NAME = "テンペストブレイク"
 RAIOU_INFERNO = 487
-ELEMENT, WOOD, EARTH = 15, 2, 4
+ELEMENT, WOOD, FIRE, EARTH = 15, 2, 3, 4
+TEMPEST_CONDITION = 43
 LIFT, PORT, STARBOARD, TAKEOFF, HIT, RELEASE = 21, 65, 97, 121, 170, 185
 POSE_CUTS = [("00", 0, 31), ("01", 32, 47), ("02", 48, 79), ("03", 80, 110),
         ("04", 111, 133), ("05", 134, 163), ("06", 164, 191),
@@ -740,24 +741,33 @@ def lettering():
         path.write_text(text.replace(prev, prev + f"    '{plate.name}',\n"))
 
 
-def main():
-    import tempest_break_art
-    game = GameData()
+def install_command(game):
     commands = game.load_commands()
     if commands[SLOT]["actCode"] != ACT and any(commands[SLOT][k] for k in ("category", "name", "actCode")):
         raise ValueError(f"Command {SLOT} occupied")
     base = commands[RAIOU_INFERNO]
     assert (base["tpCost"], base["power"]) == (67,120)
-    commands[SLOT] = dict(base, id=SLOT, name=NAME, actCode=ACT, growthType=2, element=1,
+    conditions = game.doc('cmd_cond.json')['entries']
+    rule = dict(condType=5, param1=33, param2=ELEMENT, param3=0, extra=[WOOD, 0, FIRE, 0, EARTH, 0, 0, 0])
+    assert not conditions[TEMPEST_CONDITION]['condType'] or conditions[TEMPEST_CONDITION] == rule
+    conditions[TEMPEST_CONDITION] = rule
+    game.save_simple('cmd_cond.json', conditions)
+    commands[SLOT] = dict(base, id=SLOT, name=NAME, actCode=ACT, growthType=2, element=1, conditionIdx=TEMPEST_CONDITION,
                           partner1Param=ELEMENT, partner1Value=WOOD, partner2Param=ELEMENT, partner2Value=EARTH,
-                          description="[風/かぜ]　ＴＰ６７　３[人/にん]\nシュート[技/わざ]")
+                          description="[風/かぜ]　ＴＰ６７　３[人/にん]\n火・林・山が１人ずつ")
+    game.save_commands(commands)
+
+
+def main():
+    import tempest_break_art
+    game = GameData()
+    install_command(game)
     lettering()
     motion()
     tempest_break_art.build(sys.modules[__name__])
     store = Store()
     (store.save if ACT in store.codes() else store.create)(ACT, script())
     sound_bank()
-    game.save_commands(commands)
 
 
 if __name__ == "__main__":
