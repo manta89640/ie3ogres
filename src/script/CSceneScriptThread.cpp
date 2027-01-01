@@ -2,6 +2,7 @@
 
 #include <nitro.h>
 
+#include "C3DGameChar.hpp"
 #include "CAllocator.hpp"
 #include "CLogicThink.hpp"
 #include "CSceneScriptData.hpp"
@@ -13,7 +14,7 @@ CSceneScriptThread::CSceneScriptThread()
 {
     this->manager = NULL;
     this->running = FALSE;
-    this->unk290 = 0;
+    this->setupMode = 0;
 }
 
 void CSceneScriptThread::init(CSceneScriptManager *manager)
@@ -479,6 +480,64 @@ SScriptEvent *CSceneScriptThread::executeEvents(SScriptEvent *from, SScriptEvent
     }
 
     return from;
+}
+
+struct ScenePlayer {
+    int unit;
+    int slot;
+    s16 sub;
+    u16 flags;
+};
+
+class CSceneDirection
+{
+public:
+    ScenePlayer *findPlayer(int unit, int sub);
+};
+
+BOOL CSceneScriptThread::scriptSetPlayerVisible(SScriptEvent *event, s32 *result)
+{
+    UScriptVariable args[32];
+    evaluateArgumentsClear(event, args);
+    ScenePlayer *player = direction->findPlayer(args[0].i, args[1].i);
+    if (player && (player->flags & 1) && g3DGameChar && g3DGameChar->chars &&
+        player->slot > 0 && player->slot <= g3DGameChar->charCount) {
+        CharacterModel &actor = g3DGameChar->chars[player->slot - 1];
+        if ((actor.flags & 1) && actor.instance) actor.instance->setVisible(args[2].i != 0);
+    }
+    event->complete = TRUE;
+    *result = TRUE;
+    return TRUE;
+}
+
+typedef BOOL (CSceneScriptThread::*SceneAction)(SScriptEvent *, s32 *);
+extern const SceneAction gSceneActions[273];
+typedef char SceneActionSizeCheck[sizeof(SceneAction) == 8 ? 1 : -1];
+
+BOOL CSceneScriptThread::event_3xxx(SScriptEvent *event, s32 *result)
+{
+    u16 id = event->inst->id;
+    s32 value = TRUE;
+    BOOL handled;
+    switch (id) {
+    case 0x30f0:
+    case 0x30f1:
+        handled = scriptSetSetupMode(event, &value, id == 0x30f0);
+        break;
+    case 0x3112:
+        handled = scriptSetPlayerVisible(event, &value);
+        break;
+    case 0x3fff:
+        handled = scriptLoadItemIcon(event, &value);
+        break;
+    default:
+        unsigned index = id - 0x3001;
+        SceneAction action = index < sizeof(gSceneActions) / sizeof(gSceneActions[0]) ? gSceneActions[index] : NULL;
+        handled = action ? (this->*action)(event, &value) : scriptExtendedAction(event, &value);
+        break;
+    }
+    if (result) *result = value;
+    return handled;
 }
 
 static const u16 SetStartingFormation = 0x412E;

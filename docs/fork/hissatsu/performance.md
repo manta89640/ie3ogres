@@ -1,5 +1,7 @@
 # Hissatsu performance review from source
 
+See [implementation results and visual comparisons](performance-results.md) for the updated renderer. The analysis below refers to the earlier code.
+
 Reviewed the `custom-moves` game code at `4c31121f8`. The counts below come from the ARM code, the linked overlay, and the move files. [Emulator measurements](performance-measurements.md) are separate. No physical DS trace was available.
 
 **Start with the composite player draw loop.** It rebuilds one rotation four times per actor. The game also has a way to skip drawing a player while advancing its animation, yet several move scripts hide players by changing their position. Those are two specific places to remove work without changing playback speed.

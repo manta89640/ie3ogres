@@ -1,0 +1,46 @@
+diff --git a/include/HissatsuDebugConfig.hpp b/include/HissatsuDebugConfig.hpp
+index 2ec8fc830..828a72060 100644
+--- a/include/HissatsuDebugConfig.hpp
++++ b/include/HissatsuDebugConfig.hpp
+@@ -3,7 +3,7 @@
+ #include <nitro.h>
+
+ // Uncomment for local move testing.
+-// #define ENABLE_HISSATSU_DEBUG 1
++#define ENABLE_HISSATSU_DEBUG 1
+
+ // Key combo held on Title Screen / Main Menu to open the Hissatsu Debug Menu.
+ #define HISSATSU_DEBUG_COMBO (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_SELECT)
+diff --git a/src/C3DDevice.cpp b/src/C3DDevice.cpp
+index cb213ca75..41f89d935 100644
+--- a/src/C3DDevice.cpp
++++ b/src/C3DDevice.cpp
+@@ -8,7 +8,10 @@
+
+ #include "init/arm9_init.hpp"
+
++#include "izmain.hpp"
++#include "graphics.hpp"
+ RenderStats gRenderStats;
++u32 gVisualProbe[4];
+
+ C3DDevice::~C3DDevice()
+ {
+@@ -117,6 +120,8 @@ void C3DDevice::setFogTable(u32 *fog_table)
+
+ void C3DDevice::reset()
+ {
++    gVisualProbe[1] = OS_GetTick();
++    if (gVisualProbe[0]) gDeltaTime = 2;
+     G3X_ClearFifo();
+     G3X_Reset();
+     G3X_ResetMtxStack();
+@@ -141,5 +146,8 @@ void C3DDevice::finishFrame()
+         G3X_ResetMtxStackOverflow();
+     }
+     NNS_G3dGeFlushBuffer();
++    gVisualProbe[2] = u32(OS_GetTick()) - gVisualProbe[1];
++    gVisualProbe[3] = gRenderStats.frames;
++    if (gVisualProbe[0] && !unk_02099E8C.EvenFrames) OS_WaitVBlankIntr();
+     G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
+ }

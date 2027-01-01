@@ -29,7 +29,7 @@
 .public FUN_ov16_020fc288
 .public FUN_ov16_020fb504
 .public g3DDevice
-.public FUN_ov16_020fb564
+.public _ZN14CompositeModel4drawEv
 .public NNS_G3dGeBufferOP_N
 .public NNS_G3dGlbFlushP
 .public _ZN4Unit12getRawUnitIdEv

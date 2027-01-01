@@ -23,7 +23,7 @@
 .public MTX_OrthoW
 .public FX_Div
 .public MTX_Identity43_
-.public FUN_02053b48
+.public buildRotationMatrixXYZ
 .public MTX_Concat43
 .public VEC_Add
 .public VEC_Distance
@@ -1200,7 +1200,7 @@ _020F7EC0:
 	add r1, r5, #0x1c
 	mov r0, r4
 	ldmia r1, {r1, r2, r3}
-	bl FUN_02053b48
+	bl buildRotationMatrixXYZ
 	mov r0, r6
 	mov r1, r4
 	add r2, sp, #0x60

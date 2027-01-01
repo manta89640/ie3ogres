@@ -73,6 +73,10 @@ public:
     BOOL executeEvent(SScriptEvent *event, s32 *result);
 
     BOOL event_6xxx(SScriptEvent *event, s32 *result);
+    BOOL scriptSetPlayerVisible(SScriptEvent *event, s32 *result);
+    BOOL scriptSetSetupMode(SScriptEvent *event, s32 *result, BOOL enabled);
+    BOOL scriptLoadItemIcon(SScriptEvent *event, s32 *result);
+    BOOL scriptExtendedAction(SScriptEvent *event, s32 *result);
     BOOL event_3xxx(SScriptEvent *event, s32 *result);
     BOOL event_4xxx(SScriptEvent *event, s32 *result);
     BOOL event_7xxx(SScriptEvent *event, s32 *result);
@@ -171,6 +175,6 @@ public:
     u8 unk18C[0x68]; // st_unit_base?
     st_unit_base unitbase;
     SMovieInfo movieInfo;
-    u32 unk290;
+    u32 setupMode;
     CUnitMan unitMan;
 };

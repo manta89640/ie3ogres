@@ -6,10 +6,6 @@
 .public FUN_ov16_02110b80
 .public _ZN7CMotion5clearEv
 .public FUN_ov16_020fa340
-.public NNS_G3dGeBufferOP_N
-.public NNS_G3dGlbFlushVP
-.public FUN_02053b48
-.public FUN_ov16_020fa248
 .public FUN_ov16_020fa154
 .public FUN_ov16_020fa5f4
 .public FUN_ov16_02110db4
@@ -78,15 +74,6 @@
 	.include "/macros/function.inc"
 
 	.text
-	arm_func_start FUN_ov16_020fb334
-FUN_ov16_020fb334: ; 0x020FB334
-	ldr r0, [r0, #0x99c]
-	tst r0, #0x100
-	movne r0, #1
-	moveq r0, #0
-	bx lr
-	arm_func_end FUN_ov16_020fb334
-
 	arm_func_start FUN_ov16_020fb348
 FUN_ov16_020fb348: ; 0x020FB348
 	add r0, r0, #0x348
@@ -264,70 +251,6 @@ _020FB530:
 	mov r0, r6
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_ov16_020fb504
-
-	arm_func_start FUN_ov16_020fb564
-FUN_ov16_020fb564: ; 0x020FB564
-	stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-	sub sp, sp, #0x34
-	mov r10, r0
-	bl FUN_ov16_020fb334
-	cmp r0, #0
-	addeq sp, sp, #0x34
-	moveq r0, #0
-	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	mov r8, #0
-	mov r1, r8
-	mov r2, r8
-	mov r0, #0x11
-	bl NNS_G3dGeBufferOP_N
-	add r0, r10, #0x178
-	mov r9, r8
-	add r5, r0, #0x800
-	add r4, r10, #0x184
-	mov r7, #3
-	add r6, sp, #4
-	mov r11, #0x1bc
-_020FB5B4:
-	mov r1, #0
-	mov r0, #0x15
-	mov r2, r1
-	bl NNS_G3dGeBufferOP_N
-	bl NNS_G3dGlbFlushVP
-	mov r0, #0x1c
-	add r1, r10, #0x990
-	mov r2, r7
-	bl NNS_G3dGeBufferOP_N
-	mov r0, r6
-	ldmia r5, {r1, r2, r3}
-	bl FUN_02053b48
-	mov r0, #0x19
-	mov r1, r6
-	mov r2, #0xc
-	bl NNS_G3dGeBufferOP_N
-	mov r0, #0x1b
-	add r1, r4, #0x800
-	mov r2, r7
-	bl NNS_G3dGeBufferOP_N
-	mla r0, r9, r11, r10
-	mov r1, #1
-	bl FUN_ov16_020fa248
-	cmp r0, #0
-	add r9, r9, #1
-	addne r8, r8, #1
-	cmp r9, #4
-	blt _020FB5B4
-	mov r4, #1
-	add r1, sp, #0
-	mov r2, r4
-	mov r0, #0x12
-	str r4, [sp]
-	bl NNS_G3dGeBufferOP_N
-	cmp r8, #0
-	movle r4, #0
-	mov r0, r4
-	add sp, sp, #0x34
-	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	arm_func_end FUN_ov16_020fb564
 
 	arm_func_start FUN_ov16_020fb650
 FUN_ov16_020fb650: ; 0x020FB650
@@ -925,20 +848,20 @@ _020FBE24:
 	blt _020FBCF0
 	mov r0, r10
 	mov r1, r5
-	bl FUN_ov16_020fbe44
+	bl _ZN14CompositeModel10setVisibleEb
 	mov r0, r5
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
 	arm_func_end FUN_ov16_020fbcdc
 
-	arm_func_start FUN_ov16_020fbe44
-FUN_ov16_020fbe44: ; 0x020FBE44
+	arm_func_start _ZN14CompositeModel10setVisibleEb
+_ZN14CompositeModel10setVisibleEb: ; 0x020FBE44
 	cmp r1, #0
 	ldr r1, [r0, #0x99c]
 	orrne r1, r1, #0x100
 	biceq r1, r1, #0x100
 	str r1, [r0, #0x99c]
 	bx lr
-	arm_func_end FUN_ov16_020fbe44
+	arm_func_end _ZN14CompositeModel10setVisibleEb
 
 	arm_func_start FUN_ov16_020fbe5c
 FUN_ov16_020fbe5c: ; 0x020FBE5C

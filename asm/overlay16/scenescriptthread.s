@@ -1,5 +1,5 @@
 
-.public unk_0208BFB0
+.public __ptmf_null
 .public MI_CpuFill8
 .public _ZN18CSceneScriptThread17evaluateArgumentsEP12SScriptEventP15UScriptVariable
 .public gUtilGame
@@ -1609,327 +1609,6 @@ _020FF0C0: .word 0x00006014
 _020FF0C4: .word 0x00006FFF
 	arm_func_end _ZN18CSceneScriptThread10event_6xxxEP12SScriptEventPl
 
-	arm_func_start _ZN18CSceneScriptThread10event_3xxxEP12SScriptEventPl
-_ZN18CSceneScriptThread10event_3xxxEP12SScriptEventPl: ; 0x020FF0C8
-	stmfd sp!, {r4, r5, r6, r7, lr}
-	sub sp, sp, #0x9c
-	sub sp, sp, #0x800
-	mov r3, #1
-	mov r12, r1
-	str r3, [sp, #0x10]
-	ldr r4, [r12]
-	ldr r5, _020FF588 ; =0x000030F0
-	ldrh r6, [r4, #4]
-	mov lr, r0
-	mov r4, r2
-	cmp r6, r5
-	beq _020FF10C
-	add r2, r5, #1
-	cmp r6, r2
-	beq _020FF12C
-	b _020FF150
-_020FF10C:
-	add r2, sp, #0x10
-	bl FUN_ov16_02108a14
-	cmp r4, #0
-	ldrne r1, [sp, #0x10]
-	add sp, sp, #0x9c
-	add sp, sp, #0x800
-	strne r1, [r4]
-	ldmfd sp!, {r4, r5, r6, r7, pc}
-_020FF12C:
-	add r2, sp, #0x10
-	mov r3, #0
-	bl FUN_ov16_02108a14
-	cmp r4, #0
-	ldrne r1, [sp, #0x10]
-	add sp, sp, #0x9c
-	add sp, sp, #0x800
-	strne r1, [r4]
-	ldmfd sp!, {r4, r5, r6, r7, pc}
-_020FF150:
-	ldr r7, _020FF58C ; =0x02118A3C
-	add r6, sp, #0x14
-	mov r5, #0x88
-_020FF15C:
-	ldmia r7!, {r0, r1, r2, r3}
-	stmia r6!, {r0, r1, r2, r3}
-	subs r5, r5, #1
-	bne _020FF15C
-	ldmia r7, {r0, r1}
-	stmia r6, {r0, r1}
-	ldr r2, _020FF590 ; =0x0208BFB0
-	ldr r0, _020FF594 ; =0x00003FFF
-	ldr r3, [r2, #4]
-	ldr r2, [r2]
-	str r3, [sp, #0x18]
-	str r2, [sp, #0x14]
-	str r2, [sp, #0x44]
-	str r3, [sp, #0x48]
-	str r2, [sp, #0x144]
-	str r3, [sp, #0x148]
-	str r2, [sp, #0x184]
-	str r3, [sp, #0x188]
-	str r2, [sp, #0x1d4]
-	str r3, [sp, #0x1d8]
-	str r2, [sp, #0x22c]
-	str r3, [sp, #0x230]
-	str r2, [sp, #0x484]
-	str r3, [sp, #0x488]
-	str r2, [sp, #0x48c]
-	str r3, [sp, #0x490]
-	str r2, [sp, #0x494]
-	str r3, [sp, #0x498]
-	str r2, [sp, #0x524]
-	str r3, [sp, #0x528]
-	str r2, [sp, #0x52c]
-	str r3, [sp, #0x530]
-	str r2, [sp, #0x534]
-	str r3, [sp, #0x538]
-	str r2, [sp, #0x53c]
-	str r3, [sp, #0x540]
-	str r2, [sp, #0x544]
-	str r3, [sp, #0x548]
-	str r2, [sp, #0x54c]
-	str r3, [sp, #0x550]
-	str r2, [sp, #0x554]
-	str r3, [sp, #0x558]
-	str r2, [sp, #0x55c]
-	str r3, [sp, #0x560]
-	str r2, [sp, #0x564]
-	str r3, [sp, #0x568]
-	str r2, [sp, #0x56c]
-	str r3, [sp, #0x570]
-	str r2, [sp, #0x574]
-	str r3, [sp, #0x578]
-	str r2, [sp, #0x57c]
-	str r3, [sp, #0x580]
-	str r2, [sp, #0x584]
-	str r3, [sp, #0x588]
-	str r2, [sp, #0x58c]
-	str r3, [sp, #0x590]
-	str r2, [sp, #0x594]
-	str r3, [sp, #0x598]
-	str r2, [sp, #0x59c]
-	str r3, [sp, #0x5a0]
-	str r2, [sp, #0x5a4]
-	str r3, [sp, #0x5a8]
-	str r2, [sp, #0x5ac]
-	str r3, [sp, #0x5b0]
-	str r2, [sp, #0x5b4]
-	str r3, [sp, #0x5b8]
-	str r2, [sp, #0x5bc]
-	str r3, [sp, #0x5c0]
-	str r2, [sp, #0x5c4]
-	str r3, [sp, #0x5c8]
-	str r2, [sp, #0x5cc]
-	str r3, [sp, #0x5d0]
-	str r2, [sp, #0x5d4]
-	str r3, [sp, #0x5d8]
-	str r2, [sp, #0x5dc]
-	str r3, [sp, #0x5e0]
-	str r2, [sp, #0x5e4]
-	str r3, [sp, #0x5e8]
-	str r2, [sp, #0x5ec]
-	str r3, [sp, #0x5f0]
-	str r2, [sp, #0x5f4]
-	str r3, [sp, #0x5f8]
-	str r2, [sp, #0x5fc]
-	str r3, [sp, #0x600]
-	str r2, [sp, #0x604]
-	str r3, [sp, #0x608]
-	str r2, [sp, #0x60c]
-	str r3, [sp, #0x610]
-	str r2, [sp, #0x614]
-	str r3, [sp, #0x618]
-	str r2, [sp, #0x61c]
-	str r3, [sp, #0x620]
-	str r2, [sp, #0x624]
-	str r3, [sp, #0x628]
-	str r2, [sp, #0x62c]
-	str r3, [sp, #0x630]
-	str r2, [sp, #0x634]
-	str r3, [sp, #0x638]
-	str r2, [sp, #0x63c]
-	str r3, [sp, #0x640]
-	str r2, [sp, #0x644]
-	str r3, [sp, #0x648]
-	str r2, [sp, #0x64c]
-	str r3, [sp, #0x650]
-	str r2, [sp, #0x654]
-	str r3, [sp, #0x658]
-	str r2, [sp, #0x65c]
-	str r3, [sp, #0x660]
-	str r2, [sp, #0x664]
-	str r3, [sp, #0x668]
-	str r2, [sp, #0x66c]
-	str r3, [sp, #0x670]
-	str r2, [sp, #0x674]
-	str r3, [sp, #0x678]
-	str r2, [sp, #0x67c]
-	str r3, [sp, #0x680]
-	str r2, [sp, #0x684]
-	str r3, [sp, #0x688]
-	str r2, [sp, #0x68c]
-	str r3, [sp, #0x690]
-	str r2, [sp, #0x694]
-	str r3, [sp, #0x698]
-	str r2, [sp, #0x69c]
-	str r3, [sp, #0x6a0]
-	str r2, [sp, #0x6a4]
-	str r3, [sp, #0x6a8]
-	str r2, [sp, #0x6ac]
-	str r3, [sp, #0x6b0]
-	str r2, [sp, #0x6b4]
-	str r3, [sp, #0x6b8]
-	str r2, [sp, #0x6bc]
-	str r3, [sp, #0x6c0]
-	str r2, [sp, #0x6c4]
-	str r3, [sp, #0x6c8]
-	str r2, [sp, #0x6cc]
-	str r3, [sp, #0x6d0]
-	str r2, [sp, #0x6d4]
-	str r3, [sp, #0x6d8]
-	str r2, [sp, #0x6dc]
-	str r3, [sp, #0x6e0]
-	str r2, [sp, #0x6e4]
-	str r3, [sp, #0x6e8]
-	str r2, [sp, #0x6ec]
-	str r3, [sp, #0x6f0]
-	str r2, [sp, #0x6f4]
-	str r3, [sp, #0x6f8]
-	str r2, [sp, #0x6fc]
-	str r3, [sp, #0x700]
-	str r2, [sp, #0x704]
-	str r3, [sp, #0x708]
-	str r2, [sp, #0x70c]
-	str r3, [sp, #0x710]
-	str r2, [sp, #0x714]
-	str r3, [sp, #0x718]
-	str r2, [sp, #0x71c]
-	str r3, [sp, #0x720]
-	str r2, [sp, #0x724]
-	str r3, [sp, #0x728]
-	str r2, [sp, #0x72c]
-	str r3, [sp, #0x730]
-	str r2, [sp, #0x734]
-	str r3, [sp, #0x738]
-	str r2, [sp, #0x73c]
-	str r3, [sp, #0x740]
-	str r2, [sp, #0x744]
-	str r3, [sp, #0x748]
-	str r2, [sp, #0x74c]
-	str r3, [sp, #0x750]
-	str r2, [sp, #0x754]
-	str r3, [sp, #0x758]
-	str r2, [sp, #0x75c]
-	str r3, [sp, #0x760]
-	str r2, [sp, #0x764]
-	str r3, [sp, #0x768]
-	str r2, [sp, #0x76c]
-	str r3, [sp, #0x770]
-	str r2, [sp, #0x774]
-	str r3, [sp, #0x778]
-	str r2, [sp, #0x77c]
-	str r3, [sp, #0x780]
-	str r2, [sp, #0x784]
-	str r3, [sp, #0x788]
-	str r2, [sp, #0x78c]
-	str r3, [sp, #0x790]
-	str r2, [sp, #0x794]
-	str r3, [sp, #0x798]
-	str r2, [sp, #0x79c]
-	str r3, [sp, #0x7a0]
-	str r2, [sp, #0x7a4]
-	str r3, [sp, #0x7a8]
-	str r2, [sp, #0x7ac]
-	str r3, [sp, #0x7b0]
-	str r2, [sp, #0x7b4]
-	str r3, [sp, #0x7b8]
-	str r2, [sp, #0x7bc]
-	str r3, [sp, #0x7c0]
-	str r2, [sp, #0x7c4]
-	str r3, [sp, #0x7c8]
-	str r2, [sp, #0x7cc]
-	str r3, [sp, #0x7d0]
-	str r2, [sp, #0x7d4]
-	str r3, [sp, #0x7d8]
-	str r2, [sp, #0x7dc]
-	str r3, [sp, #0x7e0]
-	ldr r1, [r12]
-	str r2, [sp]
-	ldrh r1, [r1, #4]
-	str r2, [sp, #8]
-	str r3, [sp, #4]
-	str r3, [sp, #0xc]
-	cmp r1, r0
-	add r2, sp, #0x14
-	bne _020FF4D8
-	add r2, sp, #0x10
-	mov r0, lr
-	mov r1, r12
-	bl FUN_ov16_021068e8
-	cmp r4, #0
-	ldrne r1, [sp, #0x10]
-	add sp, sp, #0x9c
-	add sp, sp, #0x800
-	strne r1, [r4]
-	ldmfd sp!, {r4, r5, r6, r7, pc}
-_020FF4D8:
-	sub r0, r0, #0x7000
-	adds r1, r1, r0
-	bmi _020FF500
-	ldr r0, _020FF598 ; =0x00000222
-	cmp r1, r0
-	addlo r0, r2, r1, lsl #3
-	ldrlo r1, [r0]
-	ldrlo r0, [r0, #4]
-	strlo r1, [sp, #8]
-	strlo r0, [sp, #0xc]
-_020FF500:
-	ldr r2, _020FF590 ; =0x0208BFB0
-	ldr r1, [sp, #8]
-	ldr r0, [r2]
-	mov r3, #1
-	cmp r1, r0
-	add r0, sp, #8
-	ldreq r1, [r0, #4]
-	ldreq r0, [r2, #4]
-	cmpeq r1, r0
-	moveq r3, #0
-	cmp r3, #0
-	beq _020FF560
-	add r1, sp, #8
-	ldr r0, [r1, #4]
-	tst r0, #1
-	add r0, lr, r0, asr #1
-	ldrne r2, [r0]
-	ldrne r1, [r1]
-	ldrne r3, [r2, r1]
-	add r2, sp, #0x10
-	ldreq r3, [r1]
-	mov r1, r12
-	blx r3
-	b _020FF570
-_020FF560:
-	add r2, sp, #0x10
-	mov r0, lr
-	mov r1, r12
-	bl FUN_ov16_0210c820
-_020FF570:
-	cmp r4, #0
-	ldrne r1, [sp, #0x10]
-	strne r1, [r4]
-	add sp, sp, #0x9c
-	add sp, sp, #0x800
-	ldmfd sp!, {r4, r5, r6, r7, pc}
-_020FF588: .word 0x000030F0
-_020FF58C: .word ov16_02118A3C
-_020FF590: .word unk_0208BFB0
-_020FF594: .word 0x00003FFF
-_020FF598: .word 0x00000222
-	arm_func_end _ZN18CSceneScriptThread10event_3xxxEP12SScriptEventPl
-
 	arm_func_start _ZN18CSceneScriptThread10event_4xxxEP12SScriptEventPl
 _ZN18CSceneScriptThread10event_4xxxEP12SScriptEventPl: ; 0x020FF59C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, lr}
@@ -2125,7 +1804,7 @@ _020FF858:
 	add sp, sp, #0x800
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, pc}
 _020FF874: .word ov16_021192C4
-_020FF878: .word unk_0208BFB0
+_020FF878: .word __ptmf_null
 _020FF87C: .word ov16_021179BC
 _020FF880: .word 0x0000025A
 	arm_func_end _ZN18CSceneScriptThread10event_4xxxEP12SScriptEventPl
@@ -10304,8 +9983,8 @@ _021068C4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov16_0210680c
 
-	arm_func_start FUN_ov16_021068e8
-FUN_ov16_021068e8: ; 0x021068E8
+	arm_func_start _ZN18CSceneScriptThread18scriptLoadItemIconEP12SScriptEventPl
+_ZN18CSceneScriptThread18scriptLoadItemIconEP12SScriptEventPl: ; 0x021068E8
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	sub sp, sp, #0xe8
 	add r9, sp, #0x68
@@ -10573,7 +10252,7 @@ _02106CC0: .word g3DGameMapObject
 _02106CC4: .word ov16_021179A8
 _02106CC8: .word ov16_02117994
 _02106CCC: .word ov16_02119CE8
-	arm_func_end FUN_ov16_021068e8
+	arm_func_end _ZN18CSceneScriptThread18scriptLoadItemIconEP12SScriptEventPl
 
 	arm_func_start FUN_ov16_02106cd0
 FUN_ov16_02106cd0: ; 0x02106CD0
@@ -12695,8 +12374,8 @@ _021089F0:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov16_02108948
 
-	arm_func_start FUN_ov16_02108a14
-FUN_ov16_02108a14: ; 0x02108A14
+	arm_func_start _ZN18CSceneScriptThread18scriptSetSetupModeEP12SScriptEventPli
+_ZN18CSceneScriptThread18scriptSetSetupModeEP12SScriptEventPli: ; 0x02108A14
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x80
 	add r4, sp, #0
@@ -12719,7 +12398,7 @@ FUN_ov16_02108a14: ; 0x02108A14
 	str r5, [r8, #0x290]
 	add sp, sp, #0x80
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov16_02108a14
+	arm_func_end _ZN18CSceneScriptThread18scriptSetSetupModeEP12SScriptEventPli
 
 	arm_func_start FUN_ov16_02108a6c
 FUN_ov16_02108a6c: ; 0x02108A6C
@@ -17214,8 +16893,8 @@ _0210C814:
 _0210C81C: .word gUtilGame
 	arm_func_end _Z25FindActiveUnitByScriptArgPvi
 
-	arm_func_start FUN_ov16_0210c820
-FUN_ov16_0210c820: ; 0x0210C820
+	arm_func_start _ZN18CSceneScriptThread20scriptExtendedActionEP12SScriptEventPl
+_ZN18CSceneScriptThread20scriptExtendedActionEP12SScriptEventPl: ; 0x0210C820
 	stmfd sp!, {r3, r4, lr}
 	sub sp, sp, #4
 	ldr r3, [r1]
@@ -17317,7 +16996,7 @@ _0210C958:
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, pc}
 _0210C96C: .word 0x000030F2
-	arm_func_end FUN_ov16_0210c820
+	arm_func_end _ZN18CSceneScriptThread20scriptExtendedActionEP12SScriptEventPl
 
 	arm_func_start FUN_ov16_0210c970
 FUN_ov16_0210c970: ; 0x0210C970
@@ -18435,8 +18114,8 @@ ov16_02118A20:
 ov16_02118A28:
 	.asciz "/data_iz/script/"
 	.balign 4, 0
-	.global ov16_02118A3C
-ov16_02118A3C:
+	.global gSceneActions
+gSceneActions:
 	.word 0
 	.word 0
 	.word FUN_ov16_02101088

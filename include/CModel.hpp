@@ -4,6 +4,7 @@
 #include <nnsys.h>
 
 #include "CMotion.hpp"
+#include "CModelCfg.hpp"
 #include "CNsbPlttHook.hpp"
 #include "CNsbResourceMan.hpp"
 #include "CTexture.hpp"
@@ -39,13 +40,15 @@ public:
 
     bool drawMap(int slot, fx32 mapScale, bool hasLocalMatrix);
     int testVisibility();
+    bool drawPart(bool pushMatrix);
+    void bindTextures(bool useOverrides);
     void drawGeometry();
     void drawShadow();
 
     SNsbResource *modelRes;
     NNSG3dRenderObj *renderObj;
     u8 unkC;
-    s8 unk10;
+    s8 parentNode;
     GXRgb color;
     CModel *model;
     MtxFx43 *mtx;
@@ -55,7 +58,7 @@ public:
     u32 unk3C;
     u16 flags;
     u8 state;
-    u8 unk43;
+    u8 keepTextureBinding;
     s32 unk44;
     u8 alpha;
     s8 waistDictIdx;
@@ -71,4 +74,18 @@ struct CompositeModel {
     CModel shoes;
     CModel hair;
     CModel face;
+    CTexture uniform;
+    CMotion motions[2];
+    CModelCfg bodyAnimation;
+    SNsbResource *bodyResource;
+    CModelCfg faceAnimation;
+    SNsbResource *faceResource;
+    VecFx32 rotation;
+    VecFx32 scale;
+    VecFx32 translation;
+    u32 drawFlags;
+    int uniformIndex;
+
+    bool draw();
+    void setVisible(bool visible);
 };

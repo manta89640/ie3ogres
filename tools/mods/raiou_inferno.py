@@ -1617,10 +1617,12 @@ def act_script():
         if nn == "01":
             body.extend(f"            set_player_pos L{n}, 0, 0.0, -700.0, 0.0 &" for n in (1, 3))
             body.extend(f"            op_3083 L{n}, 0, 0 &" for n in (1, 3))
+            body.extend(f"            set_player_visible L{n}, 0, 0 &" for n in (1, 3))
         elif nn == "02":
             body.append("            set_player_pos L2, 0, 0.0, 0.0, 0.0 &")
         elif nn == "05":
             body.append("            set_player_pos L2, 0, 0.0, -700.0, 0.0 &")
+            body.append("            set_player_visible L2, 0, 0 &")
             body.append("            op_3083 L2, 0, 0 &")
             body.append("            op_3081 0, 1 &")
         body.append(f'            op_3048 "{nn}_cm" &')

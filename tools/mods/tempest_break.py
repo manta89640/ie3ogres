@@ -675,11 +675,15 @@ def script():
             visible = role in VISIBLE[i]
             add(f"        op_3083 L{role}, 0, {int(visible)} &",
                 f"        set_player_pos L{role}, 0, 0.0, {0.0 if visible else -500.0}, 0.0 &")
+            if visible != (i == 0 or role in VISIBLE[i-1]):
+                add(f"        set_player_visible L{role}, 0, {int(visible)} &")
             if visible:
                 add(f'        play_player_clip L{role}, 0, "{n}_at" &')
         add(f'        play_ball_clip 0, "{n}_bl" &', f"        op_3081 0, {int(i != 4)} &")
         for slot, active in EFFECTS.items():
             add(f"        set_effect_pos {slot}, 0.0, {0.0 if i in active else -500.0}, 0.0 &")
+            if (i in active) != (i == 0 or i-1 in active):
+                add(f"        set_effect_mode {slot}, {int(i in active)} &")
             if i in active:
                 add(f'        play_effect_clip {slot}, "{n}_ef", 2 &')
         add(f'        op_3048 "{n}_cm" &', "    }")

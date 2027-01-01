@@ -612,7 +612,7 @@ _0205A7B8:
 	cmp r1, #0
 	bne _0205A7D8
 _0205A7CC:
-	bl FUN_ov16_020fb564
+	bl _ZN14CompositeModel4drawEv
 	cmp r0, #0
 	addne r4, r4, #1
 _0205A7D8:

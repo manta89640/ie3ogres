@@ -90,7 +90,7 @@
 .public srand
 .public FUN_020465fc
 .public gWirelessUtil
-.public unk_0208BFB0
+.public __ptmf_null
 .public FUN_0207371c
 .public _ZN11CLogicThink15getWirelessSeedEv
 .public FUN_02072d28

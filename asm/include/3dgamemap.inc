@@ -24,7 +24,7 @@
 .public FUN_ov16_020faa34
 .public FUN_ov16_020fa610
 .public FUN_ov16_020fa5f4
-.public FUN_ov16_020fac0c
+.public _ZN6CModel12bindTexturesEb
 .public FUN_ov16_02110ffc
 .public FUN_ov16_020faa1c
 .public FUN_ov16_020fa838

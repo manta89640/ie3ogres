@@ -8115,7 +8115,7 @@ _0214292C:
 	add sp, sp, #0x48
 	ldmfd sp!, {r4, r5, r6, pc}
 _02142994: .word ov131_0214C984
-_02142998: .word unk_0208BFB0
+_02142998: .word __ptmf_null
 _0214299C: .word 0x02FFFFA8
 _021429A0: .word gWirelessUtil
 _021429A4: .word 0x0000084C

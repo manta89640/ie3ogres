@@ -331,7 +331,7 @@ _0205CDC4:
 	mov r1, #1
 	mov r4, r1
 	mov r5, #0
-	bl FUN_ov16_020fac0c
+	bl _ZN6CModel12bindTexturesEb
 	ldr r0, [r6, #0x18]
 	ldrb r0, [r0, #0x28]
 	cmp r0, #0
@@ -1878,7 +1878,7 @@ _0205E2B0:
 	ldr r0, [r7, #0x10]
 	mov r1, r5
 	mla r0, r6, r4, r0
-	bl FUN_ov16_020fac0c
+	bl _ZN6CModel12bindTexturesEb
 	ldr r0, [r7, #0xc]
 	add r6, r6, #1
 	cmp r6, r0

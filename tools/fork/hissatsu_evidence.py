@@ -23,6 +23,7 @@ def check_dispatch():
         elf = ELFFile(stream)
         dispatch, = (s for s in elf.get_section_by_name(".symtab").iter_symbols()
                      if "CSceneScriptThread10event_3xxx" in s.name)
+        actions = elf.get_section_by_name(".symtab").get_symbol_by_name("gSceneActions")
         section = elf.get_section(dispatch["st_shndx"])
         base = section["sh_addr"]
         image = (BUILD / (section.name + ".sbin")).read_bytes()
@@ -31,6 +32,15 @@ def check_dispatch():
     decoder = Cs(CS_ARCH_ARM, CS_MODE_ARM)
     decoder.detail = True
     instructions = list(decoder.disasm(code, offset))
+    if actions:
+        table = actions[0]["st_value"] - base
+        entries = list(struct.iter_unpack("<II", image[table:table+273*8]))
+        assert len(entries) == 273 and all(adjustment == 0 for _, adjustment in entries)
+        assert sum(target == 0 for target, _ in entries) == 97
+        assert len(code) < 512 and not any(op.op_str.startswith("r7!") and op.mnemonic == "ldm"
+                                           for op in instructions)
+        print(f"Category 3 dispatch: {len(code)} bytes of code, 273 shared entries, 97 null")
+        return
     copy = next(i for i, op in enumerate(instructions) if op.mnemonic == "ldm" and op.op_str.startswith("r7!"))
     source, destination, count = instructions[copy-3:copy]
     assert source.op_str.startswith("r7, [pc,") and destination.op_str.startswith("r6, sp,")

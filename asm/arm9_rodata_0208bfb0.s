@@ -1,5 +1,5 @@
 
     .rodata
-	.global unk_0208BFB0
-unk_0208BFB0:
+	.global __ptmf_null
+__ptmf_null:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

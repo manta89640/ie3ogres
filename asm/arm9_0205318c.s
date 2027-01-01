@@ -736,8 +736,8 @@ FUN_02053a70: ; 0x02053A70
 _02053B44: .word FX_SinCosTable_
 	arm_func_end FUN_02053a70
 
-	arm_func_start FUN_02053b48
-FUN_02053b48: ; 0x02053B48
+	arm_func_start buildRotationMatrixXYZ
+buildRotationMatrixXYZ: ; 0x02053B48
 	stmfd sp!, {r0, r1, r2, r3}
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x30
@@ -792,7 +792,7 @@ FUN_02053b48: ; 0x02053B48
 	add sp, sp, #0x10
 	bx lr
 _02053C1C: .word FX_SinCosTable_
-	arm_func_end FUN_02053b48
+	arm_func_end buildRotationMatrixXYZ
 
 	arm_func_start FUN_02053c20
 FUN_02053c20: ; 0x02053C20
@@ -1041,8 +1041,8 @@ FUN_02053efc: ; 0x02053EFC
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_02053efc
 
-	arm_func_start FUN_02053f7c
-FUN_02053f7c: ; 0x02053F7C
+	arm_func_start drawWithinGeometryBudget
+drawWithinGeometryBudget: ; 0x02053F7C
 	stmfd sp!, {r3, lr}
 	ldr r1, _02053FB8 ; =0x0209A1A8
 	ldr r2, _02053FBC ; =0x04000320
@@ -1061,7 +1061,7 @@ _02053FB0:
 	ldmfd sp!, {r3, pc}
 _02053FB8: .word unk_0209A1A8
 _02053FBC: .word 0x04000320
-	arm_func_end FUN_02053f7c
+	arm_func_end drawWithinGeometryBudget
 
 	arm_func_start FUN_02053fc0
 FUN_02053fc0: ; 0x02053FC0

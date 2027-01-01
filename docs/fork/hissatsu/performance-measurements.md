@@ -1,5 +1,7 @@
 # Hissatsu performance measurements in melonDS
 
+See [implementation results and visual comparisons](performance-results.md) for the updated renderer. The analysis below refers to the earlier code.
+
 Reviewed on 2027-01-01 against `custom-moves` at `4c31121f8`. Measurements come from the repository's headless melonDS setup. Physical DS timing remains unverified.
 
 See the [source analysis](performance.md) for the refactoring priorities. This appendix records the earlier experiments. Timing probes changed the workload. The observed display pattern alone cannot identify the hardware bottleneck.

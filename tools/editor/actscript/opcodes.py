@@ -87,6 +87,7 @@ op(0x3022, "move_player", "player", "unit:unit, sub:int, x:fixed, y:fixed, z:fix
 op(0x3023, "set_player_rot_y", "player", "unit:unit, sub:int, angle:fixed, frames:frames?", "Turns a player to angle degrees (tweened over frames).")
 op(0x3025, "load_player_motion", "player", "unit:unit, sub:int, unused:int?, act:code?", "Loads the unit's motion pac pcm<act><body type> (act defaults to set_act_code); waits for the load.")
 op(0x3026, "play_player_clip", "player", "unit:unit, sub:int, clip:clip_player, end:int?", "Plays a motion clip by name; end 0 holds/chains, 1 loops. Waits for the clip end unless looping.")
+op(0x3112, "set_player_visible", "player", "unit:unit, sub:int, visible:int", "Draws (1) or hides (0) a loaded player without pausing its clip.")
 op(0x30F3, "wait_chars_loaded", "player", "", "Completes once every active character model is loaded.")
 
 op(0x3029, "load_ball", "ball", "slot:slot, model:int?", "Loads ball model ball%04d into a ball slot.")

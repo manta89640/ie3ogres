@@ -520,7 +520,7 @@
 .public _Z13GetUnitWearNoP4Uniti
 .public _ZN7Archive20GetBodyOffsetAndSizeEPvP4UnitiiPlPm
 .public _ZN7Archive24GetBodyPlttOffsetAndSizeEPviiPlPm
-.public unk_0208BFB0
+.public __ptmf_null
 .public FUN_0205019c
 .public _ZN11AudioPlayer15isPlayingEffectEi
 .public _ZN11AudioPlayer10playStreamEiPKc

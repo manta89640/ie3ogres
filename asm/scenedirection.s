@@ -6576,8 +6576,8 @@ _02035C48: .word 0x0000FEFF
 _02035C4C: .word 0x0000FDFF
 	arm_func_end FUN_02035a3c
 
-	arm_func_start FUN_02035c50
-FUN_02035c50: ; 0x02035C50
+	arm_func_start _ZN15CSceneDirection10findPlayerEii
+_ZN15CSceneDirection10findPlayerEii: ; 0x02035C50
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, #0
 	mov r12, #0x28
@@ -6597,7 +6597,7 @@ _02035C5C:
 	blt _02035C5C
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_02035c50
+	arm_func_end _ZN15CSceneDirection10findPlayerEii
 
 	arm_func_start FUN_02035c98
 FUN_02035c98: ; 0x02035C98
@@ -6621,7 +6621,7 @@ FUN_02035c98: ; 0x02035C98
 	mov r0, r9
 	mov r1, r6
 	mov r2, r6
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	mov r4, r0
 	str r10, [r4]
 	mov r0, r5
@@ -6659,7 +6659,7 @@ FUN_02035d64: ; 0x02035D64
 	stmfd sp!, {r4, lr}
 	cmp r1, #0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	movs r4, r0
 	ldmeqfd sp!, {r4, pc}
 	ldrh r0, [r4, #0xa]
@@ -6682,7 +6682,7 @@ FUN_02035db0: ; 0x02035DB0
 	stmfd sp!, {r3, lr}
 	cmp r1, #0
 	ldmeqfd sp!, {r3, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	ldrh r1, [r0, #0xa]
@@ -6702,7 +6702,7 @@ FUN_02035dec: ; 0x02035DEC
 	mov r4, r3
 	cmp r1, #0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	ldrh r1, [r0, #0xa]
@@ -6723,7 +6723,7 @@ FUN_02035e30: ; 0x02035E30
 	mov r4, r3
 	cmp r1, #0
 	ldmeqfd sp!, {r4, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	ldrh r1, [r0, #0xa]
@@ -6747,7 +6747,7 @@ FUN_02035e74: ; 0x02035E74
 	mov r6, r3
 	addeq sp, sp, #0x28
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	movs r4, r0
 	addeq sp, sp, #0x28
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, pc}
@@ -6845,7 +6845,7 @@ FUN_02035fe4: ; 0x02035FE4
 	mov r5, r3
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	movs r4, r0
 	addeq sp, sp, #0x1c
 	ldmeqfd sp!, {r3, r4, r5, r6, pc}
@@ -6926,7 +6926,7 @@ FUN_02036118: ; 0x02036118
 	cmp r1, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	cmp r0, #0
 	beq _02036144
 	ldrh r1, [r0, #0xa]
@@ -6973,7 +6973,7 @@ FUN_020361b8: ; 0x020361B8
 	mov r5, r3
 	cmp r1, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	movs r4, r0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldrh r0, [r4, #0xa]
@@ -6997,7 +6997,7 @@ FUN_0203620c: ; 0x0203620C
 	stmfd sp!, {r3, lr}
 	cmp r1, #0
 	ldmeqfd sp!, {r3, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
 	ldrh r1, [r0, #0xa]
@@ -7017,7 +7017,7 @@ FUN_02036248: ; 0x02036248
 	mov r5, r3
 	cmp r1, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	movs r4, r0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldrh r0, [r4, #0xa]
@@ -7047,7 +7047,7 @@ FUN_020362b0: ; 0x020362B0
 	cmp r1, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, pc}
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	cmp r0, #0
 	beq _020362D8
 	ldrh r0, [r0, #0xa]
@@ -8063,7 +8063,7 @@ _020370AC:
 	ldr r2, [sp, #0x38]
 	mov r0, r5
 	mov r1, r7
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	cmp r0, #0
 	beq _020370F4
 	ldr r2, [r0, #4]
@@ -10012,7 +10012,7 @@ FUN_02038b30: ; 0x02038B30
 	mov r4, r0
 	mov r2, r3
 	beq _02038B5C
-	bl FUN_02035c50
+	bl _ZN15CSceneDirection10findPlayerEii
 	add r1, r4, #0x4000
 	str r0, [r1, #0x250]
 	mov r12, #2

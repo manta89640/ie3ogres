@@ -1,14 +1,11 @@
-.public NNS_G3dGetCurrentMtx
 .public NNS_G3dGeBufferOP_N
 .public NNS_G3dGlbFlushVP
 .public FUN_02053a70
 .public NNS_G3dGlbGetInvV
-.public FUN_02053b48
-.public NNS_G3dMdlSetMdlDiffAll
-.public NNS_G3dMdlSetMdlAlphaAll
-.public NNS_G3dRenderObjSetInitFunc
-.public FUN_02053f7c
-.public NNS_G3dRenderObjResetCallBack
+.public buildRotationMatrixXYZ
+.public captureModelJoint
+.public _ZN6CModel12drawGeometryEv
+.public drawWithinGeometryBudget
 .public _ZN6Shadow4DrawEhi
 .public NNS_G3dGeFlushBuffer
 .public OS_GetTick
@@ -68,10 +65,10 @@
 	.include "/macros/function.inc"
 
 	.text
-	arm_func_start FUN_ov16_020f9470
-FUN_ov16_020f9470: ; 0x020F9470
-	ldr r12, _020F9494 ; =FUN_ov16_020f949c
-	ldr r2, _020F9498 ; =FUN_ov16_020f952c
+	arm_func_start setupModelCallbacks
+setupModelCallbacks: ; 0x020F9470
+	ldr r12, _020F9494 ; =captureModelJoint
+	ldr r2, _020F9498 ; =applyNodeVisibility
 	mov r3, #3
 	mov r1, #2
 	str r12, [r0, #0x24]
@@ -79,54 +76,12 @@ FUN_ov16_020f9470: ; 0x020F9470
 	str r2, [r0, #0x14]
 	strb r1, [r0, #0x8e]
 	bx lr
-_020F9494: .word FUN_ov16_020f949c
-_020F9498: .word FUN_ov16_020f952c
-	arm_func_end FUN_ov16_020f9470
+_020F9494: .word captureModelJoint
+_020F9498: .word applyNodeVisibility
+	arm_func_end setupModelCallbacks
 
-	arm_func_start FUN_ov16_020f949c
-FUN_ov16_020f949c: ; 0x020F949C
-	stmfd sp!, {r3, lr}
-	ldr r1, [r0, #8]
-	tst r1, #0x10
-	ldrneb r12, [r0, #0xae]
-	ldr r1, [r0, #4]
-	mvneq r12, #0
-	cmp r1, #0
-	ldmeqfd sp!, {r3, pc}
-	ldr r3, [r1, #0x2c]
-	cmp r3, #0
-	moveq r1, #0
-	streq r1, [r0, #0x24]
-	streqb r1, [r0, #0x92]
-	ldmeqfd sp!, {r3, pc}
-	ldrh r2, [r3, #0x40]
-	ldr r1, [r3, #0x14]
-	tst r2, #2
-	beq _020F94F8
-	mov r0, #0x30
-	mla r0, r12, r0, r1
-	mov r1, #0
-	bl NNS_G3dGetCurrentMtx
-	ldmfd sp!, {r3, pc}
-_020F94F8:
-	tst r2, #4
-	beq _020F951C
-	ldrsb r0, [r3, #0x49]
-	cmp r12, r0
-	ldmnefd sp!, {r3, pc}
-	mov r0, r1
-	mov r1, #0
-	bl NNS_G3dGetCurrentMtx
-	ldmfd sp!, {r3, pc}
-_020F951C:
-	mov r1, #0
-	str r1, [r0, #0x24]
-	strb r1, [r0, #0x92]
-	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_020f949c
-
-	arm_func_start FUN_ov16_020f952c
-FUN_ov16_020f952c: ; 0x020F952C
+	arm_func_start applyNodeVisibility
+applyNodeVisibility: ; 0x020F952C
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
@@ -150,7 +105,7 @@ FUN_ov16_020f952c: ; 0x020F952C
 	movne r0, #0
 	strne r0, [r1]
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov16_020f952c
+	arm_func_end applyNodeVisibility
 
 	arm_func_start FUN_ov16_020f9588
 FUN_ov16_020f9588: ; 0x020F9588
@@ -282,7 +237,7 @@ _020F9748:
 	add r1, r4, #0x24
 	mov r0, r5
 	ldmia r1, {r1, r2, r3}
-	bl FUN_02053b48
+	bl buildRotationMatrixXYZ
 _020F975C:
 	mov r1, r5
 	mov r0, #0x19
@@ -295,36 +250,6 @@ _020F975C:
 	add sp, sp, #0x30
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_ov16_020f96dc
-
-	arm_func_start _ZN6CModel12drawGeometryEv
-_ZN6CModel12drawGeometryEv: ; 0x020F9788
-	stmfd sp!, {r4, lr}
-	mov r4, r0
-	bl _ZN6CModel9getResMdlEv
-	ldrh r1, [r4, #0xe]
-	bl NNS_G3dMdlSetMdlDiffAll
-	mov r0, r4
-	bl _ZN6CModel9getResMdlEv
-	ldrb r1, [r4, #0x4b]
-	bl NNS_G3dMdlSetMdlAlphaAll
-	ldrb r0, [r4, #0x43]
-	cmp r0, #0
-	bne _020F97C4
-	mov r0, r4
-	mov r1, #1
-	bl FUN_ov16_020fac0c
-_020F97C4:
-	ldr r4, [r4, #8]
-	ldr r1, _020F97E8 ; =FUN_ov16_020f9470
-	mov r0, r4
-	bl NNS_G3dRenderObjSetInitFunc
-	mov r0, r4
-	bl FUN_02053f7c
-	mov r0, r4
-	bl NNS_G3dRenderObjResetCallBack
-	ldmfd sp!, {r4, pc}
-_020F97E8: .word FUN_ov16_020f9470
-	arm_func_end _ZN6CModel12drawGeometryEv
 
 	arm_func_start _ZN6CModel10drawShadowEv
 _ZN6CModel10drawShadowEv: ; 0x020F97EC
@@ -1009,7 +934,7 @@ FUN_ov16_020fa154: ; 0x020FA154
 	mov r7, #0
 	mov r0, r4
 	mov r1, r7
-	bl FUN_ov16_020fac0c
+	bl _ZN6CModel12bindTexturesEb
 	add r6, r4, #0xb0
 	mov r5, #0x30
 	b _020FA188
@@ -1083,8 +1008,8 @@ FUN_ov16_020fa230: ; 0x020FA230
 _020FA244: .word NNS_G3dGeBufferOP_N
 	arm_func_end FUN_ov16_020fa230
 
-	arm_func_start FUN_ov16_020fa248
-FUN_ov16_020fa248: ; 0x020FA248
+	arm_func_start _ZN6CModel8drawPartEb
+_ZN6CModel8drawPartEb: ; 0x020FA248
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r4, r0
 	mov r5, r1
@@ -1116,7 +1041,7 @@ _020FA27C:
 _020FA2B4:
 	mov r0, r4
 	ldmfd sp!, {r3, r4, r5, pc}
-	arm_func_end FUN_ov16_020fa248
+	arm_func_end _ZN6CModel8drawPartEb
 
 	arm_func_start FUN_ov16_020fa2bc
 FUN_ov16_020fa2bc: ; 0x020FA2BC
@@ -1155,7 +1080,7 @@ _ZN6CModel10drawObjectEv: ; 0x020FA300
 	bl NNS_G3dGlbFlushVP
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov16_020fa248
+	bl _ZN6CModel8drawPartEb
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end _ZN6CModel10drawObjectEv
 
@@ -1201,7 +1126,7 @@ _020FA398:
 	orr r0, r0, #2
 	str r0, [r1]
 	ldr r0, [r4, #8]
-	bl FUN_02053f7c
+	bl drawWithinGeometryBudget
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_ov16_020fa340
 
@@ -1941,8 +1866,8 @@ FUN_ov16_020fabf4: ; 0x020FABF4
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020fabf4
 
-	arm_func_start FUN_ov16_020fac0c
-FUN_ov16_020fac0c: ; 0x020FAC0C
+	arm_func_start _ZN6CModel12bindTexturesEb
+_ZN6CModel12bindTexturesEb: ; 0x020FAC0C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r10, r0
 	mov r11, r1
@@ -2018,7 +1943,7 @@ _020FACE8:
 	mov r0, #1
 	strb r0, [r10, #0x42]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	arm_func_end FUN_ov16_020fac0c
+	arm_func_end _ZN6CModel12bindTexturesEb
 
 	arm_func_start FUN_ov16_020fad24
 FUN_ov16_020fad24: ; 0x020FAD24
