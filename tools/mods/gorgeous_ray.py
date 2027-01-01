@@ -94,8 +94,13 @@ class GorgeousRay(Move):
         if f <= RELEASE:
             return add3(CONTACT, [0, 0, 4.5 * ramp(f, HIT + 1, RELEASE)])
         t = (f - RELEASE) / 27
-        distance = 4.5 + 197 * (1 - (1 - t) ** 9) + 298.5 * t**3
-        return add3(CONTACT, [49 * sin(t * pi), -93 * (1 - (1 - t) ** 2), distance])
+        distance = 197 * (1 - (1 - t) ** 9) + 298.5 * t**3
+        u = distance / 495.5
+        return add3(CONTACT, [44 * sin(pi * u), -93 * u * (0.62 + 0.38 * u), 4.5 + distance])
+
+    def heading(self, f):
+        f = max(f, RELEASE)
+        return unit(sub3(self.ball(f + 1), self.ball(f - 1)))
 
     def ball_rotation(self, f):
         return euler([37 * min(0, f - HIT) + 86 * max(0, f - RELEASE - 1), 0, 0])
@@ -174,22 +179,22 @@ class GorgeousRay(Move):
             eye = add3(target, offset)
             punch, tremor = kit.shake_dual(f, HIT, 4.1, 1.8, 1.6)
             return add3(eye, punch), add3(target, add3(tremor, [0, 0.5 * beat(f), 0]))
-        axis = unit(sub3(self.ball(max(f, RELEASE) + 1), self.ball(f - 1)))
+        axis = self.heading(f)
         left = unit(kit.cross(axis, [0, 1, 0]))
         above = kit.cross(left, axis)
         if f < 76:
             u = span(f, 62, 75)
-            crane = lerp3([-20, 17, -32], [-29, -4, -10], u)
-            punch, tremor = kit.shake_dual(f, RELEASE + 1, 5, 2, 2)
-            eye = add3(b, add3(crane, punch))
-            return eye, add3(sub3(b, scale3(axis, 8 - 5 * u)), tremor)
+            offset = add3(scale3(left, 21 - 12 * u), scale3(above, 9 - 11 * u))
+            punch, tremor = kit.shake_dual(f, RELEASE + 1, 3, 1, 2)
+            eye = add3(b, sub3(offset, scale3(axis, 38 - 14 * u)))
+            return add3(eye, punch), add3(add3(b, scale3(axis, 15 - 9 * u)), tremor)
         u = span(f, 76, 91)
-        bank = 1.42 - 1.05 * ramp(f, 76, 89)
+        bank = -0.78 + 1.12 * u
         radial = add3(scale3(left, cos(bank)), scale3(above, sin(bank)))
-        distance = 63 - 42 * ramp(f, 76, 86) + 31 * ramp(f, 86, 91)
-        eye = add3(b, sub3(scale3(radial, distance), scale3(axis, 8 + 12 * u)))
-        target = sub3(b, scale3(axis, 6 - 4 * sin(pi * u) + 21 * ramp(f, 86, 91)))
-        return eye, target
+        distance = 46 - 20 * ramp(f, 76, 81) + 55 * ramp(f, 81, 91)
+        offset = scale3(radial, distance * (0.50 - 0.39 * u**2))
+        eye = add3(b, sub3(offset, scale3(axis, distance)))
+        return eye, add3(b, scale3(axis, distance * 0.48))
 
     def roll(self, f):
         for (_, a, b), (start, end) in zip(
@@ -335,13 +340,15 @@ def background(move):
         elif f < 62:
             offset = lerp3([-0.27, 0.105, -1], [-0.18, 0.13, -1], span(f, 28, 61))
             size = 21
-        elif f < 76:
-            offset = lerp3([0.24, 0.12, -1], [0.31, 0.07, -1], span(f, 62, 75))
-            size = 17
+        if f < 62:
+            globe = add3(eye, scale3(kit.apply3(offset, face), 171))
         else:
-            offset = lerp3([0.27, 0.13, -1], [-0.25, 0.18, -1], span(f, 76, 91))
-            size = 14
-        globe = add3(eye, scale3(kit.apply3(offset, face), 171))
+            # Intersect the shot's tangent with the backdrop.
+            axis = move.heading(f)
+            depth = kit.dot(sub3(eye, move.ball(f)), face[6:])
+            ahead = (171 - depth) / -kit.dot(axis, face[6:])
+            globe = add3(move.ball(f), scale3(axis, ahead))
+            size = 17 + 6 * span(f, 62, 75) + 32 * span(f, 76, 91)**2
         earth.show(f, globe, mul3(euler([0, 0, 0.54 * (f - 19)]), face), [size, size, 1])
         if f < ABSORB:
             close = ramp(f, 2, ABSORB)
@@ -417,7 +424,7 @@ def trail_mesh(bones, strand=None):
 
 def trail_path(move, f, eye):
     head = move.ball(f)
-    axis = unit(sub3(move.ball(f + 1), move.ball(f - 1)))
+    axis = move.heading(f)
     view = unit(sub3(eye, head))
     across = unit(kit.cross(view, axis))
     # Keep the tapered end behind the opaque ball even when the trail runs toward the eye.
@@ -457,9 +464,13 @@ def flight(move):
         view = unit(sub3(eye, b))
         path = trail_path(move, f, eye)
         width = 1 + 0.4 * pulse(f, RELEASE + 1, 0, 6)
+        across = unit(kit.cross(view, move.heading(f)))
         for i, bone in enumerate(bones):
             start, end = path[max(0, i - 1)], path[min(i + 1, len(path) - 1)]
-            bone.show(f, path[i], kit.ribbon(start, end, add3(start, view)), [width, 1, 1])
+            along = unit(sub3(end, start))
+            normal = unit(kit.cross(across, along))
+            frame = kit.basis(kit.cross(along, normal), along, normal)
+            bone.show(f, path[i], frame, [width, 1, 1])
         for layer in (core, *rays):
             layer.show(f, [0, 0, 0])
         spark.show(f, sub3(b, scale3(view, 2.5)), billboard(b, eye, 18 * f), 9 + 1.4 * sin(f), 19)
@@ -511,7 +522,7 @@ def eclipse(move):
         ball = move.ball(f)
         eye, _ = move.camera(f)
         normal = unit(sub3(eye, ball))
-        direction = [0, 0, 1] if f <= RELEASE else unit(sub3(move.ball(f + 1), move.ball(f - 1)))
+        direction = [0, 0, 1] if f <= RELEASE else move.heading(f)
         up = unit(kit.cross(normal, direction))
         face = kit.basis(kit.cross(up, normal), up, normal)
         across, _, along = move.ball_scale(f)

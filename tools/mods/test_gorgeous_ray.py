@@ -137,6 +137,23 @@ def test_eclipse():
     assert max(dist(ball[f + 1], ball[f]) for f in range(ray.RELEASE, move.FRAMES - 1)) >= 40
 
 
+def test_earth_approach():
+    eye = joints(camera_folder(ray.ACT) / "01.nsbca")[1]["t"]
+    ball = joints(ball_folder(ray.ACT) / "02.nsbca")[2]["t"]
+    earth = joints(DATA / f"effect3d/eff/eff{ray.ACT}01.pac/03.nsbca")[-2]
+    separation, radius = [], []
+    for f in range(ray.RELEASE, len(ball)):
+        center = kit.scale3(earth["t"][f], 32)
+        axis = kit.unit(kit.sub3(ball[min(f + 1, len(ball) - 1)], ball[max(f - 1, ray.RELEASE)]))
+        assert center[1] < ball[f][1]
+        assert kit.dot(axis, kit.unit(kit.sub3(center, ball[f]))) > 0.999
+        separation.append(dist(kit.unit(kit.sub3(center, eye[f])), kit.unit(kit.sub3(ball[f], eye[f]))))
+        radius.append(earth["s"][f][0] / dist(center, eye[f]))
+    assert separation[0] > 2 * radius[0]
+    assert separation[-1] < 0.3 * radius[-1]
+    assert radius[-1] > 2 * radius[0]
+
+
 def test_trail():
     move = ray.GorgeousRay()
     start = move.CUTS[4][1]
@@ -172,6 +189,7 @@ if __name__ == "__main__":
     test_command()
     test_motion()
     test_eclipse()
+    test_earth_approach()
     test_trail()
     test_manual()
     print("Gorgeous Ray passed")
