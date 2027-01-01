@@ -115,9 +115,21 @@ def check_formation():
     previews = (logic/'pintro.dat').read_bytes()
     intro = previews[FORMATION*96:(FORMATION+1)*96]
     wild_park = previews[WILD_PARK*96:(WILD_PARK+1)*96]
-    assert intro[:42:7] == bytes(range(1, 7))
-    for i in range(0, 42, 7):
-        assert intro[i+1:i+7] == wild_park[i+1:i+7]
+    entries = list(struct.iter_unpack('<BBBbbBB', intro[:77]))
+    assert [row[0] for row in entries] == list(range(1, 12))
+    assert [row[-1] for row in entries] == [1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5]
+    assert all(intro[i+1:i+3] == wild_park[i+1:i+3] for i in range(0, 42, 7))
+    previous_start = previous_end = 0
+    for role, x, y, dx, dy, end, _ in entries:
+        if role in (2, 5, 7, 9):
+            assert dx > 0
+        if role in (4, 6, 8, 11):
+            assert dx < 0
+        rows = 21 if role <= 6 else 24
+        start = next(frame for frame in range(end + 1)
+                     if -8 < x - dx * (end - frame) < 32 and -8 < y - dy * (end - frame) < rows)
+        assert start > previous_start and end > previous_end, role
+        previous_start, previous_end = start, end
     assert intro[84:] == wild_park[84:] == bytes(12)
     assert sorted(intro[:84:7]) == list(range(12))
     slots = {}

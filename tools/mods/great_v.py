@@ -78,15 +78,21 @@ def install_menu(game):
     game.save_simple('fmtsm.json', menus)
 
     intros = game.doc('pintro.json')['entries']
-    wild_park = intros[WILD_PARK]
-    upper = ((7,8,14), (8,16,9), (9,2,0), (10,12,0), (11,22,0))
     intro = intros[FORMATION]
+    lower = ((12,12,4,4), (2,7,4,2), (12,4,0,4), (22,7,-4,2), (1,0,4,2), (23,0,-4,2))
+    upper = ((8,14,4,-3), (16,9,-4,-3), (2,0,4,-3), (12,0,0,3), (22,0,-4,-3))
+    # Both screens start together. Stagger arrivals across the full eleven.
+    intro['header'] = []
+    for role, (x, y, dx, dy) in enumerate(lower + upper, 1):
+        duration = 3 * (role + 1)
+        order = role if role <= 6 else role - 6
+        entry = [role, x, y, dx & 255, dy & 255, duration, order]
+        if role <= 6:
+            intro['header'].extend(entry)
+        else:
+            intro[f'slot{role - 7}'] = entry
     intro['slot5'] = [0] * 7
-    intro['tail'] = wild_park['tail'].copy()
-    intro['header'] = wild_park['header'].copy()
-    intro['header'][::7] = range(1, 7)
-    for i, pos in enumerate(upper):
-        intro[f'slot{i}'] = [*pos, 4, 253, 4*(i+1), i+1]
+    intro['tail'] = [0] * 12
     game.save_simple('pintro.json', intros)
 
 
