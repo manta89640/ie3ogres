@@ -23,6 +23,12 @@ TAPS = range(16, 51, 2)
 ABSORB, HIT, RELEASE = 13, 59, 64
 ORIGIN = -180
 CONTACT = [1, 103, ORIGIN + 13]
+PRESS_DISTANCE = 4.5
+SWERVE, DROP, FLIGHT_LENGTH = 44, 93, 495.5
+INITIAL_SLOPE = 0.62
+LAUNCH = unit([SWERVE * pi, -DROP * INITIAL_SLOPE, FLIGHT_LENGTH])
+KICK_FRAME = kit.aim(LAUNCH)
+RELEASE_POINT = add3(CONTACT, scale3(LAUNCH, PRESS_DISTANCE))
 
 
 def beat(f):
@@ -92,14 +98,16 @@ class GorgeousRay(Move):
             u = span(f, TAPS[-1], HIT)
             return add3(lerp3(self.ball(TAPS[-1]), CONTACT, u), [0, 1.8 * sin(pi * u), 2.0 * sin(pi * u)])
         if f <= RELEASE:
-            return add3(CONTACT, [0, 0, 4.5 * ramp(f, HIT + 1, RELEASE)])
+            return lerp3(CONTACT, RELEASE_POINT, ramp(f, HIT + 1, RELEASE))
         t = (f - RELEASE) / 27
-        distance = 197 * (1 - (1 - t) ** 9) + 298.5 * t**3
-        u = distance / 495.5
-        return add3(CONTACT, [44 * sin(pi * u), -93 * u * (0.62 + 0.38 * u), 4.5 + distance])
+        distance = 197 * (1 - (1 - t) ** 9) + (FLIGHT_LENGTH - 197) * t**3
+        u = distance / FLIGHT_LENGTH
+        drop = DROP * u * kit.lerp(INITIAL_SLOPE, 1, u)
+        return add3(RELEASE_POINT, [SWERVE * sin(pi * u), -drop, distance])
 
     def heading(self, f):
-        f = max(f, RELEASE)
+        if f <= RELEASE:
+            return LAUNCH
         return unit(sub3(self.ball(f + 1), self.ball(f - 1)))
 
     def ball_rotation(self, f):
@@ -135,7 +143,7 @@ class GorgeousRay(Move):
                 for node in ("hailL", "hairR", "hair_buck", "mant1", "mant2"):
                     drag = 33 * pulse(f, HIT + 2, 2, 4) - 46 * pulse(f, RELEASE + 2, 3, 6)
                     j[node]["r"][f] = mul3(j[node]["r"][f], euler([drag, 0, 0]))
-                drive = self.ball(min(f, RELEASE))[2] - CONTACT[2] + 0.85 * ramp(f, HIT, RELEASE)
+                drive = PRESS_DISTANCE * ramp(f, HIT + 1, RELEASE) + 0.85 * ramp(f, HIT, RELEASE)
                 j["waist"]["t"][f] = add3(
                     j["waist"]["t"][f], [0, 14 * recoil - 22 * recoil**2, drive - 21 * recoil]
                 )
@@ -143,12 +151,14 @@ class GorgeousRay(Move):
         corrections = [(TAPS[0] - 1, [0, 0, 0])]
         for i, t in enumerate((*TAPS, HIT)):
             toe = foot(j, "LR"[i % 2], t)
-            lateral = 0 if t == HIT else 0.65 * (-1) ** i
-            push = sub3(add3(self.ball(t), [lateral, 0, -1.85]), toe)
+            push = sub3(add3(self.ball(t), [0, 0, -1.85]), toe)
             corrections.append((t, push))
         corrections.insert(-1, (57, [0, 0, 0]))
         for f, offset in enumerate(kit.pose_track(corrections, self.FRAMES)):
-            j["root"]["t"][f] = add3(j["root"]["t"][f], offset)
+            pivot = self.ball(min(f, HIT))
+            relative = sub3(add3(j["root"]["t"][f], offset), pivot)
+            j["root"]["t"][f] = add3(pivot, kit.apply3(relative, KICK_FRAME))
+            j["root"]["r"][f] = KICK_FRAME
         return j
 
     def camera(self, f):
@@ -156,35 +166,35 @@ class GorgeousRay(Move):
         if f < TAPS[0]:
             offset = lerp3([-56, 4, 12], [-32, -3, 6], ramp(f, 1, 15))
             return add3(b, offset), b
-        if f < 28:
-            u = span(f, 16, 27)
-            target = add3(b, [0, 1.25, -3.0])
-            offset = lerp3([-19, -8, -7], [-24, -4, 6], u)
-            return add3(target, offset), target
-        if f < 40:
-            u = span(f, 28, 39)
-            target = add3(b, [0, 3.5, -6])
-            offset = lerp3([21, 19, -17], [34, 5, -4], u)
-            return add3(target, offset), target
         if f < 62:
-            u = span(f, 40, 50)
-            offset = lerp3([20, -9, 26], [33, -3, 12], u)
-            target = [0, altitude(f) + 0.3, ORIGIN + 6]
-            if f > 50:
-                target = lerp3(target, [0, 103, ORIGIN + 3], ramp(f, 50, 56))
-                offset = lerp3(offset, [39, -4, 4], ramp(f, 50, 56))
+            if f < 28:
+                u = span(f, 16, 27)
+                offset = lerp3([-24, -14, 2], [-23, -9, -4], u)
+                focus = [-1, 0, 2]
+            elif f < 40:
+                u = span(f, 28, 39)
+                offset = lerp3([-17, 39, -21], [-32, 37, -12], u)
+                focus = [-2, 0, 3]
+            else:
+                u = span(f, 40, 50)
+                offset = lerp3([-44, -18, -48], [-50, -10, -47], u)
+                focus = [-2, 7, -1]
+                windup = ramp(f, 50, 56)
+                offset = lerp3(offset, [-48, -8, -44], windup)
+                focus = lerp3(focus, [0, 4.5, -2], windup)
                 snap = ramp(f, 57, HIT)
-                offset = lerp3(offset, [19, -3, 4], snap)
-                target = lerp3(target, add3(b, [0, 0, -2]), snap)
-            eye = add3(target, offset)
-            punch, tremor = kit.shake_dual(f, HIT, 4.1, 1.8, 1.6)
-            return add3(eye, punch), add3(target, add3(tremor, [0, 0.5 * beat(f), 0]))
+                offset = lerp3(offset, [-26, -6, -17], snap)
+                focus = lerp3(focus, [-1, 1.2, 0], snap)
+            eye = add3(b, kit.apply3(offset, KICK_FRAME))
+            target = add3(b, kit.apply3(focus, KICK_FRAME))
+            punch, tremor = kit.shake_dual(f, HIT, 1.8, 0.9, 1.6)
+            return add3(eye, punch), add3(target, tremor)
         axis = self.heading(f)
         left = unit(kit.cross(axis, [0, 1, 0]))
         above = kit.cross(left, axis)
         if f < 76:
             u = span(f, 62, 75)
-            offset = add3(scale3(left, 21 - 12 * u), scale3(above, 9 - 11 * u))
+            offset = add3(scale3(left, 21 - 12 * u), scale3(above, -3 - 2 * u))
             punch, tremor = kit.shake_dual(f, RELEASE + 1, 3, 1, 2)
             eye = add3(b, sub3(offset, scale3(axis, 38 - 14 * u)))
             return add3(eye, punch), add3(add3(b, scale3(axis, 15 - 9 * u)), tremor)
@@ -198,7 +208,7 @@ class GorgeousRay(Move):
 
     def roll(self, f):
         for (_, a, b), (start, end) in zip(
-            self.CUTS, [(0, 0), (13, -10), (-16, 6), (-19, 14), (20, -11), (-30, 8)]
+            self.CUTS, [(0, 0), (-13, -3), (-9, 9), (10, 3), (3, -11), (-30, 8)]
         ):
             if a <= f <= b:
                 return start + (end - start) * span(f, a, b)
@@ -332,28 +342,23 @@ def background(move):
             28,
         )
         if f < TAPS[0]:
-            offset = [0, 0, -1]
+            globe = plane(171, 0, 0)
             size = 24
-        elif f < 28:
-            offset = lerp3([0.24, 0.14, -1], [0.29, 0.15, -1], span(f, 16, 27))
-            size = 19
-        elif f < 62:
-            offset = lerp3([-0.27, 0.105, -1], [-0.18, 0.13, -1], span(f, 28, 61))
-            size = 21
-        if f < 62:
-            globe = add3(eye, scale3(kit.apply3(offset, face), 171))
         else:
-            # Intersect the shot's tangent with the backdrop.
             axis = move.heading(f)
             depth = kit.dot(sub3(eye, move.ball(f)), face[6:])
-            ahead = (171 - depth) / -kit.dot(axis, face[6:])
-            globe = add3(move.ball(f), scale3(axis, ahead))
-            size = 17 + 6 * span(f, 62, 75) + 32 * span(f, 76, 91)**2
+            if f < 62:
+                globe = add3(move.ball(f), scale3(axis, (0.35 if f < 28 else 0.46) * depth))
+                size = 17 * kit.dot(sub3(eye, globe), face[6:]) / 171
+            else:
+                ahead = (171 - depth) / -kit.dot(axis, face[6:])
+                globe = add3(move.ball(f), scale3(axis, ahead))
+                size = 17 + 6 * span(f, 62, 75) + 32 * span(f, 76, 91)**2
         earth.show(f, globe, mul3(euler([0, 0, 0.54 * (f - 19)]), face), [size, size, 1])
         if f < ABSORB:
             close = ramp(f, 2, ABSORB)
             depth = kit.lerp(168, kit.dot(sub3(eye, move.ball(f)), face[6:]) - 2.6, close)
-            center = add3(eye, scale3(kit.apply3(offset, face), depth))
+            center = plane(depth, 0, 0)
             ring_size = depth * kit.lerp(size / 76, 0.036, close)
             opacity = 30 - 10 * pulse(f, 8, 3, 4)
             orbit.show(f, center, face, [ring_size, ring_size, 1], opacity)
@@ -389,8 +394,8 @@ def charge(move):
         elif f in TAPS:
             for i, wisp in enumerate(wisps):
                 angle = tau * i / 6 + f
-                start = add3(ball, [cos(angle), sin(angle), -1.7])
-                end = add3(ball, [4 * cos(angle), 4 * sin(angle), -4.5])
+                start = add3(ball, kit.apply3([cos(angle), sin(angle), -1.7], KICK_FRAME))
+                end = add3(ball, kit.apply3([4 * cos(angle), 4 * sin(angle), -4.5], KICK_FRAME))
                 wisp.show(f, lerp3(start, end, 0.5), kit.ribbon(start, end, eye), [0.55, 1.9, 1], 22)
     fx.save(texture, move.effect_clips)
 
@@ -522,7 +527,7 @@ def eclipse(move):
         ball = move.ball(f)
         eye, _ = move.camera(f)
         normal = unit(sub3(eye, ball))
-        direction = [0, 0, 1] if f <= RELEASE else move.heading(f)
+        direction = move.heading(f)
         up = unit(kit.cross(normal, direction))
         face = kit.basis(kit.cross(up, normal), up, normal)
         across, _, along = move.ball_scale(f)

@@ -3,7 +3,7 @@
 import itertools
 import re
 import struct
-from math import dist
+from math import atan2, degrees, dist
 
 import gorgeous_ray as ray
 import gorgeous_ray_sfx as sfx
@@ -65,6 +65,15 @@ def test_manual():
     assert struct.unpack_from("<IHH", price, ray.MANUAL * 8) == (15, ray.SLOT, 10000)
 
 
+def camera_projection(camera, f, point):
+    eye = camera[1]["t"][f]
+    sine, cosine, _ = camera[2]["t"][f]
+    view = kit.billboard(camera[3]["t"][f], eye, -degrees(atan2(sine, cosine)))
+    x, y, z = kit.apply3(kit.sub3(point, eye), kit.transpose(view))
+    assert z < 0
+    return x / -z, y / -z, -z
+
+
 def test_motion():
     move = ray.GorgeousRay()
 
@@ -82,22 +91,45 @@ def test_motion():
     assert [ray.flurry_key(f) for f in ray.TAPS] == list(range(22, 57, 2))
     assert all(pos[f] == pos[0] for f in range(ray.TAPS[0]))
     assert all(pos[a][1] < pos[b][1] for a, b in itertools.pairwise(ray.TAPS))
+    launch = kit.unit(kit.sub3(pos[ray.RELEASE], pos[ray.HIT]))
+    camera = joints(camera_folder(ray.ACT) / "01.nsbca")
+    earth = joints(DATA / f"effect3d/eff/eff{ray.ACT}01.pac/03.nsbca")[-2]
+    for _, start, _ in move.CUTS[2:4]:
+        before = kit.unit(kit.sub3(camera[1]["t"][start - 1], pos[start - 1]))
+        after = kit.unit(kit.sub3(camera[1]["t"][start], pos[start]))
+        assert kit.dot(before, after) < 0.7
+    for f in range(ray.TAPS[0], ray.RELEASE + 1):
+        globe = kit.scale3(earth["t"][f], 32)
+        assert kit.dot(kit.unit(kit.sub3(globe, pos[f])), launch) > 0.999
+        x, y, depth = camera_projection(camera, f, globe)
+        ball_x, _, _ = camera_projection(camera, f, pos[f])
+        radius = earth["s"][f][0] / depth
+        assert 0.09 < radius < 0.11
+        assert x - ball_x > 2 * radius
+        assert abs(x) + radius < 0.45 and abs(y) + radius < 0.34
     for size in range(3):
         folder = DATA / f"model/char/pcm/pcm{ray.ACT}0{size}.pac"
         check(folder / "01.ctb", "_at_s0")
         player = {n["name"]: j for n, j in zip(rig(size), joints(folder / "02.nsbca"), strict=True)}
+        for f in range(ray.TAPS[0], ray.RELEASE + 1):
+            assert kit.dot(player["root"]["r"][f][6:], launch) > 0.999
         for f in range(ray.TAPS[0]):
             assert min(dist(foot(player, side, f), pos[f]) for side in "LR") > 3
         source = stock(ray.HYAKURETSU, size)
         for f in range(ray.TAPS[0], ray.TAPS[-1] + 1):
             for joint in ("waist", "leg1L", "leg1R", "leg2L", "leg2R"):
                 assert dist(player[joint]["r"][f], source[joint]["r"][ray.flurry_key(f)]) < 0.001
+
+        def check_contact(side, f):
+            toe = foot(player, side, f)
+            assert dist(toe, pos[f]) < 2.1
+            assert kit.dot(kit.unit(kit.sub3(pos[f], toe)), launch) > 0.999
+
         for i, f in enumerate(ray.TAPS):
-            side = "LR"[i % 2]
-            assert dist(foot(player, side, f), pos[f]) < 2.1
+            check_contact("LR"[i % 2], f)
             assert dist(foot(player, "RL"[i % 2], f), pos[f]) > 3.3
         for f in range(ray.HIT, ray.RELEASE + 1):
-            assert dist(foot(player, "L", f), pos[f]) < 2.1
+            check_contact("L", f)
             assert spin[f] == spin[ray.HIT]
     assert pos[ray.HIT] == pos[ray.HIT + 1]
     assert pos[ray.RELEASE][2] - pos[ray.HIT][2] > 4
@@ -123,7 +155,7 @@ def test_eclipse():
     assert all(a > b for a, b in itertools.pairwise(radius))
     assert all(s[0] == 0 for s in ring["s"][ray.ABSORB :])
     assert all(s[0] == 24 for s in earth["s"][: ray.TAPS[0]])
-    assert all(s[0] >= 14 for s in earth["s"][ray.ABSORB :])
+    assert all(s[0] >= 14 for s in earth["s"][ray.RELEASE :])
     core, glow = joints(DATA / f"effect3d/eff/eff{ray.ACT}04.pac/03.nsbca")[1:]
     for part in (core, glow):
         assert all(s[0] == 0 for s in part["s"][: ray.ABSORB])
