@@ -20,69 +20,76 @@ static Pitch pitch()
     return p;
 }
 
-static void testImprovedDecisions()
+static void testPassingAndSpacing()
 {
     Pitch p = pitch();
-    p.team[2] = {{60, 36}, Forward, 75, 50, true, false, false};
-    Point path;
-    assert(p.pressurePass(1) == -1 && !p.sidestep(path));
-    p.opponents[1].pos = {0, 30};
-    assert(p.pressurePass(1) == 2);
-    p.offside = 35;
-    assert(p.pressurePass(1) == -1);
-    p.offside = 100;
-    p.range = 64;
-    assert(p.pressurePass(1) == -1);
-    p.range = 154;
-    p.opponents[2].pos = {30, 18};
-    assert(p.pressurePass(1) == -1);
-    assert(p.sidestep(path) && path.x < 0 && path.y > 0);
-    p.opponents[2].pos = {60, 42};
-    assert(p.pressurePass(1) == -1);
+    p.range = 128;
+    p.team[2] = {{28, 6}, Forward, 90, 50, true, false, false};
+    assert(p.attack(1, 70, 0).action == Carry);
+    p.opponents[1].pos = {-15, 0};
+    assert(p.attack(1, 70, 0).action == Pass);
+    p.team[3] = {{60, 80}, Midfielder, 70, 70, true, false, false};
+    for (int variation = 0; variation < 4; ++variation) {
+        Choice outlet = p.attack(1, 70, variation);
+        assert(outlet.action == Pass && outlet.target.x == 60);
+        assert(distance(p.ball, outlet.target) > 102 && distance(p.ball, outlet.target) <= p.range);
+    }
+    p.opponents[2].pos = {30, 40};
+    assert(p.attack(1, 70, 0).target.x == 28);
+    p.opponents[1].pos = {160, 235};
+    assert(p.attack(1, 70, 0).action == Carry);
     p.opponents[2].pos = {160, 235};
-    p.team[2].available = false;
-    assert(p.pressurePass(1) == -1);
-    p.team[2].available = true;
-    p.team[2].role = Keeper;
-    assert(p.pressurePass(1) == -1);
-    p.team[2].role = Forward;
-    p.team[2].pos = {105, 36};
-    assert(p.pressurePass(1) == -1);
-    p.team[2].pos = {60, 36};
-    p.goal = 70;
-    assert(p.pressurePass(1) == -1 && !p.sidestep(path));
-    p.goal = 176;
-    p.width = 25;
-    assert(!p.sidestep(path));
+    p.range = 100;
+    assert(p.attack(1, 70, 0).action == Carry);
 
     p = pitch();
-    p.team[1].pos = {40, -12};
-    assert(p.closeDownPlayer() == -1);
-    p.ownGoal = -105;
-    assert(p.closeDownPlayer() == 1);
-    p.team[2] = {{-30, -4}, Defender, 60, 80, true, false, false};
-    assert(p.closeDownPlayer() == 2);
+    p.offside = 30;
+    p.team[2] = {{0, 10}, Forward, 90, 50, true, false, false};
+    Point wide = p.support(2, {0, 84});
+    assert(wide.y < p.offside && distance(wide, p.ball) >= 48);
+    p.offside = 180;
+    p.team[3] = {{80, 84}, Forward, 70, 50, true, false, false};
+    Point open = p.support(2, {100, 84});
+    assert(distance(open, p.team[3].pos) >= 48 && open.x <= p.width);
+    p.team[4] = {{0, -80}, Defender, 65, 80, true, false, false};
+    assert(p.support(4, {0, -30}).y <= p.ball.y - 54);
+}
+
+static void testGoalCover()
+{
+    Pitch p = pitch();
+    p.ball = {48, -215};
+    p.team[0] = {{0, -298}, Keeper, 60, 90, true, false, false};
+    p.team[1].pos = {48, -202};
+    p.team[2] = {{28, -254}, Defender, 65, 80, true, false, false};
+    p.team[3] = {{-40, -260}, Defender, 65, 80, true, false, false};
+    p.opponents[1].pos = p.ball;
+    p.opponents[2] = {{-42, -253}, Forward, 92, 50, true, false, false};
+    int marks[11];
+    p.defend(1, marks);
+    assert(marks[0] == Unmarked && marks[1] == 1 && marks[2] == CoverGoal && marks[3] == 2);
+    Point cover = p.defenseTarget(marks[2], 1, p.team[2].pos, Defender);
+    assert(inLane(p.ball, {0, p.ownGoal}, cover, 4));
+    Point marker = p.defenseTarget(marks[3], 1, p.team[3].pos, Defender);
+    assert(marker.y < p.opponents[2].pos.y);
     p.team[2].available = false;
-    assert(p.closeDownPlayer() == 1);
-    p.team[3] = {{0, 18}, Forward, 70, 50, true, false, false};
-    assert(p.closeDownPlayer() == -1);
-    p.team[3].pos = {0, 35};
-    p.team[1].pos = {80, -10};
-    assert(p.closeDownPlayer() == -1);
+    p.defend(1, marks);
+    assert(marks[2] == Unmarked && marks[3] == CoverGoal);
 }
 
 int main()
 {
-    assert(difficulty(0, 1, false, false) == Standard);
-    assert(difficulty(1, 1, false, false) == Improved);
-    assert(difficulty(98, 1, false, false) == Improved);
-    assert(difficulty(99, 1, false, false) == Elite);
-    for (int level = 98; level <= 99; ++level) {
-        assert(difficulty(level, 0, false, false) == Standard);
-        assert(difficulty(level, 1, true, false) == Standard);
-        assert(difficulty(level, 1, false, true) == Standard);
+    assert(Keeper == 1 && Defender == 2 && Midfielder == 3 && Forward == 4);
+    assert(!usesTeamPlan(0, 1, false, false));
+    assert(!usesTeamPlan(100, 1, false, false));
+    for (int level = 1; level <= 99; ++level) {
+        assert(usesTeamPlan(level, 1, false, false));
+        assert(!usesTeamPlan(level, 0, false, false));
+        assert(!usesTeamPlan(level, 1, true, false));
+        assert(!usesTeamPlan(level, 1, false, true));
     }
-    testImprovedDecisions();
+    testPassingAndSpacing();
+    testGoalCover();
     assert(saveKeeperTp(93, 45, 0, 75, 50));
     assert(!saveKeeperTp(93, 95, 0, 75, 50));
     assert(!saveKeeperTp(93, 45, 90, 75, 50));
@@ -131,6 +138,11 @@ int main()
     p.weakKeeper = false;
     p.ball = {0, 166};
     p.team[2] = {{4, 190}, Forward, 76, 40, true, false, true};
+    assert(p.attack(1, 70, 0).action == Shoot);
+    p.team[2].chain = false;
+    assert(p.attack(1, 70, 0).action != Pass);
+    p.team[2].pos.y = 204;
+    p.team[2].chain = true;
     assert(p.attack(1, 70, 0).action == Shoot);
     Point run = p.support(2, {72, 200});
     assert(inLane(p.ball, {0, p.goal}, run, 12));

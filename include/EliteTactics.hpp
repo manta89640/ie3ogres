@@ -2,7 +2,8 @@
 
 namespace EliteTactics {
 
-enum Role { Keeper = 1, Forward, Midfielder, Defender };
+enum Role { Keeper = 1, Defender = 2, Midfielder = 3, Forward = 4 };
+enum Assignment { CoverGoal = -2, Unmarked = -1 };
 enum Action { Carry, Pass, Shoot };
 
 struct Point {
@@ -38,12 +39,9 @@ inline bool inLane(Point from, Point to, Point p, int width)
            magnitude(dx * y - dy * x) < width * distance(from, to);
 }
 
-enum Difficulty { Standard, Improved, Elite };
-
-inline Difficulty difficulty(int level, int team, bool wireless, bool multiplayer)
+inline bool usesTeamPlan(int level, int team, bool wireless, bool multiplayer)
 {
-    if (level < 1 || level > 99 || team != 1 || wireless || multiplayer) return Standard;
-    return level == 99 ? Elite : Improved;
+    return level >= 1 && level <= 99 && team == 1 && !wireless && !multiplayer;
 }
 
 inline int urgency(int lead, bool late)
@@ -69,6 +67,7 @@ struct Pitch {
     {
         int nearest = 96;
         for (int i = 0; i < 11; ++i) {
+            if (!opponents[i].available) continue;
             int d = distance(target, opponents[i].pos);
             if (d < nearest) nearest = d;
         }
@@ -92,96 +91,62 @@ struct Pitch {
         return p;
     }
 
-    int pressurePass(int holder) const
+    int supportSpace(int index, Point target) const
     {
-        if (goal - ball.y < 76 || space(ball) > 36) return -1;
-        int best = -1, bestScore = 0;
+        int gap = distance(ball, target);
         for (int i = 0; i < 11; ++i) {
-            const Player &receiver = team[i];
-            if (i == holder || !receiver.available || receiver.role == Keeper) continue;
-            Point target = receiver.pos;
-            int gain = target.y - ball.y;
-            int length = distance(ball, target);
-            if (gain < 8 || target.y > offside - 4 || length < 28 || length > 108 || length > range) continue;
-            int room = space(target);
-            if (room < 30 || obstacles(target, 14)) continue;
-            int score = limit(room, 0, 52) + gain / 2 - length / 4;
-            if (score > bestScore) {
-                best = i;
-                bestScore = score;
-            }
+            if (i == index || !team[i].available) continue;
+            int d = distance(team[i].pos, target);
+            if (d < gap) gap = d;
         }
-        return best;
-    }
-
-    bool sidestep(Point &target) const
-    {
-        Point ahead = {ball.x, ball.y + 44};
-        if (goal - ball.y < 76 || !obstacles(ahead, 14)) return false;
-        int best = 24;
-        for (int side = -1; side <= 1; side += 2) {
-            Point path = {ball.x + side * 28, ball.y + 30};
-            if (magnitude(path.x) > width || obstacles(path, 14)) continue;
-            int room = space(path);
-            if (room > best) {
-                best = room;
-                target = path;
-            }
-        }
-        return best > 24;
-    }
-
-    int closeDownPlayer() const
-    {
-        Point net = {0, ownGoal};
-        if (distance(ball, net) > 118) return -1;
-        int closest = -1, gap = 73;
-        for (int i = 0; i < 11; ++i) {
-            const Player &p = team[i];
-            if (!p.available) continue;
-            int d = distance(p.pos, ball);
-            if (d < 26) return -1;
-            if ((p.role == Defender || p.role == Midfielder) && d < gap) {
-                gap = d;
-                closest = i;
-            }
-        }
-        return closest;
+        return limit(gap, 0, 56) + limit(space(target), 0, 40);
     }
 
     Point support(int index, Point home) const
     {
         const Player &p = team[index];
-        int side = home.x < 0 ? -1 : 1;
+        int side = home.x < 0 || (home.x == 0 && ball.x > 0) ? -1 : 1;
         Point target = home;
         if (p.role == Forward) {
             target.y = ball.y + 84 + tempo * 12 + (counter ? 44 : 0);
             if (target.y < home.y) target.y = home.y;
-            target.x = (home.x * 2 + ball.x) / 3;
-            if (magnitude(target.x - ball.x) < 24) target.x += side * 32;
+            target.x = (home.x * 4 + ball.x) / 5;
         } else if (p.role == Midfielder) {
             bool nearWing = side * ball.x > 0;
-            target.x = (home.x + ball.x + side * 68) / 2;
-            target.y = ball.y + (nearWing ? -36 : 38) + 14 * tempo + (counter ? 32 : 0);
+            target.x = (home.x * 3 + ball.x) / 4;
+            target.y = ball.y + (nearWing ? -48 : 48) + 14 * tempo + (counter ? 32 : 0);
         } else {
             target.x += ball.x / 6;
             target.y += 14 * tempo;
             if (target.y > ball.y - 54) target.y = ball.y - 54;
         }
+        if (target.y > offside - 9) target.y = offside - 9;
         target = inside(target);
-        if (p.role != Defender) {
-            Point wide = target;
-            wide.x += side * 38;
-            wide = inside(wide);
-            if (space(wide) > space(target) + 16) target = wide;
-        }
-        if (p.chain && ball.y > goal - 180 && target.y > ball.y + 22) {
+        if (p.role == Defender) return target;
+        if (p.chain && ball.y > goal - 180 && target.y > ball.y + 36) {
             int gap = goal - ball.y;
             int lane = gap > 0 ? ball.x * (goal - target.y) / gap : 0;
             Point link = {lane, target.y};
-            if (magnitude(link.x - p.pos.x) < 72 && space(link) > 24) target = link;
+            if (magnitude(link.x - p.pos.x) < 72 && space(link) > 24 && supportSpace(index, link) >= 72)
+                return link;
         }
-        if (target.y > offside - 9) target.y = offside - 9;
+        Point best = target;
+        int score = supportSpace(index, target);
+        for (int direction = -1; direction <= 1; direction += 2) {
+            Point run = {target.x + direction * 48, target.y};
+            if (magnitude(run.x) > width || side * run.x < -12) continue;
+            int room = supportSpace(index, run) - 10;
+            if (room > score) {
+                best = run;
+                score = room;
+            }
+        }
+        return best;
+    }
+
+    Point coverPoint() const
+    {
+        Point target = {ball.x * 2 / 3, ownGoal + (ball.y - ownGoal) * 2 / 3};
         return inside(target);
     }
 
@@ -190,7 +155,7 @@ struct Pitch {
         int best = -1;
         for (int i = 0; i < 11; ++i) {
             const Player &p = team[i];
-            if (!p.available || p.role == Keeper || assignments[i] != -1) continue;
+            if (!p.available || p.role == Keeper || assignments[i] != Unmarked) continue;
             int cost = distance(p.pos, target) + (p.tired ? 14 : 0);
             if (press && p.role == Defender && ball.y > 0) cost += 64;
             if (!press && p.role == Forward) cost += 80;
@@ -206,7 +171,7 @@ struct Pitch {
     {
         int threat[11];
         for (int i = 0; i < 11; ++i) {
-            assignments[i] = -1;
+            assignments[i] = Unmarked;
             const Player &p = opponents[i];
             threat[i] = (i == holder || p.role == Keeper || !p.available) ? -10000 :
                 p.kick / 2 - p.pos.y - magnitude(p.pos.x) / 2 - distance(p.pos, ball) / 3 +
@@ -214,6 +179,11 @@ struct Pitch {
         }
         int press = nearestMarker(ball, assignments, 2000, true);
         if (press >= 0) assignments[press] = holder;
+        Point net = {0, ownGoal};
+        if (distance(ball, net) < 152) {
+            int cover = nearestMarker(coverPoint(), assignments, 116, false);
+            if (cover >= 0) assignments[cover] = CoverGoal;
+        }
         for (int n = 0; n < (tempo == 2 ? 4 : 3); ++n) {
             int danger = -1;
             for (int j = 0; j < 11; ++j) {
@@ -229,10 +199,13 @@ struct Pitch {
     Point defenseTarget(int mark, int holder, Point home, int role) const
     {
         if (mark == holder) return ball;
+        if (mark == CoverGoal) return coverPoint();
         if (mark >= 0) {
             Point target = opponents[mark].pos;
             target.x += limit((ball.x - target.x) / 3, -22, 22);
-            target.y += limit((ball.y - target.y) / 3, -18, 18) - 7;
+            int step = limit((ball.y - target.y) / 3, -18, 18);
+            if (target.y < ownGoal + 110 && step > 0) step = 0;
+            target.y += step - 7;
             return inside(target);
         }
         home.x = (home.x * 3 + ball.x) / 4;
@@ -283,7 +256,7 @@ struct Pitch {
                     target = inside(target);
                 }
                 int length = distance(ball, target);
-                if (length < 26 || length > range || obstacles(target, 13)) continue;
+                if (length < (danger ? 26 : 48) || length > range || obstacles(target, 13)) continue;
                 int room = space(target);
                 if (room < 18 || (lead && distance(target, receiver.pos) + 6 >= room)) continue;
                 int score = limit(room, 0, 62) / 2 + (target.y - ball.y) * (counter ? 3 : 2) / 4;
@@ -300,7 +273,8 @@ struct Pitch {
                     }
                 }
                 if (danger || opponentFever || tempo < 0) score += 14;
-                if (progress < 0) score += danger ? 16 : -12;
+                if (length < 64) score -= (64 - length) / 2;
+                if (progress < 0) score -= danger ? 0 : 12;
                 if (lead) score -= 5;
                 score += (variation + j) % 4;
                 if (score > best.score) {
