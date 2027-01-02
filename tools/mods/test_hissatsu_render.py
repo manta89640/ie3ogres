@@ -89,6 +89,8 @@ def check_visibility(game):
 
 def check_draw(game):
     body, shoes, hair, face = [ACTOR + 0x1bc * i for i in range(4)]
+    for part in (body, shoes, hair, face):
+        game.write(part + 8, 'I', OBJECT)
     game.write(body + 0x40, 'H', 2)
     game.write(body + 0x49, 'b', 3)
     game.write(face + 0xd, 'b', 12)
@@ -96,13 +98,13 @@ def check_draw(game):
     game.write(body + 0x14, 'I', MATRICES)
     game.write(OBJECT + 0x2c, 'I', body)
     game.write(STATE + 4, 'II', OBJECT, 0x10)
-    rotations, parts, reads = [], [], []
+    rotations, parts, reads, roots = [], [], [], []
     symbols = game.symbols
 
     def draw_part(part, push, unused, extra):
         assert push == 1
         parts.append(part)
-        if part == body:
+        if part == body and flags & 2:
             mask = struct.unpack('<II', game.cpu.mem_read(symbols['sPlayerJoints'], 8))
             assert mask == (body, (1 << 3) | (1 << 12))
         return 1
@@ -110,7 +112,7 @@ def check_draw(game):
     intercept(game, {
         symbols['buildRotationMatrixXYZ']: lambda matrix, x, y, z: rotations.append((x, y, z)),
         symbols['NNS_G3dGeBufferOP_N']: lambda *args: None,
-        symbols['NNS_G3dGlbFlushVP']: lambda *args: None,
+        symbols['NNS_G3dGlbFlushVP']: lambda *args: roots.append(len(parts)),
         symbols[PART]: draw_part,
         symbols['NNS_G3dGetCurrentMtx']: lambda matrix, *args: reads.append(matrix),
     })
@@ -118,10 +120,20 @@ def check_draw(game):
     game.write(ACTOR + 0x99c, 'I', 0)
     assert game.call(DRAW, ACTOR) == 0 and not parts and not rotations
     game.write(ACTOR + 0x99c, 'I', 0x100)
-    assert game.call(DRAW, ACTOR) == 1 and parts == [body, shoes, hair, face]
-    assert rotations == [(1, 2, 3)]
     selection = symbols['sPlayerJoints']
-    assert game.cpu.mem_read(selection, 8) == bytes(8)
+    for flags, matrices, expected in [(2, MATRICES, [0, 1, 2]), (2, 0, [0, 1, 2, 3]), (0, MATRICES, [0, 1, 2, 3])]:
+        game.write(body + 0x40, 'H', flags)
+        game.write(body + 0x14, 'I', matrices)
+        parts.clear()
+        rotations.clear()
+        roots.clear()
+        assert game.call(DRAW, ACTOR) == 1 and parts == [body, shoes, hair, face]
+        assert rotations == [(1, 2, 3)] and roots == expected
+        assert game.cpu.mem_read(selection, 8) == bytes(8)
+    game.write(shoes + 8, 'I', 0)
+    parts.clear()
+    roots.clear()
+    assert game.call(DRAW, ACTOR) == 1 and parts == [body, hair, face] and roots == [0, 1, 2]
     for owner, flags, expected in [(body, 2, [3, 12, 32]), (hair, 2, [0, 3, 12, 32]), (body, 4, [0])]:
         game.write(selection, 'II', owner, (1 << 3) | (1 << 12))
         game.write(body + 0x40, 'H', flags)

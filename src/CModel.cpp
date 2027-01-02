@@ -96,6 +96,7 @@ bool CompositeModel::draw()
     NNS_G3dGePushMtx();
     for (int i = 0; i < 4; ++i) {
         CModel *part = parts[i];
+        if (!part->renderObj) continue;
         sPlayerJoints.part = part;
         sPlayerJoints.nodes = 0;
         if (part->flags & 2) {
@@ -104,11 +105,14 @@ bool CompositeModel::draw()
                 if (parts[j]->model == part) sPlayerJoints.include(parts[j]->parentNode);
             }
         }
-        NNS_G3dGeIdentity();
-        NNS_G3dGlbFlushVP();
-        NNS_G3dGeTranslateVec(&translation);
-        NNS_G3dGeMultMtx43(&root);
-        NNS_G3dGeScaleVec(&scale);
+        CModel *parent = part->model;
+        if (!parent || !(parent->flags & 2) || !parent->mtx) {
+            NNS_G3dGeIdentity();
+            NNS_G3dGlbFlushVP();
+            NNS_G3dGeTranslateVec(&translation);
+            NNS_G3dGeMultMtx43(&root);
+            NNS_G3dGeScaleVec(&scale);
+        }
         if (part->drawPart(true)) drawn = true;
     }
     NNS_G3dGePopMtx(1);

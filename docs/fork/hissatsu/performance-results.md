@@ -1,5 +1,15 @@
 # Hissatsu rendering changes and visual checks
 
+## Player attachments in stock and custom actions
+
+The shared player renderer skips empty parts. When a parent records its joint matrices, `CModel::drawPart` resets the matrix and reloads the view and joint before drawing the child. `CompositeModel::draw` now skips the root transform that this reset discarded. A missing parent, missing capture flag or missing matrix buffer still takes the full path. The [linked ARM tests](../../../tools/mods/test_hissatsu_render.py) check each case.
+
+Two viewer builds used identical assets and differed only in this renderer change. The comparison used the nine commands below plus Hurricane Arrow (132), Majin the Hand (182), Galatine (435), Body Shield (380) and Inazuma No. 1 Drop (283). With normal timing on field 3, 2,780 interior submissions per build averaged **11.274 ms before and 11.231 ms after**. The pooled median went from 10.499 to 10.471 ms and p95 from 17.223 to 17.124 ms. Three of the 14 individual medians rose by 0.01 to 0.03 ms. These are emulated submission times, with no demonstrated change in frame rate.
+
+The visual comparison covered 29 fixed-step runs and 11,420 refresh samples. All 15 field 3 runs matched immediately. All 14 Daybreak runs began one update later in the changed build, shifting the rain on the 3D screen. Delaying the reference launch by two refreshes aligned the weather clock. Both screens and camera samples then matched, with no adjustment to effect playback. The [scanline tests](scanlines.md) cover the separate changes to the artwork.
+
+## Earlier rendering changes
+
 The biggest measured change was Raiou Inferno. Median work from device reset to the end of geometry submission fell from **19.49 to 13.26 ms** on field 3 in melonDS. Tempest Break fell from **9.39 to 6.84 ms**. These are single-run emulator timings. Actual FPS on a physical DS remains unmeasured.
 
 ## What changed
