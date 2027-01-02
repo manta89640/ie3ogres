@@ -146,6 +146,114 @@ static void testGoalCover()
     assert(marks[2] == Unmarked && marks[3] == CoverGoal);
 }
 
+static void testThreatMemory()
+{
+    Pitch p = pitch();
+    int baseline = p.threatScore(3);
+    for (int n = 0; n < 8; ++n) {
+        p.recordTouch(3);
+        p.recordTouch(1);
+    }
+    assert(p.threatScore(3) > baseline);
+    assert(p.touches[3] <= 5 && p.touches[2] == 0);
+    for (int i = 4; i < 10; ++i) p.recordTouch(i);
+    assert(p.threatScore(3) == baseline);
+}
+
+static void testDefensiveTransitions()
+{
+    Pitch p = pitch();
+    p.goal = 177;
+    p.ownGoal = -173;
+    p.ball = {10, -60};
+    p.opponents[1].pos = p.ball;
+    p.rivalDrift[1] = {-12, -16};
+    p.team[1].pos = {12, -31};
+    p.team[2] = {{0, -98}, Defender, 60, 90, true, false, false};
+    p.team[3] = {{-56, -107}, Defender, 60, 78, true, false, false};
+    p.team[4] = {{24, -108}, Defender, 60, 78, true, false, false};
+    p.opponents[2] = {{-76, -79}, Forward, 86, 30, true, false, false};
+    p.opponents[3] = {{30, -77}, Forward, 80, 30, true, false, false};
+    int marks[11];
+    p.defend(1, marks);
+    Point chase = p.defenseTarget(1, 1, {}, Defender);
+    assert(chase.x < p.ball.x && chase.y < p.ball.y);
+    assert(marks[1] == 1 || marks[2] == 1);
+    assert(marks[3] == 2 && (marks[4] == 3 || marks[1] == 3));
+    Point staticMark = p.markPoint(2);
+    p.rivalDrift[2] = {12, -14};
+    assert(p.markPoint(2).x > staticMark.x && p.markPoint(2).y < staticMark.y);
+
+    p.ball = {132, -146};
+    p.opponents[1].pos = p.ball;
+    p.team[1].pos = {107, -125};
+    p.team[2].pos = {48, -145};
+    p.opponents[3].pos = {24, -134};
+    p.defend(1, marks);
+    assert(marks[1] == 1 && marks[2] == CoverGoal && marks[4] == 3);
+    Point cover = p.defenseTarget(marks[2], 1, {}, Defender);
+    assert(cover.x < 54 && cover.y > p.ball.y);
+
+    p = pitch();
+    p.team[1].pos = {-27, 2};
+    p.team[2] = {{25, 2}, Midfielder, 75, 70, true, false, false};
+    int previous[11];
+    p.defend(1, previous);
+    assert(previous[2] == 1);
+    p.team[1].pos.x = -23;
+    p.defend(1, marks, previous);
+    assert(marks[2] == 1);
+    p.team[1].pos.x = -8;
+    p.defend(1, marks, previous);
+    assert(marks[1] == 1);
+    p.team[1].available = p.team[2].available = false;
+    p.defend(1, marks, previous);
+    for (int i = 0; i < 11; ++i) assert(marks[i] == Unmarked);
+}
+
+static void testMarkingAcrossPitch()
+{
+    Pitch p = pitch();
+    p.goal = 177;
+    p.ownGoal = -173;
+    int marks[11];
+    for (int i = 0; i <= 10; ++i) {
+        int role = i == 0 ? Keeper : i <= 4 ? Defender : i <= 7 ? Midfielder : Forward;
+        p.team[i] = {{(i % 4) * 76 - 112, (i / 4) * 84 - 138}, role, 50, 45 + i, true, i % 3 == 1, false};
+        p.opponents[i] = {{(i % 3) * 90 - 92, 148 - i * 30}, role, 60 + i, 50, i != 8, false, false};
+    }
+    for (int x = -180; x <= 180; x += 30) {
+        for (int y = -170; y <= 170; y += 17) {
+            p.ball = {x, y};
+            p.opponents[6].pos = p.ball;
+            for (int tempo = -1; tempo <= 2; ++tempo) {
+                p.tempo = tempo;
+                for (int active = 0; active <= 10; ++active) {
+                    for (int i = 1; i < 11; ++i) p.team[i].available = i <= active;
+                    p.defend(6, marks);
+                    bool taken[11] = {};
+                    int covers = 0;
+                    for (int i = 0; i < 11; ++i) {
+                        int job = marks[i];
+                        if (!i || i > active) assert(job == Unmarked);
+                        if (job == CoverGoal) ++covers;
+                        if (job >= 0) {
+                            assert(job < 11 && job != 0 && job != 8 && !taken[job]);
+                            taken[job] = true;
+                        }
+                        Point target = p.defenseTarget(job, 6, p.team[i].pos, p.team[i].role);
+                        assert(target.x >= -p.width && target.x <= p.width);
+                        assert(target.y >= p.ownGoal + 12 && target.y <= p.goal - 12);
+                    }
+                    assert(taken[6] == (active > 0));
+                    assert(covers <= 1);
+                    if (active >= 4 && y < -100) assert(covers == 1);
+                }
+            }
+        }
+    }
+}
+
 int main()
 {
     assert(Keeper == 1 && Defender == 2 && Midfielder == 3 && Forward == 4);
@@ -160,6 +268,9 @@ int main()
     testPassingAndSpacing();
     testProgression();
     testGoalCover();
+    testDefensiveTransitions();
+    testThreatMemory();
+    testMarkingAcrossPitch();
     assert(saveKeeperTp(93, 45, 0, 75, 50));
     assert(!saveKeeperTp(93, 95, 0, 75, 50));
     assert(!saveKeeperTp(93, 45, 90, 75, 50));

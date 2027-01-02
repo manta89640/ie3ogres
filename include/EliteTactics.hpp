@@ -254,77 +254,172 @@ struct Pitch {
         }
     }
 
-    Point coverPoint() const
+    Point chasePoint(int holder) const
     {
-        Point target = {ball.x * 2 / 3, ownGoal + (ball.y - ownGoal) * 2 / 3};
+        Point step = rivalDrift[holder];
+        Point target = {ball.x + step.x * 3 / 4, ball.y + step.y * 3 / 4};
         return inside(target);
     }
 
-    int nearestMarker(Point target, const int assignments[], int maxDist, bool press) const
+    Point coverPoint() const
     {
-        int best = -1;
-        for (int i = 0; i < 11; ++i) {
-            const Player &p = team[i];
-            if (!p.available || p.role == Keeper || assignments[i] != Unmarked) continue;
-            int cost = distance(p.pos, target) + (p.tired ? 14 : 0);
-            if (press && p.role == Defender && ball.y > 0) cost += 64;
-            if (!press && p.role == Forward) cost += 80;
-            if (cost < maxDist) {
-                best = i;
-                maxDist = cost;
-            }
+        if (magnitude(ball.x) > 80 && ball.y < ownGoal + 65) {
+            Point target = {limit(ball.x / 3, -44, 44), ownGoal + 38};
+            return inside(target);
         }
-        return best;
+        int depth = limit((ball.y - ownGoal) * 2 / 3, 18, 90);
+        int gap = ball.y - ownGoal;
+        Point target = {gap > 18 ? ball.x * depth / gap : ball.x, ownGoal + depth};
+        return inside(target);
     }
 
-    void defend(int holder, int assignments[]) const
+    Point markPoint(int index) const
+    {
+        const Player &runner = opponents[index];
+        Point target = {runner.pos.x + rivalDrift[index].x, runner.pos.y + rivalDrift[index].y};
+        int gap = target.y - ownGoal;
+        int reach = gap < 100 ? 12 : 22;
+        target.x += limit((ball.x - target.x) / 3, -reach, reach);
+        target.y += limit((ball.y - target.y) / 3, -18, gap < 110 ? 0 : 18) - 7;
+        return inside(target);
+    }
+
+    void recordTouch(int holder)
+    {
+        for (int i = 0; i < 11; ++i)
+            touches[i] = limit(touches[i] + (i == holder ? 2 : -1), 0, 5);
+    }
+
+    int threatScore(int index) const
+    {
+        const Player &p = opponents[index];
+        Point net = {0, ownGoal};
+        Point future = {p.pos.x + rivalDrift[index].x, p.pos.y + rivalDrift[index].y};
+        int nearGoal = distance(future, net);
+        int route = distance(future, ball);
+        int threat = p.kick / 2 - nearGoal - route / 4 + touches[index] * 12;
+        if (p.role == Forward) threat += 38;
+        if (nearGoal < 96) threat += 45;
+        if (future.y < ball.y) threat += limit((160 - route) / 2, 0, 24);
+        if (future.y < p.pos.y - 5) threat += 24;
+        if (magnitude(ball.x) > 60 && ball.y < ownGoal + 96 && magnitude(future.x) < 48)
+            threat += 36;
+        return threat;
+    }
+
+    int markerCost(int slot, int holder, int job, Point target, const int previous[]) const
+    {
+        const Player &p = team[slot];
+        int cost = distance(p.pos, target);
+        if (p.tired) cost += 14;
+        if (previous && previous[slot] == job) cost -= 12;
+        if (job == holder) {
+            if (p.role == Defender && ball.y > 0) cost += 58;
+            if (p.pos.y > ball.y + 18 && rivalDrift[holder].y < -4) cost += 15;
+            if (distance(p.pos, ball) < 20) cost -= 28;
+        } else {
+            if (p.role == Forward) cost += 72;
+            if (p.pos.y > target.y + 32) cost += 14;
+            if (job == CoverGoal && p.role == Defender) cost -= 12;
+            if (job >= 0 && p.role == Defender && target.y > 0) cost += 60;
+        }
+        return cost - limit((p.guard - 60) / 4, -8, 10);
+    }
+
+    bool canMark(int slot) const
+    {
+        return team[slot].available && team[slot].role != Keeper;
+    }
+
+    void organizePress(int holder, int assignments[], const int previous[], bool danger) const
+    {
+        int best = 10000, press = -1, cover = -1;
+        Point chase = chasePoint(holder);
+        Point block = coverPoint();
+        int costs[11];
+        if (danger) {
+            for (int i = 0; i < 11; ++i)
+                costs[i] = canMark(i) ? markerCost(i, holder, CoverGoal, block, previous) : 10000;
+        }
+        for (int i = 0; i < 11; ++i) {
+            if (!canMark(i)) continue;
+            int price = markerCost(i, holder, holder, chase, previous) * 2;
+            int partner = -1;
+            if (danger) {
+                int cost = 180;
+                for (int j = 0; j < 11; ++j) {
+                    if (j == i || costs[j] >= cost) continue;
+                    partner = j;
+                    cost = costs[j];
+                }
+                price += cost;
+            }
+            if (price < best) {
+                best = price;
+                press = i;
+                cover = partner;
+            }
+        }
+        if (press >= 0) assignments[press] = holder;
+        if (cover >= 0) assignments[cover] = CoverGoal;
+    }
+
+    void defend(int holder, int assignments[], const int previous[] = 0) const
     {
         int threat[11];
         for (int i = 0; i < 11; ++i) {
             assignments[i] = Unmarked;
             const Player &p = opponents[i];
-            threat[i] = (i == holder || p.role == Keeper || !p.available) ? -10000 :
-                p.kick / 2 - p.pos.y - magnitude(p.pos.x) / 2 - distance(p.pos, ball) / 3 +
-                touches[i] * 14 + (p.role == Forward ? 55 : 0);
+            threat[i] = i == holder || p.role == Keeper || !p.available ? -10000 : threatScore(i);
         }
-        int press = nearestMarker(ball, assignments, 2000, true);
-        if (press >= 0) assignments[press] = holder;
         Point net = {0, ownGoal};
-        if (distance(ball, net) < 152) {
-            int cover = nearestMarker(coverPoint(), assignments, 116, false);
-            if (cover >= 0) assignments[cover] = CoverGoal;
-        }
-        for (int n = 0; n < (tempo == 2 ? 4 : 3); ++n) {
-            int danger = -1;
+        bool danger = distance(ball, net) < 152 || ball.y < ownGoal + 88;
+        organizePress(holder, assignments, previous, danger);
+        int count = danger || tempo == 2 ? 4 : 3;
+        for (int n = 0; n < 10 && count; ++n) {
+            int next = -1;
             for (int j = 0; j < 11; ++j) {
-                if (threat[j] > -10000 && (danger < 0 || threat[j] > threat[danger])) danger = j;
+                if (threat[j] > -10000 && (next < 0 || threat[j] > threat[next])) next = j;
             }
-            if (danger < 0) break;
-            threat[danger] = -10000;
-            int marker = nearestMarker(opponents[danger].pos, assignments, 148 + tempo * 12, false);
-            if (marker >= 0) assignments[marker] = danger;
+            if (next < 0) break;
+            threat[next] = -10000;
+            Point target = markPoint(next);
+            if (danger && target.y > ball.y + 100 && target.y > 0) continue;
+            int reach = target.y < ownGoal + 100 ? 184 : 140 + tempo * 12;
+            int marker = -1;
+            for (int i = 0; i < 11; ++i) {
+                if (!canMark(i) || assignments[i] != Unmarked) continue;
+                int cost = markerCost(i, holder, next, target, previous);
+                if (cost < reach) {
+                    marker = i;
+                    reach = cost;
+                }
+            }
+            if (marker >= 0) {
+                assignments[marker] = next;
+                --count;
+            }
         }
     }
 
     Point defenseTarget(int mark, int holder, Point home, int role) const
     {
-        if (mark == holder) return ball;
+        if (mark == holder) return chasePoint(holder);
         if (mark == CoverGoal) return coverPoint();
-        if (mark >= 0) {
-            Point target = opponents[mark].pos;
-            target.x += limit((ball.x - target.x) / 3, -22, 22);
-            int step = limit((ball.y - target.y) / 3, -18, 18);
-            if (target.y < ownGoal + 110 && step > 0) step = 0;
-            target.y += step - 7;
-            return inside(target);
-        }
-        home.x = (home.x * 3 + ball.x) / 4;
+        if (mark >= 0) return markPoint(mark);
         home.y += tempo * 18;
         if (role == Defender) {
             int line = ball.y - 60 + tempo * 9;
             if (home.y > line) home.y = line;
+            home.y = limit(home.y, ownGoal + 26, ownGoal + (goal - ownGoal) / 2 - 18);
+            home.x = (home.x * 3 + limit(ball.x, -92, 92)) / 4;
         } else if (role == Midfielder) {
+            home.x = (home.x * 2 + ball.x) / 3;
             home.y = (home.y + ball.y - 34) / 2;
+            if (ball.y < 0 && home.y > ball.y + 16) home.y = ball.y + 16;
+        } else {
+            home.x = (home.x * 3 + ball.x) / 4;
+            if (home.y > ball.y + 132) home.y = ball.y + 132;
         }
         return inside(home);
     }

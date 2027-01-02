@@ -14,11 +14,13 @@ def distance(dx, dy):
 
 
 class LeagueReplay(OpeningMatchReplay):
-    def __init__(self, rom, level, symbols, turnover, team=35):
+    def __init__(self, rom, level, symbols, turnover, team=35, breakaway=False):
         super().__init__(rom, symbols)
         self.level = level
         self.team = team
-        self.turnover = turnover
+        self.turnover = turnover or breakaway
+        self.breakaway = breakaway
+        self.covered = False
         self.configured_level = self.address("opponentLevel")
         self.logic = self.address("gLogicThink")
         self.game = self.address("gGameData")
@@ -40,6 +42,7 @@ class LeagueReplay(OpeningMatchReplay):
         self.actions = set()
         self.owners = set()
         self.switched = False
+        self.turnover_tick = None
 
     def put(self, addr, data):
         offset = addr - 0x02000000
@@ -50,6 +53,14 @@ class LeagueReplay(OpeningMatchReplay):
 
     def position(self, addr):
         return self.s32(addr) >> 12, self.s32(addr + 4) >> 12
+
+    def place_attacker(self, slot, x, y):
+        sign = self.s32(self.plan + 0x2c)
+        assert sign in (-1, 1)
+        position = self.u32(self.unit(slot) + 0x84)
+        for offset, delta in ((0, x), (4, y * sign)):
+            origin = self.s32(self.field + 0xd4 + offset)
+            self.put(position + offset, (origin + (delta << 12)).to_bytes(4, "little", signed=True))
 
     def observe_attack(self, owner, attacking):
         tick = self.u32(self.game + 4)
@@ -116,9 +127,15 @@ class LeagueReplay(OpeningMatchReplay):
                 available = [slot for slot in range(1, 11) if self.u8(self.plan + 0x4c + 24 * slot + 20)]
                 holder = self.u32(self.plan + 0x30)
                 assert marks[0] == -1
+                assigned = [job for job in marks if job != -1]
+                assert len(set(assigned)) == len(assigned)
+                assert all(job == -2 or 0 <= job < 11 for job in assigned)
+                assert all(job == -1 or i in available for i, job in enumerate(marks))
                 if available:
                     assert marks.count(holder) == 1 and marks.index(holder) in available
                     self.pressed = True
+                    if self.switched and holder == 6 and -2 in marks and 9 in marks:
+                        self.covered = True
                 else:
                     assert marks == [-1] * 11
         for slot in range(16, 27):
@@ -127,10 +144,17 @@ class LeagueReplay(OpeningMatchReplay):
                 self.actions.add(self.u16(state + 0x1c))
         self.observe_attack(owner, valid and attacking)
         if self.turnover and not self.switched and valid and attacking and 16 <= owner < 27:
-            # Wait until the kick-off receiver has control of the ball.
             if self.u16(self.u32(self.unit(owner) + 0x88) + 0x1c) not in (24, 26, 27):
                 return
-            # Hand possession to a home midfielder to test the transition in the same replay.
+            # Let the kick-off update finish before changing the owner.
+            tick = self.u32(self.game + 4)
+            if self.turnover_tick is None:
+                self.turnover_tick = tick
+            if self.turnover_tick == tick:
+                return
+            if self.breakaway:
+                self.place_attacker(6, 84, -116)
+                self.place_attacker(9, -16, -122)
             midfielder = self.u32(self.unit(6) + 0x84)
             self.put(self.ball, self.bytes(midfielder, 8))
             self.put(self.ball + 0x48, (6).to_bytes(4, "little"))
@@ -143,6 +167,7 @@ def main():
     parser.add_argument("--team", type=int, default=35, help="Opponent team number (default SP Fixers)")
     phase = parser.add_mutually_exclusive_group()
     phase.add_argument("--turnover", action="store_true", help="Force a turnover after the CPU takes possession")
+    phase.add_argument("--breakaway", action="store_true", help="Force a wide break with a central runner")
     phase.add_argument("--defend", action="store_true", help="Expect defensive play after the opening kick")
     parser.add_argument("--frames", type=int, default=360, help="Refreshes to observe after the opening inputs")
     parser.add_argument("--rom", type=Path)
@@ -152,7 +177,7 @@ def main():
         rom = args.rom or Path(tmp) / "league.nds"
         if not args.rom:
             opening_fixture(rom)
-        replay = LeagueReplay(rom, args.level, args.symbols, args.turnover, args.team)
+        replay = LeagueReplay(rom, args.level, args.symbols, args.turnover, args.team, args.breakaway)
         play_opening_match(replay, shoot=False)
         replay.run(args.frames)
         if not replay.seen:
@@ -172,8 +197,10 @@ def main():
             unit_id = replay.u16(unit + 0x4e) & 0x7fff
             expected = max(1, min(99, args.level + offsets[unit_id]))
             assert replay.bytes(replay.u32(unit + 0x68) + 0x4a, 1)[0] == expected
-        if args.turnover:
-            assert replay.switched and replay.seen == {0, 1} and replay.pressed
+        if replay.turnover:
+            assert replay.switched and 6 in replay.owners and replay.seen == {0, 1} and replay.pressed
+            if args.breakaway:
+                assert replay.covered, "Expected separate pressure, goal cover and a mark on the central runner"
         elif args.defend:
             assert 0 in replay.seen and replay.pressed
         else:

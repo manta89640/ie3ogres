@@ -205,7 +205,7 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
         p.role = game.getUnitPositionGroup(u);
         if (u->isGoalkeeper()) p.role = Keeper;
         // The chase cooldown also runs during forward support and does not prevent a reception.
-        bool supporting = possession && i < 11 && u != owner;
+        bool supporting = (possession == (i < 11)) && u != owner;
         p.available = u->isOnField() && u->canAct() && (supporting || !u->isStunned());
         p.tired = exhausted(u);
         p.kick = u->getShoot();
@@ -224,15 +224,18 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
     } else if (possession && !attacking) {
         regained = now;
     }
-    if (!possession && (fresh || ownerId != owner->companionIdx)) {
-        field.touches[carrier] = limit(field.touches[carrier] + 1, 0, 5);
-    }
+    if (!possession && (fresh || ownerId != owner->companionIdx)) field.recordTouch(carrier);
     field.counter = possession && regained && now - regained < 900;
     if (fresh || !possession || !attacking) field.previousHolder = -1;
     else if (carrier != holder) field.previousHolder = holder;
-    if (!possession) field.defend(carrier, marks);
-    else if (fresh || !attacking || carrier != holder || now - runTime >= 240)
+    if (!possession) {
+        int nextMarks[11];
+        bool continuePress = !resetMotion && !attacking && carrier == holder;
+        field.defend(carrier, nextMarks, continuePress ? marks : NULL);
+        for (int i = 0; i < 11; ++i) marks[i] = nextMarks[i];
+    } else if (fresh || !attacking || carrier != holder || now - runTime >= 240) {
         planAttack(game, owner, side, carrier);
+    }
     team = side;
     period = phase;
     holder = carrier;

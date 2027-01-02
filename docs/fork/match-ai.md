@@ -18,6 +18,12 @@ The team uses pitch coordinates with positive y toward the goal. Movement estima
 
 The support plan is shared across individual decisions. It reserves one chain lane when possible, picks an outlet in passing range, sends a separate player into depth, then separates other support runs. It refreshes on changes of possession or carrier and after 240 match-clock units. The offside limit is applied again when a player receives an instruction.
 
+## Defending a break
+
+Near goal, the team chooses the player who closes down the carrier and the player who protects the shot lane together. The press targets a short projection of the dribbler. At the byline the spare defender moves inside to cover the cutback. The remaining markers rank receivers by their approach to goal, role, shot strength, recent touches and position relative to the ball. A player who repeatedly receives the ball attracts closer attention. That bias decays as play goes elsewhere.
+
+An existing assignment wins a close comparison while the same opponent has possession. A change of carrier or a gap in observations discards this preference. An exhausted player can still press when close enough. A defender who cannot act leaves the assignment pool. The original keeper logic remains in charge of the goal.
+
 ## Reproduction
 
 Run the following from the repository root after building on custom-moves.
@@ -28,9 +34,12 @@ clang++ -std=c++11 -Wall -Wextra -Werror -Iinclude tools/mods/test_elite_tactics
 .venv/bin/python tools/mods/test_elite_match.py --team 677 --level 44 --frames 1200
 .venv/bin/python tools/mods/test_elite_match.py --team 678 --level 99 --frames 1200
 .venv/bin/python tools/mods/test_elite_match.py --team 35 --level 1 --turnover
+.venv/bin/python tools/mods/test_elite_match.py --team 677 --level 44 --breakaway
 ```
 
 The fixture loads a specified squad and level in the opening match. It does not play a route save. Use --defend when testing a defensive opening. Use --turnover to give a home midfielder possession once the CPU decides. The JSON records target lengths and signed gains in pitch units, the next different owner observed after a pass, shot origins and a count of teammates more than 18 units ahead within passing range across carry ticks. The last count ignores marking and offside. A replay can end before a new owner appears.
+
+The breakaway test places the home midfielder wide and a second attacker near the penalty spot. It checks the live assignment table for three different outfield players pressing the ball, covering the goal and marking that runner. It does not grade the outcome of a tackle. The native marking test varies location, score pressure and the number of available defenders across 12,012 cases.
 
 ## Initial observations
 
