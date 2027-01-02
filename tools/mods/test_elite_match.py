@@ -129,7 +129,7 @@ class LeagueReplay(OpeningMatchReplay):
                 assert marks[0] == -1
                 assigned = [job for job in marks if job != -1]
                 assert len(set(assigned)) == len(assigned)
-                assert all(job == -2 or 0 <= job < 11 for job in assigned)
+                assert all(job in (-3, -2) or 0 <= job < 11 for job in assigned)
                 assert all(job == -1 or i in available for i, job in enumerate(marks))
                 if available:
                     assert marks.count(holder) == 1 and marks.index(holder) in available

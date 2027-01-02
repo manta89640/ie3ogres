@@ -213,6 +213,70 @@ static void testThreatMemory()
     assert(p.threatScore(3) == baseline);
 }
 
+static void testAdaptiveDefense()
+{
+    Pitch p = pitch();
+    p.goal = 177;
+    p.ownGoal = -173;
+    p.ball = {110, 15};
+    p.team[1].pos = {115, 12};
+    p.team[2] = {{90, -45}, Midfielder, 60, 70, true, false, false};
+    p.team[3] = {{12, -72}, Defender, 60, 90, true, false, false};
+    for (int i = 0; i < 11; ++i) p.opponents[i].available = false;
+    int marks[11];
+    p.observeAttack(6, true, false);
+    for (int n = 0; n < 50; ++n) p.observeAttack(6, false, false);
+    p.defend(6, marks);
+    assert(marks[1] == 6 && marks[2] == Unmarked && p.wingBias == 2 && p.passes == 0);
+    p.ball.x = 85;
+    p.observeAttack(7, true, true);
+    p.defend(7, marks);
+    assert(marks[2] == ScreenWing && marks[3] == Unmarked);
+    Point screen = p.defenseTarget(ScreenWing, 7, {}, Midfielder);
+    assert(screen.x > 60 && screen.y < p.ball.y);
+    p.ball.x = -102;
+    p.observeAttack(6, true, true);
+    p.defend(6, marks);
+    for (int i = 0; i < 11; ++i) assert(marks[i] != ScreenWing);
+    p.observeAttack(7, true, true);
+    p.observeAttack(6, true, true);
+    p.observeAttack(7, true, true);
+    assert(p.wingBias < -2 && p.wingPoint().x < -60);
+
+    p.resetPatterns();
+    p.ball = {0, 20};
+    p.opponents[4].pos = {-108, -42};
+    Point normal = p.markPoint(4);
+    for (int i = 1; i <= 4; ++i) p.observeAttack(i + 4, true, i > 1);
+    Point intercept = p.markPoint(4);
+    assert(p.passes == 3 && distance(intercept, p.ball) < distance(normal, p.ball));
+    p.observeAttack(4, true, true);
+    p.observeAttack(7, true, true);
+    p.observeAttack(4, true, true);
+    p.observeAttack(7, true, true);
+    Point tight = p.markPoint(4);
+    assert(distance(p.opponents[4].pos, tight) < distance(p.opponents[4].pos, normal));
+    assert(tight.y < p.opponents[4].pos.y);
+    p.observeAttack(1, true, false);
+    assert(p.passes == 0);
+
+    p.recordDuel(1, true);
+    assert(!p.contain(1));
+    p.recordDuel(1, true);
+    assert(p.contain(1) && p.chasePoint(1).y < p.ball.y && !p.contain(7));
+    p.defend(1, marks);
+    assert(marks[3] == CoverGoal);
+    p.ball.y = -132;
+    assert(!p.contain(1));
+    p.ball.y = 20;
+    p.recordDuel(1, false);
+    assert(!p.contain(1));
+    p.forgetPlayer(1);
+    assert(!p.dribbleForm[1] && !p.touches[1]);
+    p.resetPatterns();
+    assert(!p.passes && !p.wingBias && !p.wideCarry && !p.touches[7]);
+}
+
 static void testDefensiveTransitions()
 {
     Pitch p = pitch();
@@ -350,6 +414,7 @@ int main()
     testGoalCover();
     testDefensiveTransitions();
     testThreatMemory();
+    testAdaptiveDefense();
     testMarkingAcrossPitch();
     testDuelEstimates();
     assert(urgency(1, true) < 0);

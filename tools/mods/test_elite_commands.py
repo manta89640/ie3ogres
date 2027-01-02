@@ -9,6 +9,14 @@ from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_AR
 from test_elite_match import LeagueReplay, Path, ROOT, opening_fixture, play_opening_match
 
 
+def check_startup_space(symbols):
+    arena = int(re.search(r'#>([0-9A-F]+)\s+SDK_MAIN_ARENA_LO', symbols.read_text())[1], 16)
+    # InitArena metadata and the two fixed allocations in izmain.cpp.
+    spare = 0x023e0000 - arena - 0x40 - 0x2d000 - 0x244800
+    assert spare >= 0, f'DS startup allocation exceeds main RAM by {-spare} bytes'
+    print('DS startup headroom', spare, 'bytes')
+
+
 class ArsenalReplay(LeagueReplay):
     memory = None
 
@@ -42,8 +50,7 @@ class Match:
     def unit(self, index):
         return self.word(self.units + 4 * index)
 
-    def call(self, name, *args):
-        args = self.game, *args
+    def invoke(self, name, *args):
         stop, stack = 0x0240fff0, 0x0240e000
         self.cpu.reg_write(UC_ARM_REG_LR, stop)
         self.cpu.reg_write(UC_ARM_REG_SP, stack)
@@ -51,9 +58,12 @@ class Match:
             self.cpu.reg_write(UC_ARM_REG_R0 + i, value)
         if len(args) > 4:
             self.cpu.mem_write(stack, struct.pack(f'<{len(args)-4}I', *args[4:]))
-        self.cpu.emu_start(self.symbols['CUtilGame::' + name], stop, count=1500000)
+        self.cpu.emu_start(self.symbols[name], stop, count=1500000)
         assert self.cpu.reg_read(UC_ARM_REG_PC) == stop, name
         return self.cpu.reg_read(UC_ARM_REG_R0)
+
+    def call(self, name, *args):
+        return self.invoke('CUtilGame::' + name, self.game, *args)
 
     def rng(self):
         return b''.join(self.cpu.mem_read(self.symbols['gRNGState' + key], 24) for key in 'AB')
@@ -88,6 +98,53 @@ def test_commands(match):
     print('Checked shots, saves, dribbles, tackles, forced and locked commands, user control and RNG')
 
 
+def test_adaptation(match):
+    prefix = '@unnamed@EliteMatchAI_cpp@::'
+    plan = match.symbols[prefix + 'plan']
+    patterns = plan + 0x4c + 0x378
+    clock = match.symbols['gGameData'] + 4
+    origin = match.symbols['gFieldEnvData'] + 0xd4
+
+    def receive(slot, x, y, elapsed=120):
+        actor = match.unit(slot)
+        spot = struct.pack('<II', match.word(origin) + (x << 12), match.word(origin + 4) + (y << 12))
+        match.cpu.mem_write(match.word(actor + 0x84), spot)
+        match.cpu.mem_write(clock, struct.pack('<I', match.word(clock) + elapsed))
+        match.cpu.mem_write(match.symbols['gBall'] + 0x48, struct.pack('<I', slot))
+        assert match.invoke(prefix + 'TeamPlan::prepare', plan, match.game, actor, 1)
+        return struct.unpack('<ii', match.cpu.mem_read(patterns, 8))
+
+    def duel(result):
+        record = match.call('allocEncountRecord')
+        match.cpu.mem_write(record, struct.pack('<hhbxxb', 3, 10, 6, 17))
+        match.cpu.mem_write(record + 18, bytes([128, 0, 0, result]))
+
+    assert receive(6, 90, 10) == (2, 0)
+    assert receive(6, 90, 10) == (2, 0)
+    assert receive(7, 116, -20) == (4, 1)
+    assert receive(9, 80, -5) == (6, 2)
+    assert receive(6, 0, 16) == (5, 3)
+    form = patterns + 12 + 4 * 6
+    for result, expected in ((1, 2), (3, 4), (2, 1)):
+        duel(result)
+        for _ in range(2):
+            receive(6, 0, 16)
+            assert match.word(form) == expected
+    assert receive(6, 0, 16, 1300)[1] == 0
+    identity = match.unit(6) + 0x4e
+    original = bytes(match.cpu.mem_read(identity, 2))
+    match.cpu.mem_write(identity, bytes(match.cpu.mem_read(match.unit(3) + 0x4e, 2)))
+    receive(6, 0, 16)
+    assert match.word(form) == 0
+    match.cpu.mem_write(identity, original)
+    match.cpu.mem_write(match.symbols['gGameData'] + 0x8f, bytes([3]))
+    assert receive(6, 0, 16) == (0, 0)
+    assert receive(7, -99, 12) == (-2, 1)
+    match.call('beginCpuMatch', 99)
+    assert receive(6, 0, 16) == (0, 0) and match.word(form) == 0
+    print('Checked flank attacks, passing, duels, substitutions, halftime and match reset')
+
+
 def test_range(match):
     actor = match.unit(22)
     reach = match.call('getUnitPassRange', match.unit(7))
@@ -105,13 +162,16 @@ def test_range(match):
 
 
 if __name__ == '__main__':
+    symbols = ROOT / 'build/main.nef.xMAP'
+    check_startup_space(symbols)
     with TemporaryDirectory() as folder:
         rom = Path(folder) / 'league.nds'
         opening_fixture(rom)
-        replay = ArsenalReplay(rom, 99, ROOT / 'build/main.nef.xMAP', False, 677)
+        replay = ArsenalReplay(rom, 99, symbols, False, 677)
         play_opening_match(replay, shoot=False)
         replay.run(540)
         assert replay.memory
         match = Match(replay.memory, replay.link_map)
         test_commands(match)
+        test_adaptation(match)
         test_range(match)

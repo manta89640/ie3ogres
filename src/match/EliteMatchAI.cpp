@@ -1,3 +1,6 @@
+// Deep inlining of the tactical searches takes space from the DS startup heap.
+#pragma dont_inline on
+
 // clang-format off
 #include "CUtilGame.hpp"
 #include "CLogicThink.hpp"
@@ -199,8 +202,12 @@ struct TeamPlan {
     bool valid;
     Pitch field;
     u32 runTime;
+    u32 receptionTime;
+    u16 opponents[11];
+    EncountRecord *observedDuel;
 
     void planAttack(CUtilGame &game, Unit *owner, int side, int carrier);
+    void observeDuel(CUtilGame &game, int side, bool fresh);
 
     Point position(fx32 x, fx32 y) const
     {
@@ -262,6 +269,26 @@ void TeamPlan::planAttack(CUtilGame &game, Unit *owner, int side, int carrier)
     runTime = gGameData.matchTime;
 }
 
+void TeamPlan::observeDuel(CUtilGame &game, int side, bool fresh)
+{
+    EncountRecord *record = game.getCurrentEncountRecord();
+    if (fresh || !record) {
+        observedDuel = record;
+        return;
+    }
+    if (record == observedDuel || !record->isFinished()) return;
+    observedDuel = record;
+    if ((record->encountFlags & 0x60) || !record->attackerCmd || !record->defenderCmd ||
+        (!record->matchesResultSide(1) && !record->matchesResultSide(2))) return;
+    for (int i = 0; i < 11; ++i) {
+        Unit *attacker = game.getThinkTeamUnit(1 - side, i);
+        if (attacker && attacker->companionIdx == record->attackerIds[0]) {
+            field.recordDuel(i, record->matchesResultSide(1));
+            return;
+        }
+    }
+}
+
 bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
 {
     int phase = gGameData.getMatchPeriod();
@@ -282,10 +309,15 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
     field.tempo = urgency(scoreMargin(side), latePeriod());
     field.opponentFever = game.isTeamFeverActive(1 - side) != 0;
     field.weakKeeper = false;
+    if (fresh) field.resetPatterns();
     for (int i = 0; i < 22; ++i) {
         int slot = i < 11 ? i : i - 11;
         Unit *u = game.getThinkTeamUnit(i < 11 ? side : 1 - side, slot);
         if (!u || !u->fieldPresence || !u->save || !u->thinkState) return false;
+        if (i >= 11 && (fresh || opponents[slot] != u->getRawUnitId())) {
+            field.forgetPlayer(slot);
+            opponents[slot] = u->getRawUnitId();
+        }
         if (u == owner) carrier = slot;
         Player &p = i < 11 ? field.team[slot] : field.opponents[slot];
         Point pos = position(u->fieldPresence->pos.x, u->fieldPresence->pos.y);
@@ -303,18 +335,28 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
         if (i >= 11 && p.role == Keeper) field.weakKeeper = !field.opponentFever && exhausted(u);
     }
     if (carrier < 0) return false;
+    observeDuel(game, side, fresh);
+    Point previousBall = field.ball;
     field.ball = position(owner->fieldPresence->pos.x, owner->fieldPresence->pos.y);
+    field.range = game.getUnitPassRange(owner) >> FX32_SHIFT;
     if (possession) {
         field.offside = position(0, game.getUnitOffsideLineY(owner, 0, FALSE, TRUE)).y;
-        field.range = game.getUnitPassRange(owner) >> FX32_SHIFT;
     }
     if (fresh) {
-        for (int i = 0; i < 11; ++i) field.touches[i] = 0;
         regained = 0;
     } else if (possession && !attacking) {
         regained = now;
     }
-    if (!possession && (fresh || ownerId != owner->companionIdx)) field.recordTouch(carrier);
+    if (!possession) {
+        bool reception = fresh || attacking || ownerId != owner->companionIdx;
+        bool linked = !fresh && !attacking && now - time <= 720 && now - receptionTime <= 1200 &&
+                      distance(previousBall, field.ball) >= 20;
+        field.observeAttack(carrier, reception, linked);
+        if (reception) receptionTime = now;
+        else if (now - receptionTime > 1200) field.passes = 0;
+    } else {
+        field.passes = 0;
+    }
     field.counter = possession && regained && now - regained < 900;
     if (fresh || !possession || !attacking) field.previousHolder = -1;
     else if (carrier != holder) field.previousHolder = holder;

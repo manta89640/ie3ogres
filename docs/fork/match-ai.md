@@ -38,6 +38,14 @@ Near goal, the team chooses the player who closes down the carrier and the playe
 
 An existing assignment wins a close comparison while the same opponent has possession. A change of carrier or a gap in observations discards this preference. An exhausted player can still press when close enough. A defender who cannot act leaves the assignment pool. The original keeper logic remains in charge of the goal.
 
+## Adjusting to the opponent
+
+The CPU tracks what happens during the current period. Observing the same carrier on successive updates does not count as repeated receptions. A change of player in a formation slot clears the previous player's history.
+
+- Two recent attacks down the same flank can bring an extra midfielder or wide defender across. Pressure, goal cover and marks are assigned first. A central defender keeps their position, and there is no extra assignment if a teammate already covers the target.
+- Repeat receivers get closer goal-side marks. Three successive quick transfers bring another marker into play and move other markers farther into passing lanes outside the danger area. The game clears the last passer at reception, so the CPU infers transfers from consecutive holders, distance and timing. This can include some loose balls. Regaining possession or a long hold ends the sequence.
+- Two recent successful dribbles can draw a stronger, goal-side presser who protects the route inside. Near goal or when chasing a late deficit the team closes down directly. Only completed encounter records with both commands count. Fouls are ignored and a lost duel reduces the tendency.
+
 ## Reproduction
 
 Run the following from the repository root after building on custom-moves.
@@ -56,7 +64,7 @@ The fixture loads a specified squad and level in the opening match. It does not 
 
 The breakaway test places the home midfielder wide and a second attacker near the penalty spot. It checks the live assignment table for three different outfield players pressing the ball, covering the goal and marking that runner. It does not grade the outcome of a tackle. The native marking test varies location, score pressure and the number of available defenders across 12,012 cases.
 
-The command test copies a level 99 Arsenal match from melonDS into Unicorn. It calls the game's ARM code directly to check move choices, forced and locked slots, the player-control guard and both random number streams.
+The command test copies a level 99 Arsenal match from melonDS into Unicorn. It calls the game's ARM code directly to check move choices, forced and locked slots, the player-control guard and both random number streams. It stages possession changes and completed encounter records in the copy to test defensive memory. It also checks the DS startup memory limit. The main arena must accommodate setup metadata, the SDK heap and the allocation in `InitAlloc`. Inlining the entire tactical search into overlay 132 can push that allocation beyond available DS RAM even when linking succeeds.
 
 ## Initial observations
 

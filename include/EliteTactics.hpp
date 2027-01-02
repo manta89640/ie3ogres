@@ -3,7 +3,7 @@
 namespace EliteTactics {
 
 enum Role { Keeper = 1, Defender = 2, Midfielder = 3, Forward = 4 };
-enum Assignment { CoverGoal = -2, Unmarked = -1 };
+enum Assignment { ScreenWing = -3, CoverGoal = -2, Unmarked = -1 };
 enum Action { Carry, Pass, Shoot };
 
 struct Point {
@@ -65,6 +65,49 @@ struct Pitch {
     Point runs[11], drift[11], rivalDrift[11];
     int previousHolder;
     int finishEdge, chainRunner, depthRunner;
+    int wingBias, passes, wideCarry;
+    int dribbleForm[11];
+
+    void forgetPlayer(int index)
+    {
+        touches[index] = 0;
+        dribbleForm[index] = 0;
+    }
+
+    void resetPatterns()
+    {
+        wingBias = passes = wideCarry = 0;
+        for (int i = 0; i < 11; ++i) forgetPlayer(i);
+    }
+
+    void recordDuel(int attacker, bool won)
+    {
+        dribbleForm[attacker] = limit(dribbleForm[attacker] + (won ? 2 : -3), 0, 6);
+    }
+
+    void observeAttack(int holder, bool reception, bool linked)
+    {
+        if (reception) {
+            recordTouch(holder);
+            passes = linked ? limit(passes + 1, 0, 5) : 0;
+            wideCarry = 0;
+            for (int i = 0; i < 11; ++i) {
+                if (i != holder && !touches[i] && dribbleForm[i]) --dribbleForm[i];
+            }
+        }
+        int side = ball.y < 46 && magnitude(ball.x) >= 72 ? (ball.x < 0 ? -1 : 1) : 0;
+        if (side && !wideCarry) {
+            wingBias = limit(wingBias + side * 2, -6, 6);
+            wideCarry = side;
+        } else if (reception && !side) {
+            wingBias -= limit(wingBias, -1, 1);
+        }
+    }
+
+    bool contain(int holder) const
+    {
+        return dribbleForm[holder] >= 4 && ball.y > ownGoal + 86 && tempo < 2;
+    }
 
     static Point forecast(Point before, Point now, Point prior, bool reset)
     {
@@ -296,6 +339,10 @@ struct Pitch {
     {
         Point step = rivalDrift[holder];
         Point target = {ball.x + step.x * 3 / 4, ball.y + step.y * 3 / 4};
+        if (contain(holder)) {
+            target.x -= limit(ball.x / 5, -14, 14);
+            target.y = ball.y - 20 + limit(step.y / 2, -8, 0);
+        }
         return inside(target);
     }
 
@@ -316,6 +363,16 @@ struct Pitch {
         const Player &runner = opponents[index];
         Point target = {runner.pos.x + rivalDrift[index].x, runner.pos.y + rivalDrift[index].y};
         int gap = target.y - ownGoal;
+        if (touches[index] >= 2 || dribbleForm[index] >= 4) {
+            target.x += limit((ball.x - target.x) / 3, -9, 9);
+            target.y -= 8;
+            return inside(target);
+        }
+        if (passes >= 3 && gap >= 95 && distance(ball, target) > 52) {
+            target.x += limit((ball.x - target.x) * 2 / 5, -36, 36);
+            target.y += limit((ball.y - target.y) * 2 / 5, -32, 22);
+            return inside(target);
+        }
         int reach = gap < 100 ? 12 : 22;
         target.x += limit((ball.x - target.x) / 3, -reach, reach);
         target.y += limit((ball.y - target.y) / 3, -18, gap < 110 ? 0 : 18) - 7;
@@ -336,6 +393,9 @@ struct Pitch {
         int nearGoal = distance(future, net);
         int route = distance(future, ball);
         int threat = p.kick / 2 - nearGoal - route / 4 + touches[index] * 12;
+        if (touches[index] >= 2) threat += 18;
+        if (dribbleForm[index] >= 4) threat += 22;
+        if (passes >= 3 && route <= range && route >= 32) threat += 14;
         if (p.role == Forward) threat += 38;
         if (nearGoal < 96) threat += 45;
         if (future.y < ball.y) threat += limit((160 - route) / 2, 0, 24);
@@ -354,7 +414,10 @@ struct Pitch {
         if (job == holder) {
             if (p.role == Defender && ball.y > 0) cost += 58;
             if (p.pos.y > ball.y + 18 && rivalDrift[holder].y < -4) cost += 15;
-            if (distance(p.pos, ball) < 20) cost -= 28;
+            if (contain(holder)) {
+                if (p.pos.y > ball.y) cost += 28;
+                cost -= limit((p.guard - 60) / 2, -8, 28);
+            } else if (distance(p.pos, ball) < 20) cost -= 28;
         } else {
             if (p.role == Forward) cost += 72;
             if (p.pos.y > target.y + 32) cost += 14;
@@ -367,6 +430,37 @@ struct Pitch {
     bool canMark(int slot) const
     {
         return team[slot].available && team[slot].role != Keeper;
+    }
+
+    Point wingPoint() const
+    {
+        int side = wingBias < 0 ? -1 : 1;
+        Point target = {side * limit(ball.x * side - 26, 74, 118),
+                        limit(ball.y - 48, ownGoal + 34, 6)};
+        return inside(target);
+    }
+
+    void screenWing(int holder, int assignments[], const int previous[]) const
+    {
+        if (magnitude(wingBias) < 3 || ball.y > 55 || (wingBias < 0 ? ball.x > 26 : ball.x < -26)) return;
+        Point wing = wingPoint();
+        int helper = -1, best = 130;
+        for (int i = 0; i < 11; ++i) {
+            if (!canMark(i)) continue;
+            if (assignments[i] != Unmarked) {
+                if (distance(defenseTarget(assignments[i], holder, team[i].pos, team[i].role), wing) < 30)
+                    return;
+                continue;
+            }
+            const Player &p = team[i];
+            if (p.role == Forward || (p.role == Defender && magnitude(p.pos.x) < 46)) continue;
+            int cost = markerCost(i, holder, ScreenWing, wing, previous);
+            if (cost < best) {
+                best = cost;
+                helper = i;
+            }
+        }
+        if (helper >= 0) assignments[helper] = ScreenWing;
     }
 
     void organizePress(int holder, int assignments[], const int previous[], bool danger) const
@@ -411,9 +505,9 @@ struct Pitch {
             threat[i] = i == holder || p.role == Keeper || !p.available ? -10000 : threatScore(i);
         }
         Point net = {0, ownGoal};
-        bool danger = distance(ball, net) < 152 || ball.y < ownGoal + 88;
+        bool danger = distance(ball, net) < 152 || ball.y < ownGoal + 88 || (contain(holder) && ball.y < 36);
         organizePress(holder, assignments, previous, danger);
-        int count = danger || tempo == 2 ? 4 : 3;
+        int count = danger || tempo == 2 || passes >= 3 ? 4 : 3;
         for (int n = 0; n < 10 && count; ++n) {
             int next = -1;
             for (int j = 0; j < 11; ++j) {
@@ -438,12 +532,14 @@ struct Pitch {
                 --count;
             }
         }
+        screenWing(holder, assignments, previous);
     }
 
     Point defenseTarget(int mark, int holder, Point home, int role) const
     {
         if (mark == holder) return chasePoint(holder);
         if (mark == CoverGoal) return coverPoint();
+        if (mark == ScreenWing) return wingPoint();
         if (mark >= 0) return markPoint(mark);
         home.y += tempo * 18;
         if (role == Defender) {
