@@ -49,15 +49,28 @@ struct Duel {
     bool defending;
     int shotFlags;
     int shotMode;
+    int shotDistance;
+    int shotRange;
+    ShootRecord *launchedShot;
 
-    Duel(CUtilGame &match, int kind, bool defense, Unit *shooter)
-        : game(match), mode(kind), defending(defense), shotFlags(0), shotMode(0)
+    Duel(CUtilGame &match, int kind, bool defense, Unit *shooter, bool launched = false)
+        : game(match), mode(kind), defending(defense), shotFlags(0), shotMode(0), shotDistance(0),
+          shotRange(0), launchedShot(NULL)
     {
         if (mode && shooter) {
             ShootRecord *shot = game.getCurrentShootRecord();
             if (shot && shot->shooterIdx == shooter->companionIdx) {
                 shotFlags = shot->shootFlags;
+                if (launched) launchedShot = shot;
                 if (mode == 2 && shot->shootMode) shotMode = shot->shootMode - 1;
+            }
+            if (mode == 1 && defense && !launched) {
+                int side = GetOpponentPitchSide(shooter);
+                const fx32 *mouth = GetTeamGoalBounds(side);
+                fx32 center = (mouth[0] + mouth[2]) / 2;
+                shotDistance = game.calcApproxCoordDist(gBall.pos.x, gBall.pos.y, center,
+                                                        game.getGoalLineY(side, 0)) >> FX32_SHIFT;
+                shotRange = game.getUnitPassRange(shooter) >> FX32_SHIFT;
             }
         }
     }
@@ -80,7 +93,11 @@ struct Duel {
         int type = powerType(*move, defense);
         // Context one is the engine's midpoint roll and skips random skill checks.
         int power = game.applyShootChainEffect(actor, move, type, defense ? 0 : shotMode, 1, rival, 0);
-        if (mode && !defense && !buildup) power += power * game.getShootChainBonus() / 100;
+        if (mode && !defense && !buildup) {
+            int bonus = shotRange ? shotRangeBonus(shotDistance, shotRange, move->category == 7 && (move->chainFlags & 1))
+                                  : game.getShootChainBonus();
+            power += power * bonus / 100;
+        }
         int priority = mode == 1 ? 0 : actor->getFieldActionParam() + gLogicThink.getCommandActionOffset(command);
         DuelEstimate estimate = {power, priority};
         return estimate;
@@ -114,17 +131,67 @@ struct Duel {
         return best;
     }
 
+    int incomingPower(Unit *shooter, Unit *keeper) const
+    {
+        if (!launchedShot || launchedShot->keeperIdx != keeper->companionIdx || !launchedShot->shooterCmd)
+            return strongest(shooter, keeper, false).power;
+
+        // The keeper-only prompt follows the kick, when the shooter has already paid TP.
+        return game.forecastLaunchedShot(keeper, launchedShot);
+    }
+
+    int chooseSave(Unit *keeper, Unit *shooter, const int *choices, int count, bool forced) const
+    {
+        int side = keeper->getTeamIdx();
+        bool fever = game.isTeamFeverActive(side) != 0;
+        bool free = fever || !gLogicThink.consumeTpFlag;
+        bool urgent = (latePeriod() && magnitude(scoreMargin(side)) <= 1) ||
+                      game.isTeamFeverActive(1 - side) || game.getTeamShootChainState(1 - side);
+        SavePlan saves = {incomingPower(shooter, keeper), keeper->getCurrentTp(), 0, false, urgent};
+        int end = GetUnitPitchSide(keeper);
+        const FieldRect *box = GetPenaltyArea(end);
+        for (int i = 0; i < 11; ++i) {
+            Unit *runner = game.getThinkTeamUnit(1 - side, i);
+            if (!runner || !runner->fieldPresence || !runner->isOnField() || !runner->canAct()) continue;
+            FieldPos pos = {runner->fieldPresence->pos.x, runner->fieldPresence->pos.y};
+            if (FieldRectContains(box, &pos)) {
+                saves.crowded = true;
+                break;
+            }
+        }
+        int costs[6];
+        for (int i = 0; i < count; ++i) {
+            SCommandInfo *move = gLogicThink.getCommandInfo(choices[i]);
+            costs[i] = free ? 0 : move->calcEffectiveTpCost(keeper);
+            if (!saves.reserve || costs[i] < saves.reserve) saves.reserve = costs[i];
+        }
+        int best = 0, bestScore = -10000;
+        for (int i = 0; i < count + (forced ? 0 : 2); ++i) {
+            int command = i < count ? choices[i] : basic(keeper, true, i - count);
+            if (!command || (i >= count && !game.canUnitUseCommand(keeper, shooter, command, 1, TRUE,
+                                                                   fever, NULL, FALSE))) continue;
+            SCommandInfo *move = gLogicThink.getCommandInfo(command);
+            int power = forecast(keeper, shooter, command, true).power;
+            bool punch = move->catchType == 1 || move->catchType == 2;
+            int score = saves.score(power, i < count ? costs[i] : 0, punch);
+            if (score > bestScore) {
+                bestScore = score;
+                best = command;
+            }
+        }
+        return best;
+    }
+
     int choose(Unit *unit, Unit *opponent, const int *choices, int count, bool forced) const
     {
+        if (mode == 1 && defending) return chooseSave(unit, opponent, choices, count, forced);
         DuelEstimate rival = strongest(opponent, unit, !defending);
         int side = unit->getTeamIdx();
         bool urgent = latePeriod() && (defending || scoreMargin(side) <= 0);
         bool free = game.isTeamFeverActive(side) || !gLogicThink.consumeTpFlag;
         int tp = unit->getCurrentTp();
         int best = 0, bestScore = -10000;
-        bool conserve = !forced && !urgent && !free && (!mode || (mode == 1 && defending &&
-                        !game.getTeamShootChainState(opponent->getTeamIdx()) &&
-                        !game.isTeamFeverActive(opponent->getTeamIdx())));
+        bool conserve = !forced && !urgent && !free && !mode;
         for (int i = 0; i < count + (conserve ? 2 : 0); ++i) {
             int command = i < count ? choices[i] : basic(unit, defending, i - count);
             if (!command) continue;
@@ -147,9 +214,10 @@ struct Duel {
 
 }
 
-int CUtilGame::chooseEliteCommand(Unit *unit, Unit *opponent, int mode, BOOL defense, const int *choices, int count)
+int CUtilGame::chooseEliteCommand(Unit *unit, Unit *opponent, int mode, BOOL defense, const int *choices, int count,
+                                  BOOL launched)
 {
-    if (!count || !unit || !opponent || !unit->thinkState || !opponent->thinkState ||
+    if ((!count && !(mode == 1 && defense)) || !unit || !opponent || !unit->thinkState || !opponent->thinkState ||
         !isEliteOpponent(unit->getTeamIdx())) return 0;
     int forced = unit->thinkState->forcedCmdId;
     if (forced) {
@@ -163,7 +231,7 @@ int CUtilGame::chooseEliteCommand(Unit *unit, Unit *opponent, int mode, BOOL def
         if (!opponent || !opponent->thinkState) return 0;
     }
     bool defending = !chain && defense;
-    Duel duel(*this, chain ? 1 : mode, defending, defending ? opponent : unit);
+    Duel duel(*this, chain ? 1 : mode, defending, defending ? opponent : unit, launched != FALSE);
     return duel.choose(unit, opponent, choices, count, forced != 0);
 }
 
@@ -181,7 +249,7 @@ BOOL CUtilGame::chooseEliteShotCommand(int teamIdx, int *outCmd, BOOL keeperOnly
     Unit *opponent = defense ? shooter : keeper;
     int commands[6];
     int count = collectAvailableCommands(actor, opponent, 1, defense, commands, 6);
-    int choice = chooseEliteCommand(actor, opponent, 1, defense, commands, count);
+    int choice = chooseEliteCommand(actor, opponent, 1, defense, commands, count, keeperOnly);
     if (!choice) return FALSE;
     *outCmd = choice;
     return TRUE;
@@ -265,7 +333,8 @@ void TeamPlan::planAttack(CUtilGame &game, Unit *owner, int side, int carrier)
         if (field.goal - field.ball.y < 180 && p.pos.y > field.ball.y && canChain(game, u, owner))
             p.chain = true;
     }
-    field.arrange(carrier, homes);
+    if (field.team[carrier].role == Keeper) field.arrangeOutlets(carrier, homes);
+    else field.arrange(carrier, homes);
     runTime = gGameData.matchTime;
 }
 
@@ -432,6 +501,55 @@ void CUtilGame::beginCpuMatch(int level)
     plan.valid = false;
 }
 
+BOOL CUtilGame::tryKeeperPlan(Unit *keeper)
+{
+    if (gBall.ownerUnitIdx < 0 || !keeper->thinkState || keeper->thinkState->forcedCmdId ||
+        !keeper->isGoalkeeper() || !keeper->canAct() || !isEliteOpponent(keeper->getTeamIdx()) ||
+        isMatchStoppedOrEvent() || isTacticsActive() || !isUnitInPenaltyArea(keeper)) return FALSE;
+    Unit *owner = GetUnit(gBall.ownerUnitIdx);
+    if (!owner || !owner->fieldPresence) return FALSE;
+    int side = keeper->getTeamIdx();
+    if (owner == keeper) {
+        if (!isUnitExemptFromEncount(keeper) || !plan.prepare(*this, keeper, side)) return FALSE;
+        Point target;
+        if (plan.field.keeperOutlet(plan.holder, target) < 0) return FALSE;
+        faceUnitTowardOpponentGoal(keeper);
+        plan.pass(*this, keeper, target);
+        return TRUE;
+    }
+    if (owner->getTeamIdx() == side || isUnitExemptFromEncount(owner) ||
+        isBallBounceableGround(gBall.groundFlag) || keeper->getThinkAction() == 50 ||
+        !plan.prepare(*this, owner, side)) return FALSE;
+    const Pitch &field = plan.field;
+    Point current = plan.position(keeper->fieldPresence->pos.x, keeper->fieldPresence->pos.y);
+    if (distance(field.ball, current) < 24) return FALSE;
+    int end = GetUnitPitchSide(keeper);
+    const fx32 *bounds = GetTeamGoalBounds(end);
+    int post = (bounds[2] - bounds[0]) >> (FX32_SHIFT + 1);
+    if (post < 8) return FALSE;
+    bool longShot = false;
+    if (field.ball.y - field.ownGoal >= field.range) {
+        for (int i = 0; i < 6; ++i) {
+            int id = owner->getSpCmd(i);
+            if (!id) continue;
+            SCommandInfo *move = gLogicThink.getCommandInfo(id);
+            if (move && move->category == 7 && (move->chainFlags & 1) &&
+                canUnitUseCommand(owner, keeper, id, 1, FALSE, field.opponentFever, NULL, TRUE)) {
+                longShot = true;
+                break;
+            }
+        }
+    }
+    Point guard = field.guardGoal(plan.holder, post, longShot);
+    if (magnitude(guard.x - current.x) <= 2) guard.x = current.x;
+    FieldPos target = plan.world(guard);
+    ClampPosToInsetRect(&target, GetPenaltyArea(end), FX32_CONST(4));
+    faceUnitTowardBall(keeper);
+    if (distance(current, guard) <= 12) clampAndSetUnitMovePath(keeper, &target, FALSE, 0);
+    else setUnitThinkTarget(keeper, 47, -1, &target, NULL, 0);
+    return TRUE;
+}
+
 void CUtilGame::updateGoalkeeperThink(Unit *unit)
 {
     if (opponentLevel && unit->thinkState && unit->isAwaySide() && !unit->isGoalkeeper() && gBall.ownerUnitIdx >= 0 &&
@@ -441,7 +559,8 @@ void CUtilGame::updateGoalkeeperThink(Unit *unit)
         if (owner && owner->fieldPresence) {
             int side = unit->getTeamIdx();
             SUnitActionPlan *action = gLogicThink.updateUnitStamina(unit);
-            if (isEliteOpponent(side) && !isUnitExemptFromEncount(owner) && action && !action->queuedAction &&
+            if (isEliteOpponent(side) && action && !action->queuedAction &&
+                (!isUnitExemptFromEncount(owner) || (owner->getTeamIdx() == side && !isEncountCheckDisabled())) &&
                 plan.prepare(*this, owner, side) && plan.decide(*this, unit)) return;
         }
     }

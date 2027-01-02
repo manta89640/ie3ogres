@@ -275,8 +275,10 @@ public:
     BOOL chooseCpuShotTarget(Unit *unit, FieldPos *target, u32 flags, int roll);
     void beginCpuMatch(int level);
     BOOL isEliteOpponent(int teamIdx);
-    int chooseEliteCommand(Unit *unit, Unit *opponent, int mode, BOOL defense, const int *choices, int count);
+    int chooseEliteCommand(Unit *unit, Unit *opponent, int mode, BOOL defense, const int *choices, int count,
+                           BOOL launched = FALSE);
     BOOL chooseEliteShotCommand(int teamIdx, int *outCmd, BOOL keeperOnly);
+    BOOL tryKeeperPlan(Unit *keeper);
     void selectDefaultShootCommand(int teamIdx, int *outCmd);
     void selectDefaultKeeperCommand(int teamIdx, int *outCmd);
     void updatePkIdleUnitThink(Unit *unit);
@@ -852,6 +854,7 @@ public:
     void launchShootBall(fx32 targetX, fx32 targetY, int shootType, int zoneIdx, int arg5, int arg6, int arg7);
     int collectAvailableCommands(Unit *unit, Unit *opponent, int mode, BOOL isDefense, int *outCmds, int maxCount);
     void updateCommandEventState(Unit *unit, int cmdId);
+    int forecastLaunchedShot(Unit *keeper, ShootRecord *shot);
     int resolveGoalDuel(Unit *keeper, const SCommandInfo *command, ShootRecord *shot, fx32 height);
     int shootCommandPower(Unit *shooter, Unit *leader, const SCommandInfo *move, int type,
                           int mode, int context, Unit *opponent);

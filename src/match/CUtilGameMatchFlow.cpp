@@ -6491,20 +6491,33 @@ static int chainStepPower(int power, const AntiShootRecord *step)
     return LinkShooter::chainPower(power, gConfig.getParam("MATCH_SC_HOSEI_PER"), skilled);
 }
 
-int CUtilGame::resolveGoalDuel(Unit *keeper, const SCommandInfo *, ShootRecord *shot, fx32 height)
+namespace {
+
+struct GoalAttempt {
+    Unit *shooter;
+    Unit *leader;
+    const SCommandInfo *attack;
+    AntiShootRecord *latest;
+    AntiShootRecord *earlier;
+
+    GoalAttempt(CUtilGame &game, ShootRecord *shot);
+    int powerAgainst(CUtilGame &game, Unit *keeper, ShootRecord *shot, int context) const;
+};
+
+GoalAttempt::GoalAttempt(CUtilGame &game, ShootRecord *shot)
 {
-    AntiShootRecord *latest = getAntiShootRecordBefore(1);
-    AntiShootRecord *earlier = getAntiShootRecordBefore(2);
-    bool chained = latest && latest->resultType == AntiShootRecord::ShootChain;
-    bool twice = chained && earlier && earlier->resultType == AntiShootRecord::ShootChain;
-    const SCommandInfo *attack = gLogicThink.getCommandInfo(shot->shooterCmd);
-    Unit *shooter = GetUnit(shot->shooterIdx);
-    Unit *leader = shooter;
-    if (chained) {
-        AntiShootRecord *first = twice ? earlier : latest;
+    latest = game.getAntiShootRecordBefore(1);
+    earlier = game.getAntiShootRecordBefore(2);
+    if (latest && latest->resultType != AntiShootRecord::ShootChain) latest = NULL;
+    if (!latest || (earlier && earlier->resultType != AntiShootRecord::ShootChain)) earlier = NULL;
+    attack = gLogicThink.getCommandInfo(shot->shooterCmd);
+    shooter = GetUnit(shot->shooterIdx);
+    leader = shooter;
+    if (latest) {
+        AntiShootRecord *first = earlier ? earlier : latest;
         const SCommandInfo *opening = gLogicThink.getCommandInfo(first->blockerSkill);
         const SCommandInfo *finish = gLogicThink.getCommandInfo(latest->shooterSkill);
-        const SCommandInfo *middle = twice ? gLogicThink.getCommandInfo(earlier->shooterSkill) : NULL;
+        const SCommandInfo *middle = earlier ? gLogicThink.getCommandInfo(earlier->shooterSkill) : NULL;
         int openingPower = (s8)opening->skillBonus;
         int finishPower = (s8)finish->skillBonus;
         if (openingPower > finishPower && (!middle || openingPower > (s8)middle->skillBonus)) {
@@ -6517,19 +6530,10 @@ int CUtilGame::resolveGoalDuel(Unit *keeper, const SCommandInfo *, ShootRecord *
             attack = finish;
         }
     }
+}
 
-    const SCommandInfo *defense = gLogicThink.getCommandInfo(shot->keeperCmd);
-    int save = defense->catchType == 1 || defense->catchType == 2 ? 6 : 0;
-    int goal = attack->category == 7 ? 7 : 8;
-    if (!IsWirelessMatchMode()) {
-        if (keeper->isAwaySide() && winsByLevel(keeper->getLevel() - shooter->getLevel() - 1)) {
-            return save;
-        }
-        if (shooter->isAwaySide() && winsByLevel(shooter->getLevel() - keeper->getLevel())) {
-            return goal;
-        }
-    }
-
+int GoalAttempt::powerAgainst(CUtilGame &game, Unit *keeper, ShootRecord *shot, int context) const
+{
     int mode = shot->shootMode ? shot->shootMode - 1 : 0;
     int type = 4;
     if (attack->category >= 5 && attack->category <= 8) {
@@ -6539,16 +6543,43 @@ int CUtilGame::resolveGoalDuel(Unit *keeper, const SCommandInfo *, ShootRecord *
     } else if (shot->shootFlags & 4) {
         type = 5;
     }
-    int power = shootCommandPower(shooter, leader, attack, type, mode, 0, keeper);
-    power += power * getShootChainBonus() / 100;
-    applyShootCommandBonus(NULL, NULL);
-    if (twice) {
+    int power = game.shootCommandPower(shooter, leader, attack, type, mode, context, keeper);
+    power += power * game.getShootChainBonus() / 100;
+    if (earlier) {
         power = chainStepPower(power, earlier);
     }
-    if (chained) {
+    if (latest) {
         power = chainStepPower(power, latest);
     }
+    return power;
+}
 
+}
+
+int CUtilGame::forecastLaunchedShot(Unit *keeper, ShootRecord *shot)
+{
+    GoalAttempt attempt(*this, shot);
+    return attempt.powerAgainst(*this, keeper, shot, 1);
+}
+
+int CUtilGame::resolveGoalDuel(Unit *keeper, const SCommandInfo *, ShootRecord *shot, fx32 height)
+{
+    GoalAttempt attempt(*this, shot);
+    Unit *shooter = attempt.shooter;
+    const SCommandInfo *defense = gLogicThink.getCommandInfo(shot->keeperCmd);
+    int save = defense->catchType == 1 || defense->catchType == 2 ? 6 : 0;
+    int goal = attempt.attack->category == 7 ? 7 : 8;
+    if (!IsWirelessMatchMode()) {
+        if (keeper->isAwaySide() && winsByLevel(keeper->getLevel() - shooter->getLevel() - 1)) {
+            return save;
+        }
+        if (shooter->isAwaySide() && winsByLevel(shooter->getLevel() - keeper->getLevel())) {
+            return goal;
+        }
+    }
+
+    int power = attempt.powerAgainst(*this, keeper, shot, 0);
+    applyShootCommandBonus(NULL, NULL);
     int keeperType = 7;
     if (defense->category >= 5 && defense->category <= 8) {
         keeperType = 10;

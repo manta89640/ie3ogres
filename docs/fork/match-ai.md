@@ -4,7 +4,7 @@
 
 Single-player full matches at levels 1 through 99 use the same tactics. The ball, encounters, stamina, movement limits, offside and action legality remain engine decisions. Wireless play, multiplayer, mini-battles, event playback and cutscenes keep the original decision path.
 
-The match loop in `CUtilGameMatchFlow.cpp` updates movement and the ball before it schedules a thinker. The ITCM `canUnitControlBall` routine dispatches one eligible unit, with periodic priority for the holder. An instruction can therefore outlive several decisions by teammates. The hook called `updateGoalkeeperThink` actually serves outfield players too. The keeper and unowned balls go through the original logic.
+The match loop in `CUtilGameMatchFlow.cpp` updates movement and the ball before it schedules a thinker. The ITCM `canUnitControlBall` routine dispatches one eligible unit, with periodic priority for the holder. An instruction can therefore outlive several decisions by teammates. The hook called `updateGoalkeeperThink` serves outfield players too. Keepers enter the team plan through `thinkActionTacticsMove` after queued actions, restarts and waypoints. The engine handles loose balls and shot trajectories.
 
 Three distinctions matter when interpreting traces.
 
@@ -36,7 +36,17 @@ Forwards stage their runs onside. A moving receiver near the line can get a lead
 
 Near goal, the team chooses the player who closes down the carrier and the player who protects the shot lane together. The press targets a short projection of the dribbler. At the byline the spare defender moves inside to cover the cutback. The remaining markers rank receivers by their approach to goal, role, shot strength, recent touches and position relative to the ball. A player who repeatedly receives the ball attracts closer attention. That bias decays as play goes elsewhere.
 
-An existing assignment wins a close comparison while the same opponent has possession. A change of carrier or a gap in observations discards this preference. An exhausted player can still press when close enough. A defender who cannot act leaves the assignment pool. The original keeper logic remains in charge of the goal.
+An existing assignment wins a close comparison while the same opponent has possession. A change of carrier or a gap in observations discards this preference. An exhausted player can still press when close enough. A defender who cannot act leaves the assignment pool.
+
+## Goalkeepers
+
+In open play the keeper uses the angles to both posts and the carrier's recent movement. A central one-on-one invites a step out. Defensive cover or a runner waiting for a cutback reduces that step. The keeper stays deeper against a distant opponent with an available long shot. The engine handles close challenges, ongoing rushes and saves.
+
+Before the kick the keeper estimates each legal shot using the same distance bands as `applyShootCommandBonus`. Long-shot techniques retain more power beyond normal range. Once a kick has been taken, the keeper-only prompt uses the recorded shot, including deflections and the strongest technique in a chain. The forecast and goal duel share the same power calculation. The forecast uses the midpoint roll and leaves the shot bonus and random streams untouched.
+
+A comfortable margin lets the keeper save TP for another attempt. A close score late in the game, fever or a chain increases the margin sought. A catch gets extra weight when an attacker can collect a rebound. Forced commands still take priority.
+
+While the keeper holds the ball, two teammates can offer separate outlets. The keeper checks range, offside, current and projected pressure, the next pass and the cost of losing possession in the middle. At very close range a marker blocks passes in their direction while leaving angled exits available. If no route qualifies, the engine chooses the clearance.
 
 ## Adjusting to the opponent
 
@@ -55,16 +65,16 @@ clang++ -std=c++11 -Wall -Wextra -Werror -Iinclude tools/mods/test_elite_tactics
 /tmp/elite_tactics
 .venv/bin/python tools/mods/test_elite_commands.py
 .venv/bin/python tools/mods/test_elite_match.py --team 677 --level 44 --frames 1200
-.venv/bin/python tools/mods/test_elite_match.py --team 678 --level 99 --frames 1200
+.venv/bin/python tools/mods/test_elite_match.py --team 678 --level 99 --keeper --frames 1200
 .venv/bin/python tools/mods/test_elite_match.py --team 35 --level 1 --turnover
 .venv/bin/python tools/mods/test_elite_match.py --team 677 --level 44 --breakaway
 ```
 
 The fixture loads a specified squad and level in the opening match. It does not play a route save. Use --defend when testing a defensive opening. Use --turnover to give a home midfielder possession once the CPU decides. The JSON records target lengths and signed gains in pitch units, the next different owner observed after a pass, shot origins and a count of teammates more than 18 units ahead within passing range across carry ticks. The last count ignores marking and offside. A replay can end before a new owner appears.
 
-The breakaway test places the home midfielder wide and a second attacker near the penalty spot. It checks the live assignment table for three different outfield players pressing the ball, covering the goal and marking that runner. It does not grade the outcome of a tackle. The native marking test varies location, score pressure and the number of available defenders across 12,012 cases.
+The breakaway test places the home midfielder wide and a second attacker near the penalty spot. It checks the live assignment table for three different outfield players pressing the ball, covering the goal and marking that runner. It also checks that the keeper shades the near post while remaining close to the line. The keeper replay checks a forward release and the next player to take possession. In the level 99 City opening the keeper aimed 116 pitch units away for a gain of 22. A defender took the pass and passed to midfield. The native marking test varies location, score pressure and the number of available defenders across 12,012 cases.
 
-The command test copies a level 99 Arsenal match from melonDS into Unicorn. It calls the game's ARM code directly to check move choices, forced and locked slots, the player-control guard and both random number streams. It stages possession changes and completed encounter records in the copy to test defensive memory. It also checks the DS startup memory limit. The main arena must accommodate setup metadata, the SDK heap and the allocation in `InitAlloc`. Inlining the entire tactical search into overlay 132 can push that allocation beyond available DS RAM even when linking succeeds.
+The command test copies a level 99 Arsenal match from melonDS into Unicorn. It calls the game's ARM code directly to check move choices, forced and locked slots, the player-control guard and both random number streams. It compares 78 distance forecasts against the engine and checks rebound pressure, TP choices and chain shots. It stages possession changes and completed encounter records in the copy to test defensive memory. It also checks the DS startup memory limit. The main arena must accommodate setup metadata, the SDK heap and the allocation in `InitAlloc`. Inlining the entire tactical search into overlay 132 can push that allocation beyond available DS RAM even when linking succeeds.
 
 ## Initial observations
 

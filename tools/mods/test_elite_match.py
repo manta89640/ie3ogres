@@ -21,6 +21,9 @@ class LeagueReplay(OpeningMatchReplay):
         self.turnover = turnover or breakaway
         self.breakaway = breakaway
         self.covered = False
+        self.guarded = False
+        self.keeper_pass = None
+        self.keeper_receiver = None
         self.configured_level = self.address("opponentLevel")
         self.logic = self.address("gLogicThink")
         self.game = self.address("gGameData")
@@ -62,6 +65,25 @@ class LeagueReplay(OpeningMatchReplay):
             origin = self.s32(self.field + 0xd4 + offset)
             self.put(position + offset, (origin + (delta << 12)).to_bytes(4, "little", signed=True))
 
+    def observe_keeper(self, owner, attacking):
+        if self.keeper_pass and self.keeper_receiver is None and owner < 32 and owner != 16:
+            self.keeper_receiver = owner
+        state = self.u32(self.unit(16) + 0x88)
+        if not state:
+            return
+        action = self.u16(state + 0x1c)
+        sign = self.s32(self.plan + 0x2c)
+        if attacking and owner == 16 and action == 26 and not self.keeper_pass:
+            x, y = self.position(self.u32(self.unit(16) + 0x84))
+            tx, ty = self.position(state + 8)
+            self.keeper_pass = distance(tx - x, ty - y), (ty - y) * sign
+        if self.breakaway and self.switched and owner == 6 and not attacking and action in (9, 47):
+            tx, ty = self.position(state)
+            cx, cy = self.position(self.field + 0xd4)
+            depth = (ty - cy) * sign - self.s32(self.plan + 0x4c + 0x21c)
+            if 0 < tx - cx <= 33 and 6 <= depth <= 24:
+                self.guarded = True
+
     def observe_attack(self, owner, attacking):
         tick = self.u32(self.game + 4)
         if tick == self.last_tick:
@@ -98,6 +120,7 @@ class LeagueReplay(OpeningMatchReplay):
 
     def summary(self):
         return dict(lengths=self.pass_lengths, gains=self.pass_gains, next_owners=self.next_owners,
+                    keeper_pass=self.keeper_pass, keeper_receiver=self.keeper_receiver,
                     shots=self.shots, forward_options=sum(self.forward_options), carry_ticks=len(self.forward_options))
 
     def frame(self, keys=0, touch=None):
@@ -119,6 +142,7 @@ class LeagueReplay(OpeningMatchReplay):
         attacking = self.bytes(self.plan + 0x48, 1)[0]
         valid = self.u8(self.plan + 0x49)
         if valid:
+            self.observe_keeper(owner, attacking)
             self.seen.add(attacking)
             if attacking:
                 assert self.u32(self.plan + 0x4c + 0x228) == (self.u16(self.field + 0xc8) or 192)
@@ -168,6 +192,7 @@ def main():
     phase = parser.add_mutually_exclusive_group()
     phase.add_argument("--turnover", action="store_true", help="Force a turnover after the CPU takes possession")
     phase.add_argument("--breakaway", action="store_true", help="Force a wide break with a central runner")
+    phase.add_argument("--keeper", action="store_true", help="Expect an open-play keeper pass to a teammate")
     phase.add_argument("--defend", action="store_true", help="Expect defensive play after the opening kick")
     parser.add_argument("--frames", type=int, default=360, help="Refreshes to observe after the opening inputs")
     parser.add_argument("--rom", type=Path)
@@ -201,6 +226,12 @@ def main():
             assert replay.switched and 6 in replay.owners and replay.seen == {0, 1} and replay.pressed
             if args.breakaway:
                 assert replay.covered, "Expected separate pressure, goal cover and a mark on the central runner"
+                assert replay.guarded, "Expected the keeper to shade the near post and cover the cutback"
+        elif args.keeper:
+            assert replay.keeper_pass and replay.keeper_receiver is not None
+            length, gain = replay.keeper_pass
+            assert 48 <= length <= (replay.u16(replay.field + 0xc8) or 192) and gain >= 18
+            assert 17 <= replay.keeper_receiver < 27
         elif args.defend:
             assert 0 in replay.seen and replay.pressed
         else:

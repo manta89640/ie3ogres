@@ -68,12 +68,12 @@ class Match:
     def rng(self):
         return b''.join(self.cpu.mem_read(self.symbols['gRNGState' + key], 24) for key in 'AB')
 
-    def select(self, actor, opponent, mode, defending):
+    def select(self, actor, opponent, mode, defending, launched=False):
         args = self.unit(actor), self.unit(opponent), mode, defending
         count = self.call('collectAvailableCommands', *args, self.commands, 6)
         moves = [self.word(self.commands + 4 * i) for i in range(count)]
         before = self.rng()
-        selected = self.call('chooseEliteCommand', *args, self.commands, count)
+        selected = self.call('chooseEliteCommand', *args, self.commands, count, launched)
         assert self.rng() == before
         return moves, selected
 
@@ -96,6 +96,74 @@ def test_commands(match):
     match.cpu.mem_write(state + 0x88, bytes([0x3f]))
     assert match.select(18, 7, 0, True) == ([], 0)
     print('Checked shots, saves, dribbles, tackles, forced and locked commands, user control and RNG')
+
+
+def test_keeper(match):
+    ball = match.symbols['gBall']
+    shooter, keeper = match.unit(8), match.unit(16)
+    side = match.invoke('GetOpponentPitchSide', shooter)
+    posts = match.invoke('GetTeamGoalBounds', side)
+    center = (match.word(posts) + match.word(posts + 8)) // 2
+    goal = match.call('getGoalLineY', side, 0)
+    reach = match.call('getUnitPassRange', shooter) >> 12
+    assert reach == 128
+
+    def place(depth, offset=0):
+        x, y = center + (offset << 12), goal + (depth << 12)
+        match.cpu.mem_write(ball, struct.pack('<II', x, y))
+        return match.call('calcApproxCoordDist', x, y, center, goal) >> 12
+
+    for command in (20, 153, 217):
+        move = match.invoke('CLogicThink::getCommandInfo', match.symbols['gLogicThink'], command)
+        for depth in (2, 24, 36, 62, 90, 128, 129, 138, 160, 214, 256, 263, 335):
+            for offset in (0, 88):
+                gap = place(depth, offset)
+                match.call('applyShootCommandBonus', shooter, move)
+                estimate = match.invoke('EliteTactics::shotRangeBonus', gap, reach, command == 153)
+                assert estimate == match.call('getShootChainBonus'), (command, gap, estimate)
+
+    match.call('setShootChainBonus', 0)
+    match.cpu.mem_write(ball + 0x48, struct.pack('<II', 8, 8))
+    shot = match.call('allocShootRecord')
+    match.cpu.mem_write(shot + 12, bytes([8, 16]))
+
+    def save(launched=False):
+        result = match.commands + 64
+        before = match.rng(), match.call('getShootChainBonus'), match.invoke('Unit::getCurrentTp', keeper)
+        assert match.call('chooseEliteShotCommand', 1, result, launched)
+        assert before == (match.rng(), match.call('getShootChainBonus'), match.invoke('Unit::getCurrentTp', keeper))
+        return match.word(result)
+
+    for depth, expected in ((40, 438), (130, 411), (265, 164)):
+        place(depth)
+        for command in (0, 20, 217):
+            match.cpu.mem_write(shot + 8, struct.pack('<H', command))
+            assert save() == expected
+    assert match.select(16, 7, 1, True)[1] == 30
+    runner = match.word(match.unit(9) + 0x84)
+    match.cpu.mem_write(runner, struct.pack('<II', center, goal + (48 << 12)))
+    assert save() == 411
+    match.cpu.mem_write(runner, struct.pack('<II', center, goal + (170 << 12)))
+    state = match.word(keeper + 0x88)
+    match.cpu.mem_write(state + 0x32, struct.pack('<H', 438))
+    assert save() == 438
+    match.cpu.mem_write(state + 0x32, bytes(2))
+    match.cpu.mem_write(state + 0x88, bytes([0x3f]))
+    assert save() == 30
+    match.cpu.mem_write(state + 0x88, bytes(1))
+
+    match.cpu.mem_write(ball + 0x48, struct.pack('<i', -1))
+    match.cpu.mem_write(shot + 8, struct.pack('<H', 20))
+    assert save(True) == 30
+    match.cpu.mem_write(shot + 8, struct.pack('<H', 217))
+    assert save(True) == 438
+    match.call('setShootChainBonus', -40)
+    assert save(True) == 164
+    step = match.call('resetMatchSlot')
+    match.cpu.mem_write(step + 32, struct.pack('<bxhbxhbB', 8, 217, 10, 494, 16, 5 << 4))
+    match.call('resetMatchSlot')
+    assert save(True) == 411
+    print('Checked distance, rebound danger, TP, keeper locks, pre-kick choices and launched chain shots')
 
 
 def test_adaptation(match):
@@ -171,6 +239,7 @@ if __name__ == '__main__':
         play_opening_match(replay, shoot=False)
         replay.run(540)
         assert replay.memory
+        test_keeper(Match(replay.memory, replay.link_map))
         match = Match(replay.memory, replay.link_map)
         test_commands(match)
         test_adaptation(match)

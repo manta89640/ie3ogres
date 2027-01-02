@@ -7766,12 +7766,8 @@ L__ZN9CUtilGame22tryDribblePastDefenderEP4Unit__02156F50:
 
 void CUtilGame::thinkActionTacticsMove(Unit *unit)
 {
-    BOOL sameTeam = FALSE;
-    if (gBall.ownerUnitIdx >= 0 && IsSameTeam(gBall.ownerUnitIdx, *(s16 *)((u8 *)unit + 0x94)))
-    {
-        sameTeam = TRUE;
-    }
-    if (sameTeam)
+    if (tryKeeperPlan(unit)) return;
+    if (gBall.ownerUnitIdx >= 0 && IsSameTeam(gBall.ownerUnitIdx, unit->companionIdx))
     {
         this->thinkTacticsAttackMove(unit);
     }

@@ -397,6 +397,126 @@ static void testDuelEstimates()
     }
 }
 
+static void testKeeperAngles()
+{
+    Pitch p = pitch();
+    p.ownGoal = -173;
+    p.goal = 177;
+    p.range = 128;
+    p.team[0] = {{0, -160}, Keeper, 60, 90, true, false, false};
+    p.ball = {0, -107};
+    Point isolated = p.guardGoal(6, 43, false);
+    assert(isolated.x == 0 && isolated.y >= -143);
+    p.team[1].pos = {0, -124};
+    Point covered = p.guardGoal(6, 43, false);
+    assert(covered.y < isolated.y - 8);
+    p.team[1].available = false;
+    p.ball = {90, -128};
+    Point wide = p.guardGoal(6, 43, false);
+    assert(wide.x >= 31 && wide.x < 43);
+    p.opponents[8].pos = {-15, -117};
+    Point cutback = p.guardGoal(6, 43, false);
+    assert(cutback.x > 0 && cutback.x < wide.x && cutback.y <= wide.y);
+    p.ball = {0, 20};
+    assert(p.guardGoal(6, 43, true).y < p.guardGoal(6, 43, false).y);
+    p.rivalDrift[6].x = 14;
+    p.ball = {0, -90};
+    assert(p.guardGoal(6, 43, false).x > 0);
+    p.rivalDrift[6].x = 0;
+    for (int x = 0; x <= p.width; x += 4) {
+        for (int y = p.ownGoal; y <= p.goal; y += 3) {
+            p.ball = {x, y};
+            Point right = p.guardGoal(6, 43, false);
+            assert(right.x >= 0 && right.x < 43);
+            assert(right.y >= p.ownGoal + 6 && right.y <= p.ownGoal + 38);
+            p.ball.x = -x;
+            p.opponents[8].pos.x *= -1;
+            Point left = p.guardGoal(6, 43, false);
+            p.opponents[8].pos.x *= -1;
+            assert(left.x == -right.x && left.y == right.y);
+        }
+    }
+}
+
+static void testKeeperDistribution()
+{
+    Pitch p = pitch();
+    p.ownGoal = -173;
+    p.goal = 177;
+    p.range = 128;
+    p.team[0] = {{0, -155}, Keeper, 60, 90, true, false, false};
+    p.ball = p.team[0].pos;
+    p.team[1].pos = {12, -129};
+    p.team[2] = {{-80, -90}, Defender, 60, 80, true, false, false};
+    p.team[3] = {{66, -80}, Defender, 60, 80, true, false, false};
+    Point homes[11] = {};
+    p.arrangeOutlets(0, homes);
+    assert(p.runs[2].x < -46 && p.runs[3].x > 46);
+    assert(distance(p.ball, p.runs[2]) <= p.range && distance(p.ball, p.runs[3]) <= p.range);
+    Point target;
+    p.opponents[6].pos = {33, -117};
+    assert(p.keeperOutlet(0, target) == 2);
+    p.drift[2] = {-8, 10};
+    assert(p.keeperOutlet(0, target) == 2 && target.x == -84 && target.y == -85);
+    p.opponents[7].pos = {-28, -87};
+    p.rivalDrift[7] = {-16, -16};
+    assert(p.keeperOutlet(0, target) == -1);
+    p.opponents[7].available = false;
+    p.team[2].available = false;
+    p.team[4] = {{0, -77}, Defender, 60, 80, true, false, false};
+    p.opponents[8].pos = {30, -76};
+    p.team[5] = {{-100, -40}, Midfielder, 70, 80, true, false, false};
+    assert(p.keeperOutlet(0, target) == -1);
+    p.opponents[8].available = false;
+    assert(p.keeperOutlet(0, target) == 4);
+    p.offside = -80;
+    assert(p.keeperOutlet(0, target) == -1);
+
+    p = pitch();
+    p.ownGoal = -173;
+    p.range = 128;
+    p.ball = {49, -129};
+    p.team[0] = {p.ball, Keeper, 60, 90, true, false, false};
+    p.opponents[9].pos = {49, -127};
+    p.team[1].pos = {49, -49};
+    assert(p.keeperOutlet(0, target) == -1);
+    p.team[2] = {{-61, -107}, Defender, 60, 80, true, false, false};
+    assert(p.keeperOutlet(0, target) == 2);
+    assert(p.laneRisk(p.ball, target) == 100);
+    p.opponents[9].pos = {49, -129};
+    p.rivalDrift[9] = {-16, 3};
+    p.team[1].available = false;
+    assert(p.keeperOutlet(0, target) == -1);
+}
+
+static void testKeeperSaves()
+{
+    assert(shotRangeBonus(24, 128, false) == 45);
+    assert(shotRangeBonus(128, 128, true) == -20);
+    assert(shotRangeBonus(160, 128, true) == -22);
+    assert(shotRangeBonus(160, 128, false) == -25);
+    assert(shotRangeBonus(256, 128, false) == -40);
+    SavePlan save = {80, 60, 20, false, false};
+    assert(save.score(99, 32, false) > save.score(136, 45, false));
+    assert(save.score(96, 32, false) > save.score(136, 45, false));
+    save.tp = 120;
+    assert(save.score(96, 32, false) < save.score(136, 45, false));
+    save.tp = 60;
+    save.urgent = true;
+    assert(save.score(99, 32, false) < save.score(136, 45, false));
+    save.urgent = false;
+    save.threat = 35;
+    assert(save.score(46, 0, false) > save.score(99, 32, false));
+    save.threat = 50;
+    assert(save.score(64, 20, true) > save.score(99, 32, false));
+    save.crowded = true;
+    assert(save.score(64, 20, true) < save.score(99, 32, false));
+    save.threat = 100;
+    assert(save.score(136, 45, true) > save.score(99, 32, false));
+    save.threat = 210;
+    assert(save.score(136, 45, true) > save.score(99, 32, false));
+}
+
 int main()
 {
     assert(Keeper == 1 && Defender == 2 && Midfielder == 3 && Forward == 4);
@@ -417,6 +537,9 @@ int main()
     testAdaptiveDefense();
     testMarkingAcrossPitch();
     testDuelEstimates();
+    testKeeperAngles();
+    testKeeperDistribution();
+    testKeeperSaves();
     assert(urgency(1, true) < 0);
     assert(urgency(0, false) == 0);
     assert(urgency(-1, true) > urgency(-1, false));

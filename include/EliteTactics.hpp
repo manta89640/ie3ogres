@@ -55,6 +55,36 @@ struct Choice {
     int score;
 };
 
+// The engine commits this distance modifier only after both sides choose.
+inline int shotRangeBonus(int gap, int reach, bool longShot)
+{
+    if (reach <= 0) return 0;
+    int percent = gap * 100 / reach;
+    if (gap <= reach) return (75 - percent) * 4 / 5;
+    if (longShot) return gap <= 4 * reach ? -20 - (percent - 100) / 10 : -50;
+    if (gap <= 3 * reach) return -percent / 5;
+    if (gap <= 4 * reach) return -80 - (percent - 300) / 5;
+    return 0;
+}
+
+struct SavePlan {
+    int threat, tp, reserve;
+    bool crowded, urgent;
+
+    int score(int power, int cost, bool punch) const
+    {
+        int ratio = power * 100 / limit(threat, 1, 4096);
+        int safe = urgent ? 140 : 122;
+        int strength = limit(ratio, 0, safe) * 12 + limit(power, 0, threat * safe / 100) / 4;
+        strength += limit(ratio - safe, 0, 40) / 5;
+        int expense = cost * 2;
+        if (reserve && tp >= reserve && tp - cost < reserve) expense += 48;
+        expense = expense * limit(ratio - 96, 0, 24) / 24;
+        if (urgent) expense /= 4;
+        return strength - expense - (punch ? (crowded ? 72 : 16) : 0);
+    }
+};
+
 // Coordinates are in pitch units, with positive y towards the opposing goal.
 struct Pitch {
     Player team[11], opponents[11];
@@ -162,6 +192,125 @@ struct Pitch {
     {
         if (p.y > offside - 9) p.y = offside - 9;
         return inside(p);
+    }
+
+    Point guardGoal(int holder, int post, bool longShot) const
+    {
+        Point shooter = {ball.x + rivalDrift[holder].x / 2, ball.y + rivalDrift[holder].y / 2};
+        int gap = limit(shooter.y - ownGoal, 1, goal - ownGoal);
+        int widthToBall = magnitude(shooter.x);
+        Point center = {0, ownGoal};
+        bool covered = false, cutback = false;
+        for (int i = 0; i < 11; ++i) {
+            const Player &back = team[i];
+            if (back.available && back.role != Keeper && inLane(shooter, center, back.pos, 18))
+                covered = true;
+            const Player &runner = opponents[i];
+            if (i == holder || !runner.available || runner.role == Keeper) continue;
+            Point next = {runner.pos.x + rivalDrift[i].x, runner.pos.y + rivalDrift[i].y};
+            if (magnitude(next.x) < post && next.y < ownGoal + 74 && distance(next, shooter) < range)
+                cutback = true;
+        }
+        int depth = longShot ? 9 : 16;
+        if (gap < range) {
+            depth = limit(14 + (range - gap) / 6, 14, 26);
+            if (!covered && !cutback && widthToBall < post && gap < 94)
+                depth += limit((94 - gap) / 2, 0, 16);
+            if (covered || cutback) depth -= 5;
+        }
+        depth = limit(depth, 6, limit(gap / 2, 6, 38));
+        Point left = {-post, ownGoal}, right = {post, ownGoal};
+        int toLeft = distance(shooter, left), toRight = distance(shooter, right);
+        int bisector = post * (toLeft - toRight) / (toLeft + toRight);
+        int offset = bisector + (shooter.x - bisector) * depth / gap;
+        if (cutback && widthToBall > post) offset = offset * 3 / 4;
+        int edge = cutback ? post * 3 / 4 : post - 3;
+        Point target = {limit(offset, -edge, edge), ownGoal + depth};
+        return target;
+    }
+
+    void arrangeOutlets(int keeper, const Point homes[])
+    {
+        chainRunner = depthRunner = -1;
+        for (int i = 0; i < 11; ++i) {
+            runs[i] = team[i].pos;
+            if (i == keeper || !team[i].available) continue;
+            Point home = homes[i];
+            if (team[i].role == Defender)
+                home.y = limit(home.y, ownGoal + 68, ownGoal + 108);
+            else if (team[i].role == Midfielder)
+                home.y = limit(home.y, ownGoal + 118, ownGoal + 166);
+            runs[i] = onside(home);
+        }
+        int reserved = -1;
+        for (int side = -1; side <= 1; side += 2) {
+            Point best = ball;
+            int score = -10000;
+            for (int step = 0; step < 4; ++step) {
+                Point target = {ball.x / 2 + side * (52 + 15 * step), ball.y + 90 - 13 * step};
+                target = onside(target);
+                if (distance(ball, target) > range || target.y < ownGoal + 60) continue;
+                int value = limit(space(target), 0, 64) - laneRisk(ball, target, true) + (target.y - ball.y) / 4;
+                if (value > score) {
+                    score = value;
+                    best = target;
+                }
+            }
+            if (score == -10000) continue;
+            int runner = -1, cost = 136;
+            for (int i = 0; i < 11; ++i) {
+                const Player &p = team[i];
+                if (i == keeper || i == reserved || !p.available ||
+                    (p.role != Defender && p.role != Midfielder)) continue;
+                int travel = distance(p.pos, best) + (p.tired ? 20 : 0);
+                if (travel < cost) {
+                    runner = i;
+                    cost = travel;
+                }
+            }
+            if (runner >= 0) {
+                runs[runner] = best;
+                reserved = runner;
+            }
+        }
+    }
+
+    int keeperOutlet(int keeper, Point &target) const
+    {
+        int best = -1, bestScore = -10000;
+        for (int i = 0; i < 11; ++i) {
+            const Player &p = team[i];
+            if (i == keeper || p.role == Keeper || !p.available || p.pos.y > offside) continue;
+            Point lead = {p.pos.x + drift[i].x / 2, p.pos.y + drift[i].y / 2};
+            for (int step = 0; step < 2; ++step) {
+                Point to = step ? p.pos : lead;
+                int gain = to.y - ball.y;
+                int length = distance(ball, to);
+                if (gain < 18 || length < 48 || length > range || magnitude(to.x) > width || to.y > offside)
+                    continue;
+                bool central = magnitude(to.x) < 48 && to.y < ownGoal + 112;
+                int risk = laneRisk(ball, to, true);
+                int room = space(to);
+                if (risk >= 54 || room < (central ? 40 : 26)) continue;
+                for (int j = 0; j < 11; ++j) {
+                    if (!opponents[j].available) continue;
+                    Point next = {opponents[j].pos.x + rivalDrift[j].x, opponents[j].pos.y + rivalDrift[j].y};
+                    int gap = distance(to, next);
+                    if (gap < room) room = gap;
+                }
+                if (room < (central ? 36 : 22)) continue;
+                int score = limit(room, 0, 64) + gain * (3 + tempo) / 6 - risk * 2;
+                score += continuation(keeper, i, to) + (step ? 0 : 4);
+                score -= (p.tired ? 12 : 0) + (central ? 24 : 0);
+                if (score > bestScore) {
+                    best = i;
+                    bestScore = score;
+                    target = to;
+                }
+                if (!drift[i].x && !drift[i].y) break;
+            }
+        }
+        return best;
     }
 
     Point support(int index, Point home) const
@@ -558,14 +707,25 @@ struct Pitch {
         return inside(home);
     }
 
-    int laneRisk(Point from, Point target) const
+    int laneRisk(Point from, Point target, bool keeperRelease = false) const
     {
         int risk = 0;
         for (int i = 0; i < 11; ++i) {
             const Player &p = opponents[i];
             if (!p.available || p.role == Keeper) continue;
-            if (inLane(from, target, p.pos, 13)) return 100;
             Point next = {p.pos.x + rivalDrift[i].x, p.pos.y + rivalDrift[i].y};
+            // Inside the protected keeper's release radius, test the angle to each exit.
+            if (keeperRelease && distance(from, p.pos) < 13) {
+                int dx = target.x - from.x, dy = target.y - from.y;
+                int x = p.pos.x - from.x, y = p.pos.y - from.y;
+                int along = dx * x + dy * y;
+                int across = magnitude(dx * y - dy * x);
+                if (along > across * 2) return 100;
+                if (distance(from, next) >= 13 && inLane(from, target, next, 12)) return 100;
+                if (along > 0) risk += along > across ? 32 : 12;
+                continue;
+            }
+            if (inLane(from, target, p.pos, 13)) return 100;
             if (inLane(from, target, next, 12)) risk += 54;
             else if (inLane(from, target, p.pos, p.tired ? 16 : 21)) risk += 12;
         }
