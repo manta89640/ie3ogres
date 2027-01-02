@@ -1083,7 +1083,7 @@ def add_hissatsu():
     template = commands[145]
     entry = dict(template)
     entry.update({"id": SLOT, "name": NAME, "description": DESCRIPTION, "category": 7, "element": 4, "tpCost": 36,
-                  "power": 65, "conditionIdx": 0, "partnerCount": 1, "partner1Param": 23, "partner1Value": 1,
+                  "power": 52, "conditionIdx": 0, "partnerCount": 1, "partner1Param": 23, "partner1Value": 1,
                   "partner2Param": 0, "partner2Value": 0, "flags": 4, "growthType": 201,
                   "actCode": ACT, "actCodeAlt": BLOCK_ACT})
     commands[SLOT] = entry

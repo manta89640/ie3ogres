@@ -7811,7 +7811,7 @@
    "category": "Shoot",
    "element": "Earth",
    "tp": 36,
-   "power": 65,
+   "power": 52,
    "players": 2,
    "flags": [
     "ShootSB"

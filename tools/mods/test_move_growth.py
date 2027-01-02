@@ -55,7 +55,7 @@ def test_move_growth():
         assert steps[-1] == (uses, maximum - base), slot
 
     for slot, element, cost, maximum in (
-        (465, 1, 44, 74), (466, 4, 36, 75), (470, 2, 50, 74),
+        (465, 1, 44, 74), (466, 4, 36, 62), (470, 2, 50, 74),
         (476, 2, 64, 124), (478, 2, 33, 46), (492, 3, 62, 128),
     ):
         move = custom[slot]
