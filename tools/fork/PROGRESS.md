@@ -213,3 +213,4 @@
 | 2026-12-22 | CUtilGameUnitPath.cpp | Matched the direct movement step, deceleration, movement animation and action completion. Identified the aim point, target slot, motion types and waypoint output. | decompile CUtilGameUnitPath.cpp |
 | 2026-12-22 | CUtilGameShootAndClock.cpp | Matched shot block and chain zone configuration, including angle limits and activation by side. | decompile CUtilGameShootAndClock.cpp |
 | 2026-12-22 | CUtilGameUnitPath.cpp | Matched waypoint traversal, queued target changes and formation-based unit decisions. | decompile CUtilGameUnitPath.cpp |
+| 2027-01-02 | overlay16/scriptSpeakers.s | match: 3/3 functions in pure C++ (`BuildSpeakerPortraitPaths`, `scriptOpenUnitMessage`, `scriptOpenPortraitMessage`); named `HasUniformColorVariants`, `CLogicThink::isUnitTeamHomeWear`, `CLogicThink::isFormationReady`, `CActor2D::wearNo`, and `st_unit_base` flag fields | decompile CSceneScriptSpeakers.cpp |

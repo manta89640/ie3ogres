@@ -143,8 +143,8 @@
 .public _ZN17C2DAdventureLogic12getActorByIdEi
 .public _Z14GetUnitTeamIdxP4Unit
 .public _ZN11CLogicThink11getTeamInfoEi
-.public FUN_ov16_020f0ba4
-.public FUN_0204c2ec
+.public _Z23HasUniformColorVariantsi
+.public _ZN11CLogicThink18isUnitTeamHomeWearEP4Unit
 .public _ZN4Unit12isGoalkeeperEv
 .public _Z13GetUnitWearNoP4Uniti
 .public _ZN7Archive11GetFaceCodeEP4Unith
@@ -155,7 +155,7 @@
 .public strcpy
 .public strlen
 .public strcmp
-.public _Z25GetPitchConditionSpeedModi
+.public _ZN11CLogicThink16isFormationReadyEv
 .public _ZN15CSceneDirection17setTextInputFlagsEi
 .public _ZN15CSceneDirection19clearTextInputFlagsEi
 .public _ZN15CSceneDirection14requestTextEndEi

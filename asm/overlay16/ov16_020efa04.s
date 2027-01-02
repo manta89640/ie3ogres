@@ -1446,8 +1446,8 @@ _Z14GetUniformInfot: ; 0x020F0B8C
 _020F0BA0: .word gWearSetFile
 	arm_func_end _Z14GetUniformInfot
 
-	arm_func_start FUN_ov16_020f0ba4
-FUN_ov16_020f0ba4: ; 0x020F0BA4
+	arm_func_start _Z23HasUniformColorVariantsi
+_Z23HasUniformColorVariantsi: ; 0x020F0BA4
 	ldr r2, _020F0BC8 ; =gWearSetFile
 	mov r1, #0xc
 	ldr r2, [r2]
@@ -1458,7 +1458,7 @@ FUN_ov16_020f0ba4: ; 0x020F0BA4
 	moveq r0, #0
 	bx lr
 _020F0BC8: .word gWearSetFile
-	arm_func_end FUN_ov16_020f0ba4
+	arm_func_end _Z23HasUniformColorVariantsi
 
 	arm_func_start _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit
 _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit: ; 0x020F0BCC
@@ -1468,7 +1468,7 @@ _Z19GetTeamUnitWearTypeP12st_team_infoP4Unit: ; 0x020F0BCC
 	mov r5, r1
 	cmp r0, #0
 	ldreqh r0, [r4, #0x26]
-	bl FUN_ov16_020f0ba4
+	bl _Z23HasUniformColorVariantsi
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}

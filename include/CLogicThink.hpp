@@ -354,6 +354,8 @@ public:
     u16 getTeamRosterUnitNo(int teamIdx, int posIdx);
     BOOL isWirelessBattleHost(void);
     BOOL isWirelessBattleClient(void);
+    BOOL isUnitTeamHomeWear(Unit *unit);
+    u8 isFormationReady(void);
     void applyUnitStatData(u16 unitIdx, SUnitStatData *statData);
     BOOL isUnitSaveCrcDisabled(void);
     void updateUnitSaveCrc(st_unit_save *save);

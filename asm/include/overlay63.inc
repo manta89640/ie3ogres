@@ -56,7 +56,7 @@
 .public _ZN13MenuSelection12setSelectionEi
 .public _ZN10C3DSprFile11createTex16Ehh
 .public _Z19IsWirelessMatchModev
-.public _Z25GetPitchConditionSpeedModi
+.public _ZN11CLogicThink16isFormationReadyEv
 .public _ZN10CSprDialog6isOpenEv
 .public _ZN10CSprDialog17setFirstButtonPosEss
 .public _ZN10CSprDialog18setSecondButtonPosEss

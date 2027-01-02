@@ -50,23 +50,38 @@ typedef struct {
     u8 levelCurve;
     u8 schoolNo;
     u16 unitNo;
-    u16 faceNo;
-    u8 bodyNo;
-    u8 skinType;
-    u16 faceNo2D;
-    u16 facePal2D;
+    union {
+        u16 modelInfo[2];
+        struct {
+            u16 faceNo;
+            u8 bodyNo;
+            u8 skinType;
+        };
+    };
+    union {
+        u16 face2DInfo[2];
+        struct {
+            u16 faceNo2D;
+            u16 facePal2D;
+        };
+    };
     u16 defaultWearNo;
 
     u8 gender;
     u8 age;
     u8 bodyType;
     u8 playerType;
-    u16 unk5E;
-    u16 unk60;
+    u16 roleFlags;
+    u16 clubFlags;
     u8 element;
-    u8 unk63;
-    u8 unk64;
-    u8 unk65;
+    u8 positionFlags;
+    union {
+        u8 flagsPair[2];
+        struct {
+            u8 recruitFlags;
+            u8 extraFlags;
+        };
+    };
     u16 descriptionIdx; // multiply this value by 32 to get the offset of the player in unitbase.STR
 } st_unit_base;
 
@@ -76,7 +91,9 @@ typedef struct {
     s16 st_max_base;
     s16 tp_max_base;
     u8 stats[7];
-    u8 base_stats[7]; /* 0: shoot, 1: dribble, 2: pass, 3: defense, 4: speed, 5: luck, 6: guts */
+    u8 base_stats[7];
+    u8 statFlagsA;
+    u8 cpuSubRule;
 } st_unit_stats;
 
 struct SVec2Fx32 {
@@ -142,18 +159,21 @@ typedef struct SUnitThinkState {
 typedef struct Unit {
     st_unit_base base;
     st_unit_save *save;
-    st_unit_stats stats;
-    u8 statFlagsA;
-    u8 cpuSubRule;
+    union {
+        st_unit_stats stats;
+        struct {
+            u8 statsPad[22];
+            u8 statFlagsA;
+            u8 cpuSubRule;
+        };
+    };
     SUnitFieldPresence *fieldPresence;
     SUnitThinkState *thinkState;
     u8 fieldRole;
-    u8 fieldSlot;
     u16 statusFlags;
     u32 skillsFlags;
     s16 companionIdx;
     u8 uniformNo;
-    u8 padding;
 
     fx32 getFieldX(void) const { return fieldPresence->pos.x; }
     fx32 getFieldZ(void) const { return fieldPresence->pos.y; }
@@ -383,6 +403,7 @@ BOOL IsFemaleVariantWear(int wearNo);
 Unit *FindActiveUnitByNo(int unitNo, BOOL unused);
 Unit *FindFieldUnitByRole(int teamIdx, int role, int arg2);
 int GetUnitWearNo(Unit *unit, int defaultWearNo);
+BOOL HasUniformColorVariants(int wearNo);
 int GetTeamUnitWearType(st_team_info *teamInfo, Unit *unit);
 int GetUnitPositionType(Unit *unit);
 void ApplyUnitFaceSkinPalette(Unit *unit, void *plttData, void *palSkinFace);

@@ -15,7 +15,7 @@
 .public gDeltaTime
 .public g3DSpriteCtrl
 .public _ZN11CLogicThink12isMiniBattleEv
-.public _Z25GetPitchConditionSpeedModi
+.public _ZN11CLogicThink16isFormationReadyEv
 .public _ZN11CLogicThink18getCompanionRosterEi
 .public _ZN16SCompanionRoster11getSlotUnitEi
 .public _Z18FindActiveUnitByNoii

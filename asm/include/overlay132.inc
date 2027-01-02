@@ -157,7 +157,7 @@
 .public _ZN4Unit12getCurrentStEv
 .public _ZN4Unit8getMaxStEv
 .public _ZN9CUtilGame16resetShootResultEv
-.public _Z25GetPitchConditionSpeedModi
+.public _ZN11CLogicThink16isFormationReadyEv
 .public _ZN9CUtilGame24updateUnitLowStaminaFlagEP4Unit
 .public MIi_CpuCopy32
 .public _Z23GetTeamCurrentGoalScorei

@@ -27,6 +27,8 @@ public:
     VecFx32 movementOrigin;
     VecFx32 movementStep;
     VecFx32 destination;
+    u8 actorTail[0x18];
+    u16 wearNo;
 
     int getUnitNo();
 };

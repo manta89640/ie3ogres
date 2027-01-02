@@ -3048,8 +3048,8 @@ _0204C2B4:
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	arm_func_end FUN_0204c254
 
-	arm_func_start FUN_0204c2ec
-FUN_0204c2ec: ; 0x0204C2EC
+	arm_func_start _ZN11CLogicThink18isUnitTeamHomeWearEP4Unit
+_ZN11CLogicThink18isUnitTeamHomeWearEP4Unit: ; 0x0204C2EC
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	mov r0, r1
@@ -3067,7 +3067,7 @@ FUN_0204c2ec: ; 0x0204C2EC
 _0204C324:
 	mov r0, #1
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_0204c2ec
+	arm_func_end _ZN11CLogicThink18isUnitTeamHomeWearEP4Unit
 
 	arm_func_start FUN_0204c32c
 FUN_0204c32c: ; 0x0204C32C

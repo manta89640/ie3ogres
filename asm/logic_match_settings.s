@@ -469,11 +469,11 @@ FUN_02073ef0: ; 0x02073EF0
 _02073F04: .word 0x0000FFEF
 	arm_func_end FUN_02073ef0
 
-	arm_func_start _Z25GetPitchConditionSpeedModi
-_Z25GetPitchConditionSpeedModi: ; 0x02073F08
+	arm_func_start _ZN11CLogicThink16isFormationReadyEv
+_ZN11CLogicThink16isFormationReadyEv: ; 0x02073F08
 	ldrb r0, [r0, #0x88c]
 	bx lr
-	arm_func_end _Z25GetPitchConditionSpeedModi
+	arm_func_end _ZN11CLogicThink16isFormationReadyEv
 
 	arm_func_start _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData
 _ZN11CLogicThink17applyUnitStatDataEtP13SUnitStatData: ; 0x02073F10

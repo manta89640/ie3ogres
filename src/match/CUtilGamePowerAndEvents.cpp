@@ -23,7 +23,7 @@ void _Z18IsAngleWithinRangettt(void);
 void _Z19GetUnitPositionTypeP4Unit(void);
 void _Z19IsWirelessMatchModev(void);
 void _Z20GetWeatherPowerBonusii(void);
-void _Z25GetPitchConditionSpeedModi(void);
+void _ZN11CLogicThink16isFormationReadyEv(void);
 void _Z7GetUniti(void);
 void _ZN11CLogicThink11getTeamInfoEi(void);
 void _ZN11CLogicThink14getCommandInfoEi(void);
@@ -1984,7 +1984,7 @@ ufu_L1:
     andeq r0, r0, #0xfe
     strb r0, [r6, #0x1a0]
     ldr r0, =gLogicThink
-    bl _Z25GetPitchConditionSpeedModi
+    bl _ZN11CLogicThink16isFormationReadyEv
     cmp r0, #0
     ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
     cmp r5, #0

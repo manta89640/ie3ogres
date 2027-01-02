@@ -45,6 +45,7 @@ ie3ogre_cpp += files(
     'script/CSceneScriptThread.cpp',
     'script/CSceneScriptThreadCommands.cpp',
     'script/CSceneScriptMessageOpen.cpp',
+    'script/CSceneScriptSpeakers.cpp',
     'script/CSceneScriptMessageWindow.cpp',
     'script/CSceneScriptMessageText.cpp',
     'script/CSceneScriptThreadSound.cpp',
