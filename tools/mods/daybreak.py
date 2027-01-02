@@ -207,12 +207,14 @@ def stadium():
             vertices = [(left, low, 0, 1), (right, low, 1, 1), (right, high, 1, 0), (left, high, 0, 0)]
             surfaces[name].append([(point(x, *loc), (u, v), color) for x, loc, u, v in vertices])
 
-        light('halo', -span, span, (-52, 86), (101, 86), (.91, .27, 1))
-        light('halo', 10, 64, (85, 153), (169, 153), pink)
-        light('halo', -107, 9, (43, 54), (111, 54), pink)
-        light('halo', -81, -5, (27, 65), (80, 65), cyan)
-        light('halo', 20, 92, (-14, 54), (139, 54), orchid)
-        light('halo', 19, 89, (-9, 37), (35, 37), (1, .19, .36))
+        def halo(x, y, depth, width, height, color):
+            light('halo', x-width/2, x+width/2, (y-height/2, depth), (y+height/2, depth), color)
+
+        halo(37, 127, 153, 38.88, 60.48, pink)
+        halo(-49, 77, 54, 83.52, 48.96, pink)
+        halo(-43, 53.5, 65, 54.72, 38.16, cyan)
+        halo(56, 62.5, 54, 51.84, 110.16, orchid)
+        halo(54, 13, 37, 50.4, 31.68, (1, .19, .36))
         for x, width, length, color in ((-52, 12, 14, pink), (-29, 10, 10, cyan), (20, 9, 12, pink),
                                          (40, 11, 15, orchid), (58, 7, 9, pink)):
             light('reflection', x-width, x+width, (.125, 17-length), (.125, 17), color)

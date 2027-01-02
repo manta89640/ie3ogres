@@ -93,9 +93,14 @@ def generate_effects():
     zeal_beyond.art.build(zeal_beyond)
     tempest_break_art.build(tempest_break)
     gehenna_art.build(gehenna.motion())
-    for goal in (goals.ZEAL, goals.TEMPEST):
+    for goal in (goals.ZEAL, goals.TEMPEST, goals.INFERNO, goals.BLOOM):
         finish = goals.Finish(goal, goals.ball_path(goal))
-        goals.finish_flight(finish)
+        if goal == goals.BLOOM:
+            goals.nightshade_shot(finish)
+        elif goal == goals.INFERNO:
+            goals.wildfire(finish)
+        else:
+            goals.finish_flight(finish)
         finish.write()
         keeper.KeeperImpact(goal).effects()
 

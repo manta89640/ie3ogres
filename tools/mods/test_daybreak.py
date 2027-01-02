@@ -20,7 +20,7 @@ def test_daybreak():
     assert len(mesh['beacon']) == 4
     for panel in mesh['beacon']:
         assert {v for _, (_, v), _ in panel} == {0, 6}
-    assert len(mesh['reflection']) == 20
+    assert len(mesh['halo']) == len(mesh['reflection']) == 20
     for panel in mesh['reflection']:
         assert all(0 < p[1] < .25 for p, _, _ in panel)
         assert any(all(limit < sign*p[axis] <= limit+17 for p, _, _ in panel)

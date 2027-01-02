@@ -81,9 +81,15 @@ PROFILES = {
     # Tempest Break
     10969002: [('flash glow shock*', .46)],
     10969003: [('cloud* jet0 halo flare', .41)],
-    12001001: [('crash wave*', .73)],
-    12002001: [('crash wave*', .73)],
-    12001101: [('cloud* halo flare', .41)],
+    # Shot follow-ups
+    12001001: [('crash wave*', .73), ('contact release shock* fold*', .51)],
+    12002001: [('crash wave*', .73), ('heat sun star', (.51, .51, 1)), ('burst', .43)],
+    12001101: [('cloud* halo flare', .41), ('contact release shock*', .39),
+               ('jet0', (.58, 1, 1)), ('funnel*', 1, FRONT)],
+    12001201: [('shot_trail bow*', 1, FRONT), ('contact', .79)],
+    12001301: [('root*', 1, FRONT), ('tip*', .78, FRONT), ('inner outer', (.4, .4, 1), FRONT),
+               ('core flare shock* fold* resistance release', .42), ('plume', .64), ('contact', .58)],
+    12002301: [('root*', 1, FRONT), ('inner outer', (.7, .7, 1), FRONT), ('core flare', .65)],
     12002101: [('cloud* halo flare', .41)],
     # Pacific State
     10966001: [('spray* streaks', .47)],

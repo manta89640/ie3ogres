@@ -16,6 +16,9 @@ STADIUM_CASES = (
     (3, 1), (154, 2), (59, 1), (59, 2), (96, 1), (96, 2),
     (39, 1), (39, 2), (153, 2), (21, 2), (104, 1), (11, 2),
 )
+VANILLA_STADIUMS = ((3, 1), (59, 2), (96, 2))
+CUSTOM_MOVES = range(109000, 110000)
+STANDALONE_COMMANDS = {71000: 20, 71001: 20, 103490: 162}
 
 
 def build_probe(output):
@@ -40,26 +43,64 @@ def stadium_ids():
             yield field
 
 
-def custom_cases(field, side):
+def move_cases(field, side, vanilla=False):
     data = ROOT / 'files/data_iz'
     commands = json.loads((data / 'logic/command.json').read_text())['entries']
+    scripts = {int(path.stem[3:]): path for path in (data / 'script/act').glob('act*.act')}
+    covered = set()
     for cmd, row in enumerate(commands):
         base = row['actCode']
-        if not 109000 <= base < 110000:
+        stock = base not in CUSTOM_MOVES
+        if not base or stock != vanilla:
             continue
+        covered.add(base)
         yield cmd, field, 0, 0, side
-        if row['category'] == 8:
+        if row['category'] in (4, 8):
             yield cmd, field, 2, 0, side
+        if row['category'] == 20:
+            continue
         for offset in range(1, 10):
-            if (data / f'script/act/act00{base + offset}.act').is_file():
+            if base + offset in scripts:
+                covered.add(base + offset)
                 variant = 1 if base + offset == row['actCodeAlt'] else offset + 1
-                yield cmd, field, side, variant, side
+                outcome = 0 if row['category'] in (3, 4) else side
+                yield cmd, field, outcome, variant, side
+    if not vanilla:
+        return
+    for act, path in sorted(scripts.items()):
+        if act in covered or act in CUSTOM_MOVES or act >= 905400:
+            continue
+        # These two scripts request cameras absent from the stock archive.
+        if act in (40020, 121000) or 'op_3048' not in path.read_text():
+            continue
+        yield STANDALONE_COMMANDS.get(act, 140), field, 0, 0, side, act
 
 
-def measure(core, config, camera, stats, limit, command, field, outcome, variant, side):
-    struct.pack_into('<6i8H', core.mv, config + 8, command, 0, variant, outcome, 0, side,
+def impact_cases(field, side):
+    from hissatsu_goals import GOALS
+    for goal in GOALS:
+        for act in (100001, 120000):
+            yield goal.command, field, 0, 0, side, act
+
+
+def prepare_action(core, address, act):
+    ram = 0x02000000
+    if act in (71000, 71001):
+        # PK playback requires a shot direction and a keeper direction.
+        game = core.u32(address('gUtilGame'))
+        index = core.mv[game - ram + 0x19f]
+        record = core.u32(game + 0x200) + index * 24
+        struct.pack_into('<BB', core.mv, record - ram + 18, 2, 2)
+    elif act in (110010, 110011):
+        # Use the generic celebration bank for both teams in the viewer.
+        struct.pack_into('<HH', core.mv, address('gGameData') - ram + 0x92, 400, 400)
+
+
+def measure(core, config, camera, stats, limit, command, field, outcome, variant, side, raw_act=0, *, address):
+    struct.pack_into('<6i8H', core.mv, config + 8, command, raw_act, variant, outcome, 0, side,
                      10, 30, 1, 1, 481, 5, field, 1)
     peaks = []
+    prepared = False
     errors = core.bytes(stats + 4, 12)
     for _ in range(1800):
         core.frame()
@@ -68,11 +109,16 @@ def measure(core, config, camera, stats, limit, command, field, outcome, variant
             raise RuntimeError(f'Cannot play ACT {act}')
         if status == 0 and peaks:
             break
+        if status == 2 and not prepared:
+            if raw_act and act != raw_act:
+                raise RuntimeError(f'Expected ACT {raw_act}, got {act}')
+            prepare_action(core, address, act)
+            prepared = True
         model = core.u32(camera)
         if status == 2 and model and core.u32(model + 0x34c):
             peaks.append(core.L.peakScanlineDebt() / CYCLES_PER_LINE)
     else:
-        raise RuntimeError(f'No complete camera playback for command {command}')
+        raise RuntimeError(f'No complete camera playback for command {command}, ACT {act}')
 
     over = sum(value > limit for value in peaks)
     counts = struct.unpack('<3I', core.bytes(stats + 4, 12))
@@ -91,17 +137,24 @@ def main():
     group.add_argument('--all-fields', type=int, metavar='COMMAND',
                        help='Play the base move at every field with a 3D stadium')
     group.add_argument('--stadium', type=int, nargs=2, action='append', metavar=('FIELD', 'SIDE'),
-                       help='Play every custom move at the given stadium and side (1 home, 2 away)')
+                       help='Play the selected suite at this stadium and side (1 home, 2 away)')
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument('--vanilla', action='store_true', help='Play stock moves and standalone 3D actions')
+    suite.add_argument('--impacts', action='store_true', help='Play custom keeper and goal follow-ups')
     parser.add_argument('--limit', type=int, default=BUFFER_LINES, choices=range(1, BUFFER_LINES + 1), metavar='LINES')
     parser.add_argument('--build', default=ROOT / 'build', type=Path)
     args = parser.parse_args()
+    if (args.impacts or args.vanilla) and (args.case or args.all_fields is not None):
+        parser.error('Use --stadium to choose fields for a suite')
     if args.case:
         cases = args.case
     elif args.all_fields is not None:
         cases = [(args.all_fields, field, 0, 0, 1) for field in stadium_ids()]
     else:
-        stadiums = args.stadium or STADIUM_CASES
-        cases = [case for field, side in stadiums for case in custom_cases(field, side)]
+        stadiums = args.stadium or (VANILLA_STADIUMS if args.vanilla else STADIUM_CASES)
+        cases = []
+        for field, side in stadiums:
+            cases.extend(impact_cases(field, side) if args.impacts else move_cases(field, side, args.vanilla))
     if not cases:
         parser.error('No matching replays')
     build = args.build
@@ -122,7 +175,7 @@ def main():
         totals = [0] * 5
         for case in cases:
             core.load(menu)
-            values = measure(core, config, camera, stats, args.limit, *case)
+            values = measure(core, config, camera, stats, args.limit, *case, address=address)
             totals = [a + b for a, b in zip(totals, values)]
         over, samples, lines, lists, stacks = totals
         print(f'{len(cases)} runs, {over}/{samples} samples over {args.limit} lines, '

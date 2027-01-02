@@ -1,8 +1,44 @@
-# Horizontal cutoffs during custom moves
+# Horizontal cutoffs during action animations
 
 The strongest explanation for the hardware report is line-buffer underflow. Each stadium adds different polygons behind the same move. Large effects can exhaust the DS renderer’s lead over the display, even where most of a texture is transparent. A dropped row can therefore depend on the camera, side and stadium. Only a console can confirm the cause of a particular visible dropout.
 
-## Roster sweep
+## Stock actions
+
+The stock archive contains 628 ACT scripts. The viewer can exercise 607 with a 3D camera, including 465 in the special move range. Nineteen have no camera playback and two (40020 and 121000) lack the requested camera packs. The sweep plays every command, alternate script and second keeper outcome, then launches the remaining actions directly. It samples one path through randomized or match-dependent scripts.
+
+| Stadium and side | Original peak | Original samples over 48 | Updated peak | Updated samples over 48 |
+|---|---:|---:|---:|---:|
+| 3 home | 58.01 | 8 | 47.12 | 0 |
+| 59 away | 52.64 | 2 | 44.84 | 0 |
+| 96 away | 127.45 | 459 | 47.75 | 0 |
+
+On the same 2,064 cases, 469 over-budget samples across 57 runs fell to zero. The updated sweep adds five scripts per field to reach 2,079 runs and 724,132 camera samples. These extra fixtures set the two penalty directions, select a keeper for the standalone God Hand and supply team IDs for two goal celebrations. Results combine the initial sweep with reruns of the affected assets, all of field 96 and the highest peaks. No polygon-list or matrix-stack overflows were observed.
+
+Field 96 accounted for most of the excess. Its action stadium `mv90g01` drew two translucent water sheets above the opaque seabed, even on views filled by the pitch. Skipping both material and shape pairs removes 60 triangles and can reduce shimmer on exposed water. The overhead field is unchanged.
+
+The two Majin the Hand models use narrower flashes. Inazuma No. 1 Drop keeps the lengths of the lightning bolts and narrows their widths. Galatine omits one overlapping sword layer at effect key 46. Killer Fields stops the outgoing fade and delays the incoming fade at key 76. The story version (900404) reached 79.77 lines even after the stadium fix. It now peaks at 27.22 on the same field.
+
+## Additional stadium checks
+
+The next pass took heavier stock actions to fields 154 away, 39 home and 11 away. Seven runs exceeded the estimate on Daybreak. A broad translucent sheet covered each side of the skyline behind five overlapping lights. Removing that sheet and reducing each local glow to 72% of its original width and height took Butterfly Dream from 57.29 to 26.15 lines and Dark Phoenix from 56.56 to 38.66. The sky, rain, signage and reflection textures are unchanged.
+
+Double Rocket's second outcome on field 39 put the camera among the blossoms when both rocket trails and the impact flash filled the screen. Starting the flash at key 83 instead of 82 reduced the peak from 53.73 to 39.80 lines while retaining the full-size hit.
+
+Across 248 selected replays on those three fields, eight had exceeded 48 lines. The same cases now peak at 39.85. Including targeted checks of Killer Fields and Double Rocket, the stock suite covers **2,357 distinct cases and 834,962 camera samples** with zero over budget. Only fields 3, 59 and 96 have complete coverage. Lightning Accel on field 96 away came closest at 47.75, so it is a good console test alongside Dark Legacy and the Death Bloom net impact.
+
+## Custom keeper and net impacts
+
+The five shots with dedicated follow-ups branch within ACT 100001 and 120000 according to the shooter's command. Run both branches separately from the main shot. The [effect profiles](../../../tools/mods/hissatsu_fill.py) cull the backs of closed surfaces and tighten overlapping impact effects for Death Bloom, Zeal Beyond, Raiou Inferno and Tempest Break.
+
+| Coverage | Runs | Peak estimated lines | Samples over 48 |
+|---|---:|---:|---:|
+| Six field and side pairs before | 60 | 179.53 | 1,150 / 9,048 |
+| Same pairs after | 60 | 43.92 | 0 / 9,048 |
+| Twelve pairs after | 120 | 47.38 | 0 / 18,096 |
+
+The [player renderer comparison](performance-results.md) measures submission time independently of the effect changes. None of these emulator checks establishes the exact margin on a retail console.
+
+## Custom roster sweep
 
 The [per-command results](scanlines.csv) cover all 40 custom commands. The before and after columns compare the same 108 replays on field 3 at home and 154 away. The baseline already includes the earlier fixes to The Crest and Seven Seed Burn. It omits Penguin Glide’s second script, which the wider suite includes. The side numbers are 1 for home and 2 for away.
 
@@ -56,6 +92,8 @@ Use the [viewer build](../hissatsu-debug.md) and its matching link map. The test
 ```sh
 .venv/bin/python tools/mods/test_hissatsu_fill.py
 .venv/bin/python tools/mods/test_hissatsu_scanlines.py
+.venv/bin/python tools/mods/test_hissatsu_scanlines.py --vanilla
+.venv/bin/python tools/mods/test_hissatsu_scanlines.py --impacts
 .venv/bin/python tools/mods/test_hissatsu_scanlines.py --all-fields 470
 .venv/bin/python tools/mods/test_hissatsu_scanlines.py --stadium 39 1 --stadium 39 2
 .venv/bin/python tools/mods/test_hissatsu_scanlines.py --case 470 59 0 0 1 --case 486 39 0 0 2 --limit 45
