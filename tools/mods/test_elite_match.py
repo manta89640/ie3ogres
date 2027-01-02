@@ -8,6 +8,11 @@ from ingame_capture import OpeningMatchReplay, ROOT, play_opening_match
 from test_mod_save import opening_fixture
 
 
+def distance(dx, dy):
+    short, long = sorted((abs(dx), abs(dy)))
+    return long + short // 2
+
+
 class LeagueReplay(OpeningMatchReplay):
     def __init__(self, rom, level, symbols, turnover, team=35):
         super().__init__(rom, symbols)
@@ -21,7 +26,13 @@ class LeagueReplay(OpeningMatchReplay):
         self.ball = self.address("gBall")
         self.field = self.address("gFieldEnvData")
         self.pass_lengths = []
-        self.passer = None
+        self.pass_gains = []
+        self.shots = []
+        self.forward_options = []
+        self.next_owners = []
+        self.pending = None
+        self.last_action = None
+        self.last_tick = None
         self.pressed = False
         self.plan = self.address("@unnamed@EliteMatchAI_cpp@::plan")
         self.configured = False
@@ -36,6 +47,47 @@ class LeagueReplay(OpeningMatchReplay):
 
     def unit(self, slot):
         return self.u32(self.u32(self.u32(self.manager) + 8) + 4 * slot)
+
+    def position(self, addr):
+        return self.s32(addr) >> 12, self.s32(addr + 4) >> 12
+
+    def observe_attack(self, owner, attacking):
+        tick = self.u32(self.game + 4)
+        if tick == self.last_tick:
+            return
+        self.last_tick = tick
+        if self.pending and owner < 32 and owner != self.pending:
+            self.next_owners.append(owner)
+            self.pending = None
+        previous = self.last_action
+        self.last_action = None
+        if not attacking or not 17 <= owner < 27:
+            return
+        u = self.unit(owner)
+        state = self.u32(u + 0x88)
+        action = self.u16(state + 0x1c)
+        self.last_action = owner, action
+        x, y = self.position(self.u32(u + 0x84))
+        sign = self.s32(self.plan + 0x2c)
+        if action == 24:
+            spots = (self.position(self.u32(self.unit(i) + 0x84)) for i in range(17, 27) if i != owner)
+            reach = self.u32(self.plan + 0x4c + 0x228)
+            self.forward_options.append(sum((py - y) * sign > 18 and distance(px - x, py - y) <= reach
+                                            for px, py in spots))
+        if self.last_action == previous:
+            return
+        if action == 26:
+            tx, ty = self.position(state + 8)
+            self.pass_lengths.append(distance(tx - x, ty - y))
+            self.pass_gains.append((ty - y) * sign)
+            self.pending = owner
+        elif action == 27:
+            cx, cy = self.position(self.field + 0xd4)
+            self.shots.append((x - cx, (y - cy) * sign))
+
+    def summary(self):
+        return dict(lengths=self.pass_lengths, gains=self.pass_gains, next_owners=self.next_owners,
+                    shots=self.shots, forward_options=sum(self.forward_options), carry_ticks=len(self.forward_options))
 
     def frame(self, keys=0, touch=None):
         super().frame(keys, touch)
@@ -53,16 +105,16 @@ class LeagueReplay(OpeningMatchReplay):
         owner = self.u32(self.ball + 0x48)
         if owner < 32:
             self.owners.add(owner)
-        attacking = self.bytes(self.plan + 0x2a8, 1)[0]
-        valid = self.u8(self.plan + 0x2a9)
+        attacking = self.bytes(self.plan + 0x48, 1)[0]
+        valid = self.u8(self.plan + 0x49)
         if valid:
             self.seen.add(attacking)
             if attacking:
-                assert self.u32(self.plan + 0x228) == (self.u16(self.field + 0xc8) or 192)
+                assert self.u32(self.plan + 0x4c + 0x228) == (self.u16(self.field + 0xc8) or 192)
             else:
-                marks = [self.s32(self.plan + 0x260 + 4 * slot) for slot in range(11)]
-                available = [slot for slot in range(1, 11) if self.u8(self.plan + 24 * slot + 20)]
-                holder = self.u32(self.plan + 0x290)
+                marks = [self.s32(self.plan + 4 * slot) for slot in range(11)]
+                available = [slot for slot in range(1, 11) if self.u8(self.plan + 0x4c + 24 * slot + 20)]
+                holder = self.u32(self.plan + 0x30)
                 assert marks[0] == -1
                 if available:
                     assert marks.count(holder) == 1 and marks.index(holder) in available
@@ -73,17 +125,7 @@ class LeagueReplay(OpeningMatchReplay):
             state = self.u32(self.unit(slot) + 0x88)
             if state:
                 self.actions.add(self.u16(state + 0x1c))
-        passer = None
-        if valid and attacking and 16 <= owner < 27:
-            state = self.u32(self.unit(owner) + 0x88)
-            if self.u16(state + 0x1c) == 26:
-                passer = owner
-                if self.passer != owner:
-                    pos = self.u32(self.unit(owner) + 0x84)
-                    dx, dy = sorted(abs((self.s32(pos + axis) >> 12) - (self.s32(state + 8 + axis) >> 12))
-                                    for axis in (0, 4))
-                    self.pass_lengths.append(dy + dx // 2)
-        self.passer = passer
+        self.observe_attack(owner, valid and attacking)
         if self.turnover and not self.switched and valid and attacking and 16 <= owner < 27:
             # Wait until the kick-off receiver has control of the ball.
             if self.u16(self.u32(self.unit(owner) + 0x88) + 0x1c) not in (24, 26, 27):
@@ -102,6 +144,7 @@ def main():
     phase = parser.add_mutually_exclusive_group()
     phase.add_argument("--turnover", action="store_true", help="Force a turnover after the CPU takes possession")
     phase.add_argument("--defend", action="store_true", help="Expect defensive play after the opening kick")
+    parser.add_argument("--frames", type=int, default=360, help="Refreshes to observe after the opening inputs")
     parser.add_argument("--rom", type=Path)
     parser.add_argument("--symbols", type=Path, default=ROOT / "build/main.nef.xMAP")
     args = parser.parse_args()
@@ -111,11 +154,12 @@ def main():
             opening_fixture(rom)
         replay = LeagueReplay(rom, args.level, args.symbols, args.turnover, args.team)
         play_opening_match(replay, shoot=False)
-        replay.run(360)
+        replay.run(args.frames)
         if not replay.seen:
             replay.run(540)
         print("Team", args.team, "level", args.level, "owners", sorted(replay.owners), "actions", sorted(replay.actions),
-              "plan phases", sorted(replay.seen), "pass lengths", replay.pass_lengths)
+              "plan phases", sorted(replay.seen))
+        print(json.dumps(replay.summary()))
         assert replay.configured and replay.u32(replay.game + 4) > 300
         assert not replay.u16(replay.logic + 0x2f2) & 0x4000
         assert replay.u32(replay.configured_level) == args.level

@@ -1,0 +1,37 @@
+# CPU match play
+
+## What the engine decides
+
+Single-player full matches at levels 1 through 99 use the same tactics. The ball, encounters, stamina, movement limits, offside and action legality remain engine decisions. Wireless play, multiplayer, mini-battles, event playback and cutscenes keep the original decision path.
+
+The match loop in `CUtilGameMatchFlow.cpp` updates movement and the ball before it schedules a thinker. The ITCM `canUnitControlBall` routine dispatches one eligible unit, with periodic priority for the holder. An instruction can therefore outlive several decisions by teammates. The hook called `updateGoalkeeperThink` actually serves outfield players too. The keeper and unowned balls go through the original logic.
+
+Three distinctions matter when interpreting traces.
+
+- Formation groups 2 and 4 mean defender and forward. The names of some legacy helpers imply the reverse. Check the slot depths in `fmt.pkb` and the runtime coordinates.
+- Action 14 can be a live forward run. In Arsenal's opening all three forwards moved while the timer at offset 0x22 counted down from 50. The movement routine checks that timer for chasing. Using it to reject every receiver removed the whole front line. The planner accepts available off-ball teammates during this cooldown and leaves action locks, freeze time and ball collection to the engine.
+- A pass target is an instruction. Errors, moving players, interceptions, touches and queued actions can change who gets the ball. A shot instruction can still enter a command menu or be blocked.
+
+## Possession
+
+The team uses pitch coordinates with positive y toward the goal. Movement estimates combine consecutive position samples, with resets on time gaps and discontinuities. The pass evaluator checks current and projected lanes, onside receivers, space to reach the lead, and one more pass after a short gain. It discounts unproductive returns to the previous holder. A central cutback from the wing can outrank a forward ball.
+
+The support plan is shared across individual decisions. It reserves one chain lane when possible, picks an outlet in passing range, sends a separate player into depth, then separates other support runs. It refreshes on changes of possession or carrier and after 240 match-clock units. The offside limit is applied again when a player receives an instruction.
+
+## Reproduction
+
+Run the following from the repository root after building on custom-moves.
+
+```sh
+clang++ -std=c++11 -Wall -Wextra -Werror -Iinclude tools/mods/test_elite_tactics.cpp -o /tmp/elite_tactics
+/tmp/elite_tactics
+.venv/bin/python tools/mods/test_elite_match.py --team 677 --level 44 --frames 1200
+.venv/bin/python tools/mods/test_elite_match.py --team 678 --level 99 --frames 1200
+.venv/bin/python tools/mods/test_elite_match.py --team 35 --level 1 --turnover
+```
+
+The fixture loads a specified squad and level in the opening match. It does not play a route save. Use --defend when testing a defensive opening. Use --turnover to give a home midfielder possession once the CPU decides. The JSON records target lengths and signed gains in pitch units, the next different owner observed after a pass, shot origins and a count of teammates more than 18 units ahead within passing range across carry ticks. The last count ignores marking and offside. A replay can end before a new owner appears.
+
+## Initial observations
+
+The comparison used fixed opening inputs plus 1,200 refreshes for SP Fixers at 99, Eastleigh at 14, Portsmouth at 22, Liverpool at 37 and both Arsenal and Manchester City at route level and 99. The previous build was a45d65e7e. Across these eight openings the previous build targeted 13 of 25 passes forward, with 327 units of net forward gain. The revised build targeted 16 of 18 forward, with 800 units of net gain. At level 44 Arsenal's first pass changed from 54 units backward to 65 forward. The number of observed shot instructions fell from two to one. The recordings stop progressing at different encounters and menus, so these counts cannot establish a full-match scoring or win rate.

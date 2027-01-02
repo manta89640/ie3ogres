@@ -105,7 +105,6 @@ BOOL CUtilGame::chooseEliteShotCommand(int teamIdx, int *outCmd, BOOL keeperOnly
 namespace {
 
 struct TeamPlan {
-    Pitch field;
     int marks[11];
     int sign;
     int holder;
@@ -116,6 +115,10 @@ struct TeamPlan {
     u32 regained;
     bool attacking;
     bool valid;
+    Pitch field;
+    u32 runTime;
+
+    void planAttack(CUtilGame &game, Unit *owner, int side, int carrier);
 
     Point position(fx32 x, fx32 y) const
     {
@@ -151,12 +154,31 @@ bool canChain(CUtilGame &game, Unit *unit, Unit *owner)
     return false;
 }
 
+void TeamPlan::planAttack(CUtilGame &game, Unit *owner, int side, int carrier)
+{
+    Point homes[11];
+    for (int i = 0; i < 11; ++i) {
+        Player &p = field.team[i];
+        p.chain = false;
+        homes[i] = p.pos;
+        if (!p.available || p.role == Keeper || i == carrier) continue;
+        Unit *u = game.getThinkTeamUnit(side, i);
+        FieldPos base;
+        if (game.getUnitHomePosition(u, &base, TRUE)) homes[i] = position(base.x, base.z);
+        if (field.goal - field.ball.y < 180 && p.pos.y > field.ball.y && canChain(game, u, owner))
+            p.chain = true;
+    }
+    field.arrange(carrier, homes);
+    runTime = gGameData.matchTime;
+}
+
 bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
 {
     int phase = gGameData.getMatchPeriod();
     u32 now = gGameData.matchTime;
     if (valid && time == now && period == phase && team == side && ownerId == owner->companionIdx) return true;
     bool fresh = !valid || now < time || phase != period || team != side;
+    bool resetMotion = fresh || now - time > 24;
     bool possession = owner->getTeamIdx() == side;
     int carrier = -1;
     Unit *anchor = game.getThinkTeamUnit(side, 0);
@@ -176,14 +198,18 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
         if (!u || !u->fieldPresence || !u->save || !u->thinkState) return false;
         if (u == owner) carrier = slot;
         Player &p = i < 11 ? field.team[slot] : field.opponents[slot];
-        p.pos = position(u->fieldPresence->pos.x, u->fieldPresence->pos.y);
+        Point pos = position(u->fieldPresence->pos.x, u->fieldPresence->pos.y);
+        Point &drift = i < 11 ? field.drift[slot] : field.rivalDrift[slot];
+        drift = Pitch::forecast(p.pos, pos, drift, resetMotion || !p.available);
+        p.pos = pos;
         p.role = game.getUnitPositionGroup(u);
         if (u->isGoalkeeper()) p.role = Keeper;
-        p.available = u->isOnField() && u->canAct() && !u->thinkState->stunTimer;
+        // The chase cooldown also runs during forward support and does not prevent a reception.
+        bool supporting = possession && i < 11 && u != owner;
+        p.available = u->isOnField() && u->canAct() && (supporting || !u->isStunned());
         p.tired = exhausted(u);
         p.kick = u->getShoot();
         p.guard = u->getDefense();
-        p.chain = false;
         if (i >= 11 && p.role == Keeper) field.weakKeeper = u->getCurrentTp() * 4 < u->getMaxTp();
     }
     if (carrier < 0) return false;
@@ -202,7 +228,11 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
         field.touches[carrier] = limit(field.touches[carrier] + 1, 0, 5);
     }
     field.counter = possession && regained && now - regained < 900;
+    if (fresh || !possession || !attacking) field.previousHolder = -1;
+    else if (carrier != holder) field.previousHolder = holder;
     if (!possession) field.defend(carrier, marks);
+    else if (fresh || !attacking || carrier != holder || now - runTime >= 240)
+        planAttack(game, owner, side, carrier);
     team = side;
     period = phase;
     holder = carrier;
@@ -227,11 +257,6 @@ bool TeamPlan::decide(CUtilGame &game, Unit *unit)
     if (slot == 11 || !field.team[slot].available) return false;
     if (attacking && slot == holder) {
         if (!game.isAwayClearAllowed()) return false;
-        for (int i = 0; i < 11; ++i) {
-            Player &p = field.team[i];
-            if (p.available && p.pos.y > field.ball.y && p.pos.y <= field.offside)
-                p.chain = canChain(game, game.getThinkTeamUnit(team, i), unit);
-        }
         int variation = Random::RandB(4);
         Choice choice = field.attack(slot, unit->getDribble(), variation);
         if (choice.action == Shoot) {
@@ -250,15 +275,17 @@ bool TeamPlan::decide(CUtilGame &game, Unit *unit)
         }
         return true;
     }
+    if (attacking) {
+        FieldPos target = world(field.onside(field.runs[slot]));
+        game.clampAndSetUnitMovePath(unit, &target, FALSE, 0);
+        return true;
+    }
     FieldPos base;
     if (!game.getUnitHomePosition(unit, &base, TRUE)) return false;
-    if (attacking && field.ball.y > field.goal - 180 && field.team[slot].role == Forward)
-        field.team[slot].chain = canChain(game, unit, game.getThinkTeamUnit(team, holder));
     Point home = position(base.x, base.z);
-    Point goal = attacking ? field.support(slot, home) :
-                             field.defenseTarget(marks[slot], holder, home, field.team[slot].role);
+    Point goal = field.defenseTarget(marks[slot], holder, home, field.team[slot].role);
     FieldPos target = world(goal);
-    game.clampAndSetUnitMovePath(unit, &target, !attacking && marks[slot] == holder, 0);
+    game.clampAndSetUnitMovePath(unit, &target, marks[slot] == holder, 0);
     return true;
 }
 

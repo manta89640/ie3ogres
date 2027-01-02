@@ -55,6 +55,75 @@ static void testPassingAndSpacing()
     assert(p.support(4, {0, -30}).y <= p.ball.y - 54);
 }
 
+static void testProgression()
+{
+    Pitch p = pitch();
+    p.goal = 177;
+    p.ownGoal = -173;
+    p.offside = 98;
+    p.range = 128;
+    p.ball = p.team[1].pos = {80, -33};
+    p.team[2] = {{31, -11}, Forward, 72, 58, true, false, false};
+    p.team[3] = {{106, 40}, Forward, 76, 40, true, false, false};
+    p.team[4] = {{-42, -45}, Midfielder, 60, 60, true, false, false};
+    p.team[5] = {{152, -87}, Defender, 55, 80, true, false, false};
+    p.opponents[1].pos = {95, 33};
+    p.opponents[2].pos = {61, -28};
+    p.opponents[3].pos = {114, -29};
+    Point homes[11] = {};
+    homes[2] = {1, 108};
+    homes[3] = {94, 108};
+    homes[4] = {-74, 0};
+    homes[5] = {132, -72};
+    p.arrange(1, homes);
+    int outlets = 0;
+    for (int i = 2; i <= 4; ++i) {
+        Point target = p.runs[i];
+        assert(target.y <= p.offside - 9 && magnitude(target.x) <= p.width);
+        if (target.y > p.ball.y && distance(p.ball, target) <= p.range) ++outlets;
+    }
+    assert(outlets >= 2);
+    assert(distance(p.runs[2], p.runs[3]) >= 40);
+    assert(p.runs[5].y < p.ball.y);
+    assert(p.runs[1].x == p.ball.x && p.runs[1].y == p.ball.y);
+
+    p = pitch();
+    p.team[2] = {{0, 100}, Forward, 80, 30, true, false, false};
+    p.team[3] = {{-90, 74}, Midfielder, 70, 60, true, false, false};
+    p.opponents[1].pos = {22, 55};
+    assert(p.attack(1, 70, 0).target.x == 0);
+    p.rivalDrift[1] = {-16, 0};
+    Choice switchPlay = p.attack(1, 70, 0);
+    assert(switchPlay.action == Pass && switchPlay.target.x == -90);
+    Point drift = Pitch::forecast({18, 50}, {20, 52}, {8, 8}, false);
+    assert(drift.x == 10 && drift.y == 10);
+    assert(Pitch::forecast({18, 50}, {20, 52}, drift, true).x == 0);
+    assert(Pitch::forecast({18, 50}, {50, 52}, drift, false).y == 0);
+
+    p = pitch();
+    p.team[2] = {{-70, 0}, Midfielder, 70, 60, true, false, false};
+    p.team[3] = {{70, 0}, Midfielder, 70, 60, true, false, false};
+    p.opponents[1].pos = {0, 16};
+    p.previousHolder = 3;
+    assert(p.attack(1, 50, 0).target.x == -70);
+    p.previousHolder = 2;
+    assert(p.attack(1, 50, 0).target.x == 70);
+    p.team[3].available = false;
+    p.team[4] = {{-75, 140}, Forward, 90, 40, true, false, false};
+    assert(p.continuation(1, 2, p.team[2].pos) > 0);
+    p.opponents[2].pos = {-73, 65};
+    assert(p.continuation(1, 2, p.team[2].pos) == 0);
+
+    p = pitch();
+    p.goal = 177;
+    p.ball = p.team[1].pos = {108, 143};
+    p.team[2] = {{8, 112}, Forward, 90, 40, true, false, false};
+    Choice cutback = p.attack(1, 70, 0);
+    assert(cutback.action == Pass && cutback.target.x == 8);
+    p.opponents[1].pos = {60, 128};
+    assert(p.attack(1, 70, 0).action != Pass);
+}
+
 static void testGoalCover()
 {
     Pitch p = pitch();
@@ -89,6 +158,7 @@ int main()
         assert(!usesTeamPlan(level, 1, false, true));
     }
     testPassingAndSpacing();
+    testProgression();
     testGoalCover();
     assert(saveKeeperTp(93, 45, 0, 75, 50));
     assert(!saveKeeperTp(93, 95, 0, 75, 50));
@@ -144,8 +214,14 @@ int main()
     p.team[2].pos.y = 204;
     p.team[2].chain = true;
     assert(p.attack(1, 70, 0).action == Shoot);
-    Point run = p.support(2, {72, 200});
+    Point homes[11] = {};
+    homes[2] = {72, 200};
+    p.team[1].pos = p.ball;
+    p.team[3] = {{-60, 210}, Midfielder, 60, 70, true, false, false};
+    p.arrange(1, homes);
+    Point run = p.runs[2];
     assert(inLane(p.ball, {0, p.goal}, run, 12));
+    p.team[3].available = false;
     p.team[2].chain = false;
     assert(p.attack(1, 70, 0).action == Pass);
 
