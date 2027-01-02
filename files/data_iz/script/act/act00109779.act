@@ -28,7 +28,7 @@ function 1, 4097 {
     set_effect_pos 3, 0.0, 0.0, 0.0
     setup_begin &
     load_sprite 0, "mbv_c488"
-    set_sprite_pos 0, 370, 162
+    set_sprite_pos 0, 380, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
     if eq(op_4119(), 1) {
@@ -167,7 +167,7 @@ function 1, 4097 {
             play_se 2, 10 &
         }
         at_frame 30 {
-            move_sprite 0, -115, 162, 16
+            move_sprite 0, -124, 162, 16
         }
         at_frame 41 {
             play_se 2, 8 &

@@ -24,7 +24,7 @@ function 1, 4097 {
     load_effect 3, 3
     setup_begin &
     load_sprite 0, "mbv_c489"
-    set_sprite_pos 0, 352, 162
+    set_sprite_pos 0, 380, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
     op_3078 L1

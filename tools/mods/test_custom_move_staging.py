@@ -1,5 +1,6 @@
 """Check custom move choreography and packed cutscene tracks."""
 
+import json
 from math import dist
 import re
 
@@ -73,6 +74,42 @@ def test_raiou_partners():
     assert re.findall(r'play_player_clip (L\d), 0, "([^"]+)"', script) == [
         ("L1", "00_at_s0"), ("L3", "00_at_b1"),
         ("L2", "02_at_b0"), ("L2", "03_at_b0"), ("L2", "04_at_b0")]
+
+
+def test_evolved_banners():
+    folder = DATA / "pic3d/script"
+
+    def banner_width(name):
+        png = (folder / "mbv_c" if name.startswith("mbv_c") else folder) / (name + ".png")
+        texture_width, _, rows, _ = kit.read_png(png)
+        meta = png.with_suffix(".json")
+        cell = json.loads(meta.read_text())["Cells"][0] if meta.exists() else {"x": 0, "w": texture_width}
+        start, width = cell["x"], cell["w"]
+        columns = [x for x in range(width) if any(row[start + x] for row in rows)]
+        assert max(columns[0], width - 1 - columns[-1]) <= 10, name
+        return width
+
+    for act in (DATA / "script/act").glob("*.act"):
+        source = act.read_text()
+        if "nameplate_create 0," not in source:
+            continue
+        assert "op_3087 0, 50, 0" in source, act
+        names = re.findall(r'load_sprite 0, "(mbv\w+)"', source)
+        if not names:
+            assert 'op_40d8("mbv_c%d"' in source, act
+            widths = [192]  # Either player's move can be selected at runtime.
+        else:
+            widths = [banner_width(name) for name in names]
+
+        positions = re.findall(r"(?:set_sprite_pos|move_sprite) 0, (-?\d+),", source)
+        assert "128" in positions, act
+        for width in widths:
+            # The engine shifts the anchor by half an icon in whole percent.
+            shift = 2400 // width
+            extent = max((width * (50 + shift) + 99) // 100, width * (50 - shift) // 100 + 48)
+            assert extent <= 128, act
+            for x in map(int, positions):
+                assert x == 128 or x + extent <= 0 or x - extent >= 256, (act, x, extent)
 
 
 def test_tp_drain():
@@ -356,6 +393,7 @@ if __name__ == "__main__":
     test_link_shooter()
     test_tempest_partners()
     test_raiou_partners()
+    test_evolved_banners()
     test_tp_drain()
     test_field_shots()
     test_barrel_chase()

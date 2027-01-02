@@ -665,7 +665,7 @@ def script():
         "set_effect_scale 0, 8.0")
     for slot in EFFECTS:
         add(f"load_effect {slot}, {slot}", f"set_effect_pos {slot}, 0.0, -500.0, 0.0")
-    add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 360, 162", "show_sprite 0, 1",
+    add("setup_begin &", f'load_sprite 0, "mbv_c{SLOT}"', "set_sprite_pos 0, 380, 162", "show_sprite 0, 1",
         "op_3087 0, 50, 0", "op_3078 L1", "op_3079", "nameplate_create 0, L1, L5", "nameplate_show 1",
         "setup_end &", 'set &L4, sub(op_4005("08_cm"), 9)', "fade_in 1 &")
     sounds = {s[0]:i for i,s in enumerate(SOUNDS, 1)}
@@ -706,7 +706,7 @@ def script():
             events.append((0, "set_effect_mode 0, 4 &"))
             events.append((0, 'play_effect_clip 0, "00", 1 &'))
         if i == 8:
-            events.append((1, "move_sprite 0, -104, 162, 16 &"))
+            events.append((1, "move_sprite 0, -124, 162, 16 &"))
         for tick, command in sorted(events):
             add(f"    at_frame {tick} {{", "        "+command, "    }")
         if i == 8:
@@ -732,7 +732,6 @@ def lettering():
     if kit.lay_out(letters, [2]*3, 0)[1] > 188:
         raise ValueError("Name too wide")
     kit.banner_png(banner, banners/"mbv_c207.png", letters, [2]*3, cell=192)
-    banner.with_suffix(".json").write_text((banners/"mbv_c207.json").read_text().replace('"w": 160', '"w": 192'))
     kit.add_pack_entries(banners/"pack.json", [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
     gaps = [1]*(len(menu)-1)
     assert kit.lay_out(menu, gaps, 9)[1] <= 78

@@ -1767,7 +1767,6 @@ def build_name_images():
 
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c217.png", banner_glyphs, BANNER_GAPS)
-    banner.with_suffix(".json").write_text((BANNERS / "mbv_c217.json").read_text())
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
 
     # Long Shoot superscript 'L' mark (palette index 4 on Excalibur mbd_c00000233.png)

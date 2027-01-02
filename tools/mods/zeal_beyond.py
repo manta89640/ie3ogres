@@ -1,6 +1,5 @@
 """ゼアルビヨンド. Generate the Fire shot, then build the custom-moves ROM."""
 
-import json
 import sys
 from functools import cache
 from math import cos, pi, sin
@@ -402,8 +401,6 @@ def lettering():
                 cut(247, (6,28), (8,19)), yo, cut(446, (64,105), (33,52))]
 
     kit.banner_png(banner, banners / "mbv_c189.png", glyphs(False), [2, 2, 2, 2])
-    meta = json.loads((banners / "mbv_c189.json").read_text())
-    banner.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
     kit.add_pack_entries(banners / "pack.json", [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
     kit.plate_png(plate, plates / "mbd_c00000189.png", glyphs(True), [1, 1, 1, 1])
     path = plates / "meson.build"

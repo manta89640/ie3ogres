@@ -1724,7 +1724,6 @@ def build_name_images():
     plate_glyphs = [kit.cut_glyph(PLATES / f"mbd_c{src:08d}.png", kit.PLATE_INK, *cols) for _, src, _, cols in LETTERS]
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c208.png", banner_glyphs, BANNER_GAPS)
-    banner.with_suffix(".json").write_text((BANNERS / "mbv_c208.json").read_text())
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
     kit.plate_png(PLATES / f"mbd_c{SLOT:08d}.png", PLATES / "mbd_c00000208.png", plate_glyphs, PLATE_GAPS)
     meson = PLATES / "meson.build"

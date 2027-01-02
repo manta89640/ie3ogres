@@ -2,7 +2,6 @@
 """Miniature Heaven (ミニチュアーヘブン), a solo wind dribble for Aphrodi."""
 
 import argparse
-import json
 import math
 import sys
 from pathlib import Path
@@ -1151,7 +1150,7 @@ def act_script():
     set_effect_scale 0, 8.0
 {effect_setup}    setup_begin &
     load_sprite 0, "mbv_c{SLOT:03d}"
-    set_sprite_pos 0, 360, 162
+    set_sprite_pos 0, 380, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
     op_3078 L1
@@ -1291,9 +1290,6 @@ def build_name_images():
                     for _, _, _, psrc, pcols in LETTERS]
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c210.png", banner_glyphs, BANNER_GAPS, cell=192)
-    meta = json.loads((BANNERS / "mbv_c210.json").read_text())
-    meta["Cells"][0]["w"] = 192
-    banner.with_suffix(".json").write_text(json.dumps(meta, indent=4))
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
     kit.plate_png(PLATES / f"mbd_c{SLOT:08d}.png", PLATES / "mbd_c00000210.png", plate_glyphs, PLATE_GAPS)
     meson = PLATES / "meson.build"

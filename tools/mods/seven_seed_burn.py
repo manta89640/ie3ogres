@@ -1511,7 +1511,7 @@ def act_script():
         "                set_effect_mode 0, 0 &\n"
         "            }\n"
         "            at_frame 10 {\n"
-        "                move_sprite 0, -104, 162, 14\n"
+        "                move_sprite 0, -124, 162, 14\n"
         "            }\n"
         "            at_frame L3 {\n"
         "                fade_out 1\n"
@@ -1543,7 +1543,7 @@ def act_script():
         '                play_effect_clip 0, "00", 1 &\n'
         "            }\n"
         "            at_frame 12 {\n"
-        "                move_sprite 0, -104, 162, 16\n"
+        "                move_sprite 0, -124, 162, 16\n"
         "            }\n"
         "            at_frame L3 {\n"
         "                fade_out 1\n"
@@ -1584,7 +1584,7 @@ def act_script():
     set_effect_scale 0, 8.0
 {effect_setup}    setup_begin &
     load_sprite 0, "mbv_c{SLOT:03d}"
-    set_sprite_pos 0, 360, 162
+    set_sprite_pos 0, 380, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
     op_3078 L1
@@ -1661,11 +1661,6 @@ def build_name_images():
     plate_glyphs = [kit.cut_glyph(PLATES / f"mbd_c{src:08d}.png", kit.PLATE_INK, *cols) for _, src, cols in PLATE_LETTERS]
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c115.png", banner_glyphs, BANNER_GAPS, cell=192)
-    banner.with_suffix(".json").write_text(
-        '{\n    "GXTexSizeS": 5,\n    "GXTexSizeT": 2,\n    "GXTexFmt": 3,\n    "Cells": [\n'
-        '        {\n            "x": 0,\n            "y": 0,\n            "w": 192,\n            "h": 32\n        }\n'
-        '    ]\n}\n'
-    )
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
     kit.plate_png(PLATES / f"mbd_c{SLOT:08d}.png", PLATES / "mbd_c00000115.png", plate_glyphs, PLATE_GAPS, start=9)
     meson = PLATES / "meson.build"

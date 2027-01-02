@@ -460,12 +460,26 @@ def letter(width, height, ink, layers):
     return pixels
 
 
+def banner_cell(width, columns):
+    """Keep the base title centred while bringing evolution icons close to its outline."""
+    left, right = min(columns), width - 1 - max(columns)
+    if min(left, right) < 0:
+        raise ValueError("Banner lettering extends outside its cell")
+    inset = max(0, min(left, right) - 4) if max(left, right) > 10 else 0
+    return {"x": inset, "y": 0, "w": width - 2 * inset, "h": 32}
+
+
 def banner_png(out: Path, template: Path, glyphs, gaps, cell=160):
     """Cut-scene name banner (mbv_c): the game's white lettering with a 5x5 black outline, centred in the shown cell."""
     width, height, _, palette = read_png(template)
     _, end = lay_out(glyphs, gaps, 0)
     ink, _ = lay_out(glyphs, gaps, (cell - end) // 2)
-    write_png(out, width, height, letter(width, height, ink, [(SQUARE5, BANNER_OUTLINE)]), palette)
+    pixels = letter(width, height, ink, [(SQUARE5, BANNER_OUTLINE)])
+    columns = {i % width for i, color in enumerate(pixels) if color}
+    meta = json.loads(template.with_suffix(".json").read_text())
+    meta["Cells"] = [banner_cell(cell, columns)]
+    write_png(out, width, height, pixels, palette)
+    out.with_suffix(".json").write_text(json.dumps(meta, indent=4))
 
 
 def plate_png(out: Path, template: Path, glyphs, gaps, start=9, mark=None):

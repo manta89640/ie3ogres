@@ -1,6 +1,5 @@
 """Generate コンストラクションマン (CMD 488) and its two block sequences."""
 
-import json
 import math
 
 import castle_wall as wall
@@ -905,7 +904,7 @@ def script(shot):
     add(
         "setup_begin &",
         f'load_sprite 0, "mbv_c{SLOT}"',
-        "set_sprite_pos 0, 370, 162",
+        "set_sprite_pos 0, 380, 162",
         "show_sprite 0, 1",
         "op_3087 0, 50, 0",
     )
@@ -959,7 +958,7 @@ def script(shot):
             events += [(round(4 / rate), "op_3077 1 &")]
         if cut == 5 or (cut == 4 and shot):
             exit_tick = 2 * (STOMP + 6 - CUTS[5][1]) if cut == 5 else 30
-            events += [(exit_tick, "move_sprite 0, -115, 162, 16")]
+            events += [(exit_tick, "move_sprite 0, -124, 162, 16")]
         if cut == 6:
             events += [(36, "move_sprite 1, 48, 157, 10"), (68, "move_sprite 1, -160, 157, 16")]
         lines.append(wall._format_at_frames(events).rstrip())
@@ -1001,9 +1000,6 @@ def lettering():
     gaps = [1] * (len(glyph) - 1)
     assert kit.lay_out(glyph, gaps, 0)[1] <= 188
     kit.banner_png(banner, banners / "mbv_c161.png", glyph, gaps, cell=192)
-    meta = json.loads((banners / "mbv_c161.json").read_text())
-    meta["Cells"][0]["w"] = 192
-    banner.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
     kit.add_pack_entries(banners / "pack.json", [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
     glyph = [kit.cut_glyph(plates / f"mbd_c{i:08d}.png", kit.PLATE_INK, *p) for _, i, _, p in glyphs]
     # Leave the B at columns 79–84 like シューティングスター.

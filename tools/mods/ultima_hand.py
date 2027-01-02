@@ -2277,11 +2277,6 @@ def build_name_images():
     plate_glyphs = [kit.cut_glyph(PLATES / f"mbd_c{src:08d}.png", kit.PLATE_INK, *cols) for _, src, cols in PLATE_LETTERS]
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c115.png", banner_glyphs, BANNER_GAPS, cell=192)
-    banner.with_suffix(".json").write_text(
-        '{\n    "GXTexSizeS": 5,\n    "GXTexSizeT": 2,\n    "GXTexFmt": 3,\n    "Cells": [\n'
-        '        {\n            "x": 0,\n            "y": 0,\n            "w": 192,\n            "h": 32\n        }\n'
-        '    ]\n}\n'
-    )
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
     kit.plate_png(PLATES / f"mbd_c{SLOT:08d}.png", PLATES / "mbd_c00000115.png", plate_glyphs, PLATE_GAPS, start=9)
     meson = PLATES / "meson.build"

@@ -1058,7 +1058,7 @@ def act_script():
     set_effect_scale 0, 8.0
 {effect_setup}    setup_begin &
     load_sprite 0, "mbv_c{SLOT:03d}"
-    set_sprite_pos 0, 340, 166
+    set_sprite_pos 0, 360, 166
     show_sprite 0, 1
     op_3087 0, 50, 0
     op_3078 L1
@@ -1164,7 +1164,6 @@ def build_name_images():
     plate_glyphs = [kit.cut_glyph(PLATES / f"mbd_c{src:08d}.png", kit.PLATE_INK, *pcols) for _, src, _, pcols in LETTERS]
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c124.png", banner_glyphs, BANNER_GAPS, cell=160)
-    banner.with_suffix(".json").write_text((BANNERS / "mbv_c124.json").read_text())
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
     kit.plate_png(PLATES / f"mbd_c{SLOT:08d}.png", PLATES / "mbd_c00000124.png", plate_glyphs, PLATE_GAPS)
     meson = PLATES / "meson.build"

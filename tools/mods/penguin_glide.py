@@ -455,7 +455,6 @@ def lettering():
     letters = [kit.cut_glyph(banners/f"mbv_c{i}.png", kit.BANNER_INK, *x) for i, x, _ in parts]
     menu = [kit.cut_glyph(plates/f"mbd_c{i:08d}.png", kit.PLATE_INK, *y) for i, _, y in parts]
     kit.banner_png(banner, banners/"mbv_c295.png", letters, [3, 2])
-    banner.with_suffix(".json").write_bytes((banners/"mbv_c295.json").read_bytes())
     kit.add_pack_entries(banners/"pack.json", [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
     kit.plate_png(plate, plates/"mbd_c00000295.png", menu, [2, 1])
     path = plates/"meson.build"

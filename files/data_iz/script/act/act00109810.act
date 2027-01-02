@@ -39,7 +39,7 @@ function 1, 4097 {
     set_effect_pos 3, 0.0, 0.0, 0.0
     setup_begin &
     load_sprite 0, "mbv_c485"
-    set_sprite_pos 0, 340, 166
+    set_sprite_pos 0, 360, 166
     show_sprite 0, 1
     op_3087 0, 50, 0
     op_3078 L1

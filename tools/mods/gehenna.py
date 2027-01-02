@@ -362,7 +362,6 @@ def lettering():
     menu = [kit.cut_glyph(plates/f"mbd_c{i:08d}.png", kit.PLATE_INK, *b) for i, a, b in glyphs]
     kit.banner_png(banner, banners/"mbv_c426.png", title, [2, 2, 2, 2], cell=192)
     kit.plate_png(plate, plates/"mbd_c00000426.png", menu, [1, 1, 1, 1], start=8)
-    banner.with_suffix(".json").write_bytes((banners/"mbv_c481.json").read_bytes())
     kit.add_pack_entries(banners/"pack.json", [{"name":f"mbv_c{SLOT}.pac_", "file":banner.name}])
     path = plates/"meson.build"
     text = path.read_text()
@@ -458,7 +457,7 @@ def script():
         if cut == 1:
             events.append((8, "op_3077 2 &"))
         if start <= LAND <= end:
-            events.append((2*(LAND-start)+3, f"move_sprite 0, -104, {TITLE_Y}, 9"))
+            events.append((2*(LAND-start)+3, f"move_sprite 0, -124, {TITLE_Y}, 9"))
         for tick, command in sorted(events):
             add(f"    at_frame {tick} {{", "        "+command, "    }")
         if cut in (7, 9):

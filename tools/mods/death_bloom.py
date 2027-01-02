@@ -2208,7 +2208,6 @@ def build_name_images():
     plate_glyphs = [kit.cut_glyph(PLATES / f"mbd_c{src:08d}.png", kit.PLATE_INK, *cols) for _, src, _, cols in LETTERS]
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c210.png", banner_glyphs, [3, 3, 3])
-    banner.with_suffix(".json").write_text((BANNERS / "mbv_c210.json").read_text())
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
     mark = kit.cut_glyph(PLATES / "mbd_c00000233.png", {4}, 0, 112)
     kit.plate_png(PLATES / f"mbd_c{SLOT:08d}.png", PLATES / "mbd_c00000233.png", plate_glyphs, [1, 1, 1], mark=mark)

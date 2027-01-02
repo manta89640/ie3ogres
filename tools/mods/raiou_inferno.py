@@ -1746,7 +1746,6 @@ def build_name_images():
     assert kit.lay_out(p_glyphs, PLATE_GAPS, 9)[1] <= 78
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c104.png", b_glyphs, BANNER_GAPS, cell=160)
-    banner.with_suffix(".json").write_text((BANNERS / "mbv_c104.json").read_text())
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
     kit.plate_png(PLATES / f"mbd_c{SLOT:08d}.png", PLATES / "mbd_c00000104.png", p_glyphs, PLATE_GAPS, start=9)
     meson = PLATES / "meson.build"

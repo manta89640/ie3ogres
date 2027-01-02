@@ -448,7 +448,7 @@ def script():
         out.append(f"    load_effect {slot}, {slot}")
     out.append(f"""    setup_begin &
     load_sprite 0, "mbv_c{SLOT}"
-    set_sprite_pos 0, 352, 170
+    set_sprite_pos 0, 360, 170
     show_sprite 0, 1
     op_3087 0, 50, 0
     op_3078 L1
@@ -512,7 +512,6 @@ def lettering():
     banner = banners / f"mbv_c{SLOT}.png"
     letters = [kit.cut_glyph(banners / f"mbv_c{n}.png", kit.BANNER_INK, *b) for _, n, b, _ in glyphs]
     kit.banner_png(banner, banners / "mbv_c217.png", letters, [2, 2, 2, 3])
-    banner.with_suffix(".json").write_bytes((banners / "mbv_c217.json").read_bytes())
     kit.add_pack_entries(banners / "pack.json", [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
     plate = f"mbd_c{SLOT:08d}.png"
     template = plates / "mbd_c00000233.png"

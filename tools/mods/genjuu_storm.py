@@ -1,6 +1,5 @@
 """ゲンジュウストーム • 風 60 TP solo defense. Run with .venv/bin/python, then make mod."""
 
-import json
 import sys
 from math import pi, sin, sqrt
 
@@ -313,9 +312,6 @@ def lettering():
     pieces = [kit.cut_glyph(banners / f"mbv_c{i:03d}.png", kit.BANNER_INK, *b) for _, i, b, _ in glyphs]
     assert kit.lay_out(pieces, [1] * 3, 0)[1] <= 188
     kit.banner_png(banner, banners / "mbv_c189.png", pieces, [1] * 3, cell=192)
-    meta = json.loads((banners / "mbv_c189.json").read_text())
-    meta["Cells"][0]["w"] = 192
-    banner.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
     kit.add_pack_entries(banners / "pack.json", [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
     pieces = [kit.cut_glyph(plates / f"mbd_c{i:08d}.png", kit.PLATE_INK, *p) for _, i, _, p in glyphs]
     plate = f"mbd_c{SLOT:08d}.png"

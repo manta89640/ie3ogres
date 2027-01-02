@@ -315,7 +315,6 @@ def lettering():
     letters = [kit.cut_glyph(banners/f"mbv_c{i}.png", kit.BANNER_INK, a, b) for i, a, b in title_parts]
     menu = [kit.cut_glyph(plates/f"mbd_c{i:08d}.png", kit.PLATE_INK, a, b) for i, a, b in plate_parts]
     kit.banner_png(banner, banners/"mbv_c157.png", letters, [1, 1, 1, 1, 2, 2, 1, 1])
-    banner.with_suffix(".json").write_bytes((banners/"mbv_c157.json").read_bytes())
     kit.add_pack_entries(banners/"pack.json", [dict(name=f"mbv_c{SLOT}.pac_", file=banner.name)])
     patriot = plates/"mbd_c00000157.png"
     long_shot = kit.cut_glyph(patriot, {4}, 0, 112)

@@ -2,7 +2,6 @@
 """皇帝ペンギンＲ combines the Penguin No. 2 summon with a Kaen Ippitsu aerial volley."""
 
 import argparse
-import json
 import math
 
 import hissatsu_kit as kit
@@ -1280,9 +1279,6 @@ def build_name_images():
 
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c320.png", [b_kp, b_r], [2])
-    bmeta = json.loads((BANNERS / "mbv_c320.json").read_text())
-    bmeta["Cells"][0]["w"] = 160
-    banner.with_suffix(".json").write_text(json.dumps(bmeta, indent=4) + "\n")
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
 
     kit.plate_png(

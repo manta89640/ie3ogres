@@ -1405,7 +1405,6 @@ def build_name_images():
 
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c143.png", banner_glyphs, [4, 2, 2, 2])
-    banner.with_suffix(".json").write_text((BANNERS / "mbv_c143.json").read_text())
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
 
     sc_mark = kit.cut_glyph(PLATES / "mbd_c00000143.png", {13}, 75, 95)

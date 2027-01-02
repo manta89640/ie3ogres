@@ -441,7 +441,7 @@ def script():
         out.append(f"    load_effect {slot}, {slot}")
     out.append(f"""    setup_begin &
     load_sprite 0, "mbv_c{SLOT}"
-    set_sprite_pos 0, 352, 162
+    set_sprite_pos 0, 380, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
     op_3078 L1
@@ -505,7 +505,6 @@ def lettering():
     assert kit.lay_out(glyphs, gaps, 0)[1] <= 188
     banner = banners / f"mbv_c{SLOT}.png"
     kit.banner_png(banner, banners / "mbv_c104.png", glyphs, gaps, cell=192)
-    banner.with_suffix(".json").write_text((banners / "mbv_c104.json").read_text().replace('"w": 160', '"w": 192'))
     kit.add_pack_entries(banners / "pack.json", [{"name": f"mbv_c{SLOT}.pac_", "file": banner.name}])
     menu = {
         "マ": (111, 53, 60), "ル": (104, 68, 77), "チ": (170, 70, 77),

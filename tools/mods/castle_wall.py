@@ -1524,7 +1524,7 @@ def block_act_script():
     set_effect_pos 3, 0.0, 0.0, 0.0
     setup_begin &
     load_sprite 0, "mbv_c{SLOT:03d}"
-    set_sprite_pos 0, 360, 162
+    set_sprite_pos 0, 380, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
     op_3078 L2
@@ -1566,7 +1566,7 @@ def block_act_script():
             st_tick = round((T_STOMP_HIT - T_CUT2) * KF / SPEED)
             ev.append((st_tick, "op_3077 1 &"))
         elif nn == "03":
-            ev.append((round((T_BLOCK_END - T_CUT3 - 0.50) * KF / SPEED), "move_sprite 0, -104, 162, 18"))
+            ev.append((round((T_BLOCK_END - T_CUT3 - 0.50) * KF / SPEED), "move_sprite 0, -124, 162, 18"))
         extras = _format_at_frames(ev)
         if nn == "03":
             extras += "        at_frame L3 {\n            fade_out 1\n        }\n"
@@ -1630,7 +1630,7 @@ def shoot_block_act_script():
     set_effect_pos 3, 0.0, 0.0, 0.0
     setup_begin &
     load_sprite 0, "mbv_c{SLOT:03d}"
-    set_sprite_pos 0, 360, 135
+    set_sprite_pos 0, 380, 135
     show_sprite 0, 1
     op_3087 0, 50, 0
     if eq(op_4119(), 1) {{
@@ -1678,7 +1678,7 @@ def shoot_block_act_script():
         elif nn == "04_1":
             hit_tick = round(T_SB4_HIT * KF / SPEED)
             ev.append((hit_tick + 6, "move_sprite 1, 48, 157, 10"))
-            ev.append((hit_tick + 58, "move_sprite 0, -104, 135, 18"))
+            ev.append((hit_tick + 58, "move_sprite 0, -124, 135, 18"))
             ev.append((hit_tick + 58, "move_sprite 1, -160, 157, 18"))
         extras = _format_at_frames(ev)
         if nn == "04_1":
@@ -1738,7 +1738,6 @@ PLATE_GAPS = [1, 1, 1]
 
 
 def build_name_images():
-    import json
     banner_glyphs = [kit.cut_glyph(BANNERS / f"mbv_c{src:03d}.png", kit.BANNER_INK, *cols)
                      for _, src, cols in BANNER_LETTERS]
     plate_glyphs = [kit.cut_glyph(PLATES / f"mbd_c{src:08d}.png", kit.PLATE_INK, *cols)
@@ -1746,9 +1745,6 @@ def build_name_images():
 
     banner = BANNERS / f"mbv_c{SLOT:03d}.png"
     kit.banner_png(banner, BANNERS / "mbv_c161.png", banner_glyphs, BANNER_GAPS, cell=176)
-    meta = json.loads((BANNERS / "mbv_c161.json").read_text())
-    meta["Cells"][0]["w"] = 176
-    banner.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
     kit.add_pack_entries(BANNERS / "pack.json", [{"name": f"mbv_c{SLOT:03d}.pac_", "file": banner.name}])
 
     # Shoot Block superscript 'B' mark (index 5 on The Wall mbd_c00000120.png)

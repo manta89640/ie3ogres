@@ -114,6 +114,13 @@ offsets, then a u16 offset per node. Each node track starts with u16 flags:
 - `mbv_c<id>` (cut-scene banner): white lettering with a 5x5 black outline. `mbd_c<id>` (list plate): red lettering
   (index 9), 5x5 white outline, grey shadow one pixel right and down, and a superscript B (index 5) on shoot-block moves.
   `tools/mods/hissatsu_kit.py` cuts glyphs from existing names and redraws both.
+- `banner_png` writes the PNG and its cell JSON together. Keep that JSON when adding the PNG to the pack.
+  The evolution icon attaches to the cell edge. If either margin exceeds 10 pixels, the generator trims both
+  sides equally, leaving at least 4 pixels on the tighter side. The base lettering stays centred.
+- `nameplate_show` shifts the horizontal anchor by `floor(2400 / cellWidth)` percentage points for a 48-pixel
+  grade icon. A 160-pixel cell fits at x = 360 before entry and x = −104 after exit. For wider cells up to
+  192 pixels use x = 380 and x = −124. Keep x = 128 on screen. Run `tools/mods/test_custom_move_staging.py`
+  to check spacing and slide endpoints for both prefix and suffix icons.
 
 ## New effect models
 

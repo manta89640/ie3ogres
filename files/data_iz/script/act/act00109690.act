@@ -35,7 +35,7 @@ function 1, 4097 {
     set_effect_pos 3, 0.0, -500.0, 0.0
     setup_begin &
     load_sprite 0, "mbv_c496"
-    set_sprite_pos 0, 360, 162
+    set_sprite_pos 0, 380, 162
     show_sprite 0, 1
     op_3087 0, 50, 0
     op_3078 L1
@@ -346,7 +346,7 @@ function 1, 4097 {
             set_effect_mode 0, 4 &
         }
         at_frame 1 {
-            move_sprite 0, -104, 162, 16 &
+            move_sprite 0, -124, 162, 16 &
         }
         at_frame 35 {
             play_se 2, 11 &

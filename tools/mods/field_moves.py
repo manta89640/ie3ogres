@@ -64,7 +64,6 @@ def lettering(slot, name, *, chain=False):
         large.append(kit.cut_glyph(banners / f"mbv_c{source}.png", kit.BANNER_INK, x, y))
         small.append(kit.cut_glyph(plates / f"mbd_c{source:08d}.png", kit.PLATE_INK, a, b))
     kit.banner_png(banner, banners / "mbv_c189.png", large, [1 if slot == 448 else 2] * len(large))
-    banner.with_suffix(".json").write_bytes((banners / "mbv_c189.json").read_bytes())
     kit.add_pack_entries(banners / "pack.json", [{"name": f"mbv_c{slot}.pac_", "file": banner.name}])
     if slot == 448:
         small = [
