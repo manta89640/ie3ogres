@@ -222,11 +222,11 @@ def scale_vertex(point, u, v, light=1):
 def neck(bottom, top):
     def vertex(i, j):
         a = (i / 12 - .5) * tau
-        r = lerp(bottom, top, j/4)
-        point = [r*sin(a), j*5.25-2, r*(.94 if cos(a)>0 else 1.04)*cos(a)]
-        return point, (i/12, j/4), scale3(WHITE, .84+.15*cos(a+.5))
-    mesh = grid(vertex, 12, 4)
-    for j, cap in ((0, -2.35), (4, 19.35)):
+        r = lerp(bottom, top, j/2)
+        point = [r*sin(a), j*10.5-2, r*(.94 if cos(a)>0 else 1.04)*cos(a)]
+        return point, (i/12, j/2), scale3(WHITE, .84+.15*cos(a+.5))
+    mesh = grid(vertex, 12, 2)
+    for j, cap in ((0, -2.35), (2, 19.35)):
         mesh.extend([[vertex(i, j), vertex(i+1, j), ([0, cap, 0], (.62, .64), DEEP)] for i in range(12)])
     return mesh
 
@@ -311,14 +311,14 @@ def eyelid(width, height, side):
 
 def frill(sign):
     def vertex(i, j):
-        u, v = i/4, j/15
+        u, v = i/3, j/15
         lobe = cos(10*pi*v)
         length = 8.7 + 2.2*cos(v*pi) + .66*lobe - 1.5*v
         x = 1.9*sqrt(u) + 2*u + .34*u*lobe
         y = (2.9-5.5*v) + u*(2 - 6*v) + 1.8*sin(pi*u)*(1-v)
         z = -length*u + 1.1*sin(pi*v)
         return [sign*x, y, z], (u,v), scale3(WHITE, .91+.09*lobe)
-    return grid(vertex, 4, 15)
+    return grid(vertex, 3, 15)
 
 
 def photophores(bottom, top):
@@ -472,14 +472,16 @@ def guardian(move):
 
 
 def wave(profile, repeats, depth=1):
+    columns = 22
+
     def vertex(i, j):
-        a = (i/32 - .5) * 4.9
+        a = (i/columns - .5) * 4.9
         peak = (1 + .1*sin(3*a) + .065*cos(6*a) + .035*sin(11*a)) * (1 - smooth(span(abs(a), 1.46, 2.45)))
         r, h = profile[j]
         r += 2.4*sin(3*a+.045*h)
         point = [r*sin(a), (h+2)*peak-2, -r*cos(a)]
-        return point, (i*repeats/32, j*depth/(len(profile)-1)), WHITE
-    return grid(vertex, 32, len(profile)-1)
+        return point, (i*repeats/columns, j*depth/(len(profile)-1)), WHITE
+    return grid(vertex, columns, len(profile)-1)
 
 
 def fountain():
@@ -554,14 +556,16 @@ def sea(move):
 
 
 def surge(profile, repeats, depth=1):
+    columns = 14
+
     def vertex(i, j):
-        a = (i/22 - .5)*3.55
+        a = (i/columns - .5)*3.55
         r, z, light = profile[j]
         r *= 1 + .047*cos(7*a) + .033*sin(11*a)
         z += r*(1.3*sin(9*a) - 2.8*a*a)
         point = [32*sin(a)*r, 34*cos(a)*r, z]
-        return point, (i*repeats/22, j*depth/(len(profile)-1)), (light, light, 1)
-    return grid(vertex, 22, len(profile)-1)
+        return point, (i*repeats/columns, j*depth/(len(profile)-1)), (light, light, 1)
+    return grid(vertex, columns, len(profile)-1)
 
 
 def impact_spray():

@@ -78,7 +78,7 @@ def cable(count, offset):
             1.82,
             0.76,
             STEEL,
-            bevel=i == 1 and count >= 3,
+            bevel=False,
         )
     return mesh
 

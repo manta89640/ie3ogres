@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "editor"))
 
+from hissatsu_fill import budget_effect  # noqa: E402
 from hissatsu_visibility import gate_draws  # noqa: E402,F401
 from nitro import api, author  # noqa: E402
 
@@ -300,6 +301,8 @@ def aim(direction, up=(0.0, 1.0, 0.0)):
 # ---------------------------------------------------------------- files
 
 def write_pac(directory: Path, slots):
+    if directory.stem.startswith("eff") and directory.stem[3:].isdigit():
+        slots = list(budget_effect(int(directory.stem[3:]), slots))
     if directory.exists():
         shutil.rmtree(directory)
     directory.mkdir(parents=True)
