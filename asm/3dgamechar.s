@@ -266,15 +266,15 @@ _0205A320: .word ov16_02118880
 FUN_0205a324: ; 0x0205A324
 	stmfd sp!, {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
-	ldr r5, _0205A3D4 ; =FUN_020527d4
-	ldr r3, _0205A3D8 ; =FUN_0205a3f0
+	ldr r5, _0205A3D4 ; =_ZN6CModelD1Ev
+	ldr r3, _0205A3D8 ; =_ZN6CModelC1Ev
 	mov r1, #4
 	mov r2, #0x1bc
 	mov r4, r0
 	str r5, [sp]
 	bl __cxa_vec_ctor
-	ldr r5, _0205A3DC ; =FUN_020527ac
-	ldr r3, _0205A3E0 ; =FUN_02052780
+	ldr r5, _0205A3DC ; =_ZN8CTextureD1Ev
+	ldr r3, _0205A3E0 ; =_ZN8CTextureC1Ev
 	add r0, r4, #0x6f0
 	mov r1, #1
 	mov r2, #0x30
@@ -308,17 +308,17 @@ FUN_0205a324: ; 0x0205A324
 	mov r0, r4
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
-_0205A3D4: .word FUN_020527d4
-_0205A3D8: .word FUN_0205a3f0
-_0205A3DC: .word FUN_020527ac
-_0205A3E0: .word FUN_02052780
+_0205A3D4: .word _ZN6CModelD1Ev
+_0205A3D8: .word _ZN6CModelC1Ev
+_0205A3DC: .word _ZN8CTextureD1Ev
+_0205A3E0: .word _ZN8CTextureC1Ev
 _0205A3E4: .word _ZN7CMotionD1Ev
 _0205A3E8: .word _ZN7CMotionC1Ev
 _0205A3EC: .word ov16_02118880
 	arm_func_end FUN_0205a324
 
-	arm_func_start FUN_0205a3f0
-FUN_0205a3f0: ; 0x0205A3F0
+	arm_func_start _ZN6CModelC1Ev
+_ZN6CModelC1Ev: ; 0x0205A3F0
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r1, _0205A44C ; =0x02118854
 	mov r5, r0
@@ -331,8 +331,8 @@ FUN_0205a3f0: ; 0x0205A3F0
 	mov r2, #0x14
 	str r12, [sp]
 	bl __cxa_vec_ctor
-	ldr r12, _0205A458 ; =FUN_020527ac
-	ldr r3, _0205A45C ; =FUN_02052780
+	ldr r12, _0205A458 ; =_ZN8CTextureD1Ev
+	ldr r3, _0205A45C ; =_ZN8CTextureC1Ev
 	mov r1, r4
 	add r0, r5, #0xb0
 	mov r2, #0x30
@@ -345,9 +345,9 @@ FUN_0205a3f0: ; 0x0205A3F0
 _0205A44C: .word _ZTV6CModel+0x8
 _0205A450: .word _ZN7CMotionD1Ev
 _0205A454: .word _ZN7CMotionC1Ev
-_0205A458: .word FUN_020527ac
-_0205A45C: .word FUN_02052780
-	arm_func_end FUN_0205a3f0
+_0205A458: .word _ZN8CTextureD1Ev
+_0205A45C: .word _ZN8CTextureC1Ev
+	arm_func_end _ZN6CModelC1Ev
 
 	arm_func_start FUN_0205a460
 FUN_0205a460: ; 0x0205A460
@@ -379,19 +379,19 @@ FUN_0205a460: ; 0x0205A460
 	add r0, r6, #0x6f0
 	mov r1, #1
 	mov r2, #0x30
-	ldr r3, _0205A4FC ; =FUN_020527ac
+	ldr r3, _0205A4FC ; =_ZN8CTextureD1Ev
 	bl __cxa_vec_cleanup
 	mov r0, r6
 	mov r1, #4
 	mov r2, #0x1bc
-	ldr r3, _0205A500 ; =FUN_020527d4
+	ldr r3, _0205A500 ; =_ZN6CModelD1Ev
 	bl __cxa_vec_cleanup
 	mov r0, r6
 	ldmfd sp!, {r4, r5, r6, pc}
 _0205A4F4: .word ov16_02118880
 _0205A4F8: .word _ZN7CMotionD1Ev
-_0205A4FC: .word FUN_020527ac
-_0205A500: .word FUN_020527d4
+_0205A4FC: .word _ZN8CTextureD1Ev
+_0205A500: .word _ZN6CModelD1Ev
 	arm_func_end FUN_0205a460
 
 	arm_func_start _ZN11C3DGameChar8finalizeEv

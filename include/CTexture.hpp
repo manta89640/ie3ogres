@@ -17,10 +17,24 @@ public:
     bool FUN_ov16_02110bbc(archandle_t arcKey, const char *name, bool async);
     bool FUN_ov16_02110bfc(const char *path, bool async, size_t offset, size_t size, bool compressed, u8 strategy);
     /* ov16 0x02110db4 */ void releaseRes(void);
+    /* ov16 0x02110ffc */ void compactResource(void);
+
+    inline BOOL isEmpty(void)
+    {
+        return this->texRes == NULL ? TRUE : FALSE;
+    }
+
+    inline BOOL isAttached(void)
+    {
+        if (!this->isEmpty() && (this->flags & 1)) {
+            return TRUE;
+        }
+        return FALSE;
+    }
 
     SNsbResource *texRes;
     CModel *model;
-    u32 unkC;
+    u32 flags;
     NNSG3dPlttKey pltt;
     CNsbPlttHook nsbPlttHook;
 };

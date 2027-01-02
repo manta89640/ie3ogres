@@ -162,7 +162,6 @@ ie3ogre_asm += files(
     '2dgamechar.s',
     '3dgamechar.s',
     '3dgameeffect.s',
-    '3dgamemap.s',
     '3dgamemapobject.s',
     'actor2d.s',
     'arm9_02028fa0.s',

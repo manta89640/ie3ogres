@@ -560,7 +560,7 @@ FUN_0202ad64: ; 0x0202AD64
 	bl FUN_ov16_0211680c
 	ldr r0, _0202AE24 ; =g3DGameMap
 	ldr r0, [r0]
-	bl FUN_0205d420
+	bl _ZN10C3DGameMap6renderEv
 	ldr r0, [r9]
 	bl FUN_ov16_02116820
 	ldr r8, _0202AE28 ; =g3DGameMapObject

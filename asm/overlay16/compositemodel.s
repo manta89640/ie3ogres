@@ -2,19 +2,19 @@
 .public _ZN6CModel9getResMdlEv
 .public FUN_02053c20
 .public FUN_ov16_020fa760
-.public FUN_ov16_020f9cdc
+.public _ZN6CModel5resetEv
 .public FUN_ov16_02110b80
 .public _ZN7CMotion5clearEv
-.public FUN_ov16_020fa340
+.public _ZN6CModel14setMotionFrameElm
 .public NNS_G3dGeBufferOP_N
 .public NNS_G3dGlbFlushVP
 .public FUN_02053b48
 .public FUN_ov16_020fa248
-.public FUN_ov16_020fa154
-.public FUN_ov16_020fa5f4
+.public _ZN6CModel6reloadEv
+.public _ZN6CModel14releaseTextureEi
 .public FUN_ov16_02110db4
 .public _ZN7CMotion7releaseEv
-.public FUN_ov16_020fa8a0
+.public _ZN6CModel13releaseMotionEi
 .public _ZN15CNsbResourceMan7releaseEP12SNsbResource
 .public gNsbResourceMan
 .public FUN_ov16_020f9edc
@@ -24,18 +24,18 @@
 .public sprintf
 .public _ZN15CNsbResourceMan11getFromPathEPKch
 .public _ZN15CNsbResourceMan11tryFinalizeEP12SNsbResource
-.public _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceih
+.public _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceii
 .public _ZN7CMotion3setEP12SNsbResource
-.public FUN_ov16_020fa7f0
+.public _ZN6CModel12setMotionResEP12SNsbResourcei
 .public FUN_ov16_020faf5c
 .public FUN_ov16_02110f00
 .public FUN_ov16_020fa924
 .public FUN_ov16_020fa93c
-.public FUN_ov16_020fa930
-.public FUN_ov16_020f9f7c
-.public FUN_ov16_020faa1c
-.public FUN_ov16_020fa838
-.public FUN_ov16_020faa34
+.public _ZN6CModel16isRenderObjReadyEv
+.public _ZN6CModel14setupRenderObjEii
+.public _ZN6CModel9getMotionEm
+.public _ZN6CModel10loadMotionEim
+.public _ZN6CModel10getTextureEm
 .public FUN_ov16_02110f78
 .public FUN_ov16_020faa4c
 .public FUN_ov16_020faa7c
@@ -68,7 +68,7 @@
 .public gPalSkin3dFile
 .public gGlovesInfoFile
 .public gMissInfoFile
-.public FUN_ov16_02110ffc
+.public _ZN8CTexture15compactResourceEv
 .public _ZN6CModel5closeEv
 .public FUN_ov16_021110ac
 .public _ZN6CModel5setupEv
@@ -187,7 +187,7 @@ FUN_ov16_020fb448: ; 0x020FB448
 	mov r5, #0x1bc
 _020FB458:
 	mla r0, r6, r5, r4
-	bl FUN_ov16_020f9cdc
+	bl _ZN6CModel5resetEv
 	add r6, r6, #1
 	cmp r6, #4
 	blt _020FB458
@@ -253,14 +253,14 @@ _020FB530:
 	mla r0, r7, r4, r8
 	mov r1, r6
 	mov r2, r5
-	bl FUN_ov16_020fa340
+	bl _ZN6CModel14setMotionFrameElm
 	add r7, r7, #1
 	cmp r7, #4
 	blt _020FB530
 	ldr r1, [r8, #0x884]
 	mov r0, r8
 	mov r2, #1
-	bl FUN_ov16_020fa340
+	bl _ZN6CModel14setMotionFrameElm
 	mov r0, r6
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 	arm_func_end FUN_ov16_020fb504
@@ -338,7 +338,7 @@ FUN_ov16_020fb650: ; 0x020FB650
 	mlalo r0, r1, r2, r0
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
-	bl FUN_ov16_020fa154
+	bl _ZN6CModel6reloadEv
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020fb650
 
@@ -360,7 +360,7 @@ FUN_ov16_020fb674: ; 0x020FB674
 	cmp r0, #0
 	ldmeqfd sp!, {r4, pc}
 	mov r0, r2
-	bl FUN_ov16_020fa5f4
+	bl _ZN6CModel14releaseTextureEi
 	mov r0, r4
 	bl FUN_ov16_02110db4
 	ldmfd sp!, {r4, pc}
@@ -390,7 +390,7 @@ _020FB6F0:
 _020FB704:
 	mla r0, r5, r4, r7
 	mov r1, r6
-	bl FUN_ov16_020fa8a0
+	bl _ZN6CModel13releaseMotionEi
 	add r5, r5, #1
 	cmp r5, #4
 	blt _020FB704
@@ -665,7 +665,7 @@ _020FBA98:
 	ldr r0, [r0]
 	ldr r3, [r11, r8, lsl #2]
 	add r2, r8, #1
-	bl _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceih
+	bl _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceii
 	movs r9, r0
 	beq _020FBB2C
 	cmp r8, #0
@@ -691,7 +691,7 @@ _020FBAEC:
 	mla r0, r7, r4, r10
 	mov r1, r9
 	mov r2, r6
-	bl FUN_ov16_020fa7f0
+	bl _ZN6CModel12setMotionResEP12SNsbResourcei
 _020FBB10:
 	add r7, r7, #1
 _020FBB14:
@@ -739,7 +739,7 @@ _020FBBA0:
 	ldr r1, [r10, #0x974]
 	ldr r3, [r7, r8, lsl #2]
 	mov r2, r8
-	bl _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceih
+	bl _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceii
 	movs r9, r0
 	beq _020FBC10
 	cmp r8, #0
@@ -760,7 +760,7 @@ _020FBBE8:
 	mov r0, r10
 	mov r1, r9
 	mov r2, r11
-	bl FUN_ov16_020fa7f0
+	bl _ZN6CModel12setMotionResEP12SNsbResourcei
 _020FBC04:
 	ldr r0, [r5]
 	mov r1, r9
@@ -842,7 +842,7 @@ _020FBCF0:
 	cmp r0, #0
 	bne _020FBE24
 	add r0, r10, r7
-	bl FUN_ov16_020fa930
+	bl _ZN6CModel16isRenderObjReadyEv
 	cmp r0, #0
 	bne _020FBD40
 	mov r0, r10
@@ -851,7 +851,7 @@ _020FBCF0:
 	mov r2, r0
 	mov r1, r6
 	add r0, r10, r7
-	bl FUN_ov16_020f9f7c
+	bl _ZN6CModel14setupRenderObjEii
 	cmp r0, #0
 	moveq r0, r6
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -863,7 +863,7 @@ _020FBD40:
 _020FBD50:
 	mov r1, r4
 	add r0, r10, r7
-	bl FUN_ov16_020faa1c
+	bl _ZN6CModel9getMotionEm
 	ldr r1, [r0, #4]
 	mov r2, r5
 	cmp r1, #0
@@ -880,7 +880,7 @@ _020FBD50:
 	mov r1, r4
 	mov r2, r6
 	add r0, r10, r7
-	bl FUN_ov16_020fa838
+	bl _ZN6CModel10loadMotionEim
 	cmp r0, #0
 	moveq r0, r6
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -894,7 +894,7 @@ _020FBDAC:
 _020FBDC4:
 	mov r1, r9
 	add r0, r10, r7
-	bl FUN_ov16_020faa34
+	bl _ZN6CModel10getTextureEm
 	ldr r1, [r0, #4]
 	cmp r1, #0
 	moveq r1, r4
@@ -1286,7 +1286,7 @@ FUN_ov16_020fc288: ; 0x020FC288
 	mov r1, r4
 	add r0, r5, #0
 	moveq r11, #0
-	bl FUN_ov16_020faa34
+	bl _ZN6CModel10getTextureEm
 	mov r6, r0
 	ldr r0, [r6, #4]
 	cmp r0, #0
@@ -1403,10 +1403,10 @@ _020FC488: .word gMissInfoFile
 FUN_ov16_020fc48c: ; 0x020FC48C
 	stmfd sp!, {r3, lr}
 	mov r1, #0
-	bl FUN_ov16_020faa34
+	bl _ZN6CModel10getTextureEm
 	cmp r0, #0
 	ldmeqfd sp!, {r3, pc}
-	bl FUN_ov16_02110ffc
+	bl _ZN8CTexture15compactResourceEv
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020fc48c
 

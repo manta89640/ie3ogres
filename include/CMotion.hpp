@@ -29,6 +29,16 @@ public:
     /* ov16 0x020fc898 */ void detach(void);
     /* ov16 0x020fc8d0 */ int tryFinalise(void);
 
+    inline BOOL isEmpty(void)
+    {
+        return this->anmRes == NULL ? TRUE : FALSE;
+    }
+
+    inline BOOL isLoaded(void)
+    {
+        return (this->anmRes != NULL && this->anmObj != NULL) ? TRUE : FALSE;
+    }
+
     SNsbResource *anmRes;
     bool isAttached;
     u8 pad9;

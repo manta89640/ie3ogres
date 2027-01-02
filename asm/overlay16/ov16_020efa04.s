@@ -409,8 +409,8 @@ _020EFF10: .word gFieldScrollX
 _020EFF14: .word gFieldScrollY
 	arm_func_end _Z18WorldToMatchCamerallPlS_
 
-	arm_func_start FUN_ov16_020eff18
-FUN_ov16_020eff18: ; 0x020EFF18
+	arm_func_start _Z18FieldPosToWorldPosPK7VecFx32PS_PKlS4_
+_Z18FieldPosToWorldPosPK7VecFx32PS_PKlS4_: ; 0x020EFF18
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #8
 	movs r5, r2
@@ -533,7 +533,7 @@ _020F0064:
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 _020F00D0: .word gWorldScale
 _020F00D4: .word gFieldEnvData
-	arm_func_end FUN_ov16_020eff18
+	arm_func_end _Z18FieldPosToWorldPosPK7VecFx32PS_PKlS4_
 
 	arm_func_start FUN_ov16_020f00d8
 FUN_ov16_020f00d8: ; 0x020F00D8
@@ -631,8 +631,8 @@ _020F0220:
 _020F0234: .word gActiveUnitMan
 	arm_func_end FUN_ov16_020f00d8
 
-	arm_func_start FUN_ov16_020f0238
-FUN_ov16_020f0238: ; 0x020F0238
+	arm_func_start _Z18DirToWorldRotationiP7VecFx32
+_Z18DirToWorldRotationiP7VecFx32: ; 0x020F0238
 	mov r2, r0, lsr #0x1f
 	rsb r0, r2, r0, lsl #29
 	add r0, r2, r0, ror #29
@@ -642,7 +642,7 @@ FUN_ov16_020f0238: ; 0x020F0238
 	str r2, [r1]
 	stmib r1, {r0, r2}
 	bx lr
-	arm_func_end FUN_ov16_020f0238
+	arm_func_end _Z18DirToWorldRotationiP7VecFx32
 
 	arm_func_start _Z20FlipFieldCoordinatesPlS_
 _Z20FlipFieldCoordinatesPlS_: ; 0x020F025C

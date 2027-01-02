@@ -13,9 +13,9 @@
 .public _ZN16CSceneScriptDataC1Ev
 .public ov16_02118880
 .public __cxa_vec_ctor
-.public FUN_020527d4
-.public FUN_020527ac
-.public FUN_02052780
+.public _ZN6CModelD1Ev
+.public _ZN8CTextureD1Ev
+.public _ZN8CTextureC1Ev
 .public _ZN7CMotionD1Ev
 .public _ZN7CMotionC1Ev
 .public FUN_ov16_021110fc

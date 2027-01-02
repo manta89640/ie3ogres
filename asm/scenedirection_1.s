@@ -5996,7 +5996,7 @@ _ZN15CSceneDirection12loadStageMapEiPci: ; 0x0203533C
 	ldr r0, [r6]
 	mov r1, r8
 	mov r2, r7
-	bl FUN_0205d734
+	bl _ZN10C3DGameMap9loadModelEPKci
 	str r0, [r4, #4]
 	str r7, [sp]
 	mov r2, #0
@@ -6004,12 +6004,12 @@ _ZN15CSceneDirection12loadStageMapEiPci: ; 0x0203533C
 	ldr r0, [r6]
 	ldr r1, [r4, #4]
 	mov r3, r8
-	bl FUN_0205d9a4
+	bl _ZN10C3DGameMap11loadTextureEiiPKcbb
 	ldr r1, [r4, #4]
 	ldr r0, [r6]
 	mov r2, r8
 	mov r3, r7
-	bl FUN_0205dbdc
+	bl _ZN10C3DGameMap10loadMotionEiPKci
 	ldr r0, [r6]
 	ldr r0, [r0, #0x18]
 	cmp r0, #0
@@ -6037,7 +6037,7 @@ _020353E4:
 	ldr r1, [r4, #4]
 	ldr r0, [r0]
 	ldr r2, _02035444 ; =0x0209A7F4
-	bl FUN_0205dec8
+	bl _ZN10C3DGameMap17setFieldTransformEiPK7VecFx32iiPKlS4_
 _02035428:
 	ldrh r1, [r4, #0xa]
 	mov r0, #1
@@ -6064,7 +6064,7 @@ _ZN15CSceneDirection15releaseStageMapEi: ; 0x02035448
 	ldr r0, _02035494 ; =g3DGameMap
 	ldr r1, [r4, #4]
 	ldr r0, [r0]
-	bl FUN_0205dd98
+	bl _ZN10C3DGameMap10unloadSlotEi
 _02035480:
 	mov r0, r4
 	mov r1, #0
@@ -6088,17 +6088,17 @@ _ZN15CSceneDirection16isStageMapLoadedEi: ; 0x02035498
 	ldr r4, _020354FC ; =g3DGameMap
 	ldr r1, [r5, #4]
 	ldr r0, [r4]
-	bl FUN_0205dd38
+	bl _ZN10C3DGameMap12activateSlotEi
 	cmp r0, #0
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	ldr r1, [r5, #4]
 	ldr r0, [r4]
 	mov r2, #0x100
-	bl FUN_0205dea8
+	bl _ZN10C3DGameMap12setSlotFlagsEim
 	ldr r0, [r4]
 	mov r1, #2
-	bl FUN_0205e164
+	bl _ZN10C3DGameMap11setAnimModeEm
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
 _020354FC: .word g3DGameMap
@@ -6168,7 +6168,7 @@ _02035590:
 	ldr r0, [r0]
 	mov r2, r6
 	mov r3, r5
-	bl FUN_0205dec8
+	bl _ZN10C3DGameMap17setFieldTransformEiPK7VecFx32iiPKlS4_
 	add sp, sp, #0x14
 	ldmfd sp!, {r4, r5, r6, r7, pc}
 _020355F0: .word gUtilGame
@@ -6197,7 +6197,7 @@ _ZN15CSceneDirection12moveStageMapEiilllil: ; 0x020355F8
 	ldr r2, [r4, #4]
 	ldr r1, [r0]
 	add r0, sp, #4
-	bl FUN_0205e084
+	bl _ZN10C3DGameMap14getTranslationEi
 	ldr r12, [sp, #4]
 	ldr r3, [sp, #8]
 	ldr r2, [sp, #0xc]
@@ -6235,7 +6235,7 @@ _020356B4:
 	ldr r1, [r4, #4]
 	ldr r2, [sp, #0x10]
 	ldr r3, [sp, #0x14]
-	bl FUN_0205e01c
+	bl _ZN10C3DGameMap14setTranslationEilll
 	add sp, sp, #0x28
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020356E4:
@@ -6321,7 +6321,7 @@ _ZN15CSceneDirection14rotateStageMapEillli: ; 0x02035758
 	ldr r0, [r0]
 	mov r2, r2, lsr #0x10
 	mov r3, r3, lsr #0x10
-	bl FUN_0205e050
+	bl _ZN10C3DGameMap11setRotationEilll
 	add sp, sp, #0x1c
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, pc}
 _02035828:
@@ -6329,7 +6329,7 @@ _02035828:
 	ldr r2, [r4, #4]
 	ldr r1, [r0]
 	add r0, sp, #4
-	bl FUN_0205e0f4
+	bl _ZN10C3DGameMap11getRotationEi
 	ldr r9, [sp, #4]
 	mov r3, #0x1680000
 	umull r0, lr, r9, r3
@@ -6428,7 +6428,7 @@ _ZN15CSceneDirection19setStageNodeVisibleEiPKci: ; 0x02035988
 	ldr r0, _020359BC ; =g3DGameMap
 	ldr r1, [r12, #4]
 	ldr r0, [r0]
-	bl FUN_0205e254
+	bl _ZN10C3DGameMap14setNodeVisibleEiPKci
 	ldmfd sp!, {r3, pc}
 _020359BC: .word g3DGameMap
 	arm_func_end _ZN15CSceneDirection19setStageNodeVisibleEiPKci
@@ -6457,7 +6457,7 @@ _020359EC:
 	add r1, r1, #0x3000
 	ldr r0, [r6]
 	ldr r1, [r1, #0xa74]
-	bl FUN_0205dd98
+	bl _ZN10C3DGameMap10unloadSlotEi
 _02035A18:
 	mla r0, r9, r4, r8
 	mov r1, r7
@@ -6492,7 +6492,7 @@ _02035A54:
 	tst r0, #0x10
 	beq _02035A98
 	ldr r0, [r4]
-	bl FUN_0205de18
+	bl _ZN10C3DGameMap8pollLoadEi
 	cmp r0, #0
 	ldreqh r1, [r6, #0xa]
 	ldreq r0, _02035C44 ; =0x0000FFEF
@@ -6501,7 +6501,7 @@ _02035A54:
 _02035A98:
 	ldr r1, [r6, #4]
 	ldr r0, [r4]
-	bl FUN_0205cc5c
+	bl _ZN10C3DGameMap7getSlotEi
 	cmp r0, #0
 	moveq r0, #0
 	beq _02035AC0
@@ -6520,7 +6520,7 @@ _02035AC0:
 	ldr r1, [r4]
 	ldr r2, [r6, #4]
 	add r0, sp, #0x10
-	bl FUN_0205e084
+	bl _ZN10C3DGameMap14getTranslationEi
 	ldr r2, [sp, #0x10]
 	ldr r1, [sp, #0x14]
 	ldr r0, [sp, #0x18]
@@ -6554,7 +6554,7 @@ _02035B4C:
 	ldr r1, [r6, #4]
 	ldr r2, [sp, #0x28]
 	ldr r3, [sp, #0x2c]
-	bl FUN_0205e01c
+	bl _ZN10C3DGameMap14setTranslationEilll
 	ldrh r0, [r6, #0xc]
 	cmp r0, #0
 	ldreqh r1, [r6, #0xa]
@@ -6568,7 +6568,7 @@ _02035B80:
 	ldr r1, [r4]
 	ldr r2, [r6, #4]
 	add r0, sp, #4
-	bl FUN_0205e0f4
+	bl _ZN10C3DGameMap11getRotationEi
 	ldr r2, [sp, #4]
 	ldr r1, [sp, #8]
 	ldr r0, [sp, #0xc]
@@ -6601,7 +6601,7 @@ _02035BF8:
 	ldr r0, [r4]
 	ldr r1, [r6, #4]
 	ldr r3, [sp, #0x20]
-	bl FUN_0205e050
+	bl _ZN10C3DGameMap11setRotationEilll
 	ldrh r0, [r6, #0xe]
 	cmp r0, #0
 	ldreqh r1, [r6, #0xa]

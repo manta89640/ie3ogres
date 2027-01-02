@@ -87,7 +87,7 @@ FUN_02052548: ; 0x02052548
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x70
-	bl FUN_ov16_020fa154
+	bl _ZN6CModel6reloadEv
 	add r0, r5, #0x22c
 	ldr r1, [r0]
 	ldr r1, [r1, #0x20]
@@ -114,7 +114,7 @@ _0205257C:
 	bl MIi_CpuClearFast
 	add r0, r5, #0x70
 	str r4, [r5, #0x6c]
-	bl FUN_ov16_020f9cdc
+	bl _ZN6CModel5resetEv
 	add r0, r5, #0x22c
 	ldr r1, [r0]
 	ldr r1, [r1, #8]
@@ -160,8 +160,8 @@ _ZN14C3DMagicCameraC1Ev: ; 0x02052618
 	mov r2, #0x14
 	str r5, [sp]
 	bl __cxa_vec_ctor
-	ldr r5, _02052734 ; =FUN_020527ac
-	ldr r3, _02052738 ; =FUN_02052780
+	ldr r5, _02052734 ; =_ZN8CTextureD1Ev
+	ldr r3, _02052738 ; =_ZN8CTextureC1Ev
 	mov r1, r6
 	add r0, r4, #0x120
 	mov r2, #0x30
@@ -200,7 +200,7 @@ _ZN14C3DMagicCameraC1Ev: ; 0x02052618
 	bl MIi_CpuClearFast
 	str r6, [r4, #0x6c]
 	add r0, r4, #0x70
-	bl FUN_ov16_020f9cdc
+	bl _ZN6CModel5resetEv
 	add r0, r4, #0x22c
 	ldr r1, [r0]
 	ldr r1, [r1, #8]
@@ -216,8 +216,8 @@ _02052724: .word unk_02090608
 _02052728: .word _ZTV6CModel+0x8
 _0205272C: .word _ZN7CMotionD1Ev
 _02052730: .word _ZN7CMotionC1Ev
-_02052734: .word FUN_020527ac
-_02052738: .word FUN_02052780
+_02052734: .word _ZN8CTextureD1Ev
+_02052738: .word _ZN8CTextureC1Ev
 _0205273C: .word ov16_02118880
 	arm_func_end _ZN14C3DMagicCameraC1Ev
 
@@ -245,8 +245,8 @@ _ZN7CMotionD1Ev: ; 0x02052760
 _0205277C: .word _ZTV7CMotion+0x8
 	arm_func_end _ZN7CMotionD1Ev
 
-	arm_func_start FUN_02052780
-FUN_02052780: ; 0x02052780
+	arm_func_start _ZN8CTextureC1Ev
+_ZN8CTextureC1Ev: ; 0x02052780
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r1, _020527A8 ; =0x02090618
@@ -258,30 +258,30 @@ FUN_02052780: ; 0x02052780
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _020527A8: .word _ZTV8CTexture+0x8
-	arm_func_end FUN_02052780
+	arm_func_end _ZN8CTextureC1Ev
 
-	arm_func_start FUN_020527ac
-FUN_020527ac: ; 0x020527AC
+	arm_func_start _ZN8CTextureD1Ev
+_ZN8CTextureD1Ev: ; 0x020527AC
 	stmfd sp!, {r4, lr}
 	ldr r1, _020527D0 ; =0x02090618
 	mov r4, r0
 	str r1, [r4]
 	bl FUN_ov16_02110bb0
 	add r0, r4, #0x14
-	bl FUN_ov16_0211111c
+	bl _ZN12CNsbPlttHookD1Ev
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _020527D0: .word _ZTV8CTexture+0x8
-	arm_func_end FUN_020527ac
+	arm_func_end _ZN8CTextureD1Ev
 
-	arm_func_start FUN_020527d4
-FUN_020527d4: ; 0x020527D4
+	arm_func_start _ZN6CModelD1Ev
+_ZN6CModelD1Ev: ; 0x020527D4
 	stmfd sp!, {r3, r4, r5, lr}
 	mov r5, r0
 	add r0, r5, #0x1a0
-	bl FUN_ov16_0211111c
+	bl _ZN12CNsbPlttHookD1Ev
 	mov r4, #5
-	ldr r3, _02052818 ; =FUN_020527ac
+	ldr r3, _02052818 ; =_ZN8CTextureD1Ev
 	mov r1, r4
 	add r0, r5, #0xb0
 	mov r2, #0x30
@@ -293,9 +293,9 @@ FUN_020527d4: ; 0x020527D4
 	bl __cxa_vec_cleanup
 	mov r0, r5
 	ldmfd sp!, {r3, r4, r5, pc}
-_02052818: .word FUN_020527ac
+_02052818: .word _ZN8CTextureD1Ev
 _0205281C: .word _ZN7CMotionD1Ev
-	arm_func_end FUN_020527d4
+	arm_func_end _ZN6CModelD1Ev
 
 	arm_func_start FUN_02052820
 FUN_02052820: ; 0x02052820
@@ -313,12 +313,12 @@ FUN_02052820: ; 0x02052820
 	add r0, r5, #0x238
 	bl _ZN16CSceneScriptDataD1Ev
 	add r0, r5, #0x210
-	bl FUN_ov16_0211111c
+	bl _ZN12CNsbPlttHookD1Ev
 	add r0, r5, #0x120
 	mov r4, #5
 	mov r1, r4
 	mov r2, #0x30
-	ldr r3, _02052898 ; =FUN_020527ac
+	ldr r3, _02052898 ; =_ZN8CTextureD1Ev
 	bl __cxa_vec_cleanup
 	mov r1, r4
 	add r0, r5, #0xbc
@@ -329,7 +329,7 @@ FUN_02052820: ; 0x02052820
 	ldmfd sp!, {r3, r4, r5, pc}
 _02052890: .word unk_02090608
 _02052894: .word ov16_02118880
-_02052898: .word FUN_020527ac
+_02052898: .word _ZN8CTextureD1Ev
 _0205289C: .word _ZN7CMotionD1Ev
 	arm_func_end FUN_02052820
 
@@ -349,12 +349,12 @@ FUN_020528a0: ; 0x020528A0
 	add r0, r5, #0x238
 	bl _ZN16CSceneScriptDataD1Ev
 	add r0, r5, #0x210
-	bl FUN_ov16_0211111c
+	bl _ZN12CNsbPlttHookD1Ev
 	add r0, r5, #0x120
 	mov r4, #5
 	mov r1, r4
 	mov r2, #0x30
-	ldr r3, _02052920 ; =FUN_020527ac
+	ldr r3, _02052920 ; =_ZN8CTextureD1Ev
 	bl __cxa_vec_cleanup
 	mov r1, r4
 	add r0, r5, #0xbc
@@ -367,7 +367,7 @@ FUN_020528a0: ; 0x020528A0
 	ldmfd sp!, {r3, r4, r5, pc}
 _02052918: .word unk_02090608
 _0205291C: .word ov16_02118880
-_02052920: .word FUN_020527ac
+_02052920: .word _ZN8CTextureD1Ev
 _02052924: .word _ZN7CMotionD1Ev
 	arm_func_end FUN_020528a0
 
@@ -627,7 +627,7 @@ FUN_02052c70: ; 0x02052C70
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r10, r0
 	add r0, r10, #0x70
-	bl FUN_ov16_020fa930
+	bl _ZN6CModel16isRenderObjReadyEv
 	cmp r0, #0
 	movne r0, #1
 	ldmnefd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -692,20 +692,20 @@ _02052CAC:
 	add r0, r10, #0x70
 	mov r1, #0
 	mov r2, r11
-	bl FUN_ov16_020f9f7c
+	bl _ZN6CModel14setupRenderObjEii
 	mov r1, #0
 	add r0, r10, #0x70
 	mov r2, r1
-	bl FUN_ov16_020fa838
+	bl _ZN6CModel10loadMotionEim
 	mov r1, #0
 	add r0, r10, #0x70
-	bl FUN_ov16_020fa8b8
+	bl _ZN6CModel12attachMotionEi
 	ldr r1, _02052DC4 ; =0x0208F6F0
 	add r0, r10, #0x70
 	ldr r1, [r1, #0x24]
 	mov r2, r1
 	mov r3, r1
-	bl FUN_ov16_020fa504
+	bl _ZN6CModel8setScaleElll
 	mov r0, r10
 	bl FUN_020524f4
 	mov r0, r11
@@ -859,7 +859,7 @@ _ZN14C3DMagicCamera6updateEm: ; 0x02052F9C
 	ldr r1, [r4, #0x250]
 	add r0, r4, #0x70
 	mvn r2, #0
-	bl FUN_ov16_020fa340
+	bl _ZN6CModel14setMotionFrameElm
 	add r0, r4, #0x70
 	bl FUN_ov16_020fa300
 	add r0, r4, #0x22c
@@ -967,21 +967,21 @@ _0205312C:
 	ldmfd sp!, {r4, pc}
 	arm_func_end FUN_020530e0
 
-	arm_func_start FUN_02053134
-FUN_02053134: ; 0x02053134
+	arm_func_start _ZN8CTextureD0Ev
+_ZN8CTextureD0Ev: ; 0x02053134
 	stmfd sp!, {r4, lr}
 	ldr r1, _02053160 ; =0x02090618
 	mov r4, r0
 	str r1, [r4]
 	bl FUN_ov16_02110bb0
 	add r0, r4, #0x14
-	bl FUN_ov16_0211111c
+	bl _ZN12CNsbPlttHookD1Ev
 	mov r0, r4
 	bl _ZdlPv
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
 _02053160: .word _ZTV8CTexture+0x8
-	arm_func_end FUN_02053134
+	arm_func_end _ZN8CTextureD0Ev
 
 	arm_func_start _ZN7CMotionD0Ev
 _ZN7CMotionD0Ev: ; 0x02053164
@@ -1010,8 +1010,8 @@ unk_02090608:
 	.global _ZTV8CTexture
 _ZTV8CTexture:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.word FUN_020527ac
-	.word FUN_02053134
+	.word _ZN8CTextureD1Ev
+	.word _ZN8CTextureD0Ev
 	.global _ZTV7CMotion
 _ZTV7CMotion:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

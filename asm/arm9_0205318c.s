@@ -1152,21 +1152,21 @@ _020540C8:
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_02054070
 
-	arm_func_start FUN_020540e0
-FUN_020540e0: ; 0x020540E0
+	arm_func_start _ZN13CMapCollisionC1Ev
+_ZN13CMapCollisionC1Ev: ; 0x020540E0
 	mov r1, #0
 	str r1, [r0, #4]
 	str r1, [r0, #0xc]
 	bx lr
-	arm_func_end FUN_020540e0
+	arm_func_end _ZN13CMapCollisionC1Ev
 
-	arm_func_start FUN_020540f0
-FUN_020540f0: ; 0x020540F0
+	arm_func_start _ZN13CMapCollisionD1Ev
+_ZN13CMapCollisionD1Ev: ; 0x020540F0
 	bx lr
-	arm_func_end FUN_020540f0
+	arm_func_end _ZN13CMapCollisionD1Ev
 
-	arm_func_start FUN_020540f4
-FUN_020540f4: ; 0x020540F4
+	arm_func_start _ZN13CMapCollision7releaseEv
+_ZN13CMapCollision7releaseEv: ; 0x020540F4
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #0xc]
@@ -1186,7 +1186,7 @@ _02054114:
 	str r0, [r4, #4]
 	str r0, [r4, #8]
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_020540f4
+	arm_func_end _ZN13CMapCollision7releaseEv
 
 	.data
 	.global unk_02090698

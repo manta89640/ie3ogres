@@ -854,3 +854,18 @@ six-byte away-player records. Cache the saved roster before the restore loop.
 In `updateUnitMovementMotion`, cache the field presence and load z before x
 from the output position. Disabling common subexpressions and propagation
 produces the original `stmia` for the pair.
+
+### File-scope globals and `arm9_init.hpp`
+
+Defining any file-scope variable in `.data` or `.bss` (including `static`
+arrays or a vtable) switches `arm9_init.hpp`'s `.init` routine from its
+`0x50`-byte `stmib` layout to the `0x54`-byte layout. Keeping fallback string
+tables in a companion `*_data.s` file (referenced via `extern`) preserves the
+`0x50`-byte `.init` in the C++ TU.
+
+### Non-const `char *` aliasing in MWCC
+
+When MWCC hoists a `ldrsb` from a `const char *` parameter above an earlier
+pointer store (`slot->motionPacRes = NULL`), changing the parameter to
+non-const `char *` prevents hoisting across the store and matches the original
+register allocation (`C3DGameMap::loadMotionFromDir`).

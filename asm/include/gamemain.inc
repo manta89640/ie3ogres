@@ -52,7 +52,7 @@
 .public _ZN16CameraController6UpdateEP11CCameraCtrli
 .public NNS_G3dGeFlushBuffer
 .public FUN_ov16_0211680c
-.public FUN_0205d420
+.public _ZN10C3DGameMap6renderEv
 .public FUN_ov16_02116820
 .public FUN_0205f130
 .public FUN_0205a73c

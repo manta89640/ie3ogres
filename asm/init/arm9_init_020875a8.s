@@ -23,7 +23,7 @@ FUN_020875a8: ; 0x020875A8
 	add r0, r1, #0x840000
 	str r0, [r4, #8]
 	ldmfd sp!, {r3, r4, r5, pc}
-_020875F0: .word unk_020909B0
+_020875F0: .word g3DGameMapInitConsts
 _020875F4: .word 0x00009CCD
 _020875F8: .word 0x0000EA3C
 	arm_func_end FUN_020875a8
@@ -31,3 +31,9 @@ _020875F8: .word 0x0000EA3C
 	.section .ctor, 4
 unk_0208EBE8:
 	.word FUN_020875a8
+
+	.data
+	.global g3DGameMapInitConsts
+g3DGameMapInitConsts:
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

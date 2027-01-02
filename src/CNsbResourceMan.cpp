@@ -666,7 +666,7 @@ int CNsbResourceMan::getPacCount(SNsbResource *res)
     return PAC_GetFileCount(res->data);
 }
 
-SNsbResource *CNsbResourceMan::initPacResource(SNsbResource *main, int part, u8 type)
+SNsbResource *CNsbResourceMan::initPacResource(SNsbResource *main, int part, int type)
 {
     if (part >= this->getPacCount(main)) {
         return NULL;

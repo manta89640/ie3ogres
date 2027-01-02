@@ -432,7 +432,7 @@ FUN_0205e804: ; 0x0205E804
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
 	beq _0205E820
-	bl FUN_ov16_020fa154
+	bl _ZN6CModel6reloadEv
 _0205E820:
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
@@ -492,7 +492,7 @@ FUN_0205e890: ; 0x0205E890
 	moveq r0, r8
 	ldmeqfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 	ldr r0, [r5, #0x14]
-	bl FUN_ov16_020fa964
+	bl _ZN6CModel11tryFinalizeEv
 	movs r7, r0
 	beq _0205E924
 	cmp r7, #1
@@ -551,7 +551,7 @@ _0205E9C0:
 	ldr r1, [r5, #0x1c]
 	mov r2, #1
 	mov r3, #2
-	bl _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceih
+	bl _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceii
 	movs r4, r0
 	addeq sp, sp, #0x10
 	moveq r0, #0
@@ -565,7 +565,7 @@ _0205E9C0:
 	mov r1, r4
 	bl _ZN15CNsbResourceMan7releaseEP12SNsbResource
 	ldr r0, [r5, #0x14]
-	bl FUN_ov16_020fa8fc
+	bl _ZN6CModel17releaseAllMotionsEv
 	mov r9, #0
 	add r6, sp, #0
 	b _0205EA60
@@ -574,13 +574,13 @@ _0205EA18:
 	ldr r1, [r5, #0x1c]
 	ldr r3, [r6, r9, lsl #2]
 	add r2, r9, #2
-	bl _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceih
+	bl _ZN15CNsbResourceMan15initPacResourceEP12SNsbResourceii
 	movs r4, r0
 	beq _0205EA5C
 	ldr r0, [r5, #0x14]
 	mov r1, r4
 	mov r2, r9
-	bl FUN_ov16_020fa7f0
+	bl _ZN6CModel12setMotionResEP12SNsbResourcei
 	cmp r0, #0
 	ldr r0, [r7]
 	mov r1, r4
@@ -624,13 +624,13 @@ FUN_0205ea98: ; 0x0205EA98
 	movne r0, r6
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, [r8, #0x14]
-	bl FUN_ov16_020fa964
+	bl _ZN6CModel11tryFinalizeEv
 	cmp r0, #0
 	movne r0, r6
 	ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 	ldr r0, [r8, #0x14]
 	mov r4, r6
-	bl FUN_ov16_020fa930
+	bl _ZN6CModel16isRenderObjReadyEv
 	cmp r0, #0
 	bne _0205EB2C
 	ldrb r0, [r8, #0xe]
@@ -639,7 +639,7 @@ FUN_0205ea98: ; 0x0205EA98
 	movne r4, #2
 	ldr r0, [r8, #0x14]
 	mov r2, r4
-	bl FUN_ov16_020f9f7c
+	bl _ZN6CModel14setupRenderObjEii
 	cmp r0, #0
 	bne _0205EB2C
 	mov r0, r9
@@ -654,7 +654,7 @@ _0205EB2C:
 _0205EB38:
 	ldr r0, [r8, #0x14]
 	mov r1, r7
-	bl FUN_ov16_020faa1c
+	bl _ZN6CModel9getMotionEm
 	ldr r0, [r0, #4]
 	mov r4, #0
 	cmp r0, #0
@@ -664,7 +664,7 @@ _0205EB38:
 	bne _0205EBC4
 	ldr r0, [r8, #0x14]
 	mov r1, r7
-	bl FUN_ov16_020faa1c
+	bl _ZN6CModel9getMotionEm
 	ldr r1, [r0, #4]
 	cmp r1, #0
 	ldrne r0, [r0, #0xc]
@@ -676,18 +676,18 @@ _0205EB38:
 	ldr r0, [r8, #0x14]
 	mov r1, r7
 	mov r2, r6
-	bl FUN_ov16_020fa838
+	bl _ZN6CModel10loadMotionEim
 	cmp r0, #0
 	bne _0205EBB8
 	ldr r0, [r8, #0x14]
 	mov r1, r7
-	bl FUN_ov16_020fa8a0
+	bl _ZN6CModel13releaseMotionEi
 	mov r0, r6
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
 _0205EBB8:
 	ldr r0, [r8, #0x14]
 	mov r1, r7
-	bl FUN_ov16_020fa8b8
+	bl _ZN6CModel12attachMotionEi
 _0205EBC4:
 	add r7, r7, #1
 	cmp r7, #5
@@ -779,10 +779,10 @@ _ZN16C3DGameMapObject4initEi: ; 0x0205ECD0
 	mov r1, #7
 	str r9, [r10, #0xc]
 	bl _ZN11C3DGameBase9initFilesEi
-	ldr r0, _0205EE14 ; =FUN_020527d4
+	ldr r0, _0205EE14 ; =_ZN6CModelD1Ev
 	mov r4, #8
 	str r0, [sp]
-	ldr r3, _0205EE18 ; =FUN_0205a3f0
+	ldr r3, _0205EE18 ; =_ZN6CModelC1Ev
 	mov r0, r9
 	mov r1, #0x1bc
 	mov r2, r4
@@ -827,7 +827,7 @@ _0205ED98:
 	mul r6, r5, r0
 	ldr r0, [r10, #0x10]
 	add r0, r0, r6
-	bl FUN_ov16_020f9cdc
+	bl _ZN6CModel5resetEv
 	mov r0, #0x114
 	mul r7, r5, r0
 	ldr r0, [r10, #0x18]
@@ -855,8 +855,8 @@ _0205ED98:
 _0205EE0C:
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-_0205EE14: .word FUN_020527d4
-_0205EE18: .word FUN_0205a3f0
+_0205EE14: .word _ZN6CModelD1Ev
+_0205EE18: .word _ZN6CModelC1Ev
 _0205EE1C: .word FUN_020525e8
 _0205EE20: .word FUN_0205a2f0
 _0205EE24: .word gAllocator
@@ -914,14 +914,14 @@ _0205EEB4:
 _0205EED4:
 	ldr r0, [r4, #0x10]
 	mla r0, r6, r5, r0
-	bl FUN_ov16_020f9d80
+	bl _ZN6CModel8finalizeEv
 	ldr r0, [r4, #0xc]
 	add r6, r6, #1
 	cmp r6, r0
 	blt _0205EED4
 _0205EEF0:
 	ldr r0, [r4, #0x10]
-	ldr r3, _0205EF2C ; =FUN_020527d4
+	ldr r3, _0205EF2C ; =_ZN6CModelD1Ev
 	mov r1, #0x1bc
 	mov r2, #8
 	bl __cxa_vec_delete
@@ -937,7 +937,7 @@ _0205EF18:
 	ldmfd sp!, {r4, r5, r6, pc}
 _0205EF24: .word gAllocator
 _0205EF28: .word FUN_020525e8
-_0205EF2C: .word FUN_020527d4
+_0205EF2C: .word _ZN6CModelD1Ev
 	arm_func_end _ZN16C3DGameMapObject8finalizeEv
 
 	arm_func_start _ZN16C3DGameMapObject6updateEm
@@ -1001,7 +1001,7 @@ _0205EFE0:
 	ldr r0, [r5, #0x14]
 	ldr r1, [r1, #0x24]
 	mov r2, r9
-	bl FUN_ov16_020fa340
+	bl _ZN6CModel14setMotionFrameElm
 _0205F010:
 	add r6, r6, #1
 	add r5, r5, #0x20
@@ -1246,7 +1246,7 @@ _0205F2F0:
 	ldr r1, [r1, #0x20]
 	ldr r3, [sp, #0x9c]
 	add r2, sp, #0
-	bl FUN_ov16_020f9e9c
+	bl _ZN6CModel11loadFromDirEiPKci
 	cmp r0, #0
 	bne _0205F338
 	mov r0, r8
@@ -1261,7 +1261,7 @@ _0205F338:
 	ldr r1, [r1, #0x20]
 	mov r2, r1
 	mov r3, r1
-	bl FUN_ov16_020fa504
+	bl _ZN6CModel8setScaleElll
 	ldr r1, _0205F3CC ; =0x00001001
 	ldr r0, [sp, #0xa0]
 	str r1, [r4, #8]
@@ -1354,7 +1354,7 @@ _0205F484:
 	ldr r3, [sp, #0xc]
 	mov r1, r7
 _0205F4A4:
-	bl FUN_ov16_020f9e24
+	bl _ZN6CModel12loadFromPathEPKcilmb
 	mov r5, r0
 _0205F4AC:
 	cmp r5, #0
@@ -1371,7 +1371,7 @@ _0205F4CC:
 	ldr r1, [r1, #0x20]
 	mov r2, r1
 	mov r3, r1
-	bl FUN_ov16_020fa504
+	bl _ZN6CModel8setScaleElll
 	ldrb r0, [sp, #0x3c]
 	ldr r1, _0205F568 ; =0x00001001
 	str r1, [r4, #8]
@@ -1798,7 +1798,7 @@ FUN_0205fa48: ; 0x0205FA48
 	ldr r3, [sp, #0x18]
 	mov r1, r6
 	mov r2, r5
-	bl FUN_ov16_020fa4bc
+	bl _ZN6CModel14setTranslationElll
 	add sp, sp, #4
 	ldmfd sp!, {r3, r4, r5, r6, pc}
 	arm_func_end FUN_0205fa48
@@ -1820,7 +1820,7 @@ FUN_0205fab4: ; 0x0205FAB4
 	ldr r3, [sp, #0x10]
 	mov r1, r5
 	mov r2, r4
-	bl FUN_ov16_020fa4e0
+	bl _ZN6CModel11setRotationElll
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_0205fab4
 
@@ -1841,7 +1841,7 @@ FUN_0205faf8: ; 0x0205FAF8
 	ldr r3, [sp, #0x10]
 	mov r1, r5
 	mov r2, r4
-	bl FUN_ov16_020fa504
+	bl _ZN6CModel8setScaleElll
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_0205faf8
 
@@ -1887,7 +1887,7 @@ FUN_0205fb80: ; 0x0205FB80
 	cmpne r1, #0
 	beq _0205FBE8
 	add r0, sp, #4
-	bl FUN_ov16_020fa538
+	bl _ZN6CModel14getTranslationEv
 	ldr r2, [sp, #4]
 	ldr r1, [sp, #8]
 	ldr r0, [sp, #0xc]
@@ -1923,7 +1923,7 @@ FUN_0205fbfc: ; 0x0205FBFC
 	cmpne r1, #0
 	beq _0205FC64
 	add r0, sp, #4
-	bl FUN_ov16_020fa54c
+	bl _ZN6CModel11getRotationEv
 	ldr r2, [sp, #4]
 	ldr r1, [sp, #8]
 	ldr r0, [sp, #0xc]

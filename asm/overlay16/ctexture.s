@@ -389,8 +389,8 @@ FUN_ov16_02110f78: ; 0x02110F78
 _02110FF8: .word gNsbResourceMan
 	arm_func_end FUN_ov16_02110f78
 
-	arm_func_start FUN_ov16_02110ffc
-FUN_ov16_02110ffc: ; 0x02110FFC
+	arm_func_start _ZN8CTexture15compactResourceEv
+_ZN8CTexture15compactResourceEv: ; 0x02110FFC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r4, r0
 	ldr r2, [r4, #4]
@@ -425,7 +425,7 @@ FUN_ov16_02110ffc: ; 0x02110FFC
 	strh r0, [r1, #0x10]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _02111080: .word gAllocator
-	arm_func_end FUN_ov16_02110ffc
+	arm_func_end _ZN8CTexture15compactResourceEv
 
 	arm_func_start FUN_ov16_02111084
 FUN_ov16_02111084: ; 0x02111084
@@ -482,11 +482,11 @@ FUN_ov16_021110fc: ; 0x021110FC
 	bl FUN_ov16_02111164
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-_02111118: .word ov16_02119E5C
+_02111118: .word _ZTV12CNsbPlttHook+8
 	arm_func_end FUN_ov16_021110fc
 
-	arm_func_start FUN_ov16_0211111c
-FUN_ov16_0211111c: ; 0x0211111C
+	arm_func_start _ZN12CNsbPlttHookD1Ev
+_ZN12CNsbPlttHookD1Ev: ; 0x0211111C
 	stmfd sp!, {r4, lr}
 	ldr r1, _02111138 ; =0x02119E5C
 	mov r4, r0
@@ -494,8 +494,8 @@ FUN_ov16_0211111c: ; 0x0211111C
 	bl FUN_ov16_02111248
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-_02111138: .word ov16_02119E5C
-	arm_func_end FUN_ov16_0211111c
+_02111138: .word _ZTV12CNsbPlttHook+8
+	arm_func_end _ZN12CNsbPlttHookD1Ev
 
 	arm_func_start FUN_ov16_0211113c
 FUN_ov16_0211113c: ; 0x0211113C
@@ -508,7 +508,7 @@ FUN_ov16_0211113c: ; 0x0211113C
 	bl _ZdlPv
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-_02111160: .word ov16_02119E5C
+_02111160: .word _ZTV12CNsbPlttHook+8
 	arm_func_end FUN_ov16_0211113c
 
 	arm_func_start FUN_ov16_02111164
@@ -746,8 +746,9 @@ _021182A0: .word 0x0000EA3C
 ov16_02119E3C:
 	.byte 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.global ov16_02119E5C
-ov16_02119E5C:
-	.word FUN_ov16_0211111c
+	.byte 0x00, 0x00, 0x00, 0x00
+	.global _ZTV12CNsbPlttHook
+_ZTV12CNsbPlttHook:
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.word _ZN12CNsbPlttHookD1Ev
 	.word FUN_ov16_0211113c

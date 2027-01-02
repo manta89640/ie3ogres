@@ -117,13 +117,13 @@ Static main
 
 	Object main.nef.p/asm_init_arm9_init_02087500.s.o
 	Object main.nef.p/asm_init_arm9_init_02087554.s.o
-	Object main.nef.p/asm_init_arm9_init_020875a8.s.o
-	Object main.nef.p/asm_init_arm9_init_020875fc.s.o
-	Object main.nef.p/asm_init_arm9_init_02087650.s.o
 
 	Object main.nef.p/asm_3dgamechar.s.o
 	Object main.nef.p/asm_3dgameeffect.s.o
-	Object main.nef.p/asm_3dgamemap.s.o
+	Object main.nef.p/asm_init_arm9_init_020875a8.s.o
+	Object main.nef.p/src_C3DGameMap.cpp.o
+	Object main.nef.p/asm_init_arm9_init_020875fc.s.o
+	Object main.nef.p/asm_init_arm9_init_02087650.s.o
 	Object main.nef.p/asm_3dgamemapobject.s.o
 	Object main.nef.p/asm_recordmanager.s.o
 	Object main.nef.p/src_CCardCtrl.cpp.o

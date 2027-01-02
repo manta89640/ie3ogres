@@ -101,7 +101,6 @@
 .public unk_020907BC
 .public unk_02090894
 .public unk_0209093C
-.public unk_020909B0
 .public unk_02090B3C
 .public unk_02090DB4
 .public unk_020912D8

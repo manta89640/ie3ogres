@@ -51,7 +51,7 @@ public:
     bool isLoaded(SNsbResource *res);
     bool isPac(SNsbResource *res);
     int getPacCount(SNsbResource *res);
-    SNsbResource *initPacResource(SNsbResource *res, int part, u8 type);
+    SNsbResource *initPacResource(SNsbResource *res, int part, int type);
     bool close(SNsbResource *res);
     bool setup(SNsbResource *res);
 

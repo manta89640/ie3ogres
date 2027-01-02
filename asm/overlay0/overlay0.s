@@ -69,15 +69,15 @@ FUN_ov0_020bcb40: ; 0x020BCB40
 	mov r1, r7
 	ldr r0, [r8]
 	mov r2, r4
-	bl FUN_0205d56c
+	bl _ZN10C3DGameMap11openArchiveEii
 	ldr r0, [r8]
 	mov r1, r6
 	mov r2, r4
-	bl FUN_0205d56c
+	bl _ZN10C3DGameMap11openArchiveEii
 	mov r1, r9
 	ldr r0, [r8]
 	mov r2, r4
-	bl FUN_0205d56c
+	bl _ZN10C3DGameMap11openArchiveEii
 	mov r1, r5
 	ldr r0, [r8]
 	mov r2, r4
@@ -151,13 +151,13 @@ _020BCD10:
 	ldr r5, _020BCDD0 ; =g3DGameMap
 	mov r1, r8
 	ldr r0, [r5]
-	bl FUN_0205d608
+	bl _ZN10C3DGameMap12closeArchiveEi
 	ldr r0, [r5]
 	mov r1, #0
-	bl FUN_0205d608
+	bl _ZN10C3DGameMap12closeArchiveEi
 	mov r1, r6
 	ldr r0, [r5]
-	bl FUN_0205d608
+	bl _ZN10C3DGameMap12closeArchiveEi
 	ldr r0, [r5]
 	mov r1, #3
 	bl _ZN11C3DGameBase9closeFileEi
@@ -1742,18 +1742,18 @@ _020BE218:
 	ldr r5, _020BE30C ; =g3DGameMap
 	mov r1, #2
 	ldr r0, [r5]
-	bl FUN_0205d5e8
+	bl _ZN10C3DGameMap16isArchiveLoadingEi
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	mov r6, #0
 	ldr r0, [r5]
 	mov r1, r6
-	bl FUN_0205d5e8
+	bl _ZN10C3DGameMap16isArchiveLoadingEi
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r5]
 	mov r1, r7
-	bl FUN_0205d5e8
+	bl _ZN10C3DGameMap16isArchiveLoadingEi
 	cmp r0, #0
 	ldmnefd sp!, {r4, r5, r6, r7, r8, pc}
 	ldr r0, [r5]
@@ -6414,7 +6414,7 @@ _020C2334:
 	mla r1, r7, r5, r0
 	ldr r4, _020C2438 ; =g3DGameMap
 	ldr r0, [r4]
-	bl FUN_0205d630
+	bl _ZN10C3DGameMap16loadModelFromDirEPKc
 	add r1, r10, r7, lsl #2
 	mla r3, r7, r5, r9
 	str r0, [r1, #0xa4]
@@ -6424,7 +6424,7 @@ _020C2334:
 	ldr r0, [r4]
 	ldr r1, [r1, #0xa4]
 	ldr r3, [r3, #0x7c]
-	bl FUN_0205e01c
+	bl _ZN10C3DGameMap14setTranslationEilll
 	mov r8, #0
 	add r5, r10, r7, lsl #2
 	mov r6, #1
@@ -6438,7 +6438,7 @@ _020C2384:
 	ldr r1, [r5, #0xa4]
 	mov r2, r8
 	add r3, r3, r8, lsl #5
-	bl FUN_0205d8e4
+	bl _ZN10C3DGameMap18loadTextureFromDirEiiPKcb
 	add r8, r8, #1
 _020C23AC:
 	ldr r0, [r10, #0xa0]
@@ -6458,7 +6458,7 @@ _020C23AC:
 	ldr r1, [r1, #0xa4]
 	add r2, r2, r3
 	mov r3, #1
-	bl FUN_0205daf0
+	bl _ZN10C3DGameMap17loadMotionFromDirEiPci
 _020C23F4:
 	mov r0, #0x74
 	mul r2, r7, r0
@@ -6560,7 +6560,7 @@ FUN_ov0_020c2538: ; 0x020C2538
 	stmfd sp!, {r3, lr}
 	ldr r0, _020C2588 ; =g3DGameMap
 	ldr r0, [r0]
-	bl FUN_0205de34
+	bl _ZN10C3DGameMap11pollLoadAllEv
 	cmp r0, #0
 	ldmnefd sp!, {r3, pc}
 	ldr r0, _020C258C ; =0x02099F10
@@ -6597,12 +6597,12 @@ _020C25B0:
 	cmp r1, #0
 	ble _020C25DC
 	ldr r0, [r4]
-	bl FUN_0205dd38
+	bl _ZN10C3DGameMap12activateSlotEi
 	add r1, r7, r6, lsl #2
 	ldr r0, [r4]
 	ldr r1, [r1, #0xa4]
 	mov r2, r5
-	bl FUN_0205dea8
+	bl _ZN10C3DGameMap12setSlotFlagsEim
 _020C25DC:
 	add r6, r6, #1
 _020C25E0:
@@ -6899,7 +6899,7 @@ FUN_ov0_020c29d8: ; 0x020C29D8
 	bl FUN_ov131_02149b10
 	ldr r0, _020C2A44 ; =g3DGameMap
 	ldr r0, [r0]
-	bl FUN_0205ddb8
+	bl _ZN10C3DGameMap9unloadAllEv
 	ldr r0, _020C2A48 ; =0x02099F10
 	ldr r0, [r0]
 	bl FUN_0205c468
@@ -8142,7 +8142,7 @@ _020C3B3C:
 	ldr r0, _020C3BF8 ; =g3DGameMap
 	mov r1, r4
 	ldr r0, [r0]
-	bl FUN_0205e164
+	bl _ZN10C3DGameMap11setAnimModeEm
 	ldr r4, _020C3BFC ; =gConfig
 	ldr r1, _020C3C00 ; =0x020D5B2C
 	mov r0, r4
@@ -8418,7 +8418,7 @@ _020C3F58:
 	ldr r0, _020C48A8 ; =g3DGameMap
 	mov r1, #2
 	ldr r0, [r0]
-	bl FUN_0205e164
+	bl _ZN10C3DGameMap11setAnimModeEm
 	mov r0, r9
 	bl FUN_ov0_020c26d4
 	mov r2, #0xd
@@ -8472,7 +8472,7 @@ _020C3FFC:
 	ldr r0, _020C48A8 ; =g3DGameMap
 	mov r1, r8
 	ldr r0, [r0]
-	bl FUN_0205e164
+	bl _ZN10C3DGameMap11setAnimModeEm
 	mov r0, r9
 	bl FUN_ov0_020c29d8
 	b _020C3CF0
@@ -9556,7 +9556,7 @@ _020C4F78:
 _020C4F84:
 	ldr r0, _020C5018 ; =g3DGameMap
 	ldr r0, [r0]
-	bl FUN_0205ddb8
+	bl _ZN10C3DGameMap9unloadAllEv
 	ldr r0, _020C501C ; =0x02099F10
 	ldr r0, [r0]
 	bl FUN_0205c468
@@ -9578,7 +9578,7 @@ _020C4FBC:
 	ldr r0, _020C5018 ; =g3DGameMap
 	mov r1, #0
 	ldr r0, [r0]
-	bl FUN_0205e164
+	bl _ZN10C3DGameMap11setAnimModeEm
 	add sp, sp, #8
 	ldmfd sp!, {r3, r4, r5, pc}
 _020C4FEC: .word gSceneArchives
@@ -19013,15 +19013,15 @@ _020CD334:
 	bne _020CD93C
 	ldr r0, [r4, #0x14]
 	mov r1, #0x20
-	bl FUN_ov16_020fa6d4
+	bl _ZN6CModel8setFlagsEt
 	ldr r1, [r4, #0x14]
 	add r0, sp, #0x50
-	bl FUN_ov16_020fa538
+	bl _ZN6CModel14getTranslationEv
 	ldr r1, [r4, #0x14]
 	add r0, sp, #0x44
 	ldr r6, [sp, #0x50]
 	ldr r7, [sp, #0x58]
-	bl FUN_ov16_020fa54c
+	bl _ZN6CModel11getRotationEv
 	ldr r0, [sp, #0x48]
 	str r0, [sp, #0x28]
 	ldr r0, [r4, #0x14]
@@ -19577,7 +19577,7 @@ _020CDB68:
 	ldr r1, [r1, #0x24]
 	str r1, [r9, #8]
 	ldr r1, [r8, #0x14]
-	bl FUN_ov16_020fa538
+	bl _ZN6CModel14getTranslationEv
 	ldr r1, [sp, #0x18]
 	mov r0, r4
 	str r1, [r9, #0xc]
@@ -19586,7 +19586,7 @@ _020CDB68:
 	ldr r1, [sp, #0x20]
 	str r1, [r9, #0x14]
 	ldr r1, [r8, #0x14]
-	bl FUN_ov16_020fa54c
+	bl _ZN6CModel11getRotationEv
 	ldr r1, [sp, #0xc]
 	mov r0, r11
 	str r1, [r9, #0x18]
@@ -25026,7 +25026,7 @@ FUN_ov0_020d2854: ; 0x020D2854
 	mov r6, r3
 	cmp r4, #0
 	beq _020D287C
-	bl FUN_020540f4
+	bl _ZN13CMapCollision7releaseEv
 _020D287C:
 	add r5, sp, #0x70
 	ldr r1, _020D2C40 ; =0x020D60F8

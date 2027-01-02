@@ -119,3 +119,4 @@ there are many ways to contribute to this project:
 - `CDungeonManager::buildMainPath` matches size (1028 bytes) with `validDirs` and the loop counter swapped between `r4` and `r5`.
 - `CDungeonManager::expandBranchRooms` matches size (752 bytes) with `x`/`y` stack slots and loop direction registers rotated.
 - `CDungeonManager::assignRoomEvents` matches size (284 bytes) with `idx` and `x` swapped between `r6` and `r12` in the final room loop.
+- `C3DGameMap::pollSlotLoad` matches all but 3 instructions: original keeps a dead `cmp r0, #0; bne _release; b _release` after `CModel::setMotionRes(part, i)` inside the 5-iteration pac unpack loop; tried empty if/else, dead locals, `continue`, `goto`, `switch`, and `-O1`/`-O2`/`opt_dead_code`/`opt_dead_assignments`/`opt_peephole`/`opt_rebuildconditionals` pragmas.

@@ -204,7 +204,7 @@ FUN_ov16_020f95b0: ; 0x020F95B0
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020F9624:
 	add r0, sp, #0x18
-	bl FUN_ov16_020fa538
+	bl _ZN6CModel14getTranslationEv
 	ldr r5, [sp, #0x18]
 	ldr r3, [sp, #0x1c]
 	ldr r0, [sp, #0x20]
@@ -219,7 +219,7 @@ _020F9624:
 	bl NNS_G3dGeBufferOP_N
 	ldr r1, [r4, #0x10]
 	add r0, sp, #0xc
-	bl FUN_ov16_020fa54c
+	bl _ZN6CModel11getRotationEv
 	ldr r0, [sp, #0x10]
 	ldr r1, [sp, #0xc]
 	str r0, [sp, #0x28]
@@ -316,7 +316,7 @@ FUN_ov16_020f9788: ; 0x020F9788
 	bne _020F97C4
 	mov r0, r4
 	mov r1, #1
-	bl FUN_ov16_020fac0c
+	bl _ZN6CModel12bindTexturesEi
 _020F97C4:
 	ldr r4, [r4, #8]
 	ldr r1, _020F97E8 ; =FUN_ov16_020f9470
@@ -670,8 +670,8 @@ _020F9CD4: .word 0x001F801F
 _020F9CD8: .word 0x3F0000C0
 	arm_func_end FUN_ov16_020f9ad4
 
-	arm_func_start FUN_ov16_020f9cdc
-FUN_ov16_020f9cdc: ; 0x020F9CDC
+	arm_func_start _ZN6CModel5resetEv
+_ZN6CModel5resetEv: ; 0x020F9CDC
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r5, r0
 	mov r4, #0
@@ -714,14 +714,14 @@ _020F9D54:
 	bl FUN_ov16_02111164
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
 _020F9D7C: .word 0x00007FFF
-	arm_func_end FUN_ov16_020f9cdc
+	arm_func_end _ZN6CModel5resetEv
 
-	arm_func_start FUN_ov16_020f9d80
-FUN_ov16_020f9d80: ; 0x020F9D80
-	ldr r12, _020F9D88 ; =FUN_ov16_020fa154
+	arm_func_start _ZN6CModel8finalizeEv
+_ZN6CModel8finalizeEv: ; 0x020F9D80
+	ldr r12, _020F9D88 ; =_ZN6CModel6reloadEv
 	bx r12
-_020F9D88: .word FUN_ov16_020fa154
-	arm_func_end FUN_ov16_020f9d80
+_020F9D88: .word _ZN6CModel6reloadEv
+	arm_func_end _ZN6CModel8finalizeEv
 
 	arm_func_start FUN_ov16_020f9d8c
 FUN_ov16_020f9d8c: ; 0x020F9D8C
@@ -736,7 +736,7 @@ FUN_ov16_020f9d8c: ; 0x020F9D8C
 	cmp r2, r1
 	moveq r0, #1
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_ov16_020fa154
+	bl _ZN6CModel6reloadEv
 	ldr r0, _020F9DD8 ; =gNsbResourceMan
 	ldr r1, [r4, #4]
 	ldr r0, [r0]
@@ -758,7 +758,7 @@ FUN_ov16_020f9ddc: ; 0x020F9DDC
 	cmp r4, r1
 	moveq r0, #1
 	ldmeqfd sp!, {r3, r4, r5, pc}
-	bl FUN_ov16_020fa154
+	bl _ZN6CModel6reloadEv
 	ldr r0, _020F9E20 ; =gNsbResourceMan
 	mov r1, r4
 	ldr r0, [r0]
@@ -769,8 +769,8 @@ FUN_ov16_020f9ddc: ; 0x020F9DDC
 _020F9E20: .word gNsbResourceMan
 	arm_func_end FUN_ov16_020f9ddc
 
-	arm_func_start FUN_ov16_020f9e24
-FUN_ov16_020f9e24: ; 0x020F9E24
+	arm_func_start _ZN6CModel12loadFromPathEPKcilmb
+_ZN6CModel12loadFromPathEPKcilmb: ; 0x020F9E24
 	stmfd sp!, {r4, r5, r6, lr}
 	sub sp, sp, #0x10
 	mov r4, r0
@@ -795,16 +795,16 @@ FUN_ov16_020f9e24: ; 0x020F9E24
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r4
-	bl FUN_ov16_020fa154
+	bl _ZN6CModel6reloadEv
 	mov r0, r6
 	str r5, [r4, #4]
 	add sp, sp, #0x10
 	ldmfd sp!, {r4, r5, r6, pc}
 _020F9E98: .word gNsbResourceMan
-	arm_func_end FUN_ov16_020f9e24
+	arm_func_end _ZN6CModel12loadFromPathEPKcilmb
 
-	arm_func_start FUN_ov16_020f9e9c
-FUN_ov16_020f9e9c: ; 0x020F9E9C
+	arm_func_start _ZN6CModel11loadFromDirEiPKci
+_ZN6CModel11loadFromDirEiPKci: ; 0x020F9E9C
 	stmfd sp!, {r3, r4, r5, lr}
 	ldr r12, _020F9ED8 ; =gNsbResourceMan
 	str r3, [sp]
@@ -816,12 +816,12 @@ FUN_ov16_020f9e9c: ; 0x020F9E9C
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r5
-	bl FUN_ov16_020fa154
+	bl _ZN6CModel6reloadEv
 	str r4, [r5, #4]
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
 _020F9ED8: .word gNsbResourceMan
-	arm_func_end FUN_ov16_020f9e9c
+	arm_func_end _ZN6CModel11loadFromDirEiPKci
 
 	arm_func_start FUN_ov16_020f9edc
 FUN_ov16_020f9edc: ; 0x020F9EDC
@@ -844,7 +844,7 @@ FUN_ov16_020f9edc: ; 0x020F9EDC
 	moveq r0, #0
 	ldmeqfd sp!, {r4, r5, r6, pc}
 	mov r0, r6
-	bl FUN_ov16_020fa154
+	bl _ZN6CModel6reloadEv
 	mov r0, r5
 	str r4, [r6, #4]
 	add sp, sp, #0x10
@@ -864,15 +864,15 @@ FUN_ov16_020f9f40: ; 0x020F9F40
 	moveq r0, #0
 	ldmeqfd sp!, {r3, r4, r5, pc}
 	mov r0, r5
-	bl FUN_ov16_020fa154
+	bl _ZN6CModel6reloadEv
 	str r4, [r5, #4]
 	mov r0, #1
 	ldmfd sp!, {r3, r4, r5, pc}
 _020F9F78: .word gNsbResourceMan
 	arm_func_end FUN_ov16_020f9f40
 
-	arm_func_start FUN_ov16_020f9f7c
-FUN_ov16_020f9f7c: ; 0x020F9F7C
+	arm_func_start _ZN6CModel14setupRenderObjEii
+_ZN6CModel14setupRenderObjEii: ; 0x020F9F7C
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r6, r0
 	mov r4, r1
@@ -970,7 +970,7 @@ _020FA0D8: .word gAllocator
 _020FA0DC: .word 0x0000FFF9
 _020FA0E0: .word gNsbResourceMan
 _020FA0E4: .word ov16_02118858
-	arm_func_end FUN_ov16_020f9f7c
+	arm_func_end _ZN6CModel14setupRenderObjEii
 
 	arm_func_start FUN_ov16_020fa0e8
 FUN_ov16_020fa0e8: ; 0x020FA0E8
@@ -1006,15 +1006,15 @@ _020FA144:
 _020FA150: .word gAllocator
 	arm_func_end FUN_ov16_020fa0e8
 
-	arm_func_start FUN_ov16_020fa154
-FUN_ov16_020fa154: ; 0x020FA154
+	arm_func_start _ZN6CModel6reloadEv
+_ZN6CModel6reloadEv: ; 0x020FA154
 	stmfd sp!, {r3, r4, r5, r6, r7, lr}
 	mov r4, r0
 	bl FUN_ov16_020fa0e8
 	mov r7, #0
 	mov r0, r4
 	mov r1, r7
-	bl FUN_ov16_020fac0c
+	bl _ZN6CModel12bindTexturesEi
 	add r6, r4, #0xb0
 	mov r5, #0x30
 	b _020FA188
@@ -1046,23 +1046,23 @@ _020FA1CC:
 	mov r1, #0
 	mov r0, r4
 	str r1, [r4, #4]
-	bl FUN_ov16_020f9cdc
+	bl _ZN6CModel5resetEv
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 _020FA1E0: .word gNsbResourceMan
-	arm_func_end FUN_ov16_020fa154
+	arm_func_end _ZN6CModel6reloadEv
 
-	arm_func_start FUN_ov16_020fa1e4
-FUN_ov16_020fa1e4: ; 0x020FA1E4
+	arm_func_start _ZN6CModel16applyTranslationEv
+_ZN6CModel16applyTranslationEv: ; 0x020FA1E4
 	ldr r12, _020FA1F8 ; =NNS_G3dGeBufferOP_N
 	add r1, r0, #0x18
 	mov r0, #0x1c
 	mov r2, #3
 	bx r12
 _020FA1F8: .word NNS_G3dGeBufferOP_N
-	arm_func_end FUN_ov16_020fa1e4
+	arm_func_end _ZN6CModel16applyTranslationEv
 
-	arm_func_start FUN_ov16_020fa1fc
-FUN_ov16_020fa1fc: ; 0x020FA1FC
+	arm_func_start _ZN6CModel13applyRotationEv
+_ZN6CModel13applyRotationEv: ; 0x020FA1FC
 	stmfd sp!, {r4, lr}
 	sub sp, sp, #0x30
 	add r4, sp, #0
@@ -1076,17 +1076,17 @@ FUN_ov16_020fa1fc: ; 0x020FA1FC
 	bl NNS_G3dGeBufferOP_N
 	add sp, sp, #0x30
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov16_020fa1fc
+	arm_func_end _ZN6CModel13applyRotationEv
 
-	arm_func_start FUN_ov16_020fa230
-FUN_ov16_020fa230: ; 0x020FA230
+	arm_func_start _ZN6CModel10applyScaleEv
+_ZN6CModel10applyScaleEv: ; 0x020FA230
 	ldr r12, _020FA244 ; =NNS_G3dGeBufferOP_N
 	add r1, r0, #0x30
 	mov r0, #0x1b
 	mov r2, #3
 	bx r12
 _020FA244: .word NNS_G3dGeBufferOP_N
-	arm_func_end FUN_ov16_020fa230
+	arm_func_end _ZN6CModel10applyScaleEv
 
 	arm_func_start FUN_ov16_020fa248
 FUN_ov16_020fa248: ; 0x020FA248
@@ -1109,7 +1109,7 @@ _020FA27C:
 	mov r0, r4
 	bl FUN_ov16_020f96dc
 	mov r0, r4
-	bl FUN_ov16_020fa2bc
+	bl _ZN6CModel4drawEv
 	mov r4, r0
 	cmp r5, #0
 	beq _020FA2B4
@@ -1123,8 +1123,8 @@ _020FA2B4:
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_ov16_020fa248
 
-	arm_func_start FUN_ov16_020fa2bc
-FUN_ov16_020fa2bc: ; 0x020FA2BC
+	arm_func_start _ZN6CModel4drawEv
+_ZN6CModel4drawEv: ; 0x020FA2BC
 	stmfd sp!, {r4, lr}
 	mov r4, r0
 	bl FUN_ov16_020f959c
@@ -1142,7 +1142,7 @@ FUN_ov16_020fa2bc: ; 0x020FA2BC
 	bl FUN_ov16_020f97ec
 	mov r0, #1
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov16_020fa2bc
+	arm_func_end _ZN6CModel4drawEv
 
 	arm_func_start FUN_ov16_020fa300
 FUN_ov16_020fa300: ; 0x020FA300
@@ -1164,8 +1164,8 @@ FUN_ov16_020fa300: ; 0x020FA300
 	ldmfd sp!, {r3, r4, r5, pc}
 	arm_func_end FUN_ov16_020fa300
 
-	arm_func_start FUN_ov16_020fa340
-FUN_ov16_020fa340: ; 0x020FA340
+	arm_func_start _ZN6CModel14setMotionFrameElm
+_ZN6CModel14setMotionFrameElm: ; 0x020FA340
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r4, r0
 	ldr r0, [r4, #8]
@@ -1208,7 +1208,7 @@ _020FA398:
 	ldr r0, [r4, #8]
 	bl FUN_02053f7c
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov16_020fa340
+	arm_func_end _ZN6CModel14setMotionFrameElm
 
 	arm_func_start FUN_ov16_020fa3dc
 FUN_ov16_020fa3dc: ; 0x020FA3DC
@@ -1223,14 +1223,14 @@ FUN_ov16_020fa3dc: ; 0x020FA3DC
 _020FA3FC:
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov16_020faa1c
+	bl _ZN6CModel9getMotionEm
 	mov r1, r0
 	mov r0, r6
 	mov r2, r4
 	bl FUN_ov16_020fa7cc
 	mov r0, r5
 	mov r1, r4
-	bl FUN_ov16_020faa34
+	bl _ZN6CModel10getTextureEm
 	mov r1, r0
 	mov r0, r6
 	mov r2, r4
@@ -1283,8 +1283,8 @@ FUN_ov16_020fa4a0: ; 0x020FA4A0
 	bx lr
 	arm_func_end FUN_ov16_020fa4a0
 
-	arm_func_start FUN_ov16_020fa4bc
-FUN_ov16_020fa4bc: ; 0x020FA4BC
+	arm_func_start _ZN6CModel14setTranslationElll
+_ZN6CModel14setTranslationElll: ; 0x020FA4BC
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	str r1, [sp]
@@ -1294,10 +1294,10 @@ FUN_ov16_020fa4bc: ; 0x020FA4BC
 	bl FUN_ov16_020fa448
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
-	arm_func_end FUN_ov16_020fa4bc
+	arm_func_end _ZN6CModel14setTranslationElll
 
-	arm_func_start FUN_ov16_020fa4e0
-FUN_ov16_020fa4e0: ; 0x020FA4E0
+	arm_func_start _ZN6CModel11setRotationElll
+_ZN6CModel11setRotationElll: ; 0x020FA4E0
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	str r1, [sp]
@@ -1307,10 +1307,10 @@ FUN_ov16_020fa4e0: ; 0x020FA4E0
 	bl FUN_ov16_020fa464
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
-	arm_func_end FUN_ov16_020fa4e0
+	arm_func_end _ZN6CModel11setRotationElll
 
-	arm_func_start FUN_ov16_020fa504
-FUN_ov16_020fa504: ; 0x020FA504
+	arm_func_start _ZN6CModel8setScaleElll
+_ZN6CModel8setScaleElll: ; 0x020FA504
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	str r1, [sp]
@@ -1320,7 +1320,7 @@ FUN_ov16_020fa504: ; 0x020FA504
 	bl FUN_ov16_020fa4a0
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
-	arm_func_end FUN_ov16_020fa504
+	arm_func_end _ZN6CModel8setScaleElll
 
 	arm_func_start FUN_ov16_020fa528
 FUN_ov16_020fa528: ; 0x020FA528
@@ -1330,23 +1330,23 @@ FUN_ov16_020fa528: ; 0x020FA528
 	bx lr
 	arm_func_end FUN_ov16_020fa528
 
-	arm_func_start FUN_ov16_020fa538
-FUN_ov16_020fa538: ; 0x020FA538
+	arm_func_start _ZN6CModel14getTranslationEv
+_ZN6CModel14getTranslationEv: ; 0x020FA538
 	mov r3, r0
 	add r0, r1, #0x18
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
 	bx lr
-	arm_func_end FUN_ov16_020fa538
+	arm_func_end _ZN6CModel14getTranslationEv
 
-	arm_func_start FUN_ov16_020fa54c
-FUN_ov16_020fa54c: ; 0x020FA54C
+	arm_func_start _ZN6CModel11getRotationEv
+_ZN6CModel11getRotationEv: ; 0x020FA54C
 	mov r3, r0
 	add r0, r1, #0x24
 	ldmia r0, {r0, r1, r2}
 	stmia r3, {r0, r1, r2}
 	bx lr
-	arm_func_end FUN_ov16_020fa54c
+	arm_func_end _ZN6CModel11getRotationEv
 
 	arm_func_start FUN_ov16_020fa560
 FUN_ov16_020fa560: ; 0x020FA560
@@ -1370,8 +1370,8 @@ FUN_ov16_020fa574: ; 0x020FA574
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020fa574
 
-	arm_func_start FUN_ov16_020fa598
-FUN_ov16_020fa598: ; 0x020FA598
+	arm_func_start _ZN6CModel18loadTextureFromDirEiPKcib
+_ZN6CModel18loadTextureFromDirEiPKcib: ; 0x020FA598
 	stmfd sp!, {r3, lr}
 	add r12, r0, #0xb0
 	mov r0, #0x30
@@ -1379,10 +1379,10 @@ FUN_ov16_020fa598: ; 0x020FA598
 	ldr r3, [sp, #8]
 	bl FUN_ov16_02110bbc
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_020fa598
+	arm_func_end _ZN6CModel18loadTextureFromDirEiPKcib
 
-	arm_func_start FUN_ov16_020fa5b4
-FUN_ov16_020fa5b4: ; 0x020FA5B4
+	arm_func_start _ZN6CModel19loadTextureFromPathEPKciblmbh
+_ZN6CModel19loadTextureFromPathEPKciblmbh: ; 0x020FA5B4
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	add r12, r0, #0xb0
@@ -1399,10 +1399,10 @@ FUN_ov16_020fa5b4: ; 0x020FA5B4
 	bl FUN_ov16_02110bfc
 	add sp, sp, #0xc
 	ldmia sp!, {pc}
-	arm_func_end FUN_ov16_020fa5b4
+	arm_func_end _ZN6CModel19loadTextureFromPathEPKciblmbh
 
-	arm_func_start FUN_ov16_020fa5f4
-FUN_ov16_020fa5f4: ; 0x020FA5F4
+	arm_func_start _ZN6CModel14releaseTextureEi
+_ZN6CModel14releaseTextureEi: ; 0x020FA5F4
 	stmfd sp!, {r3, lr}
 	add r2, r0, #0xb0
 	mov r0, #0x30
@@ -1410,10 +1410,10 @@ FUN_ov16_020fa5f4: ; 0x020FA5F4
 	bl FUN_ov16_02110db4
 	mov r0, #1
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_020fa5f4
+	arm_func_end _ZN6CModel14releaseTextureEi
 
-	arm_func_start FUN_ov16_020fa610
-FUN_ov16_020fa610: ; 0x020FA610
+	arm_func_start _ZN6CModel12setupTextureEii
+_ZN6CModel12setupTextureEii: ; 0x020FA610
 	stmfd sp!, {r3, lr}
 	cmp r2, #0
 	add r2, r0, #0xb0
@@ -1425,7 +1425,7 @@ FUN_ov16_020fa610: ; 0x020FA610
 _020FA630:
 	bl FUN_ov16_02110d18
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_020fa610
+	arm_func_end _ZN6CModel12setupTextureEii
 
 	arm_func_start _ZN6CModel9getResMdlEv
 _ZN6CModel9getResMdlEv: ; 0x020FA638
@@ -1477,8 +1477,8 @@ FUN_ov16_020fa6c0: ; 0x020FA6C0
 	bx lr
 	arm_func_end FUN_ov16_020fa6c0
 
-	arm_func_start FUN_ov16_020fa6d4
-FUN_ov16_020fa6d4: ; 0x020FA6D4
+	arm_func_start _ZN6CModel8setFlagsEt
+_ZN6CModel8setFlagsEt: ; 0x020FA6D4
 	ldr r2, _020FA6F0 ; =0x0000FFF0
 	ldrh r3, [r0, #0x40]
 	and r1, r1, r2
@@ -1487,7 +1487,7 @@ FUN_ov16_020fa6d4: ; 0x020FA6D4
 	strh r1, [r0, #0x40]
 	bx lr
 _020FA6F0: .word 0x0000FFF0
-	arm_func_end FUN_ov16_020fa6d4
+	arm_func_end _ZN6CModel8setFlagsEt
 
 	arm_func_start FUN_ov16_020fa6f4
 FUN_ov16_020fa6f4: ; 0x020FA6F4
@@ -1569,8 +1569,8 @@ FUN_ov16_020fa7cc: ; 0x020FA7CC
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020fa7cc
 
-	arm_func_start FUN_ov16_020fa7f0
-FUN_ov16_020fa7f0: ; 0x020FA7F0
+	arm_func_start _ZN6CModel12setMotionResEP12SNsbResourcei
+_ZN6CModel12setMotionResEP12SNsbResourcei: ; 0x020FA7F0
 	stmfd sp!, {r3, lr}
 	add r3, r0, #0x4c
 	mov r0, #0x14
@@ -1580,7 +1580,7 @@ FUN_ov16_020fa7f0: ; 0x020FA7F0
 	movne r0, #1
 	moveq r0, #0
 	ldmfd sp!, {r3, pc}
-	arm_func_end FUN_ov16_020fa7f0
+	arm_func_end _ZN6CModel12setMotionResEP12SNsbResourcei
 
 	arm_func_start FUN_ov16_020fa814
 FUN_ov16_020fa814: ; 0x020FA814
@@ -1595,8 +1595,8 @@ FUN_ov16_020fa814: ; 0x020FA814
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020fa814
 
-	arm_func_start FUN_ov16_020fa838
-FUN_ov16_020fa838: ; 0x020FA838
+	arm_func_start _ZN6CModel10loadMotionEim
+_ZN6CModel10loadMotionEim: ; 0x020FA838
 	stmfd sp!, {r4, r5, r6, r7, r8, lr}
 	mov r7, r1
 	mov r1, #0x14
@@ -1622,22 +1622,22 @@ FUN_ov16_020fa838: ; 0x020FA838
 _020FA890:
 	mov r0, r8
 	mov r1, r7
-	bl FUN_ov16_020fa8b8
+	bl _ZN6CModel12attachMotionEi
 	ldmfd sp!, {r4, r5, r6, r7, r8, pc}
-	arm_func_end FUN_ov16_020fa838
+	arm_func_end _ZN6CModel10loadMotionEim
 
-	arm_func_start FUN_ov16_020fa8a0
-FUN_ov16_020fa8a0: ; 0x020FA8A0
+	arm_func_start _ZN6CModel13releaseMotionEi
+_ZN6CModel13releaseMotionEi: ; 0x020FA8A0
 	add r2, r0, #0x4c
 	mov r0, #0x14
 	mla r0, r1, r0, r2
 	ldr r12, _020FA8B4 ; =_ZN7CMotion7releaseEv
 	bx r12
 _020FA8B4: .word _ZN7CMotion7releaseEv
-	arm_func_end FUN_ov16_020fa8a0
+	arm_func_end _ZN6CModel13releaseMotionEi
 
-	arm_func_start FUN_ov16_020fa8b8
-FUN_ov16_020fa8b8: ; 0x020FA8B8
+	arm_func_start _ZN6CModel12attachMotionEi
+_ZN6CModel12attachMotionEi: ; 0x020FA8B8
 	stmfd sp!, {r4, lr}
 	add r2, r0, #0x4c
 	mov r0, #0x14
@@ -1649,7 +1649,7 @@ FUN_ov16_020fa8b8: ; 0x020FA8B8
 	movne r4, #1
 	mov r0, r4
 	ldmfd sp!, {r4, pc}
-	arm_func_end FUN_ov16_020fa8b8
+	arm_func_end _ZN6CModel12attachMotionEi
 
 	arm_func_start FUN_ov16_020fa8e4
 FUN_ov16_020fa8e4: ; 0x020FA8E4
@@ -1661,8 +1661,8 @@ FUN_ov16_020fa8e4: ; 0x020FA8E4
 _020FA8F8: .word _ZN7CMotion6detachEv
 	arm_func_end FUN_ov16_020fa8e4
 
-	arm_func_start FUN_ov16_020fa8fc
-FUN_ov16_020fa8fc: ; 0x020FA8FC
+	arm_func_start _ZN6CModel17releaseAllMotionsEv
+_ZN6CModel17releaseAllMotionsEv: ; 0x020FA8FC
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r6, #0
 	add r5, r0, #0x4c
@@ -1674,7 +1674,7 @@ _020FA90C:
 	cmp r6, #5
 	blt _020FA90C
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_ov16_020fa8fc
+	arm_func_end _ZN6CModel17releaseAllMotionsEv
 
 	arm_func_start FUN_ov16_020fa924
 FUN_ov16_020fa924: ; 0x020FA924
@@ -1683,12 +1683,12 @@ FUN_ov16_020fa924: ; 0x020FA924
 _020FA92C: .word FUN_ov16_020f9588
 	arm_func_end FUN_ov16_020fa924
 
-	arm_func_start FUN_ov16_020fa930
-FUN_ov16_020fa930: ; 0x020FA930
+	arm_func_start _ZN6CModel16isRenderObjReadyEv
+_ZN6CModel16isRenderObjReadyEv: ; 0x020FA930
 	ldr r12, _020FA938 ; =FUN_ov16_020f959c
 	bx r12
 _020FA938: .word FUN_ov16_020f959c
-	arm_func_end FUN_ov16_020fa930
+	arm_func_end _ZN6CModel16isRenderObjReadyEv
 
 	arm_func_start FUN_ov16_020fa93c
 FUN_ov16_020fa93c: ; 0x020FA93C
@@ -1704,8 +1704,8 @@ FUN_ov16_020fa93c: ; 0x020FA93C
 _020FA960: .word gNsbResourceMan
 	arm_func_end FUN_ov16_020fa93c
 
-	arm_func_start FUN_ov16_020fa964
-FUN_ov16_020fa964: ; 0x020FA964
+	arm_func_start _ZN6CModel11tryFinalizeEv
+_ZN6CModel11tryFinalizeEv: ; 0x020FA964
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
 	mov r6, r0
 	mov r4, #0
@@ -1756,27 +1756,27 @@ _020FAA08:
 	blt _020FA9D8
 	mov r0, #0
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
-	arm_func_end FUN_ov16_020fa964
+	arm_func_end _ZN6CModel11tryFinalizeEv
 
-	arm_func_start FUN_ov16_020faa1c
-FUN_ov16_020faa1c: ; 0x020FAA1C
+	arm_func_start _ZN6CModel9getMotionEm
+_ZN6CModel9getMotionEm: ; 0x020FAA1C
 	cmp r1, #5
 	movhs r0, #0
 	addlo r2, r0, #0x4c
 	movlo r0, #0x14
 	mlalo r0, r1, r0, r2
 	bx lr
-	arm_func_end FUN_ov16_020faa1c
+	arm_func_end _ZN6CModel9getMotionEm
 
-	arm_func_start FUN_ov16_020faa34
-FUN_ov16_020faa34: ; 0x020FAA34
+	arm_func_start _ZN6CModel10getTextureEm
+_ZN6CModel10getTextureEm: ; 0x020FAA34
 	cmp r1, #5
 	movhs r0, #0
 	addlo r2, r0, #0xb0
 	movlo r0, #0x30
 	mlalo r0, r1, r0, r2
 	bx lr
-	arm_func_end FUN_ov16_020faa34
+	arm_func_end _ZN6CModel10getTextureEm
 
 	arm_func_start FUN_ov16_020faa4c
 FUN_ov16_020faa4c: ; 0x020FAA4C
@@ -1852,8 +1852,8 @@ _020FAAF8:
 _020FAB08: .word gNsbResourceMan
 	arm_func_end _ZN6CModel5closeEv
 
-	arm_func_start FUN_ov16_020fab0c
-FUN_ov16_020fab0c: ; 0x020FAB0C
+	arm_func_start _ZN6CModel14setNodeVisibleEPKci
+_ZN6CModel14setNodeVisibleEPKci: ; 0x020FAB0C
 	stmfd sp!, {r4, r5, r6, lr}
 	mov r5, r1
 	mov r6, r0
@@ -1866,7 +1866,7 @@ FUN_ov16_020fab0c: ; 0x020FAB0C
 	mov r2, r4
 	bl FUN_ov16_020fab3c
 	ldmfd sp!, {r4, r5, r6, pc}
-	arm_func_end FUN_ov16_020fab0c
+	arm_func_end _ZN6CModel14setNodeVisibleEPKci
 
 	arm_func_start FUN_ov16_020fab3c
 FUN_ov16_020fab3c: ; 0x020FAB3C
@@ -1922,11 +1922,11 @@ _020FABC8:
 _020FABD8: .word gNsbResourceMan
 	arm_func_end _ZN6CModel5setupEv
 
-	arm_func_start FUN_ov16_020fabdc
-FUN_ov16_020fabdc: ; 0x020FABDC
+	arm_func_start _ZN6CModel14setRenderLayerEh
+_ZN6CModel14setRenderLayerEh: ; 0x020FABDC
 	strb r1, [r0, #0x4a]
 	bx lr
-	arm_func_end FUN_ov16_020fabdc
+	arm_func_end _ZN6CModel14setRenderLayerEh
 
 	arm_func_start FUN_ov16_020fabe4
 FUN_ov16_020fabe4: ; 0x020FABE4
@@ -1946,8 +1946,8 @@ FUN_ov16_020fabf4: ; 0x020FABF4
 	ldmfd sp!, {r3, pc}
 	arm_func_end FUN_ov16_020fabf4
 
-	arm_func_start FUN_ov16_020fac0c
-FUN_ov16_020fac0c: ; 0x020FAC0C
+	arm_func_start _ZN6CModel12bindTexturesEi
+_ZN6CModel12bindTexturesEi: ; 0x020FAC0C
 	stmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
 	mov r10, r0
 	mov r11, r1
@@ -2023,7 +2023,7 @@ _020FACE8:
 	mov r0, #1
 	strb r0, [r10, #0x42]
 	ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
-	arm_func_end FUN_ov16_020fac0c
+	arm_func_end _ZN6CModel12bindTexturesEi
 
 	arm_func_start FUN_ov16_020fad24
 FUN_ov16_020fad24: ; 0x020FAD24
@@ -2065,14 +2065,14 @@ _020FAD98:
 	ldmfd sp!, {r3, r4, r5, r6, r7, pc}
 	arm_func_end FUN_ov16_020fad24
 
-	arm_func_start FUN_ov16_020fada4
-FUN_ov16_020fada4: ; 0x020FADA4
+	arm_func_start _ZN6CModel20setManualTextureBindEi
+_ZN6CModel20setManualTextureBindEi: ; 0x020FADA4
 	cmp r1, #0
 	movne r1, #1
 	moveq r1, #0
 	strb r1, [r0, #0x43]
 	bx lr
-	arm_func_end FUN_ov16_020fada4
+	arm_func_end _ZN6CModel20setManualTextureBindEi
 
 	.rodata
 	.global ov16_021178E4

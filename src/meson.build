@@ -26,6 +26,7 @@ ie3ogre_cpp += files(
     'empty020871c8.cpp',
     'C3DVramMan.cpp',
     'C3DGameBase.cpp',
+    'C3DGameMap.cpp',
     'C3DSprFile.cpp',
     'CameraController.cpp',
     'CCardCtrl.cpp',
