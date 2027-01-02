@@ -20,7 +20,7 @@ SLOT = 466
 ACT = 109980
 BLOCK_ACT = ACT + 9
 NAME = "ザ・クレスト"
-DESCRIPTION = "[山/やま]\u3000ＴＰ４２\u3000[２人/ふたり]\u3000ＳＢ\nシュート[技/わざ]"
+DESCRIPTION = "[山/やま]\u3000ＴＰ３６\u3000[２人/ふたり]\u3000ＳＢ\nシュート[技/わざ]"
 GOUENJI = 10
 REPLACED = 262  # ばくねつストーム
 
@@ -1082,7 +1082,7 @@ def add_hissatsu():
         raise ValueError(f"command {SLOT} is already occupied")
     template = commands[145]
     entry = dict(template)
-    entry.update({"id": SLOT, "name": NAME, "description": DESCRIPTION, "category": 7, "element": 4, "tpCost": 42,
+    entry.update({"id": SLOT, "name": NAME, "description": DESCRIPTION, "category": 7, "element": 4, "tpCost": 36,
                   "power": 65, "conditionIdx": 0, "partnerCount": 1, "partner1Param": 23, "partner1Value": 1,
                   "partner2Param": 0, "partner2Value": 0, "flags": 4, "growthType": 201,
                   "actCode": ACT, "actCodeAlt": BLOCK_ACT})

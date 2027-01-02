@@ -54,11 +54,14 @@ def test_move_growth():
         assert len(steps) == 5 and move["power"] == base, slot
         assert steps[-1] == (uses, maximum - base), slot
 
-    for slot, element, cost, maximum in ((465, 1, 44, 74), (476, 2, 64, 124), (478, 2, 33, 46), (492, 3, 62, 128)):
+    for slot, element, cost, maximum in (
+        (465, 1, 44, 74), (466, 4, 36, 75), (470, 2, 50, 74),
+        (476, 2, 64, 124), (478, 2, 33, 46), (492, 3, 62, 128),
+    ):
         move = custom[slot]
         assert (move["element"], move["tpCost"]) == (element, cost)
         assert move["power"] + curves[move["growthType"]][-1][1] == maximum
-        label = ("[風/かぜ]", "[林/はやし]", "[火/ひ]")[element - 1]
+        label = ("[風/かぜ]", "[林/はやし]", "[火/ひ]", "[山/やま]")[element - 1]
         tp = str(cost).translate(str.maketrans("0123456789", "０１２３４５６７８９"))
         assert move["description"].startswith(label + "　ＴＰ" + tp)
 

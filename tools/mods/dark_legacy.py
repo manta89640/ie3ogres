@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mod recipe for ダークレガシー (Dark Legacy): 林 (Wood) TP 50 solo Long Shoot (power 70, Kai/Shin growth).
+"""Mod recipe for ダークレガシー (Dark Legacy): 林 (Wood) TP 50 solo Long Shoot (power 64, Kai/Shin growth).
 
 The stomp launches the ball into five spiralling voids. A bicycle kick drives the
 ball off the right shin into the vortex, which erupts into a beam toward goal.
@@ -1803,7 +1803,7 @@ def add_hissatsu():
         "category": 7,         # Shoot
         "element": 2,          # 林 (Wood)
         "tpCost": 50,
-        "power": 70,
+        "power": 64,
         "conditionIdx": 0,
         "partnerCount": 0,
         "partner1Param": 0,
