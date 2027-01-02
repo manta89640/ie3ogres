@@ -88,6 +88,22 @@ def test_commands(match):
     print('Checked shots, saves, dribbles, tackles, forced and locked commands, user control and RNG')
 
 
+def test_range(match):
+    actor = match.unit(22)
+    reach = match.call('getUnitPassRange', match.unit(7))
+    assert reach == match.call('getUnitPassRange', actor)
+    origin = match.symbols['gFieldEnvData'] + 0xd4
+    x, y = match.word(origin), match.word(origin + 4)
+    goal = match.word(match.symbols['@unnamed@EliteMatchAI_cpp@::plan'] + 0x4c + 0x218)
+    near = y + (goal << 12) - reach * 9 // 10
+    assert match.call('isUnitInLongShootRange', actor, x, near)
+    assert not match.call('isUnitInLongShootRange', actor, x, near - reach // 4)
+    match.call('beginCpuMatch', 0)
+    assert match.call('getUnitPassRange', actor) < reach
+    assert not match.call('isUnitInLongShootRange', actor, x, near)
+    print('Checked attacking reach and the original range outside CPU match play')
+
+
 if __name__ == '__main__':
     with TemporaryDirectory() as folder:
         rom = Path(folder) / 'league.nds'
@@ -96,4 +112,6 @@ if __name__ == '__main__':
         play_opening_match(replay, shoot=False)
         replay.run(540)
         assert replay.memory
-        test_commands(Match(replay.memory, replay.link_map))
+        match = Match(replay.memory, replay.link_map)
+        test_commands(match)
+        test_range(match)

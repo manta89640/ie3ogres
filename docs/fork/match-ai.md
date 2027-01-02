@@ -24,6 +24,14 @@ The team uses pitch coordinates with positive y toward the goal. Movement estima
 
 The support plan is shared across individual decisions. It reserves one chain lane when possible, picks an outlet in passing range, sends a separate player into depth, then separates other support runs. It refreshes on changes of possession or carrier and after 240 match-clock units. The offside limit is applied again when a player receives an instruction.
 
+## Finishing
+
+The planner and the engine now both use the player's passing range for eligible single-player opponents. Previously the engine checked normal shots and chains against 80% of that range even when the planner saw a clear route. The linked test checks a point at 90% of range, another beyond the limit, and the original restriction outside CPU match play.
+
+Near goal, a change of carrier or support plan triggers a comparison of the best available shot with the keeper's strongest response. This estimate ignores any earlier shot record. A clear central opportunity or an exhausted keeper encourages an earlier attempt. A poor angle favors the cutback. A chain runner seeks an unblocked position on the shot line. The carrier can take a short step to give the runner time when under little pressure. The engine still decides whether a chain actually triggers.
+
+Forwards stage their runs onside. A moving receiver near the line can get a lead pass beyond it. Carriers can challenge an isolated weaker defender, with safeguards for fatigue, defensive territory, a second marker and opposing fever.
+
 ## Defending a break
 
 Near goal, the team chooses the player who closes down the carrier and the player who protects the shot lane together. The press targets a short projection of the dribbler. At the byline the spare defender moves inside to cover the cutback. The remaining markers rank receivers by their approach to goal, role, shot strength, recent touches and position relative to the ball. A player who repeatedly receives the ball attracts closer attention. That bias decays as play goes elsewhere.
@@ -53,3 +61,5 @@ The command test copies a level 99 Arsenal match from melonDS into Unicorn. It c
 ## Initial observations
 
 The comparison used fixed opening inputs plus 1,200 refreshes for SP Fixers at 99, Eastleigh at 14, Portsmouth at 22, Liverpool at 37 and both Arsenal and Manchester City at route level and 99. The previous build was a45d65e7e. Across these eight openings the previous build targeted 13 of 25 passes forward, with 327 units of net forward gain. The revised build targeted 16 of 18 forward, with 800 units of net gain. At level 44 Arsenal's first pass changed from 54 units backward to 65 forward. The number of observed shot instructions fell from two to one. The recordings stop progressing at different encounters and menus, so these counts cannot establish a full-match scoring or win rate.
+
+With the finishing changes the same opening inputs produced three shot instructions and 17 forward targets in 19 passes. Net forward gain fell to 671 units. The next observed owner was a teammate on 17 passes and two were unresolved. The runs reached different game states, including a change in the keeper's distribution at level 99 Manchester City.

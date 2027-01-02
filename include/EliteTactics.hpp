@@ -64,6 +64,7 @@ struct Pitch {
     int touches[11];
     Point runs[11], drift[11], rivalDrift[11];
     int previousHolder;
+    int finishEdge, chainRunner, depthRunner;
 
     static Point forecast(Point before, Point now, Point prior, bool reset)
     {
@@ -185,6 +186,60 @@ struct Pitch {
         return best;
     }
 
+    int stageChain(int holder)
+    {
+        int gap = goal - ball.y;
+        if (gap >= 180 || gap <= 60) return -1;
+        int runner = -1, bestScore = -10000;
+        Point best = ball;
+        for (int i = 0; i < 11; ++i) {
+            const Player &p = team[i];
+            if (!p.chain || !p.available || i == holder || p.role == Keeper || p.pos.y > offside) continue;
+            for (int depth = 32; depth <= 92; depth += 20) {
+                int y = limit(goal - depth, ownGoal, offside - 9);
+                if (y < ball.y + 30 || y < p.pos.y - 24) continue;
+                Point target = {ball.x * (goal - y) / gap, y};
+                int cost = distance(p.pos, target);
+                if (cost > 88 || space(target) < 25 || obstacles(target, 12)) continue;
+                int score = p.kick / 4 + space(target) / 3 - cost - (p.tired ? 18 : 0);
+                if (score > bestScore) {
+                    bestScore = score;
+                    runner = i;
+                    best = target;
+                }
+            }
+        }
+        if (runner >= 0) runs[runner] = best;
+        return runner;
+    }
+
+    int attackChannel(int holder, int outlet, Point link)
+    {
+        int runner = -1, bestScore = -10000;
+        Point best = ball;
+        for (int side = -2; side <= 2; ++side) {
+            Point target = {ball.x / 2 + side * 44, ball.y + (counter ? 110 : 90)};
+            target = onside(target);
+            int length = distance(ball, target);
+            if (distance(link, target) < 44 || length < 54 || length > range || target.y < ball.y + 24) continue;
+            int value = limit(space(target), 0, 64) - laneRisk(ball, target) / 2 - magnitude(target.x) / 3;
+            for (int i = 0; i < 11; ++i) {
+                const Player &p = team[i];
+                if (!p.available || (p.role != Forward && p.role != Midfielder) || i == holder || i == outlet) continue;
+                int cost = runCost(i, target, true);
+                if (cost > 128) continue;
+                int score = value - cost / 2 + p.kick / 6;
+                if (score > bestScore) {
+                    bestScore = score;
+                    runner = i;
+                    best = target;
+                }
+            }
+        }
+        if (runner >= 0) runs[runner] = best;
+        return runner;
+    }
+
     void arrange(int holder, const Point homes[])
     {
         for (int i = 0; i < 11; ++i) {
@@ -192,22 +247,9 @@ struct Pitch {
             if (team[i].available && i != holder && team[i].role != Keeper)
                 runs[i] = support(i, homes[i]);
         }
-        int runner = -1;
-        if (goal - ball.y < 180 && goal - ball.y > 60) {
-            int bestCost = 88;
-            for (int i = 0; i < 11; ++i) {
-                if (!team[i].chain || !team[i].available || i == holder) continue;
-                Point target = runs[i];
-                if (target.y <= ball.y + 36) continue;
-                target.x = ball.x * (goal - target.y) / (goal - ball.y);
-                int cost = distance(team[i].pos, target);
-                if (cost < bestCost && space(target) > 24) {
-                    bestCost = cost;
-                    runner = i;
-                }
-            }
-            if (runner >= 0) runs[runner].x = ball.x * (goal - runs[runner].y) / (goal - ball.y);
-        }
+        int runner = stageChain(holder);
+        chainRunner = runner;
+        depthRunner = -1;
         int side = ball.x > 0 ? -1 : 1;
         int best = -10000;
         Point link = ball;
@@ -232,12 +274,8 @@ struct Pitch {
         }
         int outlet = best > -10000 ? assignRun(holder, runner, link, false) : -1;
         if (runner < 0 && goal - ball.y > 64) {
-            int wing = link.x > ball.x ? -1 : 1;
-            Point channel = {ball.x + wing * 48, ball.y + (counter ? 110 : 90)};
-            if (magnitude(channel.x) > width - 8) channel.x = ball.x + side * 14;
-            channel = onside(channel);
-            if (distance(link, channel) >= 44 && distance(ball, channel) >= 54)
-                runner = assignRun(holder, outlet, channel, true);
+            runner = attackChannel(holder, outlet, link);
+            depthRunner = runner;
         }
         for (int i = 0; i < 11; ++i) {
             if (i == holder || i == outlet || i == runner || !team[i].available ||
@@ -453,30 +491,79 @@ struct Pitch {
         return limit(best, 0, 22);
     }
 
+    int takeOn(int holder, Point path, int dribble) const
+    {
+        if (team[holder].tired || opponentFever || team[holder].role == Defender || ball.y < ownGoal + 88) return 0;
+        int edge = 0;
+        for (int i = 0; i < 11; ++i) {
+            const Player &p = opponents[i];
+            if (!p.available || p.role == Keeper || !inLane(ball, path, p.pos, 17)) continue;
+            if (edge || !p.guard || dribble < p.guard + (p.tired ? 8 : 22)) return 0;
+            edge = limit(dribble - p.guard + (p.tired ? 18 : 0), 0, 56);
+        }
+        return edge;
+    }
+
+    bool readyChain(int holder) const
+    {
+        Point net = {0, goal};
+        for (int i = 0; i < 11; ++i) {
+            const Player &p = team[i];
+            if (i == holder || !p.available || !p.chain || p.pos.y > offside ||
+                p.pos.y < ball.y + 20 || !inLane(ball, net, p.pos, 21)) continue;
+            if (!obstacles(p.pos, 13)) return true;
+        }
+        return false;
+    }
+
+    int shotValue(int holder, int blocks, bool chain) const
+    {
+        Point net = {0, goal};
+        int length = distance(ball, net);
+        int angle = magnitude(ball.x);
+        int depth = goal - ball.y;
+        int score = 114 + team[holder].kick / 4 - length / 2 - angle / 4 + tempo * 12;
+        if (depth < 18 && angle > 46) score -= 56;
+        if (angle > depth && angle > 66) score -= 32;
+        if (!blocks && length <= 116 && angle <= 62) {
+            score += length < 64 ? 60 : 28;
+            if (space(ball) < 28) score += 12;
+            if (laneRisk(ball, net) >= 50) score -= 20;
+        }
+        score += chain ? 44 + limit(finishEdge, -10, 30) : finishEdge;
+        if (weakKeeper) score += 38;
+        return score - 44 * blocks;
+    }
+
     Choice carry(int holder, int dribble) const
     {
         int pressure = space(ball);
         int bestScore = -10000;
         Point best = ball;
+        int advantage = 0;
         for (int side = -2; side <= 2; ++side) {
             Point path = {ball.x + side * 28 - ball.x / 8, ball.y + 56 - magnitude(side) * 14};
             path = inside(path);
             if (distance(path, ball) < 16) continue;
             int risk = laneRisk(ball, path);
+            int duel = risk >= 100 ? takeOn(holder, path, dribble) : 0;
             int score = (path.y - ball.y) / 2 + (magnitude(ball.x) - magnitude(path.x)) / 3 +
                         limit(space(path), 0, 54) / 2 - limit(risk, 0, 44);
+            if (duel) score += 34 + duel / 2;
             if (score > bestScore) {
+                advantage = duel;
                 best = path;
                 bestScore = score;
             }
         }
         int value = 32 + limit(bestScore / 2, -16, 26);
-        if (pressure < 32) value -= 32;
+        if (pressure < 32) value -= advantage ? 14 : 32;
+        value += advantage / 2;
         if (team[holder].tired) value -= 8;
         for (int i = 0; i < 11; ++i) {
             const Player &rival = opponents[i];
             if (!rival.available || distance(rival.pos, ball) >= 44) continue;
-            if (rival.guard > dribble || inLane(ball, best, rival.pos, 18)) value -= 14;
+            if (rival.guard > dribble || (!advantage && inLane(ball, best, rival.pos, 18))) value -= 14;
         }
         Choice result = {Carry, best, value};
         return result;
@@ -502,6 +589,10 @@ struct Pitch {
         if (tempo > 0 && gain > 24) score += tempo * 6;
         if (p.role == Forward) score += 12 + p.kick / 8;
         if (p.tired) score -= 10;
+        if (receiver == depthRunner && gain > 36 && risk < 30 && room > 28) score += 12;
+        if (receiver == chainRunner && readyChain(holder)) score -= 24;
+        if (goal - target.y < 96 && magnitude(target.x) < 56 && gain > 12 && risk < 30)
+            score += 10 + limit((p.kick - team[holder].kick) / 2, 0, 15);
         if (danger || opponentFever || tempo < 0) score += 14;
         if (length < 64) score -= (64 - length) / 2;
         if (gain < 0 && !danger && !cutback) score -= 12;
@@ -527,6 +618,10 @@ struct Pitch {
                     if (p.role == Defender || p.pos.y < ball.y + 10) continue;
                     target.x += limit(drift[i].x, -12, 12);
                     target.y += (counter ? 26 : 16) + limit(drift[i].y / 2, -8, 6);
+                    if (i == depthRunner && drift[i].y > 0 && p.pos.y >= offside - 38) {
+                        target.x += limit(runs[i].x - target.x, -8, 8);
+                        target.y += 10;
+                    }
                     target = inside(target);
                 }
                 int score = passValue(holder, i, target, pressure, variation);
@@ -537,22 +632,25 @@ struct Pitch {
                 }
             }
         }
-        const Player &p = team[holder];
+        if (!canShoot) return best;
         Point net = {0, goal};
         int blocks = obstacles(net, 18);
-        bool chain = false;
-        for (int k = 0; k < 11; ++k) {
-            if (k != holder && team[k].available && team[k].chain && team[k].pos.y <= offside && inLane(ball, net, team[k].pos, 23))
-                chain = true;
-        }
-        int dist = distance(ball, net);
-        int shot = 114 + p.kick / 4 - dist / 2 - magnitude(ball.x) / 4 - 44 * blocks +
-                   tempo * 12 + (chain ? 38 : 0) + (weakKeeper ? 28 : 0);
-        if (dist < 64 && blocks == 0) shot += 60;
-        if (canShoot && shot > best.score && (blocks < 2 || tempo == 2)) {
+        bool chain = readyChain(holder);
+        int shot = shotValue(holder, blocks, chain);
+        if (shot > best.score && (blocks < 2 || tempo == 2)) {
             best.action = Shoot;
             best.target = net;
             best.score = shot;
+        } else if (!chain && chainRunner > 0 && team[chainRunner].available &&
+                   distance(team[chainRunner].pos, runs[chainRunner]) < 36 &&
+                   team[chainRunner].pos.y > ball.y + 42 && pressure > 40 &&
+                   !blocks && finishEdge < 0 && shot + 40 > best.score) {
+            Point step = {ball.x * 4 / 5, ball.y + 20};
+            if (space(step) > 26 && !obstacles(step, 16)) {
+                best.action = Carry;
+                best.target = inside(step);
+                best.score = shot + 40;
+            }
         }
         return best;
     }

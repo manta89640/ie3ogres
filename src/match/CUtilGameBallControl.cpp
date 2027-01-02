@@ -38,7 +38,7 @@ void _ZN9CUtilGame21isEffectiveGoalkeeperEP4Unit(void);
 
 fx32 CUtilGame::getUnitPassRange(Unit *unit)
 {
-    if (unit->isAwaySide()) {
+    if (unit->isAwaySide() && !isEliteOpponent(unit->getTeamIdx())) {
         return getAwayPassRange();
     }
     return getHomePassRange();

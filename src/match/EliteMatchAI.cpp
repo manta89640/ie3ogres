@@ -50,7 +50,7 @@ struct Duel {
     Duel(CUtilGame &match, int kind, bool defense, Unit *shooter)
         : game(match), mode(kind), defending(defense), shotFlags(0), shotMode(0)
     {
-        if (mode) {
+        if (mode && shooter) {
             ShootRecord *shot = game.getCurrentShootRecord();
             if (shot && shot->shooterIdx == shooter->companionIdx) {
                 shotFlags = shot->shootFlags;
@@ -71,13 +71,13 @@ struct Duel {
         return shotFlags & 1 ? 6 : shotFlags & 4 ? 5 : 4;
     }
 
-    DuelEstimate forecast(Unit *actor, Unit *rival, int command, bool defense) const
+    DuelEstimate forecast(Unit *actor, Unit *rival, int command, bool defense, bool buildup = false) const
     {
         SCommandInfo *move = gLogicThink.getCommandInfo(command);
         int type = powerType(*move, defense);
         // Context one is the engine's midpoint roll and skips random skill checks.
         int power = game.applyShootChainEffect(actor, move, type, defense ? 0 : shotMode, 1, rival, 0);
-        if (mode && !defense) power += power * game.getShootChainBonus() / 100;
+        if (mode && !defense && !buildup) power += power * game.getShootChainBonus() / 100;
         int priority = mode == 1 ? 0 : actor->getFieldActionParam() + gLogicThink.getCommandActionOffset(command);
         DuelEstimate estimate = {power, priority};
         return estimate;
@@ -95,25 +95,25 @@ struct Duel {
                        : gLogicThink.selectDribbleBaseCmd(unit, slot, flags);
     }
 
-    DuelEstimate opposition(Unit *unit, Unit *opponent) const
+    DuelEstimate strongest(Unit *actor, Unit *rival, bool defense, bool buildup = false) const
     {
         int moves[6];
-        int count = game.collectAvailableCommands(opponent, unit, mode ? 1 : 0, !defending, moves, 6);
-        DuelEstimate strongest = forecast(opponent, unit, basic(opponent, !defending, 0), !defending);
-        for (int i = 0; i <= count; ++i) {
-            int command = i < count ? moves[i] : basic(opponent, !defending, 1);
-            if (i == count && mode && defending &&
-                !game.canUnitUseCommand(opponent, unit, command, 1, FALSE,
-                                        game.isTeamFeverActive(opponent->getTeamIdx()), NULL, FALSE)) continue;
-            DuelEstimate estimate = forecast(opponent, unit, command, !defending);
-            if (estimate.strongerThan(strongest)) strongest = estimate;
+        int count = game.collectAvailableCommands(actor, rival, mode ? 1 : 0, defense, moves, 6);
+        DuelEstimate best = forecast(actor, rival, basic(actor, defense, 0), defense, buildup);
+        for (int i = 0; i < count + (buildup ? 0 : 1); ++i) {
+            int command = i < count ? moves[i] : basic(actor, defense, 1);
+            if (i == count && mode && !defense &&
+                !game.canUnitUseCommand(actor, rival, command, 1, FALSE,
+                                        game.isTeamFeverActive(actor->getTeamIdx()), NULL, FALSE)) continue;
+            DuelEstimate estimate = forecast(actor, rival, command, defense, buildup);
+            if (estimate.strongerThan(best)) best = estimate;
         }
-        return strongest;
+        return best;
     }
 
     int choose(Unit *unit, Unit *opponent, const int *choices, int count, bool forced) const
     {
-        DuelEstimate rival = opposition(unit, opponent);
+        DuelEstimate rival = strongest(opponent, unit, !defending);
         int side = unit->getTeamIdx();
         bool urgent = latePeriod() && (defending || scoreMargin(side) <= 0);
         bool free = game.isTeamFeverActive(side) || !gLogicThink.consumeTpFlag;
@@ -238,6 +238,14 @@ bool canChain(CUtilGame &game, Unit *unit, Unit *owner)
 
 void TeamPlan::planAttack(CUtilGame &game, Unit *owner, int side, int carrier)
 {
+    field.finishEdge = 0;
+    Unit *keeper = game.findTeamGoalkeeper(1 - side);
+    if (keeper && keeper->thinkState && field.goal - field.ball.y <= field.range + 18) {
+        Duel shot(game, 1, false, NULL);
+        DuelEstimate kick = shot.strongest(owner, keeper, false, true);
+        DuelEstimate save = shot.strongest(keeper, owner, true, true);
+        field.finishEdge = (kick.advantage(save, false) - 500) / 16;
+    }
     Point homes[11];
     for (int i = 0; i < 11; ++i) {
         Player &p = field.team[i];
@@ -292,13 +300,13 @@ bool TeamPlan::prepare(CUtilGame &game, Unit *owner, int side)
         p.tired = exhausted(u);
         p.kick = u->getShoot();
         p.guard = u->getDefense();
-        if (i >= 11 && p.role == Keeper) field.weakKeeper = u->getCurrentTp() * 4 < u->getMaxTp();
+        if (i >= 11 && p.role == Keeper) field.weakKeeper = !field.opponentFever && exhausted(u);
     }
     if (carrier < 0) return false;
     field.ball = position(owner->fieldPresence->pos.x, owner->fieldPresence->pos.y);
     if (possession) {
         field.offside = position(0, game.getUnitOffsideLineY(owner, 0, FALSE, TRUE)).y;
-        field.range = game.getHomePassRange() >> FX32_SHIFT;
+        field.range = game.getUnitPassRange(owner) >> FX32_SHIFT;
     }
     if (fresh) {
         for (int i = 0; i < 11; ++i) field.touches[i] = 0;

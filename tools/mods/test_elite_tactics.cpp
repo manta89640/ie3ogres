@@ -124,6 +124,59 @@ static void testProgression()
     assert(p.attack(1, 70, 0).action != Pass);
 }
 
+static void testFinishing()
+{
+    Pitch p = pitch();
+    p.goal = 177;
+    p.ownGoal = -173;
+    p.offside = 137;
+    p.range = 128;
+    p.ball = p.team[1].pos = {0, 68};
+    p.team[2] = {{52, 106}, Forward, 92, 42, true, false, false};
+    p.finishEdge = 22;
+    assert(p.attack(1, 70, 0).action == Shoot);
+    p.finishEdge = -30;
+    assert(p.attack(1, 70, 0).action == Pass);
+    p.weakKeeper = true;
+    assert(p.attack(1, 70, 0).action == Shoot);
+    assert(p.attack(1, 70, 0, false).action == Pass);
+    p.weakKeeper = false;
+    p.team[2].chain = true;
+    p.team[2].pos = {29, 116};
+    Point homes[11] = {};
+    p.arrange(1, homes);
+    assert(p.chainRunner == 2 && p.runs[2].y < p.offside);
+    assert(!p.readyChain(1));
+    p.team[2].pos = p.runs[2];
+    assert(p.readyChain(1) && p.attack(1, 70, 0).action == Shoot);
+    p.opponents[1].pos = {0, 86};
+    assert(!p.readyChain(1) && p.stageChain(1) == -1);
+    p.opponents[1].pos = {160, 100};
+    p.team[2].pos.y = p.offside + 1;
+    assert(!p.readyChain(1) && p.stageChain(1) == -1);
+
+    p = pitch();
+    p.team[2] = {{10, 85}, Forward, 90, 40, true, false, false};
+    p.offside = 94;
+    p.drift[2] = {0, 8};
+    p.depthRunner = p.attackChannel(1, -1, {-75, 65});
+    assert(p.depthRunner == 2 && p.runs[2].y < p.offside);
+    Choice through = p.attack(1, 70, 0);
+    assert(through.action == Pass && through.target.y >= p.team[2].pos.y + 30);
+    p.team[2].pos.y = 95;
+    assert(p.attack(1, 70, 0).action == Carry);
+
+    p = pitch();
+    p.opponents[1] = {{0, 36}, Defender, 60, 47, true, false, false};
+    Choice strong = p.carry(1, 96), weak = p.carry(1, 44);
+    assert(strong.target.x == 0 && weak.target.x != 0 && strong.score > weak.score);
+    p.opponents[2] = {{0, 46}, Defender, 62, 50, true, false, false};
+    assert(!p.takeOn(1, {0, 56}, 96));
+    p.opponents[2].available = false;
+    p.team[1].tired = true;
+    assert(!p.takeOn(1, {0, 56}, 96));
+}
+
 static void testGoalCover()
 {
     Pitch p = pitch();
@@ -293,6 +346,7 @@ int main()
     }
     testPassingAndSpacing();
     testProgression();
+    testFinishing();
     testGoalCover();
     testDefensiveTransitions();
     testThreatMemory();
