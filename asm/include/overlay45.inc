@@ -87,7 +87,7 @@
 .public gDeltaTime
 .public _ZN8Graphics12ClearBGXMainEi10CharFormat
 .public _ZN9CRpgWorld15getScriptResultEPiS0_
-.public FUN_ov16_020f82bc
+.public _ZN15CDungeonManager11startCourseEi
 .public _ZN14CSprButtonCtrl5clearEv
 .public _ZN12CSprAnimCtrl5clearEv
 .public _ZN12C3DPlaneCtrl7releaseEv
@@ -103,7 +103,7 @@
 .public _ZN4Unit9getUnitIdEv
 .public _ZN4Unit8getLevelEv
 .public FUN_ov16_020f55b4
-.public FUN_ov16_020f8860
+.public _ZN15CDungeonManager9getCourseEv
 .public _ZN4Unit8getShootEv
 .public _ZN4Unit10getDribbleEv
 .public FUN_ov131_02141528
@@ -124,7 +124,7 @@
 .public FUN_ov16_020f5868
 .public _ZN8Graphics17IsAnyScreenFadingEv
 .public FUN_ov16_020f52c4
-.public FUN_ov16_020f882c
+.public _ZN15CDungeonManager13releaseCourseEv
 .public _ZN7Archive17ReadNewUncompressEPKcP9SFileData
 .public _ZN11CLogicThink14getCommandInfoEi
 .public FUN_0204e000

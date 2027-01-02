@@ -4648,7 +4648,7 @@ _020C0A04:
 	ldr r0, _020C0AEC ; =gDungeonManager
 	ldr r1, [r6, #0x30]
 	ldr r0, [r0]
-	bl FUN_ov16_020f8868
+	bl _ZN15CDungeonManager13moveDirectionEi
 	ldr r1, [r6, #0x30]
 	ldr r0, _020C0AF0 ; =0x020A9C40
 	sub r1, r1, #1
@@ -10961,7 +10961,7 @@ _020C63FC:
 	ldmia r8, {r0, r1}
 	stmia r7, {r0, r1}
 	ldr r0, [r2]
-	bl FUN_ov16_020f8860
+	bl _ZN15CDungeonManager9getCourseEv
 	movs r7, r0
 	addeq sp, sp, #0x150
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -11179,7 +11179,7 @@ _020C66EC:
 _020C6764:
 	ldr r9, _020C69EC ; =gDungeonManager
 	ldr r0, [r9]
-	bl FUN_ov16_020f8860
+	bl _ZN15CDungeonManager9getCourseEv
 	movs r7, r0
 	addeq sp, sp, #0x150
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}
@@ -11239,7 +11239,7 @@ _020C6764:
 	rsb r3, r3, #0x168000
 	bl _ZN15CSceneDirection15setMapObjectRotEillli
 	ldr r0, [r9]
-	bl FUN_ov16_020f8b6c
+	bl _ZN15CDungeonManager18selectRoomTreasureEv
 	ldr r2, [r4, #0x24]
 	ldr r1, _020C6A14 ; =0xB60B60B7
 	mov r0, r2, asr #0xb
@@ -11292,9 +11292,9 @@ _020C6918:
 	mov r0, r10
 	bl FUN_020732d0
 	ldr r0, [r9]
-	bl FUN_ov16_020f88dc
+	bl _ZN15CDungeonManager15selectRoomMatchEv
 	ldr r0, [r9]
-	bl FUN_ov16_020f8a14
+	bl _ZN15CDungeonManager22selectMatchCaptainUnitEv
 	mov r8, r0
 	mov r1, r8, lsl #0x10
 	mov r0, r10
@@ -12316,7 +12316,7 @@ FUN_ov0_020c7674: ; 0x020C7674
 	mov r10, r0
 	ldr r0, [r1]
 	mov r5, #0
-	bl FUN_ov16_020f8860
+	bl _ZN15CDungeonManager9getCourseEv
 	movs r8, r0
 	ldr r0, [r10, #0x18]
 	cmpne r0, #0
@@ -13358,7 +13358,7 @@ FUN_ov0_020c84f8: ; 0x020C84F8
 	bl FUN_ov0_020c8620
 	ldr r0, _020C85C0 ; =gDungeonManager
 	ldr r0, [r0]
-	bl FUN_ov16_020f8860
+	bl _ZN15CDungeonManager9getCourseEv
 	cmp r0, #0
 	addeq sp, sp, #0x100
 	ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, pc}

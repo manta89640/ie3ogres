@@ -114,3 +114,8 @@ there are many ways to contribute to this project:
 - `CMainAdventureScreenTaisenRoute::buildMap` emits 2552 of 2564 bytes. MWCC folds stores that clear the two reward flags and assigns different registers to sprite selection. Tried inline flag setters, result references and loop variable scopes.
 - `CVsComOpponentMenu::buildRouteOpponents` and `CWirelessOpponentMenu::buildRouteOpponents` share the list builder in `RouteOpponentList.hpp`. The template emits 1200/1200 and 1244/1248 bytes respectively, with different stack slots for zero initialization and the temporary lists. Tried direct method bodies, array order, propagation and common subexpressions.
 - `CMainMenuScreenReplaceUnit::updateChoiceAnimation` emits 1464 of 1468 bytes. The plane, button part and graphic arrays use a different stack frame. Tried separating the roster accessors and mirroring the original frame thresholds. The frame-30 practice scene branch updates both reward flags and the claimed state.
+
+- `CDungeonManager::startCourse` emits 1368 of 1392 bytes. Three `readDirect` calls differ slightly in argument scheduling, `cells[goalPos.x][goalPos.y - 1]` folds the `-4` offset into the store instead of subtracting 1 from `y`, and `while (extraSteps > 0)` rotates instead of jumping to its bottom test.
+- `CDungeonManager::buildMainPath` matches size (1028 bytes) with `validDirs` and the loop counter swapped between `r4` and `r5`.
+- `CDungeonManager::expandBranchRooms` matches size (752 bytes) with `x`/`y` stack slots and loop direction registers rotated.
+- `CDungeonManager::assignRoomEvents` matches size (284 bytes) with `idx` and `x` swapped between `r6` and `r12` in the final room loop.

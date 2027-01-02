@@ -40,6 +40,7 @@ ie3ogre_cpp += files(
     'Canvas.cpp',
     'CBgAnimeManager.cpp',
     'CBgMenuRadioButton.cpp',
+    'CDungeonManager.cpp',
     'CMotion.cpp',
     'CNsbResourceMan.cpp',
     'script/CSceneScriptThread.cpp',

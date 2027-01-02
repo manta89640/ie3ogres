@@ -362,7 +362,8 @@ Overlay overlay16
 	Object main.nef.p/asm_overlay16_CBgMenuManager.s.o
 	Object main.nef.p/src_CBgMenuRadioButton.cpp.o
 	Object main.nef.p/asm_overlay16_CCameraCtrl.s.o
-	Object main.nef.p/asm_overlay16_CDungeonManager.s.o
+	Object main.nef.p/src_CDungeonManager.cpp.o
+	Object main.nef.p/asm_overlay16_cdungeonmanager_data.s.o
 	Object main.nef.p/asm_overlay16_CModel.s.o
 	Object main.nef.p/asm_overlay16_CModelCfg.s.o
 	Object main.nef.p/asm_overlay16_CompositeModel.s.o

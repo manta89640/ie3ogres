@@ -279,7 +279,7 @@
 .public _ZN11CPlayLoader14beginRawScriptEimPPv
 .public _ZN11CPlayLoader17appendInstructionEP18SScriptInstructionthiz
 .public _ZN11CPlayLoader15finishRawScriptEP18SScriptInstruction
-.public FUN_ov16_020f8860
+.public _ZN15CDungeonManager9getCourseEv
 .public gDungeonManager
 .public FUN_020388f8
 .public _ZN15CSceneDirection15getMapObjectKeyEi

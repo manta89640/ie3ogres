@@ -47,9 +47,17 @@ struct BattleRuleInfo {
     u8 getConditionType(int idx);
 };
 
+struct STeamMemberEntry {
+    u16 unitNoBits;
+    u8 data[6];
+};
+
 struct STeamData {
     st_team_info info;
-    u8 members[0x100];
+    union {
+        u8 members[0x100];
+        STeamMemberEntry memberEntries[32];
+    };
     u8 extra[0x20];
 };
 
@@ -258,6 +266,7 @@ public:
     int setNextItemLevel(int level);
     BOOL readGameRecord(int gameIdx, SGameRecord *out);
     BOOL applyGameRecord(int gameIdx);
+    BOOL hasRecruitableGameUnit(int gameId);
     void addUnitLockFlag1ByNo(u16 unitNo);
     void removeUnitLockFlag1ByNo(u16 unitNo);
     void addUnitLockFlag20ByNo(u16 unitNo);

@@ -32,7 +32,7 @@ ie3ogre_asm += files(
     'overlay16/ctexture.s',
     'overlay16/ov16_020ede60.s',
     'overlay16/ccameractrl.s',
-    'overlay16/cdungeonmanager.s',
+    'overlay16/cdungeonmanager_data.s',
     'overlay16/cmodel.s',
     'overlay16/cmodelcfg.s',
     'overlay16/compositemodel.s',

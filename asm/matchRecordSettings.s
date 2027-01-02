@@ -95,8 +95,8 @@ _ZN11CLogicThink19getFirstKickoffTeamEv: ; 0x02072900
 	bx lr
 	arm_func_end _ZN11CLogicThink19getFirstKickoffTeamEv
 
-	arm_func_start FUN_0207290c
-FUN_0207290c: ; 0x0207290C
+	arm_func_start _ZN11CLogicThink22hasRecruitableGameUnitEi
+_ZN11CLogicThink22hasRecruitableGameUnitEi: ; 0x0207290C
 	stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
 	sub sp, sp, #0x2bc
 	add r2, sp, #0
@@ -151,7 +151,7 @@ _020729B4:
 	ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 _020729D4: .word gActiveUnitMan
 _020729D8: .word 0x00000FFF
-	arm_func_end FUN_0207290c
+	arm_func_end _ZN11CLogicThink22hasRecruitableGameUnitEi
 
 	arm_func_start _ZN11CLogicThink16setNextItemLevelEi
 _ZN11CLogicThink16setNextItemLevelEi: ; 0x020729DC

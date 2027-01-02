@@ -231,7 +231,7 @@
 .public FUN_ov131_0214a894
 .public FUN_ov131_02149e50
 .public FUN_ov131_02149b4c
-.public FUN_ov16_020f8868
+.public _ZN15CDungeonManager13moveDirectionEi
 .public _ZN9CRpgWorld20setMapTransitionModeEi
 .public FUN_02045588
 .public _ZN11CPlayLoader11startQueuedEP14CScreenManager
@@ -396,7 +396,7 @@
 .public STD_CopyString
 .public FUN_ov16_020f7c24
 .public FUN_ov16_020f7c44
-.public FUN_ov16_020f8860
+.public _ZN15CDungeonManager9getCourseEv
 .public STD_CompareString
 .public _ZN15CSceneDirection18loadMapObjectModelEiPKciiiii
 .public _ZN15CSceneDirection14startMapObjectEi
@@ -406,10 +406,10 @@
 .public _ZN15CSceneDirection15setMapObjectPosEillli
 .public _ZN15CSceneDirection15setMapObjectRotEillli
 .public _ZN15CSceneDirection26loadMapObjectDefaultMotionEiPKc
-.public FUN_ov16_020f8b6c
+.public _ZN15CDungeonManager18selectRoomTreasureEv
 .public FUN_020732d0
-.public FUN_ov16_020f88dc
-.public FUN_ov16_020f8a14
+.public _ZN15CDungeonManager15selectRoomMatchEv
+.public _ZN15CDungeonManager22selectMatchCaptainUnitEv
 .public _ZN11CLogicThink11getUnitBaseEtP12st_unit_base
 .public _ZN15CSceneDirection18loadAdventureActorEiiiii
 .public _ZN15CSceneDirection19startAdventureActorEii

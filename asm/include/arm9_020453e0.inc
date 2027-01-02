@@ -13,7 +13,7 @@
 .public unk_02090168
 .public gAllocator
 .public _ZN6Random5RandBEm
-.public FUN_0207290c
+.public _ZN11CLogicThink22hasRecruitableGameUnitEi
 .public unk_02090188
 .public unk_02090190
 .public unk_020901B0

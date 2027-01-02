@@ -2193,7 +2193,7 @@ FUN_ov45_0211bcb8: ; 0x0211BCB8
 	ldr r0, _0211BD64 ; =gDungeonManager
 	ldr r1, [sp]
 	ldr r0, [r0]
-	bl FUN_ov16_020f82bc
+	bl _ZN15CDungeonManager11startCourseEi
 _0211BD1C:
 	ldr r0, _0211BD60 ; =0x020A9C40
 	ldr r1, _0211BD68 ; =0x00000161
@@ -4015,7 +4015,7 @@ FUN_ov45_0211d594: ; 0x0211D594
 	mov r9, r0
 	ldr r0, [r1]
 	mov r4, #1
-	bl FUN_ov16_020f8860
+	bl _ZN15CDungeonManager9getCourseEv
 	ldr r1, [r9, #0x4c]
 	mov r5, r0
 	cmp r1, #0
@@ -4411,7 +4411,7 @@ _0211DB0C:
 	blx r1
 	ldr r0, _0211DCA0 ; =gDungeonManager
 	ldr r0, [r0]
-	bl FUN_ov16_020f8860
+	bl _ZN15CDungeonManager9getCourseEv
 	mov r5, r0
 	add r0, r4, #0x1c
 	mov r1, #0
@@ -4744,7 +4744,7 @@ _0211DFC4:
 	bl _ZN8Graphics12ClearBGXMainEi10CharFormat
 	ldr r0, _0211E02C ; =gDungeonManager
 	ldr r0, [r0]
-	bl FUN_ov16_020f882c
+	bl _ZN15CDungeonManager13releaseCourseEv
 	ldr r0, _0211E030 ; =gSprButtonCtrl
 	ldr r0, [r0]
 	bl _ZN14CSprButtonCtrl5clearEv ; may be ov17 ; ov16(Mica)

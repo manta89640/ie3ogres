@@ -1032,7 +1032,7 @@ _0204601C:
 	beq _02046048
 	mov r0, r9
 	mov r1, r8
-	bl FUN_0207290c
+	bl _ZN11CLogicThink22hasRecruitableGameUnitEi
 	cmp r0, #0
 	bne _02046054
 	mov r8, r5

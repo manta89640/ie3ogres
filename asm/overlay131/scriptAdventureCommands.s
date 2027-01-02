@@ -1033,7 +1033,7 @@ FUN_ov131_02149d78: ; 0x02149D78
 _02149DF4:
 	ldr r0, _02149E4C ; =gDungeonManager
 	ldr r0, [r0]
-	bl FUN_ov16_020f8860
+	bl _ZN15CDungeonManager9getCourseEv
 	ldr lr, [sp, #0x20]
 	add r12, r0, #0x14
 	mov r3, #4
