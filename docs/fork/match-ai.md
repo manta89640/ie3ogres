@@ -12,6 +12,12 @@ Three distinctions matter when interpreting traces.
 - Action 14 can be a live forward run. In Arsenal's opening all three forwards moved while the timer at offset 0x22 counted down from 50. The movement routine checks that timer for chasing. Using it to reject every receiver removed the whole front line. The planner accepts available off-ball teammates during this cooldown and leaves action locks, freeze time and ball collection to the engine.
 - A pass target is an instruction. Errors, moving players, interceptions, touches and queued actions can change who gets the ball. A shot instruction can still enter a command menu or be blocked.
 
+## Hissatsu selection
+
+The CPU considers all six skill slots. For each legal move it asks the match engine for power with the midpoint roll (context 1). This includes partner contributions, mastery, effective stats, elements, support, stamina and fever. The comparison uses the strongest legal response available to the opponent. It never reads the command selected in the opposing menu. Scripted commands still take precedence.
+
+Field encounters compare action priority first. At equal priority the selector estimates the chance of winning from the ratio of cubed powers, rounded to integer percentages before cubing. Shots and saves use the power margin as a confidence score. The estimate omits the final random roll and exceptional level-based outcomes. The selector spends more freely late in close games and keeps TP when cheaper moves have a comfortable margin. A same-team chain participant is evaluated as an attacker against the opposing keeper.
+
 ## Possession
 
 The team uses pitch coordinates with positive y toward the goal. Movement estimates combine consecutive position samples, with resets on time gaps and discontinuities. The pass evaluator checks current and projected lanes, onside receivers, space to reach the lead, and one more pass after a short gain. It discounts unproductive returns to the previous holder. A central cutback from the wing can outrank a forward ball.
@@ -31,6 +37,7 @@ Run the following from the repository root after building on custom-moves.
 ```sh
 clang++ -std=c++11 -Wall -Wextra -Werror -Iinclude tools/mods/test_elite_tactics.cpp -o /tmp/elite_tactics
 /tmp/elite_tactics
+.venv/bin/python tools/mods/test_elite_commands.py
 .venv/bin/python tools/mods/test_elite_match.py --team 677 --level 44 --frames 1200
 .venv/bin/python tools/mods/test_elite_match.py --team 678 --level 99 --frames 1200
 .venv/bin/python tools/mods/test_elite_match.py --team 35 --level 1 --turnover
@@ -40,6 +47,8 @@ clang++ -std=c++11 -Wall -Wextra -Werror -Iinclude tools/mods/test_elite_tactics
 The fixture loads a specified squad and level in the opening match. It does not play a route save. Use --defend when testing a defensive opening. Use --turnover to give a home midfielder possession once the CPU decides. The JSON records target lengths and signed gains in pitch units, the next different owner observed after a pass, shot origins and a count of teammates more than 18 units ahead within passing range across carry ticks. The last count ignores marking and offside. A replay can end before a new owner appears.
 
 The breakaway test places the home midfielder wide and a second attacker near the penalty spot. It checks the live assignment table for three different outfield players pressing the ball, covering the goal and marking that runner. It does not grade the outcome of a tackle. The native marking test varies location, score pressure and the number of available defenders across 12,012 cases.
+
+The command test copies a level 99 Arsenal match from melonDS into Unicorn. It calls the game's ARM code directly to check move choices, forced and locked slots, the player-control guard and both random number streams.
 
 ## Initial observations
 

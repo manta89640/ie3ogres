@@ -254,6 +254,32 @@ static void testMarkingAcrossPitch()
     }
 }
 
+static void testDuelEstimates()
+{
+    DuelEstimate rival = {100, 0};
+    DuelEstimate weak = {50, 0};
+    DuelEstimate strong = {200, 0};
+    DuelEstimate priority = {5, 1};
+    assert(weak.advantage(rival, true) == 111);
+    assert(strong.advantage(rival, true) == 889);
+    assert(rival.advantage(rival, true) == 500);
+    assert(priority.strongerThan(strong) && priority.advantage(strong, true) == 1000);
+    assert(strong.advantage(priority, true) == 0);
+    assert(strong.advantage(rival, false) == 1000);
+    assert(weak.advantage(rival, false) == 0);
+    DuelEstimate economical = {138, 0}, costly = {155, 0};
+    assert(economical.score(rival, true, 20, 88, false) > costly.score(rival, true, 68, 88, false));
+    assert(economical.score(rival, true, 20, 88, true) < costly.score(rival, true, 68, 88, true));
+    assert(economical.score(rival, true, 0, 0, false) < costly.score(rival, true, 0, 0, false));
+    assert(economical.score(rival, false, 20, 88, false) > costly.score(rival, false, 68, 88, false));
+    assert(weak.score(rival, false, 0, 88, false) < costly.score(rival, false, 68, 88, false));
+    for (int power = 0; power <= 1200; ++power) {
+        DuelEstimate a = {power, 0}, b = {power + 1, 0};
+        assert(a.advantage(rival, true) + rival.advantage(a, true) == 1000);
+        assert(a.advantage(rival, true) <= b.advantage(rival, true));
+    }
+}
+
 int main()
 {
     assert(Keeper == 1 && Defender == 2 && Midfielder == 3 && Forward == 4);
@@ -271,15 +297,10 @@ int main()
     testDefensiveTransitions();
     testThreatMemory();
     testMarkingAcrossPitch();
-    assert(saveKeeperTp(93, 45, 0, 75, 50));
-    assert(!saveKeeperTp(93, 95, 0, 75, 50));
-    assert(!saveKeeperTp(93, 45, 90, 75, 50));
+    testDuelEstimates();
     assert(urgency(1, true) < 0);
     assert(urgency(0, false) == 0);
     assert(urgency(-1, true) > urgency(-1, false));
-    assert(commandScore(92, 20, 90, 80, false) > commandScore(110, 66, 90, 80, false));
-    assert(commandScore(92, 20, 90, 80, true) < commandScore(110, 66, 90, 80, true));
-    assert(commandScore(72, 20, 90, 80, false) < commandScore(110, 66, 90, 80, false));
     assert(substitutionValue(100, 100, 100, 100, 70) > substitutionValue(10, 100, 30, 100, 90));
 
     Pitch p = pitch();

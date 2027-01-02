@@ -79,7 +79,8 @@ void CUtilGame::selectCpuEncountCommand(int teamIdx, int *outCmdId)
     }
 
     int cmds[8];
-    int count = collectAvailableCommands(unit, opponent, 0, isDefense, cmds, 4);
+    int limit = isEliteOpponent(teamIdx) ? 6 : 4;
+    int count = collectAvailableCommands(unit, opponent, 0, isDefense, cmds, limit);
     int cpuRate = calcCpuCommandRate(unit, count);
     if (unit->thinkState->forcedCmdId != 0) {
         for (int i = 0; i < count; i++) {

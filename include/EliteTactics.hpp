@@ -563,16 +563,38 @@ inline int substitutionValue(int tp, int maxTp, int stamina, int maxStamina, int
     return (maxTp ? tp * 60 / maxTp : 0) + (maxStamina ? stamina * 40 / maxStamina : 0) + roleStat / 3;
 }
 
-inline bool saveKeeperTp(int guard, int kick, int strikerTp, int keeperTp, int cost)
-{
-    return guard >= kick + 30 && strikerTp < 10 && cost * 2 > keeperTp;
-}
+struct DuelEstimate {
+    int power;
+    int priority;
 
-inline int commandScore(int power, int cost, int required, int tp, bool urgent)
-{
-    int surplus = power - required;
-    if (urgent || surplus < 0) return power * 4 - cost / 4;
-    return required * 4 + 24 + limit(surplus, 0, 8) - cost / 2 - (cost * 2 > tp ? 12 : 0);
-}
+    bool strongerThan(DuelEstimate other) const
+    {
+        if (priority != other.priority) return priority > other.priority;
+        return power > other.power;
+    }
+
+    int advantage(DuelEstimate rival, bool fieldDuel) const
+    {
+        if (priority != rival.priority) return priority > rival.priority ? 1000 : 0;
+        int own = limit(power, 1, 1200);
+        int other = limit(rival.power, 1, 1200);
+        if (!fieldDuel) return limit(500 + (own - other) * 2000 / other, 0, 1000);
+        // Scale both cubes by the same factor before computing the odds.
+        int high = own > other ? own : other;
+        int ratio = (own > other ? other : own) * 100 / high;
+        int cube = ratio * ratio * ratio;
+        int upset = cube * 1000 / (1000000 + cube);
+        return own > other ? 1000 - upset : upset;
+    }
+
+    int score(DuelEstimate rival, bool fieldDuel, int cost, int tp, bool urgent) const
+    {
+        int odds = advantage(rival, fieldDuel);
+        int reserve = tp > 0 ? limit(cost * 100 / tp, 0, 100) : 0;
+        int expense = cost / 2 + reserve / 2 + (reserve > 50 ? 26 : 0);
+        if (urgent || odds < 350) expense /= 4;
+        return odds - expense + limit(power - rival.power, -120, 120) / 10;
+    }
+};
 
 }

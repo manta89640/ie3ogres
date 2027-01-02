@@ -618,8 +618,9 @@ void CUtilGame::selectCpuAntiShootDecision(Unit *blocker)
 {
     Unit *shooter = GetUnit(getCurrentShootRecord()->shooterIdx);
     if (IsTeamCpuControlled(blocker->getTeamIdx()) == 1) {
-        int cmds[4];
-        int cmdCount = collectAvailableCommands(blocker, shooter, 2, TRUE, cmds, 4);
+        int cmds[6];
+        int limit = isEliteOpponent(blocker->getTeamIdx()) ? 6 : 4;
+        int cmdCount = collectAvailableCommands(blocker, shooter, 2, TRUE, cmds, limit);
         int rate = calcCpuCommandRate(blocker, cmdCount);
         u32 roll = Random::RandB(100);
         if (cmdCount > 0 && (roll < (u32)rate || isEliteOpponent(blocker->getTeamIdx()))) {
@@ -643,8 +644,9 @@ void CUtilGame::selectCpuAntiShootCommand(int teamIdx, int *outCmd)
         *outCmd = 0;
         break;
     case 1: {
-        int cmds[4];
-        int cmdCount = collectAvailableCommands(blocker, shooter, 2, TRUE, cmds, 4);
+        int cmds[6];
+        int limit = isEliteOpponent(blocker->getTeamIdx()) ? 6 : 4;
+        int cmdCount = collectAvailableCommands(blocker, shooter, 2, TRUE, cmds, limit);
         if (!cmdCount) {
             *outCmd = 0;
             break;

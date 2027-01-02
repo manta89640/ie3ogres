@@ -38,41 +38,130 @@ static bool exhausted(Unit *unit)
     return unit->getCurrentTp() * 4 < unit->getMaxTp() || unit->getCurrentSt() * 4 < unit->getMaxSt();
 }
 
+namespace {
+
+struct Duel {
+    CUtilGame &game;
+    int mode;
+    bool defending;
+    int shotFlags;
+    int shotMode;
+
+    Duel(CUtilGame &match, int kind, bool defense, Unit *shooter)
+        : game(match), mode(kind), defending(defense), shotFlags(0), shotMode(0)
+    {
+        if (mode) {
+            ShootRecord *shot = game.getCurrentShootRecord();
+            if (shot && shot->shooterIdx == shooter->companionIdx) {
+                shotFlags = shot->shootFlags;
+                if (mode == 2 && shot->shootMode) shotMode = shot->shootMode - 1;
+            }
+        }
+    }
+
+    int powerType(const SCommandInfo &move, bool defense) const
+    {
+        bool special = move.category >= 5 && move.category <= 8;
+        if (!mode) return defense ? (special ? 27 : 3) : (special ? 25 : 1);
+        if (defense) {
+            if (mode == 2) return move.chainFlags & 2 ? 28 : 32;
+            return special ? 10 : 7;
+        }
+        if (special) return 9;
+        return shotFlags & 1 ? 6 : shotFlags & 4 ? 5 : 4;
+    }
+
+    DuelEstimate forecast(Unit *actor, Unit *rival, int command, bool defense) const
+    {
+        SCommandInfo *move = gLogicThink.getCommandInfo(command);
+        int type = powerType(*move, defense);
+        // Context one is the engine's midpoint roll and skips random skill checks.
+        int power = game.applyShootChainEffect(actor, move, type, defense ? 0 : shotMode, 1, rival, 0);
+        if (mode && !defense) power += power * game.getShootChainBonus() / 100;
+        int priority = mode == 1 ? 0 : actor->getFieldActionParam() + gLogicThink.getCommandActionOffset(command);
+        DuelEstimate estimate = {power, priority};
+        return estimate;
+    }
+
+    int basic(Unit *unit, bool defense, int slot) const
+    {
+        if (mode) {
+            if (defense) return gLogicThink.selectKeeperBaseCmd(unit, slot, 0);
+            return gLogicThink.selectShootBaseCmd(unit, slot, shotFlags & 1 ? 0x10 : 0);
+        }
+        EncountRecord *record = game.getCurrentEncountRecord();
+        int flags = record && !record->canUseSpecial() ? 1 : 2;
+        return defense ? gLogicThink.selectBlockBaseCmd(unit, slot, flags)
+                       : gLogicThink.selectDribbleBaseCmd(unit, slot, flags);
+    }
+
+    DuelEstimate opposition(Unit *unit, Unit *opponent) const
+    {
+        int moves[6];
+        int count = game.collectAvailableCommands(opponent, unit, mode ? 1 : 0, !defending, moves, 6);
+        DuelEstimate strongest = forecast(opponent, unit, basic(opponent, !defending, 0), !defending);
+        for (int i = 0; i <= count; ++i) {
+            int command = i < count ? moves[i] : basic(opponent, !defending, 1);
+            if (i == count && mode && defending &&
+                !game.canUnitUseCommand(opponent, unit, command, 1, FALSE,
+                                        game.isTeamFeverActive(opponent->getTeamIdx()), NULL, FALSE)) continue;
+            DuelEstimate estimate = forecast(opponent, unit, command, !defending);
+            if (estimate.strongerThan(strongest)) strongest = estimate;
+        }
+        return strongest;
+    }
+
+    int choose(Unit *unit, Unit *opponent, const int *choices, int count, bool forced) const
+    {
+        DuelEstimate rival = opposition(unit, opponent);
+        int side = unit->getTeamIdx();
+        bool urgent = latePeriod() && (defending || scoreMargin(side) <= 0);
+        bool free = game.isTeamFeverActive(side) || !gLogicThink.consumeTpFlag;
+        int tp = unit->getCurrentTp();
+        int best = 0, bestScore = -10000;
+        bool conserve = !forced && !urgent && !free && (!mode || (mode == 1 && defending &&
+                        !game.getTeamShootChainState(opponent->getTeamIdx()) &&
+                        !game.isTeamFeverActive(opponent->getTeamIdx())));
+        for (int i = 0; i < count + (conserve ? 2 : 0); ++i) {
+            int command = i < count ? choices[i] : basic(unit, defending, i - count);
+            if (!command) continue;
+            SCommandInfo *move = gLogicThink.getCommandInfo(command);
+            if (!move) continue;
+            if (i >= count && !game.canUnitUseCommand(unit, opponent, command, mode, defending, FALSE, NULL, FALSE))
+                continue;
+            DuelEstimate estimate = forecast(unit, opponent, command, defending);
+            if (i >= count && estimate.advantage(rival, !mode) < 900) continue;
+            int cost = free ? 0 : move->calcEffectiveTpCost(unit);
+            int score = estimate.score(rival, !mode, cost, tp, urgent);
+            if (score > bestScore) {
+                best = command;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+};
+
+}
+
 int CUtilGame::chooseEliteCommand(Unit *unit, Unit *opponent, int mode, BOOL defense, const int *choices, int count)
 {
-    if (!count || !unit || !opponent || !unit->thinkState || !isEliteOpponent(unit->getTeamIdx())) return 0;
+    if (!count || !unit || !opponent || !unit->thinkState || !opponent->thinkState ||
+        !isEliteOpponent(unit->getTeamIdx())) return 0;
     int forced = unit->thinkState->forcedCmdId;
     if (forced) {
         for (int i = 0; i < count; ++i)
             if (choices[i] == forced) return forced;
         if (forced != 0x1FF) return 0;
     }
-    int own = defense ? unit->getDefense() : mode ? unit->getShoot() : unit->getDribble();
-    int rival = !defense ? opponent->getDefense() : mode ? opponent->getShoot() : opponent->getDribble();
-    bool urgent = latePeriod() && (defense || scoreMargin(unit->getTeamIdx()) <= 0);
-    int required = (mode ? 90 : 70) + (rival - own) / 2 - (exhausted(opponent) ? 20 : 0);
-    int best = 0, bestScore = -10000;
-    for (int i = 0; i < count; ++i) {
-        SCommandInfo *info = gLogicThink.getCommandInfo(choices[i]);
-        if (!info) continue;
-        int power = info->skillBonus;
-        if (info->element && unit->getElement() == info->element) power += 8;
-        if (hasElementAdvantage(info->element, opponent->getElement())) power += 10;
-        if (hasElementAdvantage(opponent->getElement(), info->element)) power -= 10;
-        for (int slot = 0; slot < 6; ++slot) {
-            if (unit->getSpCmd(slot) == choices[i]) {
-                power += gLogicThink.getCommandGrowthGrade(info, unit->save->spCmdCnt[slot]) * 4;
-                break;
-            }
-        }
-        int cost = isTeamFeverActive(unit->getTeamIdx()) ? 0 : info->calcEffectiveTpCost(unit);
-        int score = commandScore(power, cost, required, unit->getCurrentTp(), urgent);
-        if (score > bestScore) {
-            best = choices[i];
-            bestScore = score;
-        }
+    bool chain = mode == 2 && unit->getTeamIdx() == opponent->getTeamIdx();
+    if (chain) {
+        opponent = findTeamGoalkeeper(GetOpponentTeamIdx(unit));
+        if (!opponent || !opponent->thinkState) return 0;
     }
-    return best;
+    bool defending = !chain && defense;
+    Duel duel(*this, chain ? 1 : mode, defending, defending ? opponent : unit);
+    return duel.choose(unit, opponent, choices, count, forced != 0);
 }
 
 BOOL CUtilGame::chooseEliteShotCommand(int teamIdx, int *outCmd, BOOL keeperOnly)
@@ -91,13 +180,6 @@ BOOL CUtilGame::chooseEliteShotCommand(int teamIdx, int *outCmd, BOOL keeperOnly
     int count = collectAvailableCommands(actor, opponent, 1, defense, commands, 6);
     int choice = chooseEliteCommand(actor, opponent, 1, defense, commands, count);
     if (!choice) return FALSE;
-    if (defense && !keeper->thinkState->forcedCmdId && !latePeriod() && !isTeamFeverActive(teamIdx) &&
-        !getTeamShootChainState(shooter->getTeamIdx()) && !isTeamFeverActive(shooter->getTeamIdx()) &&
-        saveKeeperTp(keeper->getDefense(), shooter->getShoot(), shooter->getCurrentTp(), keeper->getCurrentTp(),
-                     gLogicThink.getCommandInfo(choice)->calcEffectiveTpCost(keeper))) {
-        choice = gLogicThink.selectKeeperBaseCmd(keeper, Random::RandB(2), 0);
-        if (!choice) return FALSE;
-    }
     *outCmd = choice;
     return TRUE;
 }
